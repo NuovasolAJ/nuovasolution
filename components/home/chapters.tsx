@@ -43,7 +43,9 @@ export function Chapters({ locale, view }: { locale: Locale; view: ClaimView }) 
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-chapter-jump]"));
     // (the link keeps its real href="#functions": without JavaScript every area stands open there anyway); after the jump the focus moves
     // to the opened area's button (aria-expanded="true"), so the keyboard and the screen reader are told where they landed (RV6)
-    const onJump = (e: Event) => { const key = (e.currentTarget as HTMLElement).getAttribute("data-chapter-jump") as Chapter["key"]; if (!chapters.some((c) => c.key === key)) return; setOpen(key); window.setTimeout(() => { document.querySelector<HTMLElement>(`[data-chapter="${key}"]`)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); document.querySelector<HTMLButtonElement>(`[data-chapter-open-button="${key}"]`)?.focus({ preventScroll: true }); }, 60); };
+    // RV6 (e7f4acd, free choice): the focus lands on the opened area's NAME (its heading, focusable by script only), which says what opened —
+    // not on the toggle, whose first word is how to close it
+    const onJump = (e: Event) => { const key = (e.currentTarget as HTMLElement).getAttribute("data-chapter-jump") as Chapter["key"]; if (!chapters.some((c) => c.key === key)) return; setOpen(key); window.setTimeout(() => { document.querySelector<HTMLElement>(`[data-chapter="${key}"]`)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); document.querySelector<HTMLElement>(`#ch-${key}`)?.focus({ preventScroll: true }); }, 60); };
     for (const a of links) a.addEventListener("click", onJump);
     return () => { for (const a of links) a.removeEventListener("click", onJump); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -92,7 +94,7 @@ export function Chapters({ locale, view }: { locale: Locale; view: ClaimView }) 
             return (
               <article key={c.key} className={cn("ch-card", isOpen && "is-open")} data-chapter={c.key} aria-labelledby={`ch-${c.key}`}>
                 <div className="ch-visual" aria-hidden="true"><div className="ch-visual-inner"><Surface k={scenes[0].key as SceneKey} locale={locale} view={view} /></div></div>
-                <h3 id={`ch-${c.key}`} className="ch-name">{l(c.name)}</h3>
+                <h3 id={`ch-${c.key}`} className="ch-name" tabIndex={-1}>{l(c.name)}</h3>
                 <p className="ch-line m-hide">{cardLine(c)}</p>
                 <p className="m-only ch-core" data-phone-core={c.key}>{l(core[c.key].core)}</p>
                 <p className="m-only ch-proof">{l(core[c.key].proof)}</p>
