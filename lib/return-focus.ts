@@ -12,7 +12,7 @@
  */
 let pending: HTMLElement | null = null;
 let armed = false;
-const VISITOR = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
+const VISITOR = ["pointerdown", "touchmove", "wheel", "keydown"] as const;
 
 export function returnFocusOnBack(trigger: HTMLElement) {
   pending = trigger;
@@ -23,16 +23,22 @@ export function returnFocusOnBack(trigger: HTMLElement) {
     const t = pending;
     pending = null;
     if (!t || !t.isConnected) return;
+    // two flags, kept apart (RV6, 27.11.): `off` = the visitor took over, and only that cancels a correction; the teardown of the listeners
+    // and timers never sets it, so the correction after the restoration's scroll still runs before the listeners go
     let off = false;
     const bring = () => { if (off) return; if (document.activeElement !== t) t.focus(); else t.scrollIntoView({ block: "nearest" }); };
     requestAnimationFrame(() => requestAnimationFrame(bring));
     let settle = 0;
-    const stop = () => { off = true; window.removeEventListener("scroll", onScroll); window.clearTimeout(settle); for (const ev of VISITOR) window.removeEventListener(ev, stop); };
-    const onScroll = () => { if (off) return; window.clearTimeout(settle); settle = window.setTimeout(() => { const run = !off; stop(); if (run) bring(); }, 100); };
+    const teardown = () => { window.removeEventListener("scroll", onScroll); window.clearTimeout(settle); for (const ev of VISITOR) window.removeEventListener(ev, onVisitor); };
+    const abort = () => { off = true; teardown(); };
+    // a pointer counts only when it is a mouse: on a phone a tap, and on Android the back gesture itself, deliver pointer events around the
+    // traverse — there the sign of the visitor is a touch that MOVES (touchmove), a wheel, or a key
+    const onVisitor = (e: Event) => { if (e.type === "pointerdown" && (e as PointerEvent).pointerType !== "mouse") return; abort(); };
+    const onScroll = () => { if (off) return; window.clearTimeout(settle); settle = window.setTimeout(() => { teardown(); bring(); }, 100); };
     window.addEventListener("scroll", onScroll, { passive: true });
-    // the first sign of the visitor — a touch, a wheel, a pointer, a key — ends the correction at once, so it only ever corrects the browser's
-    // own restoration and never pulls the page back from a scroll the visitor started (RV6, 27.11.)
-    for (const ev of VISITOR) window.addEventListener(ev, stop, { passive: true, once: true });
-    window.setTimeout(stop, 1500);
+    // the first sign of the visitor — a moving touch, a wheel, a mouse button, a key — ends the correction at once, so it only ever corrects
+    // the browser's own restoration and never pulls the page back from a scroll the visitor started, nor takes a focus he placed himself
+    for (const ev of VISITOR) window.addEventListener(ev, onVisitor, { passive: true });
+    window.setTimeout(teardown, 1500);
   }, { once: true });
 }
