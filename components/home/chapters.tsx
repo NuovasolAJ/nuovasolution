@@ -45,9 +45,10 @@ export function Chapters({ locale, view }: { locale: Locale; view: ClaimView }) 
     // to the opened area's button (aria-expanded="true"), so the keyboard and the screen reader are told where they landed (RV6)
     // RV6 (e7f4acd, free choice): the focus lands on the opened area's NAME (its heading, focusable by script only), which says what opened —
     // not on the toggle, whose first word is how to close it
-    // the link's own instant jump to #functions is prevented (the href stays for the no-JavaScript case), so the reader sees ONE glide to
+    // the link's own instant jump to #functions is prevented (the href stays for the no-JavaScript case) and the hash is set by a history entry of
+    // our own, so the reader sees ONE glide, the address and the Back key behave as on card 2 (RV6, 27.11.); the glide leads to
     // the opened area instead of a jump followed by a glide (RV6, 27.11.); with reduced motion the glide is instant
-    const onJump = (e: Event) => { const key = (e.currentTarget as HTMLElement).getAttribute("data-chapter-jump") as Chapter["key"]; if (!chapters.some((c) => c.key === key)) return; e.preventDefault(); setOpen(key); window.setTimeout(() => { document.querySelector<HTMLElement>(`[data-chapter="${key}"]`)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); document.querySelector<HTMLElement>(`#ch-${key}`)?.focus({ preventScroll: true }); }, 60); };
+    const onJump = (e: Event) => { const key = (e.currentTarget as HTMLElement).getAttribute("data-chapter-jump") as Chapter["key"]; if (!chapters.some((c) => c.key === key)) return; e.preventDefault(); history.pushState(null, "", (e.currentTarget as HTMLAnchorElement).getAttribute("href") ?? "#functions"); setOpen(key); window.setTimeout(() => { document.querySelector<HTMLElement>(`[data-chapter="${key}"]`)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); document.querySelector<HTMLElement>(`#ch-${key}`)?.focus({ preventScroll: true }); }, 60); };
     for (const a of links) a.addEventListener("click", onJump);
     return () => { for (const a of links) a.removeEventListener("click", onJump); };
     // eslint-disable-next-line react-hooks/exhaustive-deps

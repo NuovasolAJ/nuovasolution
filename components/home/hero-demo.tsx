@@ -133,7 +133,9 @@ export function HeroDemo({ locale, view = "target" }: { locale: Locale; view?: C
     const opens = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-demo-open]"));
     // (the link keeps its real href="#demo": without JavaScript the browser lands on the demonstration, which then stands at its end state);
     // after the jump the focus moves to the opened channel's tab, so the keyboard and the screen reader are told where they landed (RV6)
-    const onOpen = (e: Event) => { const key = (e.currentTarget as HTMLElement).getAttribute("data-demo-open") as DemoChannelKey; const c = channels.find((x) => x.key === key); if (!c) return; setChannel(c.key); inView.current = true; showEnd(c); window.setTimeout(() => tabsRef.current?.querySelector<HTMLButtonElement>(`[data-demo-tab="${c.key}"]`)?.focus({ preventScroll: true }), 80); };
+    // the link's own fragment navigation is prevented (the href stays for no-JavaScript) and replaced by a history entry and one glide of our
+    // own, because the browser's fragment jump moves the focus to the body a moment after the tab took it (RV6 27.11.; measured once here)
+    const onOpen = (e: Event) => { const key = (e.currentTarget as HTMLElement).getAttribute("data-demo-open") as DemoChannelKey; const c = channels.find((x) => x.key === key); if (!c) return; e.preventDefault(); history.pushState(null, "", (e.currentTarget as HTMLAnchorElement).getAttribute("href") ?? "#demo"); setChannel(c.key); inView.current = true; showEnd(c); rootRef.current?.scrollIntoView({ block: "start", behavior: window.matchMedia(REDUCE).matches ? "auto" : "smooth" }); window.setTimeout(() => tabsRef.current?.querySelector<HTMLButtonElement>(`[data-demo-tab="${c.key}"]`)?.focus({ preventScroll: true }), 80); };
     for (const c of runs) c.addEventListener("click", onRun);
     for (const c of ends) c.addEventListener("click", onEnd);
     for (const c of opens) c.addEventListener("click", onOpen);
