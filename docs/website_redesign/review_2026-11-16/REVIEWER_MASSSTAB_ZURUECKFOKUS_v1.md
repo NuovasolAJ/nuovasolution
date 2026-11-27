@@ -19,7 +19,7 @@ Gemessen wird gegen dieses Versprechen, nicht gegen meine Vorstellung von der be
 | | Befund, wenn … |
 |---|---|
 | **B-1** | der Fokus nach dem Zurückgehen in **irgendeinem** Lauf nicht auf dem auslösenden Knopf steht (ein anderes Element, der Körper des Dokuments, oder gar nichts). Geprüft wird die **Identität** des Elements, nicht seine Gattung. |
-| **B-2** | der Fokus auf dem richtigen Knopf steht, dessen Rechteck aber **nicht vollständig** im Fenster liegt. Toleranz 0 px, gemessen nach Ruhe (kein Scroll-Ereignis für 300 ms, Abbruch nach 3 s). |
+| **B-2** | der Fokus auf dem richtigen Knopf steht, dessen Rechteck aber **nicht vollständig** im Fenster liegt. Spielraum **1 px je Seite** (siehe Änderung A-1), gemessen nach Ruhe (kein Scroll-Ereignis für 300 ms, Abbruch nach 3 s). |
 | **B-3** | die Korrektur die Seite **nach** einer eigenen Bewegung des Besuchers noch verschiebt: Zurück, dann Wischen/Scrollen, dann bewegt sich die Seite ohne weitere Eingabe um **mehr als 8 px** in Richtung der Karte zurück. |
 | **B-4** | der Fokus einem Element entzogen wird, auf das der Besucher ihn nach dem Zurückgehen **selbst** gesetzt hat (Tabulator, Klick). |
 | **B-5** | der Zustand der Ansicht beim Zurückgehen rückgängig gemacht wird (Bereich schließt, Demonstration setzt zurück) — Rückschritt gegen das schon Angenommene. |
@@ -59,6 +59,18 @@ Diese Dinge halte ich fest, ohne dass sie die Verfeinerung zu Fall bringen:
 ## 5. Was dieser Lauf nicht entscheiden kann — vorher benannt
 
 Die Mechanik hängt an der Wiederherstellung der Scrollposition durch den Browser. **Das Bremsen des Prozessors über CDP verlangsamt JavaScript, nicht den Wiederherstellungs-Pfad des Browsers im gleichen Maß**, und im Kopflos-Betrieb gibt es keine einklappende Browserleiste und kein Scrollen unter Speicherdruck auf einem fremden Strang. Ein gebremster Lauf zeigt also, dass der Ruhe-Erkenner eine **relativ** langsamere Ausführung übersteht — das ist die richtige Prüfung und deutlich mehr als eine feste Zahl. **Er beweist es nicht auf einem echten Telefon.** Dieselbe Ehrlichkeit wie bei `innerHeight` gegen `100svh` im Kurzlauf: kein Lauf, den ich hier fahren kann, entscheidet das.
+
+## 5a. Änderung A-1 an diesem Maßstab — vor dem Lauf, mit Begründung
+
+**B-2 stand zuerst auf „Toleranz 0 px". Das war falsch streng, und der Fehler war meiner.** `getBoundingClientRect` liefert Bruchteile von Pixeln; ein Knopf, der nach `scrollIntoView` sauber an der oberen Kante sitzt, kann `top = −0,4` melden. Mit 0 px hätte ich einen Rundungssaum als Verhalten gezählt — dieselbe Fehlerklasse wie meine 1-px-Sanity-Regel im großen Durchgang. **Neu: 1 px Spielraum je Seite.**
+
+Festgehalten am 27.11., **nachdem** ich Redesigns Sonde gelesen hatte und **bevor** ein Wert dieses Laufs gemessen wurde. Es ist die einzige Änderung; der übrige Maßstab bleibt, wie er festgelegt war.
+
+## 5b. Ein Risiko, das dieser Lauf nicht entscheidet und das nicht gezählt wird
+
+Der Abbruch der Korrektur beim ersten Zeichen des Besuchers horcht unter anderem auf `touchstart`. **Auf einem echten Android-Telefon kann die Zurück-Wischbewegung selbst Berührungsereignisse an die Seite liefern** — landet eines davon nach `popstate`, bricht die Korrektur auf genau der Bewegung ab, für die sie gebaut wurde. Mit `page.goBack()` gibt es keine Wischbewegung, der Abbruch kann im Kopflos-Betrieb also nur durch etwas ausgelöst werden, was wir absichtlich senden.
+
+**Das ist kein Befund nach §2 und wird nicht als solcher gewertet.** Es gehört neben das eingefrorene Urteil ins Protokoll, und es ist ein Argument dafür, auf `touchmove` statt auf `touchstart` zu horchen — eine Berührung, die zum Scrollen wird, statt einer Berührung, die nur stattfindet.
 
 ## 6. Die Grenze meines Auftrags
 
