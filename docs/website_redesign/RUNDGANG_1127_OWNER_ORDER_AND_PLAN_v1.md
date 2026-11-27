@@ -277,3 +277,18 @@ end state and all five "Crece" scenes are visible.
 | `animate/SKILL.md` + `RECIPES.md` | present in the folder; not used for the Rundgang (the recipes are component animations) | — | not applied |
 
 Nothing of this section is pushed. Status: implementiert und wartet auf unabhängige technische und finale Prüfung.
+
+## 10. The detail buttons' Back focus — the one change under the owner's closing rule (27.11., local, not pushed)
+
+The owner closed the refinement of the detail buttons with one rule: Redesign builds exactly one more change (the Back correction ends as soon as the visitor swipes, scrolls, taps or presses a key; the proof checks the originating button and the phone windows), names the state, RV6 measures exactly once (phone and desktop, normal and throttled, Back-then-swipe); without a finding frozen, with a finding the whole refinement stays out and the candidate stays `2a2abe1`; no further round either way; only V-1 stays open.
+
+| | |
+|---|---|
+| Code state named | `58d1ca6` (`lib/return-focus.ts`, `components/home/hero-demo.tsx`, `components/home/chapters.tsx`, `components/home/agency-tasks.tsx`, `lib/content/agency-tasks.ts`; tsc clean); on top of it RV6's docs 73d1fe1 and 0c7b471 |
+| What it does | Back after a detail button returns the focus to the button the visitor came from and brings it into view; no fixed delay (two frames after popstate, once more when the restoration's scroll has settled, give-up 1.5 s); ends at the first sign of the visitor (touchmove, wheel, mouse button, key); moves the focus only while it still sits where our own jump left it; a new activation ends a correction in flight; state stays (area open, demonstration on its channel) |
+| Redesign's measurement (production build, sequential) | `evidence/back-probe4.mjs` 102 / 102 normal, 102 / 102 at 6× CPU (B-1 … B-5, sequence; 360 × 640, 390 × 844, 1366 × 768; es / en; 5 runs per cell); `evidence/back-probe5-b4.mjs` 60 / 60 normal, 60 / 60 at 6× CPU (Back, then tap / click of the other button within the window; no NOT MEASURED row). Result texts beside the scripts |
+| Probe fault, declared | the first run of back-probe5-b4 navigated away because the tap point lay under a neighbouring stacked card's link; the probe now checks the element under the point first; the mechanism was not changed |
+| Not decidable here (RV6 §5, §5b) | the browser's restoration path on a real phone; the Android back gesture's touch events |
+| Next | the owner's own push line → protected preview → RV6's one run on the deployment id → frozen, or out |
+
+Nothing of this section is pushed. Status: implementiert und wartet auf unabhängige technische und finale Prüfung.

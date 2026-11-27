@@ -1,0 +1,103 @@
+360x640 en captar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 6185 hash "") OK
+360x640 en captar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 6185 hash "") OK
+360x640 en captar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 6185 hash "") OK
+360x640 en captar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 6185 hash "") OK
+360x640 en captar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 6185 hash "") OK
+360x640 en reactivar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 9383 hash "") OK
+360x640 en reactivar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 9383 hash "") OK
+360x640 en reactivar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 9383 hash "") OK
+360x640 en reactivar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 9383 hash "") OK
+360x640 en reactivar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 9383 hash "") OK
+360x640 en captar back-then-swipe@100ms cpu1: B-3 y after the visitor's scroll 6650, 2 s later 6650, unforced travel 0 px OK
+360x640 en captar back-then-swipe@600ms cpu1: B-3 y after the visitor's scroll 6650, 2 s later 6650, unforced travel 0 px OK
+360x640 en reactivar back-then-swipe@100ms cpu1: B-3 y after the visitor's scroll 9848, 2 s later 9848, unforced travel 0 px OK
+360x640 en reactivar back-then-swipe@600ms cpu1: B-3 y after the visitor's scroll 9848, 2 s later 9848, unforced travel 0 px OK
+360x640 en captar back-then-Tab cpu1: B-4 focus after Tab A:"See how it suggest", 2 s later A:"See how it suggest", originating link false OK
+360x640 en reactivar back-then-Tab cpu1: B-4 focus after Tab A:"See the example re", 2 s later A:"See the example re", originating link false OK
+360x640 en sequence cpu1: first Back focus A:"See how it suggests pr" isLink true whole true hash "#demo" | second Back focus A:"See how it suggests pr" hash "" chapter grow demo webform OK
+360x640 es captar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5968 hash "") OK
+360x640 es captar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5968 hash "") OK
+360x640 es captar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5968 hash "") OK
+360x640 es captar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5968 hash "") OK
+360x640 es captar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5968 hash "") OK
+360x640 es reactivar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 9117 hash "") OK
+360x640 es reactivar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 9117 hash "") OK
+360x640 es reactivar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 9117 hash "") OK
+360x640 es reactivar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 9117 hash "") OK
+360x640 es reactivar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 9117 hash "") OK
+360x640 es captar back-then-swipe@100ms cpu1: B-3 y after the visitor's scroll 6433, 2 s later 6433, unforced travel 0 px OK
+360x640 es captar back-then-swipe@600ms cpu1: B-3 y after the visitor's scroll 6433, 2 s later 6433, unforced travel 0 px OK
+360x640 es reactivar back-then-swipe@100ms cpu1: B-3 y after the visitor's scroll 9582, 2 s later 9582, unforced travel 0 px OK
+360x640 es reactivar back-then-swipe@600ms cpu1: B-3 y after the visitor's scroll 9582, 2 s later 9582, unforced travel 0 px OK
+360x640 es captar back-then-Tab cpu1: B-4 focus after Tab A:"Ver cómo propone i", 2 s later A:"Ver cómo propone i", originating link false OK
+360x640 es reactivar back-then-Tab cpu1: B-4 focus after Tab A:"Ver el informe de ", 2 s later A:"Ver el informe de ", originating link false OK
+360x640 es sequence cpu1: first Back focus A:"Ver cómo propone inmue" isLink true whole true hash "#demo" | second Back focus A:"Ver cómo propone inmue" hash "" chapter grow demo webform OK
+390x844 en captar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 5839 hash "") OK
+390x844 en captar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 5839 hash "") OK
+390x844 en captar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 5839 hash "") OK
+390x844 en captar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 5839 hash "") OK
+390x844 en captar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 5839 hash "") OK
+390x844 en reactivar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 8874 hash "") OK
+390x844 en reactivar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 8874 hash "") OK
+390x844 en reactivar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 8874 hash "") OK
+390x844 en reactivar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 8874 hash "") OK
+390x844 en reactivar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 8874 hash "") OK
+390x844 en captar back-then-swipe@100ms cpu1: B-3 y after the visitor's scroll 6304, 2 s later 6304, unforced travel 0 px OK
+390x844 en captar back-then-swipe@600ms cpu1: B-3 y after the visitor's scroll 6304, 2 s later 6304, unforced travel 0 px OK
+390x844 en reactivar back-then-swipe@100ms cpu1: B-3 y after the visitor's scroll 9339, 2 s later 9339, unforced travel 0 px OK
+390x844 en reactivar back-then-swipe@600ms cpu1: B-3 y after the visitor's scroll 9339, 2 s later 9339, unforced travel 0 px OK
+390x844 en captar back-then-Tab cpu1: B-4 focus after Tab A:"See how it suggest", 2 s later A:"See how it suggest", originating link false OK
+390x844 en reactivar back-then-Tab cpu1: B-4 focus after Tab A:"See the example re", 2 s later A:"See the example re", originating link false OK
+390x844 en sequence cpu1: first Back focus A:"See how it suggests pr" isLink true whole true hash "#demo" | second Back focus A:"See how it suggests pr" hash "" chapter grow demo webform OK
+390x844 es captar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5686 hash "") OK
+390x844 es captar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5686 hash "") OK
+390x844 es captar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5686 hash "") OK
+390x844 es captar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5686 hash "") OK
+390x844 es captar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 5686 hash "") OK
+390x844 es reactivar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 8695 hash "") OK
+390x844 es reactivar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 8695 hash "") OK
+390x844 es reactivar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 8695 hash "") OK
+390x844 es reactivar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 8695 hash "") OK
+390x844 es reactivar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 8695 hash "") OK
+390x844 es captar back-then-swipe@100ms cpu1: B-3 y after the visitor's scroll 6151, 2 s later 6151, unforced travel 0 px OK
+390x844 es captar back-then-swipe@600ms cpu1: B-3 y after the visitor's scroll 6151, 2 s later 6151, unforced travel 0 px OK
+390x844 es reactivar back-then-swipe@100ms cpu1: B-3 y after the visitor's scroll 9160, 2 s later 9160, unforced travel 0 px OK
+390x844 es reactivar back-then-swipe@600ms cpu1: B-3 y after the visitor's scroll 9160, 2 s later 9160, unforced travel 0 px OK
+390x844 es captar back-then-Tab cpu1: B-4 focus after Tab A:"Ver cómo propone i", 2 s later A:"Ver cómo propone i", originating link false OK
+390x844 es reactivar back-then-Tab cpu1: B-4 focus after Tab A:"Ver el informe de ", 2 s later A:"Ver el informe de ", originating link false OK
+390x844 es sequence cpu1: first Back focus A:"Ver cómo propone inmue" isLink true whole true hash "#demo" | second Back focus A:"Ver cómo propone inmue" hash "" chapter grow demo webform OK
+1366x768 en captar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 4465 hash "") OK
+1366x768 en captar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 4465 hash "") OK
+1366x768 en captar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 4465 hash "") OK
+1366x768 en captar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 4465 hash "") OK
+1366x768 en captar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"See how a new client c" y 4465 hash "") OK
+1366x768 en reactivar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 6194 hash "") OK
+1366x768 en reactivar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 6194 hash "") OK
+1366x768 en reactivar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 6194 hash "") OK
+1366x768 en reactivar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 6194 hash "") OK
+1366x768 en reactivar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"See how it suggests pr" y 6194 hash "") OK
+1366x768 en captar back-then-wheel@100ms cpu1: B-3 y after the visitor's scroll 5165, 2 s later 5165, unforced travel 0 px OK
+1366x768 en captar back-then-wheel@600ms cpu1: B-3 y after the visitor's scroll 5165, 2 s later 5165, unforced travel 0 px OK
+1366x768 en reactivar back-then-wheel@100ms cpu1: B-3 y after the visitor's scroll 6894, 2 s later 6894, unforced travel 0 px OK
+1366x768 en reactivar back-then-wheel@600ms cpu1: B-3 y after the visitor's scroll 6894, 2 s later 6894, unforced travel 0 px OK
+1366x768 en captar back-then-Tab cpu1: B-4 focus after Tab A:"See how it suggest", 2 s later A:"See how it suggest", originating link false OK
+1366x768 en reactivar back-then-Tab cpu1: B-4 focus after Tab A:"See the example re", 2 s later A:"See the example re", originating link false OK
+1366x768 en sequence cpu1: first Back focus A:"See how it suggests pr" isLink true whole true hash "#demo" | second Back focus A:"See how it suggests pr" hash "" chapter grow demo webform OK
+1366x768 es captar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 4368 hash "") OK
+1366x768 es captar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 4368 hash "") OK
+1366x768 es captar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 4368 hash "") OK
+1366x768 es captar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 4368 hash "") OK
+1366x768 es captar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo llega un clie" y 4368 hash "") OK
+1366x768 es reactivar run1 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 6155 hash "") OK
+1366x768 es reactivar run2 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 6155 hash "") OK
+1366x768 es reactivar run3 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 6155 hash "") OK
+1366x768 es reactivar run4 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 6155 hash "") OK
+1366x768 es reactivar run5 cpu1: B-1 true B-2 true B-5 true (focus A:"Ver cómo propone inmue" y 6155 hash "") OK
+1366x768 es captar back-then-wheel@100ms cpu1: B-3 y after the visitor's scroll 5068, 2 s later 5068, unforced travel 0 px OK
+1366x768 es captar back-then-wheel@600ms cpu1: B-3 y after the visitor's scroll 5068, 2 s later 5068, unforced travel 0 px OK
+1366x768 es reactivar back-then-wheel@100ms cpu1: B-3 y after the visitor's scroll 6855, 2 s later 6855, unforced travel 0 px OK
+1366x768 es reactivar back-then-wheel@600ms cpu1: B-3 y after the visitor's scroll 6855, 2 s later 6855, unforced travel 0 px OK
+1366x768 es captar back-then-Tab cpu1: B-4 focus after Tab A:"Ver cómo propone i", 2 s later A:"Ver cómo propone i", originating link false OK
+1366x768 es reactivar back-then-Tab cpu1: B-4 focus after Tab A:"Ver el informe de ", 2 s later A:"Ver el informe de ", originating link false OK
+1366x768 es sequence cpu1: first Back focus A:"Ver cómo propone inmue" isLink true whole true hash "#demo" | second Back focus A:"Ver cómo propone inmue" hash "" chapter grow demo webform OK
+checks 102 fails 0
