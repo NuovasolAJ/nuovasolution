@@ -12,9 +12,12 @@
  */
 let pending: HTMLElement | null = null;
 let armed = false;
+/** The correction in flight, if any: a new activation ends it (Back, then the other button tapped — the new button's own jump must win). */
+let cancelActive: (() => void) | null = null;
 const VISITOR = ["pointerdown", "touchmove", "wheel", "keydown"] as const;
 
 export function returnFocusOnBack(trigger: HTMLElement) {
+  cancelActive?.();
   pending = trigger;
   if (armed) return;
   armed = true;
@@ -23,14 +26,20 @@ export function returnFocusOnBack(trigger: HTMLElement) {
     const t = pending;
     pending = null;
     if (!t || !t.isConnected) return;
-    // two flags, kept apart (RV6, 27.11.): `off` = the visitor took over, and only that cancels a correction; the teardown of the listeners
-    // and timers never sets it, so the correction after the restoration's scroll still runs before the listeners go
+    // whose focus is it (RV6, 27.11.): the element holding the focus at popstate is the one our own jump placed it on (the channel's tab, the
+    // area's heading) — nothing can have intervened yet. The correction moves the focus only while it still sits there, on the body or on the
+    // button itself; anything else means the visitor claimed it (a tap, a click, Tab, a screen-reader gesture), and then nothing is corrected
+    const held = document.activeElement;
+    const ours = () => { const a = document.activeElement; return a === null || a === held || a === document.body || a === t; };
+    // two flags, kept apart: `off` = the visitor took over, and only that cancels a correction; the teardown of the listeners and timers never
+    // sets it, so the correction after the restoration's scroll still runs before the listeners go
     let off = false;
-    const bring = () => { if (off) return; if (document.activeElement !== t) t.focus(); else t.scrollIntoView({ block: "nearest" }); };
+    const bring = () => { if (off) return; if (!ours()) { abort(); return; } if (document.activeElement !== t) t.focus(); else t.scrollIntoView({ block: "nearest" }); };
     requestAnimationFrame(() => requestAnimationFrame(bring));
     let settle = 0;
-    const teardown = () => { window.removeEventListener("scroll", onScroll); window.clearTimeout(settle); for (const ev of VISITOR) window.removeEventListener(ev, onVisitor); };
+    const teardown = () => { window.removeEventListener("scroll", onScroll); window.clearTimeout(settle); for (const ev of VISITOR) window.removeEventListener(ev, onVisitor); if (cancelActive === abort) cancelActive = null; };
     const abort = () => { off = true; teardown(); };
+    cancelActive = abort;
     // a pointer counts only when it is a mouse: on a phone a tap, and on Android the back gesture itself, deliver pointer events around the
     // traverse — there the sign of the visitor is a touch that MOVES (touchmove), a wheel, or a key
     const onVisitor = (e: Event) => { if (e.type === "pointerdown" && (e as PointerEvent).pointerType !== "mouse") return; abort(); };
