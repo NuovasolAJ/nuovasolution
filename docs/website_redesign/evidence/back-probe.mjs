@@ -9,7 +9,7 @@ for (const locale of ["en", "es"]) for (const key of ["captar", "reactivar"]) fo
   await p.waitForTimeout(300);
   const y0 = await p.evaluate(() => Math.round(scrollY));
   await p.keyboard.press("Enter"); await p.waitForTimeout(1200);
-  const st = () => p.evaluate(() => ({ y: Math.round(scrollY), hash: location.hash, focus: document.activeElement.tagName + ":" + (document.activeElement.textContent || "").trim().slice(0, 12), chapter: document.querySelector("#functions").getAttribute("data-chapter-open"), demo: document.querySelector("#demo").getAttribute("data-demo-channel") }));
+  const st = () => p.evaluate(() => ({ y: Math.round(scrollY), hash: location.hash, focus: document.activeElement.tagName + ":" + (document.activeElement.textContent || "").trim().slice(0, 12), focusInView: (() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })(), chapter: document.querySelector("#functions").getAttribute("data-chapter-open"), demo: document.querySelector("#demo").getAttribute("data-demo-channel") }));
   const after = await st();
   await p.goBack(); await p.waitForTimeout(900);
   const back = await st();
