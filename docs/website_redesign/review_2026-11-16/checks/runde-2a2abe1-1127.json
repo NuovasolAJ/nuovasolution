@@ -1,0 +1,506 @@
+{
+ "probe": "runde1127",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "pin_start": "2a2abe1e275e82009edf01348c07597bb6b61b66|dpl_Du3sb6MaJA9QhUrF949bc3TKiUBy",
+ "when": "2026-11-27T16:05:50.314Z",
+ "buttons": [
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "sel": "[data-demo-open=\"webform\"]",
+   "before": {
+    "tag": "A",
+    "href": "#demo",
+    "name": "Ver cómo llega un cliente nuevo",
+    "ariaLabel": null,
+    "w": 263,
+    "h": 44,
+    "minSide": 44
+   },
+   "focusedBefore": true,
+   "after": {
+    "hash": "#demo",
+    "focusTag": "BUTTON",
+    "focusRole": "tab",
+    "focusName": "Formulario",
+    "focusMoved": true,
+    "focusInView": true,
+    "focusBox": {
+     "top": 253,
+     "bottom": 297,
+     "h": 44
+    },
+    "ariaSelected": "true",
+    "ariaExpanded": null,
+    "demoChannel": "webform",
+    "demoEntered": "end",
+    "demoDone": "true",
+    "growOpen": true
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "sel": "[data-chapter-jump=\"grow\"]",
+   "before": {
+    "tag": "A",
+    "href": "#functions",
+    "name": "Ver cómo propone inmuebles",
+    "ariaLabel": null,
+    "w": 244,
+    "h": 44,
+    "minSide": 44
+   },
+   "focusedBefore": true,
+   "after": {
+    "hash": "#functions",
+    "focusTag": "BUTTON",
+    "focusRole": null,
+    "focusName": "Cerrar",
+    "focusMoved": true,
+    "focusInView": true,
+    "focusBox": {
+     "top": 291,
+     "bottom": 335,
+     "h": 44
+    },
+    "ariaSelected": null,
+    "ariaExpanded": "true",
+    "demoChannel": "whatsapp",
+    "demoEntered": "not-yet",
+    "demoDone": "false",
+    "growOpen": true
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "sel": "[data-demo-open=\"webform\"]",
+   "before": {
+    "tag": "A",
+    "href": "#demo",
+    "name": "See how a new client comes in",
+    "ariaLabel": null,
+    "w": 253,
+    "h": 44,
+    "minSide": 44
+   },
+   "focusedBefore": true,
+   "after": {
+    "hash": "#demo",
+    "focusTag": "BUTTON",
+    "focusRole": "tab",
+    "focusName": "Form",
+    "focusMoved": true,
+    "focusInView": true,
+    "focusBox": {
+     "top": 253,
+     "bottom": 297,
+     "h": 44
+    },
+    "ariaSelected": "true",
+    "ariaExpanded": null,
+    "demoChannel": "webform",
+    "demoEntered": "end",
+    "demoDone": "true",
+    "growOpen": true
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "sel": "[data-chapter-jump=\"grow\"]",
+   "before": {
+    "tag": "A",
+    "href": "#functions",
+    "name": "See how it suggests properties",
+    "ariaLabel": null,
+    "w": 256,
+    "h": 44,
+    "minSide": 44
+   },
+   "focusedBefore": true,
+   "after": {
+    "hash": "#functions",
+    "focusTag": "BUTTON",
+    "focusRole": null,
+    "focusName": "Close",
+    "focusMoved": true,
+    "focusInView": true,
+    "focusBox": {
+     "top": 291,
+     "bottom": 335,
+     "h": 44
+    },
+    "ariaSelected": null,
+    "ariaExpanded": "true",
+    "demoChannel": "whatsapp",
+    "demoEntered": "not-yet",
+    "demoDone": "false",
+    "growOpen": true
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "sel": "[data-demo-open=\"webform\"]",
+   "before": {
+    "tag": "A",
+    "href": "#demo",
+    "name": "Ver cómo llega un cliente nuevo",
+    "ariaLabel": null,
+    "w": 263,
+    "h": 44,
+    "minSide": 44
+   },
+   "focusedBefore": true,
+   "after": {
+    "hash": "#demo",
+    "focusTag": "BUTTON",
+    "focusRole": "tab",
+    "focusName": "Formulario",
+    "focusMoved": true,
+    "focusInView": true,
+    "focusBox": {
+     "top": 279,
+     "bottom": 323,
+     "h": 44
+    },
+    "ariaSelected": "true",
+    "ariaExpanded": null,
+    "demoChannel": "webform",
+    "demoEntered": "end",
+    "demoDone": "true",
+    "growOpen": true
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "sel": "[data-chapter-jump=\"grow\"]",
+   "before": {
+    "tag": "A",
+    "href": "#functions",
+    "name": "Ver cómo propone inmuebles",
+    "ariaLabel": null,
+    "w": 244,
+    "h": 44,
+    "minSide": 44
+   },
+   "focusedBefore": true,
+   "after": {
+    "hash": "#functions",
+    "focusTag": "BUTTON",
+    "focusRole": null,
+    "focusName": "Cerrar",
+    "focusMoved": true,
+    "focusInView": true,
+    "focusBox": {
+     "top": 398,
+     "bottom": 442,
+     "h": 44
+    },
+    "ariaSelected": null,
+    "ariaExpanded": "true",
+    "demoChannel": "whatsapp",
+    "demoEntered": "not-yet",
+    "demoDone": "false",
+    "growOpen": true
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "sel": "[data-demo-open=\"webform\"]",
+   "before": {
+    "tag": "A",
+    "href": "#demo",
+    "name": "See how a new client comes in",
+    "ariaLabel": null,
+    "w": 253,
+    "h": 44,
+    "minSide": 44
+   },
+   "focusedBefore": true,
+   "after": {
+    "hash": "#demo",
+    "focusTag": "BUTTON",
+    "focusRole": "tab",
+    "focusName": "Form",
+    "focusMoved": true,
+    "focusInView": true,
+    "focusBox": {
+     "top": 279,
+     "bottom": 323,
+     "h": 44
+    },
+    "ariaSelected": "true",
+    "ariaExpanded": null,
+    "demoChannel": "webform",
+    "demoEntered": "end",
+    "demoDone": "true",
+    "growOpen": true
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "sel": "[data-chapter-jump=\"grow\"]",
+   "before": {
+    "tag": "A",
+    "href": "#functions",
+    "name": "See how it suggests properties",
+    "ariaLabel": null,
+    "w": 256,
+    "h": 44,
+    "minSide": 44
+   },
+   "focusedBefore": true,
+   "after": {
+    "hash": "#functions",
+    "focusTag": "BUTTON",
+    "focusRole": null,
+    "focusName": "Close",
+    "focusMoved": true,
+    "focusInView": true,
+    "focusBox": {
+     "top": 398,
+     "bottom": 442,
+     "h": 44
+    },
+    "ariaSelected": null,
+    "ariaExpanded": "true",
+    "demoChannel": "whatsapp",
+    "demoEntered": "not-yet",
+    "demoDone": "false",
+    "growOpen": true
+   }
+  }
+ ],
+ "noJs": {
+  "es": {
+   "card2": {
+    "present": true,
+    "tag": "A",
+    "href": "#demo",
+    "name": "Ver cómo llega un cliente nuevo"
+   },
+   "card3": {
+    "present": true,
+    "tag": "A",
+    "href": "#functions",
+    "name": "Ver cómo propone inmuebles"
+   },
+   "demoPresent": true,
+   "functionsPresent": true,
+   "staticScenes": 11
+  },
+  "en": {
+   "card2": {
+    "present": true,
+    "tag": "A",
+    "href": "#demo",
+    "name": "See how a new client comes in"
+   },
+   "card3": {
+    "present": true,
+    "tag": "A",
+    "href": "#functions",
+    "name": "See how it suggests properties"
+   },
+   "demoPresent": true,
+   "functionsPresent": true,
+   "staticScenes": 11
+  }
+ },
+ "noscriptDiff": {
+  "es": {
+   "jsSentences": 431,
+   "noscriptSentences": 154,
+   "onlyInNoscript": [
+    "Responde cuando tú no puedes: en una visita, de noche o el fin de semana.",
+    "Consultas respondidas",
+    "En español, por WhatsApp y email, también fuera de horario.",
+    "El idioma de cada cliente",
+    "NuovaSolution detecta el idioma de cada cliente y lo guarda en su ficha. Si no es español, no se envía nada automáticamente: lo escribe una persona.",
+    "Ficha de Peter y Anna Keller",
+    "vender",
+    "Marbella · Elviria",
+    "Inmueble",
+    "villa",
+    "Respuesta",
+    "automática, en español",
+    "Historial",
+    "mar 11:24",
+    "Consulta: quieren vender su villa y piden una valoración",
+    "mar 11:25",
+    "Respondida en español · falta proponer una fecha",
+    "Lo que pide cada cliente queda en su ficha, con su prioridad y su motivo, y tu equipo sabe por dónde empezar.",
+    "Lo importante, guardado",
+    "Zona, presupuesto, idioma y lo que pide quedan en su ficha, en el CRM integrado.",
+    "Leads importantes, con motivo",
+    "La ficha marca la prioridad y por qué, y avisa a la persona que toca.",
+    "Consultas de hoy",
+    "WhatsApp · 11:20",
+    "pide zona, presupuesto y visita",
+    "Email · 11:24",
+    "propietaria que quiere vender y pide cita",
+    "Sofía Lamas",
+    "Formulario web · 11:31",
+    "Media",
+    "alquiler con zona y presupuesto, sin fecha",
+    "Aviso enviado a Elena · 11:21 · Laura Serrano, prioridad alta",
+    "Tu buzón, ordenado",
+    "Cada correo llega con su etiqueta: visita, valoración, alquiler.",
+    "Buzón de la agencia",
+    "Gmail",
+    "Valoración de mi piso en Fuengirola",
+    "Valoración",
+    "Alquiler de larga temporada",
+    "Alquiler",
+    "En el buzón de tu agencia",
+    "El día de tu equipo",
+    "Cada persona ve sus tareas y por qué va primero cada una, y puede preguntar «¿Qué tengo hoy?».",
+    "Elena · miércoles",
+    "Primero Laura: pidió visita y nombró zona y presupuesto.",
+    "Visita pedida",
+    "Laura Serrano · WhatsApp",
+    "nombró inmueble, zona y presupuesto",
+    "Proponerle día y hora",
+    "Tomar",
+    "Demo",
+    "Carmen Ortega · Email",
+    "propietaria que pide cita esta semana",
+    "Proponer una fecha",
+    "Rellamada",
+    "Álvaro Pons · Teléfono",
+    "pidió que le llamen por la tarde",
+    "Llamar a partir de las 16:00",
+    "Tomada · Marcos",
+    "Responde en nombre de tu agencia, en español, a las consultas que llegan por WhatsApp y email, y guarda lo importante de cada una en su ficha, con su prioridad y su motivo.",
+    "Responde automáticamente solo en español. Reconoce el idioma de cada consulta y, si no es español, la pasa a tu equipo.",
+    "Sí. Cada respuesta automática lo indica."
+   ],
+   "onlyInNoscriptCount": 62,
+   "noscriptIsSubsetOfJs": false
+  },
+  "en": {
+   "jsSentences": 432,
+   "noscriptSentences": 153,
+   "onlyInNoscript": [
+    "It replies when you can't: during a viewing, at night or at the weekend.",
+    "Enquiries answered",
+    "In Spanish, on WhatsApp and e-mail, also out of hours.",
+    "Each client's language",
+    "NuovaSolution detects each client's language and keeps it on their record. If it is not Spanish, nothing is sent automatically: a person writes it.",
+    "Peter and Anna Keller's record",
+    "selling",
+    "Marbella · Elviria",
+    "Property",
+    "villa",
+    "Reply",
+    "automatic, in Spanish",
+    "History",
+    "Tue 11:24",
+    "Enquiry: they want to sell their villa and ask for a valuation",
+    "Tue 11:25",
+    "Answered in Spanish · a date still to propose",
+    "What each client asks for stays on their record, with its priority and reason, and your team knows where to start.",
+    "What matters, kept",
+    "Area, budget, language and what they ask for stay on their record, in the built-in CRM.",
+    "Important leads, with a reason",
+    "The record marks the priority and why, and alerts the right person.",
+    "Today's enquiries",
+    "WhatsApp · 11:20",
+    "names area, budget and a viewing",
+    "E-mail · 11:24",
+    "an owner who wants to sell and asks for a visit",
+    "Sofía Lamas",
+    "Web form · 11:31",
+    "Medium",
+    "a rental with area and budget, no date",
+    "Alert sent to Elena · 11:21 · Laura Serrano, high priority",
+    "Your inbox, sorted",
+    "Every e-mail arrives with its label: viewing, valuation, rental.",
+    "The agency's mailbox",
+    "Gmail",
+    "Valuation of my flat in Fuengirola",
+    "Valuation",
+    "Long-term rental",
+    "Rental",
+    "In your agency's mailbox",
+    "Your team's day",
+    "Each person sees their tasks and why each comes first, and can ask \"What do I have today?\".",
+    "Elena · Wednesday",
+    "Laura first: she asked for a viewing and named area and budget.",
+    "Viewing requested",
+    "Laura Serrano · WhatsApp",
+    "named a property, an area and a budget",
+    "Propose a day and time",
+    "Take",
+    "Demo",
+    "Carmen Ortega · E-mail",
+    "an owner asking for a visit this week",
+    "Propose a date",
+    "Callback",
+    "Álvaro Pons · Phone",
+    "asked to be called in the afternoon",
+    "Call from 16:00",
+    "Taken · Marcos",
+    "It replies on behalf of your agency, in Spanish, to the enquiries that arrive on WhatsApp and e-mail, and keeps what matters from each one on its record, with its priority and reason.",
+    "It replies automatically in Spanish only. It recognises the language of every enquiry and, if it is not Spanish, passes it to your team.",
+    "Yes. Every automatic reply says so."
+   ],
+   "onlyInNoscriptCount": 62,
+   "noscriptIsSubsetOfJs": false
+  }
+ },
+ "report": {
+  "es": {
+   "reportView": "target",
+   "declaredCards": "3",
+   "cardCount": 3,
+   "figures": [
+    "9 de 25",
+    "WhatsApp · 10 de 25",
+    "Portales y anuncios · 4 de 25"
+   ],
+   "comparePresent": true,
+   "compareMode": "with",
+   "compareRows": 7,
+   "compareLead": "25 consultas de la agencia de ejemplo, que abre de 10:00 a 14:00 y de 17:00 a 20:00.",
+   "compareInReport": true
+  },
+  "en": {
+   "reportView": "target",
+   "declaredCards": "3",
+   "cardCount": 3,
+   "figures": [
+    "9 of 25",
+    "WhatsApp · 10 of 25",
+    "Portals and ads · 4 of 25"
+   ],
+   "comparePresent": true,
+   "compareMode": "with",
+   "compareRows": 7,
+   "compareLead": "25 enquiries to the example agency, which is open 10:00 to 14:00 and 17:00 to 20:00.",
+   "compareInReport": true
+  }
+ },
+ "r12past": {
+  "afterJumpingPast": {
+   "entered": "not-yet",
+   "run": "0",
+   "phase": "0",
+   "done": "false"
+  },
+  "backAtTheDemo": {
+   "entered": "end",
+   "run": "0",
+   "phase": "12",
+   "done": "true"
+  }
+ },
+ "pin_end": "2a2abe1e275e82009edf01348c07597bb6b61b66|dpl_Du3sb6MaJA9QhUrF949bc3TKiUBy",
+ "pinned": true
+}

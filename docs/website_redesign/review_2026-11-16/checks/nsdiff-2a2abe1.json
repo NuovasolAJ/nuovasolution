@@ -1,0 +1,55 @@
+{
+ "probe": "nsdiff",
+ "pin_start": "2a2abe1e275e82009edf01348c07597bb6b61b66|dpl_Du3sb6MaJA9QhUrF949bc3TKiUBy",
+ "when": "2026-11-27T16:10:10.930Z",
+ "areas": {
+  "es": {
+   "attend": {
+    "nsCount": 38,
+    "jsCount": 38,
+    "onlyInNoscript": [],
+    "onlyInJs": [],
+    "equal": true
+   },
+   "organise": {
+    "nsCount": 63,
+    "jsCount": 63,
+    "onlyInNoscript": [],
+    "onlyInJs": [],
+    "equal": true
+   },
+   "grow": {
+    "nsCount": 60,
+    "jsCount": 60,
+    "onlyInNoscript": [],
+    "onlyInJs": [],
+    "equal": true
+   }
+  },
+  "en": {
+   "attend": {
+    "nsCount": 38,
+    "jsCount": 38,
+    "onlyInNoscript": [],
+    "onlyInJs": [],
+    "equal": true
+   },
+   "organise": {
+    "nsCount": 63,
+    "jsCount": 63,
+    "onlyInNoscript": [],
+    "onlyInJs": [],
+    "equal": true
+   },
+   "grow": {
+    "nsCount": 59,
+    "jsCount": 59,
+    "onlyInNoscript": [],
+    "onlyInJs": [],
+    "equal": true
+   }
+  }
+ },
+ "pin_end": "2a2abe1e275e82009edf01348c07597bb6b61b66|dpl_Du3sb6MaJA9QhUrF949bc3TKiUBy",
+ "pinned": true
+}
