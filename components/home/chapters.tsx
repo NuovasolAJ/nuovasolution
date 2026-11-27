@@ -10,6 +10,7 @@ import { Surface, type SceneKey } from "./functions";
 import { Rise } from "@/components/ui/motion";
 import { ExtraCards } from "./extra-cards";
 import { cn } from "@/lib/utils";
+import { returnFocusOnBack } from "@/lib/return-focus";
 
 /**
  * The three areas Atiende · Organiza · Crece at one glance (the owner's P3 of 09.11.2026; Copy 1105 v3 §18 for the names, the
@@ -48,7 +49,7 @@ export function Chapters({ locale, view }: { locale: Locale; view: ClaimView }) 
     // the link's own instant jump to #functions is prevented (the href stays for the no-JavaScript case) and the hash is set by a history entry of
     // our own, so the reader sees ONE glide, the address and the Back key behave as on card 2 (RV6, 27.11.); the glide leads to
     // the opened area instead of a jump followed by a glide (RV6, 27.11.); with reduced motion the glide is instant
-    const onJump = (e: Event) => { const key = (e.currentTarget as HTMLElement).getAttribute("data-chapter-jump") as Chapter["key"]; if (!chapters.some((c) => c.key === key)) return; e.preventDefault(); const trigger = e.currentTarget as HTMLAnchorElement; history.pushState(null, "", trigger.getAttribute("href") ?? "#functions"); window.addEventListener("popstate", () => window.setTimeout(() => trigger.focus(), 80), { once: true }); /* after the browser's own scroll restoration, which runs after popstate and would override an immediate focus scroll */ /* Back: the focus returns to the button the visitor came from and brings it into view — the opened area above it made the page grow, so the restored scroll number alone leaves the card under the fold (RV6) */ setOpen(key); window.setTimeout(() => { document.querySelector<HTMLElement>(`[data-chapter="${key}"]`)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); document.querySelector<HTMLElement>(`#ch-${key}`)?.focus({ preventScroll: true }); }, 60); };
+    const onJump = (e: Event) => { const key = (e.currentTarget as HTMLElement).getAttribute("data-chapter-jump") as Chapter["key"]; if (!chapters.some((c) => c.key === key)) return; e.preventDefault(); const trigger = e.currentTarget as HTMLAnchorElement; history.pushState(null, "", trigger.getAttribute("href") ?? "#functions"); returnFocusOnBack(trigger); /* Back: the focus returns to the button the visitor came from (lib/return-focus.ts) */ /* Back: the focus returns to the button the visitor came from and brings it into view — the opened area above it made the page grow, so the restored scroll number alone leaves the card under the fold (RV6) */ setOpen(key); window.setTimeout(() => { document.querySelector<HTMLElement>(`[data-chapter="${key}"]`)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" }); document.querySelector<HTMLElement>(`#ch-${key}`)?.focus({ preventScroll: true }); }, 60); };
     for (const a of links) a.addEventListener("click", onJump);
     return () => { for (const a of links) a.removeEventListener("click", onJump); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
