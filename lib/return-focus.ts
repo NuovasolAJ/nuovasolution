@@ -12,6 +12,7 @@
  */
 let pending: HTMLElement | null = null;
 let armed = false;
+const VISITOR = ["pointerdown", "touchstart", "wheel", "keydown"] as const;
 
 export function returnFocusOnBack(trigger: HTMLElement) {
   pending = trigger;
@@ -22,12 +23,16 @@ export function returnFocusOnBack(trigger: HTMLElement) {
     const t = pending;
     pending = null;
     if (!t || !t.isConnected) return;
-    const bring = () => { if (document.activeElement !== t) t.focus(); else t.scrollIntoView({ block: "nearest" }); };
+    let off = false;
+    const bring = () => { if (off) return; if (document.activeElement !== t) t.focus(); else t.scrollIntoView({ block: "nearest" }); };
     requestAnimationFrame(() => requestAnimationFrame(bring));
     let settle = 0;
-    const stop = () => { window.removeEventListener("scroll", onScroll); window.clearTimeout(settle); };
-    const onScroll = () => { window.clearTimeout(settle); settle = window.setTimeout(() => { stop(); bring(); }, 100); };
+    const stop = () => { off = true; window.removeEventListener("scroll", onScroll); window.clearTimeout(settle); for (const ev of VISITOR) window.removeEventListener(ev, stop); };
+    const onScroll = () => { if (off) return; window.clearTimeout(settle); settle = window.setTimeout(() => { const run = !off; stop(); if (run) bring(); }, 100); };
     window.addEventListener("scroll", onScroll, { passive: true });
+    // the first sign of the visitor — a touch, a wheel, a pointer, a key — ends the correction at once, so it only ever corrects the browser's
+    // own restoration and never pulls the page back from a scroll the visitor started (RV6, 27.11.)
+    for (const ev of VISITOR) window.addEventListener(ev, stop, { passive: true, once: true });
     window.setTimeout(stop, 1500);
   }, { once: true });
 }
