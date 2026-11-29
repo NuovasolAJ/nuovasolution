@@ -1,0 +1,3778 @@
+{
+ "probe": "zurueck1127",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "cpu": 1,
+ "runsPerCell": 5,
+ "slackPx": 1,
+ "pin_start": "6129177e283605549508015cf303a9fdec86d818|dpl_2xTUU8Qk1Dv7iNdEep9yJHToatyC|preview|stub",
+ "when": "2026-11-29T15:52:55.793Z",
+ "limitedTo": null,
+ "rows": [
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es captar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":380,\"left\":60,\"bottom\":424,\"right\":323,\"h\":44} y 5968 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5968,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 380,
+     "left": 60,
+     "bottom": 424,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 402,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 689
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es captar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":380,\"left\":60,\"bottom\":424,\"right\":323,\"h\":44} y 5968 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5968,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 380,
+     "left": 60,
+     "bottom": 424,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 402,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 689
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es captar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":380,\"left\":60,\"bottom\":424,\"right\":323,\"h\":44} y 5968 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5968,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 380,
+     "left": 60,
+     "bottom": 424,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 402,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 689
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es captar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":380,\"left\":60,\"bottom\":424,\"right\":323,\"h\":44} y 5968 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5968,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 380,
+     "left": 60,
+     "bottom": 424,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 402,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 689
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es captar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":380,\"left\":60,\"bottom\":424,\"right\":323,\"h\":44} y 5968 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5968,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 380,
+     "left": 60,
+     "bottom": 424,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 402,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 689
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es reactivar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":305,\"h\":44} y 9117 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9117,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4332
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es reactivar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":305,\"h\":44} y 9117 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9117,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4332
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es reactivar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":305,\"h\":44} y 9117 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9117,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4332
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es reactivar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":305,\"h\":44} y 9117 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9117,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4332
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 es reactivar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":305,\"h\":44} y 9117 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9117,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4332
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "360x640 es captar back-then-swipe@100ms cpu1: card above | y +400ms 7554, +1200ms 7693, +2600ms 7693 | toward the card -139 px (momentum away 139 px, settled true)",
+   "p1": {
+    "y": 7554,
+    "top": -416,
+    "bottom": -372,
+    "where": "above"
+   },
+   "p2": {
+    "y": 7693,
+    "top": -555,
+    "bottom": -511,
+    "where": "above"
+   },
+   "p3": {
+    "y": 7693,
+    "top": -555,
+    "bottom": -511,
+    "where": "above"
+   },
+   "toward": -139,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "360x640 es captar back-then-swipe@600ms cpu1: card above | y +400ms 7565, +1200ms 7707, +2600ms 7707 | toward the card -142 px (momentum away 142 px, settled true)",
+   "p1": {
+    "y": 7565,
+    "top": -427,
+    "bottom": -383,
+    "where": "above"
+   },
+   "p2": {
+    "y": 7707,
+    "top": -569,
+    "bottom": -525,
+    "where": "above"
+   },
+   "p3": {
+    "y": 7707,
+    "top": -569,
+    "bottom": -525,
+    "where": "above"
+   },
+   "toward": -142,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "360x640 es reactivar back-then-swipe@100ms cpu1: card above | y +400ms 10006, +1200ms 10006, +2600ms 10006 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 10006,
+    "top": -126,
+    "bottom": -82,
+    "where": "above"
+   },
+   "p2": {
+    "y": 10006,
+    "top": -126,
+    "bottom": -82,
+    "where": "above"
+   },
+   "p3": {
+    "y": 10006,
+    "top": -126,
+    "bottom": -82,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "360x640 es reactivar back-then-swipe@600ms cpu1: card above | y +400ms 10006, +1200ms 10006, +2600ms 10006 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 10006,
+    "top": -126,
+    "bottom": -82,
+    "where": "above"
+   },
+   "p2": {
+    "y": 10006,
+    "top": -126,
+    "bottom": -82,
+    "where": "above"
+   },
+   "p3": {
+    "y": 10006,
+    "top": -126,
+    "bottom": -82,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "360x640 es captar back-then-Tab cpu1: +150ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" | +600ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" | +2000ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "360x640 es reactivar back-then-Tab cpu1: +150ms A.at-action[task=dia]:\"Ver el informe de ejemplo\" | +600ms A.at-action[task=dia]:\"Ver el informe de ejemplo\" | +2000ms A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "360x640 es captar back-then-tap cpu1: tapped in-page-focusable BUTTON.xl:hidden.inline-flex at 322,30 | +150ms A.inline-flex.items-center:\"Prueba Essential\" | +600ms A.inline-flex.items-center:\"Prueba Essential\" | +2000ms A.inline-flex.items-center:\"Prueba Essential\"",
+   "pick": {
+    "kind": "in-page-focusable",
+    "x": 322,
+    "y": 30,
+    "path": "/es",
+    "el": "BUTTON.xl:hidden.inline-flex"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "360x640 es reactivar back-then-tap cpu1: tapped in-page-focusable BUTTON.xl:hidden.inline-flex at 322,30 | +150ms A.inline-flex.items-center:\"Prueba Essential\" | +600ms A.inline-flex.items-center:\"Prueba Essential\" | +2000ms A.inline-flex.items-center:\"Prueba Essential\"",
+   "pick": {
+    "kind": "in-page-focusable",
+    "x": 322,
+    "y": 30,
+    "path": "/es",
+    "el": "BUTTON.xl:hidden.inline-flex"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "sequence",
+   "verdict": "OK",
+   "line": "360x640 es sequence cpu1: first Back focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" whole true on-card-2-link false hash \"#demo\" | second Back: focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" hash \"\" demo webform chapter grow",
+   "s1": {
+    "y": 9157,
+    "hash": "#demo",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "grow"
+   },
+   "stale": false
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en captar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":185,\"left\":60,\"bottom\":229,\"right\":314,\"h\":44} y 6185 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6185,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 185,
+     "left": 60,
+     "bottom": 229,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 207,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 715
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en captar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":185,\"left\":60,\"bottom\":229,\"right\":314,\"h\":44} y 6185 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6185,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 185,
+     "left": 60,
+     "bottom": 229,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 207,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 715
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en captar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":185,\"left\":60,\"bottom\":229,\"right\":314,\"h\":44} y 6185 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6185,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 185,
+     "left": 60,
+     "bottom": 229,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 207,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 715
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en captar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":185,\"left\":60,\"bottom\":229,\"right\":314,\"h\":44} y 6185 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6185,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 185,
+     "left": 60,
+     "bottom": 229,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 207,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 715
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en captar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":185,\"left\":60,\"bottom\":229,\"right\":314,\"h\":44} y 6185 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6185,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 185,
+     "left": 60,
+     "bottom": 229,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 207,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 715
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en reactivar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":317,\"h\":44} y 9383 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9383,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4574
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en reactivar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":317,\"h\":44} y 9383 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9383,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4574
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en reactivar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":317,\"h\":44} y 9383 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9383,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4574
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en reactivar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":317,\"h\":44} y 9383 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9383,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4574
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "360x640 en reactivar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":340,\"left\":60,\"bottom\":384,\"right\":317,\"h\":44} y 9383 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 9383,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4574
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "NOT_MEASURED",
+   "line": "360x640 en captar back-then-swipe@100ms cpu1: after the visitor's scroll the card was still in-view, so a pull-back could not have been seen - nothing compared",
+   "p1": {
+    "y": 7081,
+    "top": 112,
+    "bottom": 156,
+    "where": "in-view"
+   },
+   "p2": {
+    "y": 7081,
+    "top": 112,
+    "bottom": 156,
+    "where": "in-view"
+   },
+   "p3": {
+    "y": 7081,
+    "top": 112,
+    "bottom": 156,
+    "where": "in-view"
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "NOT_MEASURED",
+   "line": "360x640 en captar back-then-swipe@600ms cpu1: after the visitor's scroll the card was still in-view, so a pull-back could not have been seen - nothing compared",
+   "p1": {
+    "y": 7076,
+    "top": 117,
+    "bottom": 161,
+    "where": "in-view"
+   },
+   "p2": {
+    "y": 7076,
+    "top": 117,
+    "bottom": 161,
+    "where": "in-view"
+   },
+   "p3": {
+    "y": 7076,
+    "top": 117,
+    "bottom": 161,
+    "where": "in-view"
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "NOT_MEASURED",
+   "line": "360x640 en reactivar back-then-swipe@100ms cpu1: after the visitor's scroll the card was still in-view, so a pull-back could not have been seen - nothing compared",
+   "p1": {
+    "y": 10147,
+    "top": 26,
+    "bottom": 70,
+    "where": "in-view"
+   },
+   "p2": {
+    "y": 10147,
+    "top": 26,
+    "bottom": 70,
+    "where": "in-view"
+   },
+   "p3": {
+    "y": 10147,
+    "top": 26,
+    "bottom": 70,
+    "where": "in-view"
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "360x640 en reactivar back-then-swipe@600ms cpu1: card above | y +400ms 10348, +1200ms 10348, +2600ms 10348 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 10348,
+    "top": -175,
+    "bottom": -131,
+    "where": "above"
+   },
+   "p2": {
+    "y": 10348,
+    "top": -175,
+    "bottom": -131,
+    "where": "above"
+   },
+   "p3": {
+    "y": 10348,
+    "top": -175,
+    "bottom": -131,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "360x640 en captar back-then-Tab cpu1: +150ms A.at-action[task=reactivar]:\"See how it suggests proper\" | +600ms A.at-action[task=reactivar]:\"See how it suggests proper\" | +2000ms A.at-action[task=reactivar]:\"See how it suggests proper\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "360x640 en reactivar back-then-Tab cpu1: +150ms A.at-action[task=dia]:\"See the example report\" | +600ms A.at-action[task=dia]:\"See the example report\" | +2000ms A.at-action[task=dia]:\"See the example report\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "360x640 en captar back-then-tap cpu1: tapped in-page-focusable BUTTON.xl:hidden.inline-flex at 322,30 | +150ms A.inline-flex.items-center:\"Try Essential\" | +600ms A.inline-flex.items-center:\"Try Essential\" | +2000ms A.inline-flex.items-center:\"Try Essential\"",
+   "pick": {
+    "kind": "in-page-focusable",
+    "x": 322,
+    "y": 30,
+    "path": "/en",
+    "el": "BUTTON.xl:hidden.inline-flex"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.inline-flex.items-center:\"Try Essential\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.inline-flex.items-center:\"Try Essential\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.inline-flex.items-center:\"Try Essential\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "360x640 en reactivar back-then-tap cpu1: tapped in-page-focusable BUTTON.xl:hidden.inline-flex at 322,30 | +150ms A.inline-flex.items-center:\"Try Essential\" | +600ms A.inline-flex.items-center:\"Try Essential\" | +2000ms A.inline-flex.items-center:\"Try Essential\"",
+   "pick": {
+    "kind": "in-page-focusable",
+    "x": 322,
+    "y": 30,
+    "path": "/en",
+    "el": "BUTTON.xl:hidden.inline-flex"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.inline-flex.items-center:\"Try Essential\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.inline-flex.items-center:\"Try Essential\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.inline-flex.items-center:\"Try Essential\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "sequence",
+   "verdict": "OK",
+   "line": "360x640 en sequence cpu1: first Back focus A.at-action[task=reactivar]:\"See how it suggests proper\" whole true on-card-2-link false hash \"#demo\" | second Back: focus A.at-action[task=reactivar]:\"See how it suggests proper\" hash \"\" demo webform chapter grow",
+   "s1": {
+    "y": 9212,
+    "hash": "#demo",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 340,
+     "left": 60,
+     "bottom": 384,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 362,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "grow"
+   },
+   "stale": false
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es captar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":507,\"left\":60,\"bottom\":551,\"right\":323,\"h\":44} y 5686 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5686,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 507,
+     "left": 60,
+     "bottom": 551,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 529,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es captar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":507,\"left\":60,\"bottom\":551,\"right\":323,\"h\":44} y 5686 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5686,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 507,
+     "left": 60,
+     "bottom": 551,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 529,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es captar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":507,\"left\":60,\"bottom\":551,\"right\":323,\"h\":44} y 5686 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5686,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 507,
+     "left": 60,
+     "bottom": 551,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 529,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es captar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":507,\"left\":60,\"bottom\":551,\"right\":323,\"h\":44} y 5686 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5686,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 507,
+     "left": 60,
+     "bottom": 551,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 529,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es captar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":507,\"left\":60,\"bottom\":551,\"right\":323,\"h\":44} y 5686 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5686,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 507,
+     "left": 60,
+     "bottom": 551,
+     "right": 323,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 192,
+     "y": 529,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es reactivar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":305,\"h\":44} y 8695 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8695,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4214
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es reactivar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":305,\"h\":44} y 8695 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8695,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4214
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es reactivar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":305,\"h\":44} y 8695 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8695,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4214
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es reactivar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":305,\"h\":44} y 8695 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8695,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4214
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 es reactivar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":305,\"h\":44} y 8695 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8695,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4214
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "390x844 es captar back-then-swipe@100ms cpu1: card above | y +400ms 7234, +1200ms 7240, +2600ms 7240 | toward the card -6 px (momentum away 6 px, settled true)",
+   "p1": {
+    "y": 7234,
+    "top": -270,
+    "bottom": -226,
+    "where": "above"
+   },
+   "p2": {
+    "y": 7240,
+    "top": -276,
+    "bottom": -232,
+    "where": "above"
+   },
+   "p3": {
+    "y": 7240,
+    "top": -276,
+    "bottom": -232,
+    "where": "above"
+   },
+   "toward": -6,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "390x844 es captar back-then-swipe@600ms cpu1: card above | y +400ms 7948, +1200ms 8413, +2600ms 8413 | toward the card -465 px (momentum away 465 px, settled true)",
+   "p1": {
+    "y": 7948,
+    "top": -984,
+    "bottom": -940,
+    "where": "above"
+   },
+   "p2": {
+    "y": 8413,
+    "top": -1449,
+    "bottom": -1405,
+    "where": "above"
+   },
+   "p3": {
+    "y": 8413,
+    "top": -1449,
+    "bottom": -1405,
+    "where": "above"
+   },
+   "toward": -465,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "390x844 es reactivar back-then-swipe@100ms cpu1: card above | y +400ms 9896, +1200ms 9896, +2600ms 9896 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 9896,
+    "top": -355,
+    "bottom": -311,
+    "where": "above"
+   },
+   "p2": {
+    "y": 9896,
+    "top": -355,
+    "bottom": -311,
+    "where": "above"
+   },
+   "p3": {
+    "y": 9896,
+    "top": -355,
+    "bottom": -311,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "390x844 es reactivar back-then-swipe@600ms cpu1: card above | y +400ms 10233, +1200ms 10237, +2600ms 10237 | toward the card -4 px (momentum away 4 px, settled true)",
+   "p1": {
+    "y": 10233,
+    "top": -692,
+    "bottom": -648,
+    "where": "above"
+   },
+   "p2": {
+    "y": 10237,
+    "top": -696,
+    "bottom": -652,
+    "where": "above"
+   },
+   "p3": {
+    "y": 10237,
+    "top": -696,
+    "bottom": -652,
+    "where": "above"
+   },
+   "toward": -4,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "390x844 es captar back-then-Tab cpu1: +150ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" | +600ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" | +2000ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "390x844 es reactivar back-then-Tab cpu1: +150ms A.at-action[task=dia]:\"Ver el informe de ejemplo\" | +600ms A.at-action[task=dia]:\"Ver el informe de ejemplo\" | +2000ms A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "390x844 es captar back-then-tap cpu1: tapped in-page-focusable BUTTON.xl:hidden.inline-flex at 352,30 | +150ms A.inline-flex.items-center:\"Prueba Essential\" | +600ms A.inline-flex.items-center:\"Prueba Essential\" | +2000ms A.inline-flex.items-center:\"Prueba Essential\"",
+   "pick": {
+    "kind": "in-page-focusable",
+    "x": 352,
+    "y": 30,
+    "path": "/es",
+    "el": "BUTTON.xl:hidden.inline-flex"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.inline-flex.items-center:\"Prueba Essential\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "390x844 es reactivar back-then-tap cpu1: tapped other-card at 192,207 | +150ms BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Formulario\" | +600ms BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Formulario\" | +2000ms BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Formulario\"",
+   "pick": {
+    "kind": "other-card",
+    "x": 192,
+    "y": 207,
+    "path": "/es"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Formulario\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Formulario\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Formulario\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "sequence",
+   "verdict": "OK",
+   "line": "390x844 es sequence cpu1: first Back focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" whole true on-card-2-link false hash \"#demo\" | second Back: focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" hash \"\" demo webform chapter grow",
+   "s1": {
+    "y": 8761,
+    "hash": "#demo",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 305,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 183,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "grow"
+   },
+   "stale": false
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en captar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":312,\"left\":60,\"bottom\":356,\"right\":314,\"h\":44} y 5839 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5839,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 312,
+     "left": 60,
+     "bottom": 356,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 334,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en captar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":312,\"left\":60,\"bottom\":356,\"right\":314,\"h\":44} y 5839 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5839,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 312,
+     "left": 60,
+     "bottom": 356,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 334,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en captar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":312,\"left\":60,\"bottom\":356,\"right\":314,\"h\":44} y 5839 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5839,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 312,
+     "left": 60,
+     "bottom": 356,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 334,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en captar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":312,\"left\":60,\"bottom\":356,\"right\":314,\"h\":44} y 5839 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5839,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 312,
+     "left": 60,
+     "bottom": 356,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 334,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en captar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":312,\"left\":60,\"bottom\":356,\"right\":314,\"h\":44} y 5839 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 5839,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 312,
+     "left": 60,
+     "bottom": 356,
+     "right": 314,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 187,
+     "y": 334,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 693
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en reactivar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":317,\"h\":44} y 8874 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8874,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4400
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en reactivar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":317,\"h\":44} y 8874 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8874,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4400
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en reactivar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":317,\"h\":44} y 8874 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8874,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4400
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en reactivar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":317,\"h\":44} y 8874 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8874,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4400
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "390x844 en reactivar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":442,\"left\":60,\"bottom\":486,\"right\":317,\"h\":44} y 8874 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 8874,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 4400
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "390x844 en captar back-then-swipe@100ms cpu1: card above | y +400ms 8247, +1200ms 8818, +2600ms 8818 | toward the card -571 px (momentum away 571 px, settled true)",
+   "p1": {
+    "y": 8247,
+    "top": -1345,
+    "bottom": -1301,
+    "where": "above"
+   },
+   "p2": {
+    "y": 8818,
+    "top": -1916,
+    "bottom": -1872,
+    "where": "above"
+   },
+   "p3": {
+    "y": 8818,
+    "top": -1916,
+    "bottom": -1872,
+    "where": "above"
+   },
+   "toward": -571,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "390x844 en captar back-then-swipe@600ms cpu1: card above | y +400ms 7385, +1200ms 7390, +2600ms 7390 | toward the card -5 px (momentum away 5 px, settled true)",
+   "p1": {
+    "y": 7385,
+    "top": -483,
+    "bottom": -439,
+    "where": "above"
+   },
+   "p2": {
+    "y": 7390,
+    "top": -488,
+    "bottom": -444,
+    "where": "above"
+   },
+   "p3": {
+    "y": 7390,
+    "top": -488,
+    "bottom": -444,
+    "where": "above"
+   },
+   "toward": -5,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "390x844 en reactivar back-then-swipe@100ms cpu1: card above | y +400ms 10670, +1200ms 10834, +2600ms 10834 | toward the card -164 px (momentum away 164 px, settled true)",
+   "p1": {
+    "y": 10670,
+    "top": -951,
+    "bottom": -907,
+    "where": "above"
+   },
+   "p2": {
+    "y": 10834,
+    "top": -1115,
+    "bottom": -1071,
+    "where": "above"
+   },
+   "p3": {
+    "y": 10834,
+    "top": -1115,
+    "bottom": -1071,
+    "where": "above"
+   },
+   "toward": -164,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "390x844 en reactivar back-then-swipe@600ms cpu1: card above | y +400ms 10144, +1200ms 10144, +2600ms 10144 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 10144,
+    "top": -425,
+    "bottom": -381,
+    "where": "above"
+   },
+   "p2": {
+    "y": 10144,
+    "top": -425,
+    "bottom": -381,
+    "where": "above"
+   },
+   "p3": {
+    "y": 10144,
+    "top": -425,
+    "bottom": -381,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "390x844 en captar back-then-Tab cpu1: +150ms A.at-action[task=reactivar]:\"See how it suggests proper\" | +600ms A.at-action[task=reactivar]:\"See how it suggests proper\" | +2000ms A.at-action[task=reactivar]:\"See how it suggests proper\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "390x844 en reactivar back-then-Tab cpu1: +150ms A.at-action[task=dia]:\"See the example report\" | +600ms A.at-action[task=dia]:\"See the example report\" | +2000ms A.at-action[task=dia]:\"See the example report\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "390x844 en captar back-then-tap cpu1: tapped other-card at 188,712 | +150ms H3#ch-grow.ch-name:\"Grow\" | +600ms H3#ch-grow.ch-name:\"Grow\" | +2000ms H3#ch-grow.ch-name:\"Grow\"",
+   "pick": {
+    "kind": "other-card",
+    "x": 188,
+    "y": 712,
+    "path": "/en"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "H3#ch-grow.ch-name:\"Grow\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "H3#ch-grow.ch-name:\"Grow\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "H3#ch-grow.ch-name:\"Grow\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "390x844 en reactivar back-then-tap cpu1: tapped other-card at 187,207 | +150ms BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Form\" | +600ms BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Form\" | +2000ms BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Form\"",
+   "pick": {
+    "kind": "other-card",
+    "x": 187,
+    "y": 207,
+    "path": "/en"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Form\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Form\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "BUTTON#:R439vejsq:-tab-webform.demo-tab.demo-tab-on:\"Form\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "sequence",
+   "verdict": "OK",
+   "line": "390x844 en sequence cpu1: first Back focus A.at-action[task=reactivar]:\"See how it suggests proper\" whole true on-card-2-link false hash \"#demo\" | second Back: focus A.at-action[task=reactivar]:\"See how it suggests proper\" hash \"\" demo webform chapter grow",
+   "s1": {
+    "y": 8743,
+    "hash": "#demo",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 442,
+     "left": 60,
+     "bottom": 486,
+     "right": 317,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 188,
+     "y": 464,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "grow"
+   },
+   "stale": false
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es captar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":429,\"left\":120,\"bottom\":473,\"right\":382,\"h\":44} y 4368 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4368,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 429,
+     "left": 120,
+     "bottom": 473,
+     "right": 382,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 251,
+     "y": 451,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es captar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":429,\"left\":120,\"bottom\":473,\"right\":382,\"h\":44} y 4368 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4368,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 429,
+     "left": 120,
+     "bottom": 473,
+     "right": 382,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 251,
+     "y": 451,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es captar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":429,\"left\":120,\"bottom\":473,\"right\":382,\"h\":44} y 4368 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4368,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 429,
+     "left": 120,
+     "bottom": 473,
+     "right": 382,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 251,
+     "y": 451,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es captar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":429,\"left\":120,\"bottom\":473,\"right\":382,\"h\":44} y 4368 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4368,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 429,
+     "left": 120,
+     "bottom": 473,
+     "right": 382,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 251,
+     "y": 451,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es captar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"Ver cómo llega un cliente \" rect {\"top\":429,\"left\":120,\"bottom\":473,\"right\":382,\"h\":44} y 4368 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4368,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"Ver cómo llega un cliente \"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 429,
+     "left": 120,
+     "bottom": 473,
+     "right": 382,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 251,
+     "y": 451,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":364,\"h\":44} y 6155 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6155,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 364,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 242,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3469
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":364,\"h\":44} y 6155 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6155,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 364,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 242,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3469
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":364,\"h\":44} y 6155 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6155,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 364,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 242,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3469
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":364,\"h\":44} y 6155 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6155,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 364,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 242,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3469
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":364,\"h\":44} y 6155 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6155,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 364,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 242,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3469
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "1366x768 es captar back-then-wheel@100ms cpu1: card above | y +400ms 5768, +1200ms 5768, +2600ms 5768 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 5768,
+    "top": -388,
+    "bottom": -344,
+    "where": "above"
+   },
+   "p2": {
+    "y": 5768,
+    "top": -388,
+    "bottom": -344,
+    "where": "above"
+   },
+   "p3": {
+    "y": 5768,
+    "top": -388,
+    "bottom": -344,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "1366x768 es captar back-then-wheel@600ms cpu1: card above | y +400ms 5768, +1200ms 5768, +2600ms 5768 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 5768,
+    "top": -388,
+    "bottom": -344,
+    "where": "above"
+   },
+   "p2": {
+    "y": 5768,
+    "top": -388,
+    "bottom": -344,
+    "where": "above"
+   },
+   "p3": {
+    "y": 5768,
+    "top": -388,
+    "bottom": -344,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar back-then-wheel@100ms cpu1: card above | y +400ms 7555, +1200ms 7555, +2600ms 7555 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 7555,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "p2": {
+    "y": 7555,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "p3": {
+    "y": 7555,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar back-then-wheel@600ms cpu1: card above | y +400ms 7555, +1200ms 7555, +2600ms 7555 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 7555,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "p2": {
+    "y": 7555,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "p3": {
+    "y": 7555,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "1366x768 es captar back-then-Tab cpu1: +150ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" | +600ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" | +2000ms A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar back-then-Tab cpu1: +150ms A.at-action[task=dia]:\"Ver el informe de ejemplo\" | +600ms A.at-action[task=dia]:\"Ver el informe de ejemplo\" | +2000ms A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=dia]:\"Ver el informe de ejemplo\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "1366x768 es captar back-then-click cpu1: clicked other-card at 242,741 | +150ms H3#ch-grow.ch-name:\"Crece\" | +600ms H3#ch-grow.ch-name:\"Crece\" | +2000ms H3#ch-grow.ch-name:\"Crece\"",
+   "pick": {
+    "kind": "other-card",
+    "x": 242,
+    "y": 741,
+    "path": "/es"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "H3#ch-grow.ch-name:\"Crece\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "H3#ch-grow.ch-name:\"Crece\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "H3#ch-grow.ch-name:\"Crece\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "1366x768 es reactivar back-then-click cpu1: clicked in-page-focusable BUTTON.inline-flex.min-h-[44px] at 476,36 | +150ms BUTTON.inline-flex.min-h-[44px]:\"Plataforma\" | +600ms BUTTON.inline-flex.min-h-[44px]:\"Plataforma\" | +2000ms BUTTON.inline-flex.min-h-[44px]:\"Plataforma\"",
+   "pick": {
+    "kind": "in-page-focusable",
+    "x": 476,
+    "y": 36,
+    "path": "/es",
+    "el": "BUTTON.inline-flex.min-h-[44px]"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "BUTTON.inline-flex.min-h-[44px]:\"Plataforma\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "BUTTON.inline-flex.min-h-[44px]:\"Plataforma\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "BUTTON.inline-flex.min-h-[44px]:\"Plataforma\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "sequence",
+   "verdict": "OK",
+   "line": "1366x768 es sequence cpu1: first Back focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" whole true on-card-2-link false hash \"#demo\" | second Back: focus A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\" hash \"\" demo webform chapter grow",
+   "s1": {
+    "y": 6192,
+    "hash": "#demo",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"Ver cómo propone inmuebles\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 364,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 242,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "grow"
+   },
+   "stale": false
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en captar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":313,\"left\":120,\"bottom\":357,\"right\":373,\"h\":44} y 4465 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4465,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 313,
+     "left": 120,
+     "bottom": 357,
+     "right": 373,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 246,
+     "y": 335,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en captar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":313,\"left\":120,\"bottom\":357,\"right\":373,\"h\":44} y 4465 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4465,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 313,
+     "left": 120,
+     "bottom": 357,
+     "right": 373,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 246,
+     "y": 335,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en captar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":313,\"left\":120,\"bottom\":357,\"right\":373,\"h\":44} y 4465 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4465,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 313,
+     "left": 120,
+     "bottom": 357,
+     "right": 373,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 246,
+     "y": 335,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en captar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":313,\"left\":120,\"bottom\":357,\"right\":373,\"h\":44} y 4465 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4465,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 313,
+     "left": 120,
+     "bottom": 357,
+     "right": 373,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 246,
+     "y": 335,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en captar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=captar]:\"See how a new client comes\" rect {\"top\":313,\"left\":120,\"bottom\":357,\"right\":373,\"h\":44} y 4465 hash \"\" demo webform chapter none",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 4465,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=captar]:\"See how a new client comes\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 313,
+     "left": 120,
+     "bottom": 357,
+     "right": 373,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 246,
+     "y": 335,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "none"
+   },
+   "before": {
+    "demo": "webform",
+    "chapter": "none",
+    "y": 797
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar run1 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":376,\"h\":44} y 6194 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6194,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 376,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 248,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3538
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar run2 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":376,\"h\":44} y 6194 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6194,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 376,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 248,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3538
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar run3 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":376,\"h\":44} y 6194 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6194,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 376,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 248,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3538
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar run4 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":376,\"h\":44} y 6194 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6194,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 376,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 248,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3538
+   }
+  },
+  {
+   "kind": "B-1/2/5",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar run5 cpu1: B-1 true B-2 true B-5 true errors 0 | focus A.at-action[task=reactivar]:\"See how it suggests proper\" rect {\"top\":410,\"left\":120,\"bottom\":454,\"right\":376,\"h\":44} y 6194 hash \"\" demo whatsapp chapter grow",
+   "b1": true,
+   "b2": true,
+   "b5": true,
+   "errors": [],
+   "previewNoise": [
+    "log: Loading the script 'https://vercel.live/_next-live/feedback/feedback.js' violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com http"
+   ],
+   "state": {
+    "y": 6194,
+    "hash": "",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 376,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 248,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "whatsapp",
+    "chapter": "grow"
+   },
+   "before": {
+    "demo": "whatsapp",
+    "chapter": "grow",
+    "y": 3538
+   }
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "1366x768 en captar back-then-wheel@100ms cpu1: card above | y +400ms 5865, +1200ms 5865, +2600ms 5865 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 5865,
+    "top": -504,
+    "bottom": -460,
+    "where": "above"
+   },
+   "p2": {
+    "y": 5865,
+    "top": -504,
+    "bottom": -460,
+    "where": "above"
+   },
+   "p3": {
+    "y": 5865,
+    "top": -504,
+    "bottom": -460,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "1366x768 en captar back-then-wheel@600ms cpu1: card above | y +400ms 5865, +1200ms 5865, +2600ms 5865 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 5865,
+    "top": -504,
+    "bottom": -460,
+    "where": "above"
+   },
+   "p2": {
+    "y": 5865,
+    "top": -504,
+    "bottom": -460,
+    "where": "above"
+   },
+   "p3": {
+    "y": 5865,
+    "top": -504,
+    "bottom": -460,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar back-then-wheel@100ms cpu1: card above | y +400ms 7594, +1200ms 7594, +2600ms 7594 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 7594,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "p2": {
+    "y": 7594,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "p3": {
+    "y": 7594,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-3",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar back-then-wheel@600ms cpu1: card above | y +400ms 7594, +1200ms 7594, +2600ms 7594 | toward the card 0 px (momentum away 0 px, settled true)",
+   "p1": {
+    "y": 7594,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "p2": {
+    "y": 7594,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "p3": {
+    "y": 7594,
+    "top": -697,
+    "bottom": -653,
+    "where": "above"
+   },
+   "toward": 0,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "1366x768 en captar back-then-Tab cpu1: +150ms A.at-action[task=reactivar]:\"See how it suggests proper\" | +600ms A.at-action[task=reactivar]:\"See how it suggests proper\" | +2000ms A.at-action[task=reactivar]:\"See how it suggests proper\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tab",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar back-then-Tab cpu1: +150ms A.at-action[task=dia]:\"See the example report\" | +600ms A.at-action[task=dia]:\"See the example report\" | +2000ms A.at-action[task=dia]:\"See the example report\"",
+   "track": [
+    {
+     "ms": 150,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "A.at-action[task=dia]:\"See the example report\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "1366x768 en captar back-then-click cpu1: clicked other-card at 248,625 | +150ms H3#ch-grow.ch-name:\"Grow\" | +600ms H3#ch-grow.ch-name:\"Grow\" | +2000ms H3#ch-grow.ch-name:\"Grow\"",
+   "pick": {
+    "kind": "other-card",
+    "x": 248,
+    "y": 625,
+    "path": "/en"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "H3#ch-grow.ch-name:\"Grow\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "H3#ch-grow.ch-name:\"Grow\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "H3#ch-grow.ch-name:\"Grow\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "B-4-Tap",
+   "verdict": "OK",
+   "line": "1366x768 en reactivar back-then-click cpu1: clicked in-page-focusable BUTTON.inline-flex.min-h-[44px] at 520,36 | +150ms BUTTON.inline-flex.min-h-[44px]:\"Platform\" | +600ms BUTTON.inline-flex.min-h-[44px]:\"Platform\" | +2000ms BUTTON.inline-flex.min-h-[44px]:\"Platform\"",
+   "pick": {
+    "kind": "in-page-focusable",
+    "x": 520,
+    "y": 36,
+    "path": "/en",
+    "el": "BUTTON.inline-flex.min-h-[44px]"
+   },
+   "track": [
+    {
+     "ms": 150,
+     "focus": "BUTTON.inline-flex.min-h-[44px]:\"Platform\"",
+     "old": false
+    },
+    {
+     "ms": 600,
+     "focus": "BUTTON.inline-flex.min-h-[44px]:\"Platform\"",
+     "old": false
+    },
+    {
+     "ms": 2000,
+     "focus": "BUTTON.inline-flex.min-h-[44px]:\"Platform\"",
+     "old": false
+    }
+   ],
+   "old": false,
+   "settled": true
+  },
+  {
+   "kind": "sequence",
+   "verdict": "OK",
+   "line": "1366x768 en sequence cpu1: first Back focus A.at-action[task=reactivar]:\"See how it suggests proper\" whole true on-card-2-link false hash \"#demo\" | second Back: focus A.at-action[task=reactivar]:\"See how it suggests proper\" hash \"\" demo webform chapter grow",
+   "s1": {
+    "y": 6115,
+    "hash": "#demo",
+    "isOriginating": true,
+    "focusDesc": "A.at-action[task=reactivar]:\"See how it suggests proper\"",
+    "triggerConnected": true,
+    "whole": true,
+    "rect": {
+     "top": 410,
+     "left": 120,
+     "bottom": 454,
+     "right": 376,
+     "h": 44
+    },
+    "triggerRect": {
+     "x": 248,
+     "y": 432,
+     "inView": true
+    },
+    "demo": "webform",
+    "chapter": "grow"
+   },
+   "stale": false
+  }
+ ],
+ "notMeasured": [
+  "360x640 en captar back-then-swipe@100ms cpu1: after the visitor's scroll the card was still in-view, so a pull-back could not have been seen - nothing compared",
+  "360x640 en captar back-then-swipe@600ms cpu1: after the visitor's scroll the card was still in-view, so a pull-back could not have been seen - nothing compared",
+  "360x640 en reactivar back-then-swipe@100ms cpu1: after the visitor's scroll the card was still in-view, so a pull-back could not have been seen - nothing compared"
+ ],
+ "fails": 0,
+ "checks": 111,
+ "pin_end": "6129177e283605549508015cf303a9fdec86d818|dpl_2xTUU8Qk1Dv7iNdEep9yJHToatyC|preview|stub",
+ "pinned": true
+}
