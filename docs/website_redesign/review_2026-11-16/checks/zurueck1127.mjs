@@ -11,23 +11,33 @@
 //        tap targets are the other half of B-6 and run through falz1127.mjs / tabreal1123.mjs / tippziele1123.mjs.
 // Back is driven through Page.navigateToHistoryEntry, not a scripted history.back(), so the browser's own scroll restoration runs.
 // Build pinned at the start and the end; if the build moved the run is VOID. A check that compared nothing is NOT a pass.
-// usage: node zurueck1127.mjs <base> <out.json> [cpuRate=1] [runsPerCell=5]
+// usage: node zurueck1127.mjs <base> <out.json> [cpuRate=1] [runsPerCell=5] [onlyCell]
+// onlyCell limits the sweep to ONE cell, e.g. "1366x768:es:captar" — for an instrument test before the grading run, never for the run
+// itself. The default is empty, which is the full sweep; a limited run writes limitedTo into the result so it can never be read as the
+// one run.
 const BASE = process.argv[2];
 const OUT = process.argv[3] || "zurueck-1127.json";
 const CPU = Number(process.argv[4] || 1);
 const RUNS = Number(process.argv[5] || 5);
+const ONLY = (process.argv[6] || "").trim();
+const [ONLY_VP, ONLY_LOC, ONLY_CARD] = ONLY ? ONLY.split(":") : [null, null, null];
 const CDP = 9477, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SLACK = 1; // amendment A-1: sub-pixel slack per side, so antialiasing is not graded as behaviour
 
 const list = await (await fetch(`http://127.0.0.1:${CDP}/json/list`)).json();
 const ws = new WebSocket(list.find((t) => t.type === "page").webSocketDebuggerUrl);
 await new Promise((r) => ws.addEventListener("open", r));
-let id = 0; const pend = new Map(); let pageErrors = [];
+let id = 0; const pend = new Map(); let pageErrors = []; let previewNoise = [];
+// Vercel's own preview toolbar (vercel.live/_next-live/feedback) is blocked by the site's CSP and logs an error for it. That is the
+// preview's furniture, not the page's code, and it does not exist in production - the same class as the two preview strips above the
+// hero. It is collected separately and NAMED in the report, never counted against B-6, and never used to lower the bar for anything else.
+const PREVIEW_NOISE = /vercel\.live|_next-live\/feedback|vercel-user-meta|__nextjs_original-stack-frame/i;
+const note = (s) => { (PREVIEW_NOISE.test(s) ? previewNoise : pageErrors).push(s); };
 ws.addEventListener("message", (e) => {
   const m = JSON.parse(e.data);
   if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); return; }
-  if (m.method === "Runtime.exceptionThrown") pageErrors.push("exception: " + (m.params?.exceptionDetails?.exception?.description || m.params?.exceptionDetails?.text || "").slice(0, 160));
-  if (m.method === "Log.entryAdded" && m.params?.entry?.level === "error") pageErrors.push("log: " + (m.params.entry.text || "").slice(0, 160));
+  if (m.method === "Runtime.exceptionThrown") note("exception: " + (m.params?.exceptionDetails?.exception?.description || m.params?.exceptionDetails?.text || "").slice(0, 200));
+  if (m.method === "Log.entryAdded" && m.params?.entry?.level === "error") note("log: " + (m.params.entry.text || "").slice(0, 200));
 });
 const send = (m, p = {}) => new Promise((r) => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method: m, params: p })); });
 const ev = async (x) => {
@@ -62,7 +72,7 @@ if (CPU > 1) await send("Emulation.setCPUThrottlingRate", { rate: CPU });
 
 const STRIP = `(()=>{let n=0;for(const s of ["[data-env]","[data-preview-switches]","[data-env-marker]"]){for(const e of document.querySelectorAll(s)){e.remove();n++;}}return n;})()`;
 const open = async (loc, W, H, MOB) => {
-  pageErrors = [];
+  pageErrors = []; previewNoise = [];
   await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: MOB ? 2 : 1, mobile: !!MOB });
   await send("Emulation.setTouchEmulationEnabled", { enabled: !!MOB, maxTouchPoints: MOB ? 5 : 0 });
   for (let a = 1; a <= 3; a++) {
@@ -108,20 +118,32 @@ const STATE = (key) => `(function(){
 const FOCUS = `(function(){var D=${DESC}; return D(document.activeElement);})()`;
 // a focusable element really in view that is not the originating link; the OTHER card's link is preferred, because that path also
 // exercises cancelActive (a new activation must end a correction in flight)
+// The tap target must be one the visitor could really hit AND one that stays on this page. The instrument test found the first version
+// choosing an empty-text navigation anchor in the header: a tap there leaves the document, the originating link no longer exists, and the
+// row would have passed on nothing. So: only in-page-safe candidates (a button, a tab, or an anchor whose href is a fragment), the point
+// verified with elementFromPoint so nothing lies on top of it, and the caller checks afterwards that we are still on the same document.
 const PICK = (key, other) => `(function(){
-  var vis=function(e){ if(!e) return null; var r=e.getBoundingClientRect(); var cs=getComputedStyle(e);
+  var hit=function(e){ if(!e) return null; var r=e.getBoundingClientRect(); var cs=getComputedStyle(e);
     if(cs.display==="none"||cs.visibility==="hidden"||e.hasAttribute("hidden")) return null;
     if(!(r.width>=8&&r.height>=8)) return null; if(!(r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth)) return null;
-    return { x: Math.round(r.left+r.width/2), y: Math.round(r.top+r.height/2) }; };
+    var x=Math.round(r.left+r.width/2), y=Math.round(r.top+r.height/2);
+    var top=document.elementFromPoint(x,y); if(!top) return null;
+    if(!(top===e||e.contains(top)||top.contains(e))) return null;
+    return { x:x, y:y }; };
   var t=document.querySelector("[data-task-action='${key}']");
-  var o=document.querySelector("[data-task-action='${other}']"); var p=vis(o);
-  if(p) return { kind:"other-card", x:p.x, y:p.y };
-  var all=[].slice.call(document.querySelectorAll("a[href],button:not([disabled]),[role=tab],input:not([type=hidden])"));
+  var o=document.querySelector("[data-task-action='${other}']"); var p=hit(o);
+  if(p) return { kind:"other-card", x:p.x, y:p.y, path:location.pathname };
+  var all=[].slice.call(document.querySelectorAll('button:not([disabled]),[role=tab],a[href^="#"]'));
   for (var i=0;i<all.length;i++){ var e=all[i]; if(e===t||e===o) continue;
     if(e.getAttribute("tabindex")==="-1"||e.getAttribute("aria-hidden")==="true"||e.getAttribute("name")==="web") continue;
-    var q=vis(e); if(q) return { kind:"in-view-focusable", x:q.x, y:q.y }; }
+    var q=hit(e); if(q) return { kind:"in-page-focusable", x:q.x, y:q.y, path:location.pathname, el:(e.tagName+"."+((e.className&&e.className.toString?e.className.toString():"").split(" ").filter(Boolean).slice(0,2).join("."))) }; }
   return { kind:"NONE" };
 })()`;
+const SAME_DOC = (key) => `(function(){return { path: location.pathname, trigger: !!document.querySelector("[data-task-action='${key}']") };})()`;
+// where the originating card sits relative to the viewport, so B-3 can tell a pull-back toward it from the finger's own momentum
+const POS = (key) => `(function(){var t=document.querySelector("[data-task-action='${key}']"); var r=t?t.getBoundingClientRect():null;
+  return { y: Math.round(scrollY), top: r?Math.round(r.top):null, bottom: r?Math.round(r.bottom):null,
+    where: !r?"gone":(r.bottom<0?"above":(r.top>innerHeight?"below":"in-view")) };})()`;
 
 // Three focus reads, not two (Redesign's timing note of 27.11., and it is right): when the visitor's tap lands on the OTHER card's link,
 // that card's own activation moves the focus itself — card 2 to the channel's tab 80 ms later, card 3 to the area's heading 60 ms later,
@@ -140,18 +162,26 @@ const track = async (key) => {
   return { at, bad, old, settled, line: at.map((r) => `+${r.ms}ms ${r.focus}${r.old ? " <OLD CARD LINK>" : ""}`).join(" | ") };
 };
 
-const WINDOWS = [[360, 640, 1], [390, 844, 1], [1366, 768, 0]];
-const CARDS = ["captar", "reactivar"];
+const ALL_WINDOWS = [[360, 640, 1], [390, 844, 1], [1366, 768, 0]];
+const WINDOWS = ALL_WINDOWS.filter(([W, H]) => !ONLY_VP || `${W}x${H}` === ONLY_VP);
+const LOCALES = ["es", "en"].filter((l) => !ONLY_LOC || l === ONLY_LOC);
+const ALL_CARDS = ["captar", "reactivar"];
+const CARDS = ALL_CARDS.filter((k) => !ONLY_CARD || k === ONLY_CARD);
 const OTHER = { captar: "reactivar", reactivar: "captar" };
-const res = { probe: "zurueck1127", base: BASE, cpu: CPU, runsPerCell: RUNS, slackPx: SLACK, pin_start: PIN_START, when: new Date().toISOString(), rows: [], notMeasured: [], fails: 0, checks: 0 };
+const res = { probe: "zurueck1127", base: BASE, cpu: CPU, runsPerCell: RUNS, slackPx: SLACK, pin_start: PIN_START, when: new Date().toISOString(), limitedTo: ONLY || null, rows: [], notMeasured: [], fails: 0, checks: 0 };
+if (WINDOWS.length === 0 || LOCALES.length === 0 || CARDS.length === 0) { console.log(`ABORT: the filter "${ONLY}" selects nothing - NOT a pass`); process.exit(2); }
+if (ONLY) console.error(`LIMITED RUN "${ONLY}" - an instrument test, not the one run`);
+// the call sites pass a boolean; an earlier version compared it against the string "OK", so EVERY row counted as a fail. Found by the
+// instrument test against the live preview before the grading run (a row reading "travel 0 px" cannot be a failure), fixed here.
 const row = (verdict, kind, line, extra = {}) => {
   if (verdict === "NOT_MEASURED") { res.notMeasured.push(line); res.rows.push({ kind, verdict, line, ...extra }); console.error("NOT MEASURED  " + line); return; }
-  res.checks++; if (verdict !== "OK") res.fails++;
-  res.rows.push({ kind, verdict, line, ...extra });
-  console.error(`${verdict === "OK" ? "ok  " : "FAIL"}  ${line}`);
+  const ok = verdict === true || verdict === "OK";
+  res.checks++; if (!ok) res.fails++;
+  res.rows.push({ kind, verdict: ok ? "OK" : "FAIL", line, ...extra });
+  console.error(`${ok ? "ok  " : "FAIL"}  ${line}`);
 };
 
-for (const [W, H, MOB] of WINDOWS) for (const loc of ["es", "en"]) {
+for (const [W, H, MOB] of WINDOWS) for (const loc of LOCALES) {
   const vp = `${W}x${H}`;
 
   // ---- B-1, B-2, B-5, B-6(errors): five runs per cell ----
@@ -169,7 +199,7 @@ for (const [W, H, MOB] of WINDOWS) for (const loc of ["es", "en"]) {
     const errs = pageErrors.slice();
     row(b1 && b2 && b5 && errs.length === 0, "B-1/2/5",
       `${tag}: B-1 ${b1} B-2 ${b2} B-5 ${b5} errors ${errs.length} | focus ${s.focusDesc} rect ${JSON.stringify(s.rect)} y ${s.y} hash "${s.hash}" demo ${s.demo} chapter ${s.chapter}`,
-      { b1, b2, b5, errors: errs, state: s, before: { demo: before.demo, chapter: before.chapter, y: before.y } });
+      { b1, b2, b5, errors: errs, previewNoise: previewNoise.slice(), state: s, before: { demo: before.demo, chapter: before.chapter, y: before.y } });
   }
 
   // ---- B-3: Back, then the visitor's own scroll inside and outside the window ----
@@ -179,15 +209,26 @@ for (const [W, H, MOB] of WINDOWS) for (const loc of ["es", "en"]) {
     if (!await activate(key)) { row("NOT_MEASURED", "B-3", `${tag}: the originating link could not be focused`); continue; }
     if (!await back()) { row("NOT_MEASURED", "B-3", `${tag}: no history entry to go back to`); continue; }
     await sleep(delay);
-    if (MOB) await swipe(Math.round(W / 2), Math.round(H * 0.7), Math.round(H * 0.6)); else await wheel(Math.round(W / 2), Math.round(H / 2), 700);
-    await sleep(300);
-    const y1 = await ev(`Math.round(scrollY)`);
-    await sleep(2000);
-    const y2 = await ev(`Math.round(scrollY)`);
-    if (typeof y1 !== "number" || typeof y2 !== "number") { row("NOT_MEASURED", "B-3", `${tag}: scroll position could not be read`); continue; }
-    if (y1 === 0 && y2 === 0) { row("NOT_MEASURED", "B-3", `${tag}: the page did not move at all, so nothing was compared (y1=y2=0)`); continue; }
-    const travel = Math.abs(y1 - y2);
-    row(travel <= 8, "B-3", `${tag}: y after the visitor's scroll ${y1}, 2 s later ${y2}, travel ${travel} px`, { y1, y2, travel });
+    // TWO gestures, not one: the instrument test showed a single swipe of 0.6 x H leaving the card still inside the viewport, and while the
+    // card is in view `scrollIntoView({block:"nearest"})` is a no-op, so there is nothing a pull-back could move - the row would be honest
+    // but empty. Two gestures in a row are what a visitor does anyway, and they also show that repeated input re-arms nothing.
+    for (let g = 0; g < 2; g++) {
+      if (MOB) await swipe(Math.round(W / 2), Math.round(H * 0.72), Math.round(H * 0.62)); else await wheel(Math.round(W / 2), Math.round(H / 2), 700);
+      await sleep(120);
+    }
+    // Three reads, and the direction judged against the CARD, because the yardstick's B-3 is "travel back TOWARD the card", not any travel
+    // at all. A touch swipe has momentum: after touchEnd the page keeps going in the swipe's own direction, which the instrument test
+    // measured as 66-85 px. That is the finger, not the helper. Absolute travel would therefore have failed a sound page - my probe was
+    // stricter than my own pre-registered text, and the text is what counts.
+    await sleep(400); const p1 = await ev(POS(key));
+    await sleep(800); const p2 = await ev(POS(key));
+    await sleep(1400); const p3 = await ev(POS(key));
+    if (!p1 || !p3 || p1.__error || p3.__error || typeof p1.y !== "number" || typeof p3.y !== "number") { row("NOT_MEASURED", "B-3", `${tag}: the position could not be read`); continue; }
+    if (p1.y === 0 && p3.y === 0) { row("NOT_MEASURED", "B-3", `${tag}: the page did not move at all, so nothing was compared (y=0 throughout)`); continue; }
+    if (p1.where === "in-view" || p1.where === "gone") { row("NOT_MEASURED", "B-3", `${tag}: after the visitor's scroll the card was still ${p1.where}, so a pull-back could not have been seen - nothing compared`, { p1, p2, p3 }); continue; }
+    const toward = p1.where === "above" ? p1.y - p3.y : p3.y - p1.y;
+    const settled = Math.abs(p3.y - p2.y) <= 8;
+    row(toward <= 8, "B-3", `${tag}: card ${p1.where} | y +400ms ${p1.y}, +1200ms ${p2.y}, +2600ms ${p3.y} | toward the card ${toward} px (momentum away ${Math.max(0, -toward)} px, settled ${settled})`, { p1, p2, p3, toward, settled });
   }
 
   // ---- B-4 path 1: Back, then Tab at once ----
@@ -213,12 +254,17 @@ for (const [W, H, MOB] of WINDOWS) for (const loc of ["es", "en"]) {
     if (!pick || pick.__error || pick.kind === "NONE") { row("NOT_MEASURED", "B-4-Tap", `${tag}: no focusable element fully in view to ${MOB ? "tap" : "click"} — nothing compared`); continue; }
     if (MOB) await tap(pick.x, pick.y); else await click(pick.x, pick.y);
     const tr = await track(key);
+    const still = await ev(SAME_DOC(key));
     if (tr.bad) { row("NOT_MEASURED", "B-4-Tap", `${tag}: focus could not be read`); continue; }
-    row(!tr.old && tr.settled, "B-4-Tap", `${tag}: ${MOB ? "tapped" : "clicked"} ${pick.kind} at ${pick.x},${pick.y} | ${tr.line}`, { pick, track: tr.at, old: tr.old, settled: tr.settled });
+    if (!still || still.__error || still.trigger !== true || still.path !== pick.path) {
+      row("NOT_MEASURED", "B-4-Tap", `${tag}: the ${MOB ? "tap" : "click"} left the document (${pick.path} -> ${still?.path}, originating link present: ${still?.trigger}) - nothing compared`, { pick });
+      continue;
+    }
+    row(!tr.old && tr.settled, "B-4-Tap", `${tag}: ${MOB ? "tapped" : "clicked"} ${pick.kind}${pick.el ? " " + pick.el : ""} at ${pick.x},${pick.y} | ${tr.line}`, { pick, track: tr.at, old: tr.old, settled: tr.settled });
   }
 
   // ---- the sequence: card 2, then card 3, then Back (the latest activation must win), then Back again ----
-  {
+  if (CARDS.length === ALL_CARDS.length) {
     const tag = `${vp} ${loc} sequence cpu${CPU}`;
     if (!await open(loc, W, H, MOB)) { row("NOT_MEASURED", "sequence", `${tag}: page did not come up`); }
     else if (!await activate("captar") || !await activate("reactivar")) { row("NOT_MEASURED", "sequence", `${tag}: an activation did not take`); }
