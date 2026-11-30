@@ -14,7 +14,9 @@ allowed, no attribution required (given here anyway), no identifiable people in 
 |---|---|---|---|---|---|
 | A | 29012619 | Beyza Kılıçdere | https://www.pexels.com/photo/bright-modern-living-room-with-soft-white-interiors-29012619/ | white living room, sheer curtains, soft daylight | proposed 24.11. |
 | B | 28586197 | Jonathan Borba | https://www.pexels.com/photo/modern-living-room-with-contemporary-design-28586197/ | open room with a wooden staircase, light wood, bright | proposed 24.11. |
-| C | 35419464 | Peter Vang | https://www.pexels.com/photo/modern-minimalist-living-room-interior-with-neutral-tones-35419464/ | minimalist room, neutral tones, window front | **chosen by the owner 27.11. (E2), in use** |
+| C | 35419464 | Peter Vang | https://www.pexels.com/photo/modern-minimalist-living-room-interior-with-neutral-tones-35419464/ | minimalist room, neutral tones, window front | **chosen by the owner 27.11. (E2), in use** — shows US wall sockets (Audit 30.11.) |
+| K1 | 34688219 | Moussa Idrissi | https://www.pexels.com/photo/modern-living-room-with-luxurious-decor-34688219/ | bright white room, marble floor, sheer curtains, no US sockets | proposed 30.11. (`HERO_KANDIDATEN_1130_v1.md`), licence page screenshot in `hero_candidates_1130/` |
+| K2 | 20200279 | Ahmet ÇÖTÜR | https://www.pexels.com/photo/elegant-coffee-table-by-sofa-and-armchairs-in-living-room-20200279/ | whitewashed villa room onto a pool terrace, wooden ceiling, no US sockets | proposed 30.11., licence page screenshot in `hero_candidates_1130/` |
 
 The 3D lane's render `public/media/3d/hero-a-*.webp` with the film `hero-a.mp4/.webm` stays in the repository for the later stage
 (the owner's iStock direction 2184806122 for the "Luxus-Rundgang"; nothing bought).
