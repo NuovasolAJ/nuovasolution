@@ -28,10 +28,11 @@
 | F22a measurement | `review_2026-11-16/REVIEWER_F22A_1130_6129177_v1.md` |
 
 ## Open owner decisions
-1. **The K build:** the owner's line to Redesign to build K-1 to K-14.
-2. **Q-2:** is "7 días más" ever said? Until it is decided, it appears on no page.
-3. **Copy's approval of the two new Voice sentences** (named by Audit, 30.11.). **This repo holds no file with these two sentences.** The next session asks Audit or Voice for the sentences and their source, and checks them before any approval.
-4. **The pilot terms:** "Las condiciones, por escrito" has no document behind it yet. Copy drafts it for counsel only on the owner's order.
+1. **Counsel:** F12, F19 and the pilot terms. All three wait on counsel, not on Copy.
+2. **Q-2, decided by the owner on 30.11.:** the website names 14 days. The extra seven days come in only once the pilot terms are fixed (O-1 in the draft).
+3. **The two Voice sentences:** the owner already approved them in the Voice chat (30.11.). Copy does nothing.
+4. **The pilot terms:** ordered by the owner on 30.11. The draft for counsel is `COPY_TO_OWNER_COUNSEL_1130_PILOT_TERMS_DRAFT_v1.md`, with open points P-1 to P-8 (counsel) and O-1 to O-4 (owner).
+5. **The K build:** the owner says Redesign already has it (30.11.).
 
 ## Next session
 - Lane: Copy / Product Truth. Write only under `docs/website_redesign/`.
