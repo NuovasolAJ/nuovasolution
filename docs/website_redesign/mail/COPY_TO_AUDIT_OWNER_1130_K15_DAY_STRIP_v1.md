@@ -45,6 +45,28 @@
 | 18:00 | El seguimiento, hecho / The follow-up, done | Pablo no ha vuelto a escribir desde la semana pasada: recibe un seguimiento, porque dio su permiso. | Pablo hasn't written since last week: he gets a follow-up, because he gave his permission. | A crop of Pablo's conversation: the follow-up message, with the permission marked on his record | `followup` row 27: **noch nicht** (counsel E1; F19/F59). Staging only |
 | 23:40 | Respondido, con la oficina cerrada / Answered, with the office closed | Llega una consulta de noche: NuovaSolution responde, y a las 8:30 la tienes en tu lista. | An enquiry arrives at night: NuovaSolution replies, and at 8:30 it's on your list. | A crop of the email thread: the enquiry at 23:40 and the reply a few minutes later | `replyOutOfHours` row 4: **noch nicht belegt** (built; one Prod run is missing) |
 
+### Aligned to the pictures (30.11., after Copy looked at Redesign's local build `b291520`, `k15_1130/k15-lokal-*.png`)
+
+**Why the lines change:**
+- The pictures come from the product views with their own example data, so the sentences follow the pictures.
+- No view shows the one-hour reminder. The 13:20 card therefore becomes the alert that the picture shows, at the time in the picture.
+- **The cards are in time order:** 08:30, 11:21, 11:42, 16:00, 18:00, 23:40.
+
+| Time | Title ES / EN | Sentence ES | Sentence EN | What the picture shows | Claim (Part 2) |
+|---|---|---|---|---|---|
+| 08:30 | Tu día, ya ordenado / Your day, already sorted | Elena abre su lista: sabe a quién atender primero y por qué. | Elena opens her list: she knows who to see to first, and why. | "Elena · miércoles", "Primero Laura: pidió visita y nombró zona y presupuesto" | rows 23 and 12: **ja** |
+| 11:21 (was 13:20) | Lo importante, primero / What matters, first | Laura pide visita y nombra zona y presupuesto: NuovaSolution avisa a Elena con prioridad alta. | Laura asks for a viewing and names an area and a budget: NuovaSolution alerts Elena, with high priority. | "Aviso enviado a Elena · 11:21 · Laura Serrano, prioridad alta" | rows 21 and 12: **ja** (alert by mail to our team mailbox) |
+| 11:42 (was 11:39) | El cliente, ya respondido / The client, already answered | Marta está en una visita: Mila pregunta por WhatsApp por un piso y recibe respuesta en el mismo minuto. | Marta is at a viewing: Mila asks about a flat on WhatsApp and gets a reply within the same minute. | WhatsApp 11:42, Mila's question about ref. 9895153, the reply from "el asistente de Marta" | rows 2 and 5: **ja** |
+| 16:00 | El piso, para el cliente adecuado / The flat, for the right client | Laura busca en Estepona: NuovaSolution encuentra en tu cartera el piso que encaja y te lo señala. | Laura is looking in Estepona: NuovaSolution finds the flat in your portfolio that fits and points it out to you. | "Encajan con Laura · de tu cartera", EST-204, 315.000 € | row 26: **noch nicht** |
+| 18:00 | El seguimiento, hecho / The follow-up, done | Entra un piso nuevo que encaja con Laura: como dio su permiso, NuovaSolution se lo propone. | A new flat comes in that fits Laura: since she gave her permission, NuovaSolution suggests it to her. | "Nuevo en tu cartera" EST-240, "Permiso de Laura para avisos: sí" | row 27: **noch nicht** |
+| 23:40 | unchanged | unchanged | unchanged | "Respondidas hoy", 23:40, "Respondida 23:41" | row 4: **noch nicht belegt** |
+
+**Two points about the pictures, for Redesign:**
+1. **11:21:** the crop starts with a cut-off line and a black bar at the top. Please make a cleaner crop with the line "Aviso enviado a Elena…" clearly inside.
+2. **23:40:** the client is called "Marta R.", and in the 11:42 card the agent is called Marta. **Two Martas on one day confuse the reader.** If the view's example data allows it, rename the client (for example "Mónica R."). Otherwise it stays, because the sentence names no one.
+
+**Score for the public release:** 3 of 6 proven (08:30, 11:21, 11:42).
+
 **Closing line (rows 11 and 12 are ja, so it is covered):**
 - **ES:** Tú atiendes a las personas. Cada consulta te llega en su ficha, con su prioridad y su motivo.
 - **EN:** You look after the people. Every enquiry reaches you on its record, with its priority and the reason.
