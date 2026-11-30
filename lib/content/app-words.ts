@@ -57,10 +57,10 @@ export const appWords = {
     openEmpty: { es: "Nada pendiente al cierre de la semana.", en: "Nothing open at the end of the week." },
     since: { es: "desde", en: "since" },
     notMeasured: { es: "No medido", en: "Not measured" },
-    notMeasuredLine: { es: "Esto no lo medimos todavía: {list}. Cuando lo hagamos, aparecerá aquí.", en: "We do not measure these yet: {list}. When we do, they will appear here." },
+    notMeasuredLine: { es: "Sin datos esta semana: {list}.", en: "No data this week: {list}." }, // K-13 (Copy 29f08a9)
     scope: { es: "Este informe muestra solo lo que tu paquete produce. Las funciones que no están en tu paquete no aparecen.", en: "This report shows only what your package produces. Functions not in your package do not appear." },
     trialScope: { es: "Durante la prueba, el informe muestra lo que incluye Essential.", en: "During the trial the report shows what Essential includes." },
-    awaiting: { es: "El informe se muestra en cuanto Reporting y API entreguen el contrato de datos (reports.weekly). Hasta entonces no se muestra ninguna cifra, tampoco un cero.", en: "The report appears as soon as Reporting and API deliver the data contract (reports.weekly). Until then no figure is shown, not even a zero." },
+    awaiting: { es: "Tu primer informe aparece aquí cuando termine tu primera semana con NuovaSolution. Hasta entonces no mostramos ninguna cifra, tampoco un cero.", en: "Your first report appears here once your first week with NuovaSolution is complete. Until then we show no figure, not even a zero." }, // K-12 (Copy 29f08a9): no internal names on a customer page
     notEntitled: { es: "Los informes no forman parte de tu paquete actual.", en: "Reports are not part of your current package." },
     emailPreview: { es: "Ver el email del lunes", en: "See Monday's email" },
     back: { es: "Volver a tu agencia", en: "Back to your agency" },
@@ -69,7 +69,7 @@ export const appWords = {
   email: {
     eyebrow: { es: "El email del lunes", en: "Monday's email" },
     h1: { es: "Así llega el resumen semanal", en: "How the weekly summary arrives" },
-    lead: { es: "Un email corto con las cifras principales y un botón al informe completo. Es la plantilla que recibirá tu agencia cuando el envío semanal esté activo, con el mismo diseño que todos los correos de NuovaSolution.", en: "A short email with the main figures and one button to the full report. It is the template your agency will receive once the weekly send is active, in the same design as every NuovaSolution email." }, // COPY_SYNC_1024 X-1 (owner 25.10.: no German word)
+    lead: { es: "Un email corto con las cifras principales y un botón al informe completo. Llega a tu agencia cada lunes, con el mismo diseño que todos los correos de NuovaSolution.", en: "A short email with the main figures and one button to the full report. It reaches your agency every Monday, in the same design as every NuovaSolution email." }, // K-14 (Copy 29f08a9) // COPY_SYNC_1024 X-1 (owner 25.10.: no German word)
     subjectAnswered: { es: "Tu semana en NuovaSolution: {answered} consultas atendidas", en: "Your week in NuovaSolution: {answered} enquiries answered" },
     subjectReceived: { es: "Tu semana en NuovaSolution: {received} consultas recibidas", en: "Your week in NuovaSolution: {received} enquiries received" },
     subjectNone: { es: "Tu semana en NuovaSolution", en: "Your week in NuovaSolution" },
@@ -89,7 +89,7 @@ export const appWords = {
     lineOpen: { es: "Siguen abiertas {open} cosas que esperan a una persona.", en: "{open} things are still waiting for a person." },
     zeroOpening: { es: "Esta semana no llegó ninguna consulta por los canales conectados ({channels}).", en: "No enquiries arrived this week through the connected channels ({channels})." },
     zeroNext: { es: "Si esperabas consultas esta semana, dinos por qué canal y lo revisamos contigo.", en: "If you expected enquiries this week, tell us which channel and we will look at it with you." },
-    notMeasured: { es: "Esto no lo medimos todavía: {list}. Cuando lo hagamos, aparecerá aquí.", en: "We do not measure these yet: {list}. When we do, they will appear here." },
+    notMeasured: { es: "Sin datos esta semana: {list}.", en: "No data this week: {list}." }, // K-13 (Copy 29f08a9)
     trial: { es: "Durante la prueba, el informe muestra lo que incluye Essential.", en: "During the trial the report shows what Essential includes." },
     button: { es: "Ver el informe completo", en: "See the full report" },
     underButton: { es: "Entras con tu cuenta de agencia.", en: "You sign in with your agency account." },

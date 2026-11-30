@@ -176,9 +176,7 @@ export const capabilities: Capability[] = [
     name: { en: "CRM", es: "CRM" }, // "Universal" dropped: unproven universality (LAUNCH_COPY_v1 S-14)
     navLine: { en: "Leads, conversations and tasks in one place", es: "Leads, conversaciones y tareas en un solo lugar" }, // COPY_DELTAS_0929 D-38
     navLinePublic: { en: "Leads and conversations in one place", es: "Leads y conversaciones en un solo lugar" }, // Copy 1107 D-13 (taskList off)
-    // D-39: the material limit is said on the page (LEAD_TRUTH_INPUT_v1 §3: no automatic person merge across channels).
-    note: { en: "A customer who writes by e-mail and later on WhatsApp starts as two records until you link them. We would rather tell you that here than let you find it.", es: "Un cliente que escribe por email y después por WhatsApp empieza como dos fichas hasta que las unes. Preferimos decírtelo aquí y no que lo descubras tú." },
-    noteKeys: ["whatsappOwnNumber"], // 16.11. 14:00 (the owner's point 8): with one channel in public, the two-channel limit is not stated there
+    // K-5 (Copy 29f08a9, owner K-BAU 30.11.): the two-records note is deleted — the finished product keeps one record per person (FAQ, plans row)
     // Public H1 and lead limited to what is proven (audit Z07, R27, LAUNCH_COPY_v1 §6.1): the connected channels on one record, included
     // from the start. Cross-channel identity, the team's CRM view, Google Sheets and external CRMs are
     // tracked in the launch blocker register, not stated on the page.

@@ -65,8 +65,9 @@ export const faqGroups: FaqGroup[] = [
         kb: "Q-03",
         q: { en: "Does it answer at night and at weekends?", es: "¿Responde de noche y los fines de semana?" },
         a: {
-          en: "Yes. The reply is written when the message arrives rather than when somebody is free. We do not promise a number of minutes, because we do not measure one.",
-          es: "Sí. La respuesta se escribe cuando llega el mensaje, no cuando alguien tiene tiempo. No prometemos un número de minutos porque no lo medimos.",
+          // K-1 (Copy 29f08a9, owner K-BAU 30.11.): the phone proof's measured figures, no contradiction on the same page
+          en: "Yes. The reply is written when the message arrives, not when somebody is free. In our agency it takes about 2 minutes by email and the same minute on WhatsApp.",
+          es: "Sí. La respuesta se escribe cuando llega el mensaje, no cuando alguien tiene tiempo. En nuestra agencia, por email tarda unos 2 minutos y por WhatsApp, el mismo minuto.",
         },
         keys: ["replyOutOfHours"],
       },
@@ -210,7 +211,8 @@ export const faqGroups: FaqGroup[] = [
         // Copy 1116 §10 W-3 (the owner's point 6): the agency's own WhatsApp number comes after its registration with Meta (topic 20)
         kb: "Q-W3",
         q: { en: "Does it reply from my agency's WhatsApp?", es: "¿Responde desde el WhatsApp de mi agencia?" },
-        a: { en: "Yes. We register your agency's number with you and test it with a real message.", es: "Sí. Damos de alta contigo el número de tu agencia y lo probamos con un mensaje real." },
+        // K-9 (Copy 29f08a9): the plans row's "with your agency's number or ours"
+        a: { en: "Yes. We register your agency's number with you and test it with a real message. Until then, you can start on NuovaSolution's number.", es: "Sí. Damos de alta contigo el número de tu agencia y lo probamos con un mensaje real. Mientras tanto, puedes empezar con el número de NuovaSolution." },
         keys: ["whatsappOwnNumber"],
         // 16.11. 14:00 (the owner's point 8): no public mention of the agency's WhatsApp before topic 20 — Copy's W-3 public answer is withdrawn, the question leaves the public view
       },
@@ -237,7 +239,8 @@ export const faqGroups: FaqGroup[] = [
       {
         kb: "Q-16",
         q: { en: "Do I have to talk to a salesperson first?", es: "¿Tengo que hablar antes con un comercial?" },
-        a: { en: "No. You can start on your own.", es: "No. Puedes empezar por tu cuenta." },
+        // K-2 (Copy 29f08a9): activation on request (Q-1), as Q-11b says
+        a: { en: "You don't need a sales call: you request the Essential trial and we write to you to set it up with you.", es: "No hace falta una llamada comercial: pides la prueba de Essential y te escribimos para activarla contigo." },
         keys: ["trial", "publicSignup"],
         pub: { en: "No sales call is needed: write to us and we will show you the system.", es: "No hace falta una llamada comercial: escríbenos y te enseñamos el sistema." },
       },
@@ -302,8 +305,9 @@ export const faqGroups: FaqGroup[] = [
         kb: "Q-46",
         q: { en: "If I enter my opening hours, does the assistant respect them?", es: "Si indico mi horario, ¿lo respeta el asistente?" },
         a: {
-          en: "In messages, no: a text enquiry is answered whenever it arrives. On the phone, your hours steer the assistant.",
-          es: "En los mensajes no: una consulta de texto se responde cuando llega. En el teléfono, tu horario dirige el asistente.",
+          // K-10 (Copy 29f08a9): the reminders count within the agency's hours
+          en: "A reply to a message goes out when it arrives, at any hour. Your hours count for the reminders to your team and, on the phone, they steer the assistant.",
+          es: "La respuesta a un mensaje sale cuando llega, a cualquier hora. Tu horario cuenta para los recordatorios a tu equipo y, en el teléfono, dirige el asistente.",
         },
         keys: ["phoneAssistant"],
         pub: { en: "No: a text enquiry is answered whenever it arrives, at any hour.", es: "No: una consulta de texto se responde cuando llega, a cualquier hora." },

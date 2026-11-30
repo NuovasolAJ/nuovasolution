@@ -453,9 +453,9 @@ export const home1103 = {
     }),
     report: { core: T("Tres cosas que mirar esta semana, cada una con su paso.", "Three things to look at this week, each with its step."), proof: T("Informe de ejemplo · datos ficticios", "Example report · fictional data") },
     model3d: { core: T("Tu plano, convertido en un modelo 3D e imágenes para anuncios.", "Your floor plan, turned into a 3D model and listing images."), proof: T("Lo preparamos nosotros. No se crea solo ni al instante.", "Prepared by us. Not created automatically or instantly.") },
-    plans: { proof: T("Sin método de pago. Las condiciones, por escrito.", "No payment method. The terms in writing.") },
+    plans: { proof: T("La prueba de Essential, sin tarjeta. Las condiciones, por escrito.", "The Essential trial needs no card. The terms in writing.") }, // K-8 (Copy 29f08a9; not rendered on 6129177, source kept true)
     entry: { core: T("Prueba Essential gratis durante 14 días.", "Try Essential free for 14 days."), proof: T("Te escribimos para activarla.", "We write to you to set it up.") }, // Copy stage 1 §3.1; the owner ec4181ed: no "24 h"
-    close: { proof: T("Sin método de pago. Con tu opinión al final, 7 días más.", "No payment method. With your feedback at the end, 7 more days.") },
+    close: { proof: T("Lo preparamos contigo y lo usas con nosotros al lado.", "We set it up with you, and you use it with us alongside.") }, // K-7 (Copy 68f6cdd: no number without Q-2, no repeat of close.small)
   },
 
   /** §9 and §20 P-1 … P-8: the plans. */
@@ -514,7 +514,7 @@ export const home1103 = {
       { g: 1, icon: "person", key: "oneRecordAcrossChannels" as ClaimKey, name: T("Una ficha por persona entre canales", "One record per person across channels") },
       { g: 2, icon: "alert", key: "alert" as ClaimKey, name: T("Aviso a la persona que toca", "Alert to the right person") },
       { g: 2, icon: "tasks", key: "taskList" as ClaimKey, name: T("Lista de tareas y «¿Qué tengo hoy?»", "Task list and \"What do I have today?\"") },
-      { g: 2, icon: "matching", key: "matching" as ClaimKey, name: T("Inmuebles que encajan y seguimiento con permiso", "Listings that fit and follow-up with permission") },
+      { g: 2, icon: "matching", key: "matching" as ClaimKey, name: T("Inmuebles que encajan y seguimiento con permiso", "Properties that fit, and follow-up with permission") }, // K-11 (Copy 29f08a9), EN only
       { g: 3, icon: "report", key: "reportInLogin" as ClaimKey, name: T("Informe en el acceso de tu agencia", "Report in your agency's login") },
       { g: 3, icon: "mail", key: "weeklyEmail" as ClaimKey, name: T("Resumen semanal por email", "Weekly e-mail summary") },
       { g: 3, icon: "trend", key: "reportTrend" as ClaimKey, name: T("Informe ampliado: evolución, canales y conclusiones", "Extended report: trend, channels and insights") },
@@ -546,17 +546,17 @@ export const home1103 = {
         es: [
           { b: "Pide tu prueba.", t: "Te escribimos y la activamos contigo." },
           { b: "Conecta tu buzón y tu WhatsApp.", t: "Lo probamos con un mensaje real." },
-          { b: "Empiezan tus 14 días.", t: "Cada consulta recibe respuesta en español y queda en su ficha, con su prioridad y su motivo." },
+          { b: "Empiezan tus 14 días.", t: "Las consultas en español reciben respuesta, y todas quedan en su ficha, con su prioridad y su motivo." }, // K-3
         ],
         en: [
           { b: "Request your trial.", t: "We write to you and set it up with you." },
           { b: "Connect your mailbox and your WhatsApp.", t: "We test it with a real message." },
-          { b: "Your 14 days begin.", t: "Every enquiry gets a reply in Spanish and lands on its record, with its priority and reason." },
+          { b: "Your 14 days begin.", t: "Enquiries in Spanish get a reply, and every one lands on its record, with its priority and reason." }, // K-3
         ],
       }[locale];
     },
     line: T("¿Growth o Enterprise? Te los enseñamos en una demo o en una conversación.", "Growth or Enterprise? We show you in a demo or a conversation."), // Copy stage 1 §3.1a: the line under the steps
-    small: T("Te decimos antes de empezar si tu buzón ya se puede conectar.", "We tell you before you start whether your mailbox can be connected yet."),
+    small: T("Conectamos contigo tu buzón de Gmail o de Outlook.", "We connect your Gmail or Outlook mailbox with you."), // K-6 (Copy 29f08a9)
   },
   trust: {
     h2: T("Cómo empezar y qué pasa con los datos", "How to start and what happens with the data"),

@@ -79,11 +79,11 @@ export const brief1120 = {
       essential: [
         { text: T("Responde por WhatsApp y email, también de noche.", "Replies on WhatsApp and email, also at night."), keys: ["replyWhatsapp", "replyEmail", "replyOutOfHours"] },
         { text: T("Cada consulta en su ficha, con su prioridad y su motivo.", "Every enquiry on its record, with its priority and reason."), keys: ["crm", "priorityWithReason"] },
-        { text: T("Cada semana, un informe con lo que pide tu atención.", "Every week, a report on what needs your attention."), keys: ["reportInLogin", "weeklyEmail"] },
+        { text: T("Cada semana, un informe con lo que entró y lo que sigue abierto.", "Every week, a report on what came in and what is still open."), keys: ["reportInLogin", "weeklyEmail"] }, // K-4 (Copy 29f08a9)
       ],
       growth: [
         { text: T("Cada persona, su lista de tareas del día.", "Everyone gets their task list for the day."), keys: ["taskList"] },
-        { text: T("Propone inmuebles que encajan con cada cliente.", "Suggests listings that fit each client."), keys: ["matching"] },
+        { text: T("Propone inmuebles que encajan con cada cliente.", "Suggests properties that fit each client."), keys: ["matching"] }, // K-11 (Copy 29f08a9), EN only
         { text: T("Seguimiento de tus contactos, con su permiso.", "Follow-up with your contacts, with their permission."), keys: ["followup"] },
       ],
       enterprise: [
@@ -146,7 +146,7 @@ export const brief1120 = {
     steps: [
       { b: T("Pide tu prueba.", "Request your trial."), t: T("Te escribimos y la activamos contigo.", "We write to you and set it up with you.") }, // the owner ec4181ed: no "24 h"
       { b: T("Conecta tu buzón y tu WhatsApp.", "Connect your mailbox and your WhatsApp."), t: T("Lo probamos con un mensaje real.", "We test it with a real message.") },
-      { b: T("Empiezan tus 14 días.", "Your 14 days begin."), t: T("Cada consulta recibe respuesta en español y queda en su ficha, con su prioridad y su motivo.", "Every enquiry gets a reply in Spanish and lands on its record, with its priority and reason.") },
+      { b: T("Empiezan tus 14 días.", "Your 14 days begin."), t: T("Las consultas en español reciben respuesta, y todas quedan en su ficha, con su prioridad y su motivo.", "Enquiries in Spanish get a reply, and every one lands on its record, with its priority and reason.") }, // K-3 (Copy 29f08a9)
     ],
     line: T("¿Growth o Enterprise? Te los enseñamos en una demo o en una conversación.", "Growth or Enterprise? We show you in a demo or a conversation."),
   },
