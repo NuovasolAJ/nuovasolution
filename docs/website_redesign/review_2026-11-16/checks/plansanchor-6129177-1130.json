@@ -1,0 +1,66 @@
+{
+ "probe": "plansanchor1130",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "pin_start": "6129177e283605549508015cf303a9fdec86d818|dpl_2xTUU8Qk1Dv7iNdEep9yJHToatyC",
+ "pin_end": "6129177e283605549508015cf303a9fdec86d818|dpl_2xTUU8Qk1Dv7iNdEep9yJHToatyC",
+ "pinned": true,
+ "when": "2026-11-30T08:13:46.948Z",
+ "rows": [
+  {
+   "locale": "es",
+   "scrollY": 8172,
+   "sectionTop": 664,
+   "headingTop": 760,
+   "headingText": "Elige tu plan",
+   "cards": [
+    {
+     "key": "essential",
+     "top": 963,
+     "bottom": 1083,
+     "opacity": "1"
+    },
+    {
+     "key": "growth",
+     "top": 963,
+     "bottom": 1083,
+     "opacity": "1"
+    },
+    {
+     "key": "enterprise",
+     "top": 963,
+     "bottom": 1083,
+     "opacity": "1"
+    }
+   ],
+   "image": "PLANSANCHOR-6129177-es-1366x768.png"
+  },
+  {
+   "locale": "en",
+   "scrollY": 8681,
+   "sectionTop": 168,
+   "headingTop": 264,
+   "headingText": "Choose your plan",
+   "cards": [
+    {
+     "key": "essential",
+     "top": 466,
+     "bottom": 586,
+     "opacity": "1"
+    },
+    {
+     "key": "growth",
+     "top": 466,
+     "bottom": 586,
+     "opacity": "1"
+    },
+    {
+     "key": "enterprise",
+     "top": 466,
+     "bottom": 586,
+     "opacity": "1"
+    }
+   ],
+   "image": "PLANSANCHOR-6129177-en-1366x768.png"
+  }
+ ]
+}
