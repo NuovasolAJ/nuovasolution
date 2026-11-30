@@ -1,0 +1,948 @@
+{
+ "probe": "kbau1130",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "pin_start": "9bc3ed7614cdf0e6bf78e97e8196c69d688ee339|dpl_ASMhkMsnnRPYiDbLwkepCreZScS2|preview|stub",
+ "pin_end": "9bc3ed7614cdf0e6bf78e97e8196c69d688ee339|dpl_ASMhkMsnnRPYiDbLwkepCreZScS2|preview|stub",
+ "pinned": true,
+ "when": "2026-11-30T15:53:07.322Z",
+ "rows": [
+  {
+   "id": "K-1",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "¿Responde de noche y los fines de semana?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "Sí. La respuesta se escribe cuando llega el mensaje, no cuando alguien tiene tiempo. En nuestra agencia, por email tarda unos 2 minutos y por WhatsApp, el mismo minuto.",
+    "w": 660,
+    "h": 104,
+    "top": 464,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 920
+   },
+   "altAnywhere": false,
+   "image": "K-K-1-es-1366.png"
+  },
+  {
+   "id": "K-1",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "¿Responde de noche y los fines de semana?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "Sí. La respuesta se escribe cuando llega el mensaje, no cuando alguien tiene tiempo. En nuestra agencia, por email tarda unos 2 minutos y por WhatsApp, el mismo minuto.",
+    "w": 308,
+    "h": 152,
+    "top": 504,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 1088
+   },
+   "altAnywhere": false,
+   "image": "K-K-1-es-390.png"
+  },
+  {
+   "id": "K-1",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "Does it answer at night and at weekends?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "Yes. The reply is written when the message arrives, not when somebody is free. In our agency it takes about 2 minutes by email and the same minute on WhatsApp.",
+    "w": 660,
+    "h": 76,
+    "top": 464,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 920
+   },
+   "altAnywhere": false,
+   "image": "K-K-1-en-1366.png"
+  },
+  {
+   "id": "K-1",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "Does it answer at night and at weekends?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "Yes. The reply is written when the message arrives, not when somebody is free. In our agency it takes about 2 minutes by email and the same minute on WhatsApp.",
+    "w": 308,
+    "h": 152,
+    "top": 504,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 1088
+   },
+   "altAnywhere": false,
+   "image": "K-K-1-en-390.png"
+  },
+  {
+   "id": "K-2",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "¿Tengo que hablar antes con un comercial?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "No hace falta una llamada comercial: pides la prueba de Essential y te escribimos para activarla contigo.",
+    "w": 660,
+    "h": 76,
+    "top": 465,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2314
+   },
+   "altAnywhere": false,
+   "image": "K-K-2-es-1366.png"
+  },
+  {
+   "id": "K-2",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "¿Tengo que hablar antes con un comercial?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "No hace falta una llamada comercial: pides la prueba de Essential y te escribimos para activarla contigo.",
+    "w": 308,
+    "h": 99,
+    "top": 503,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2720
+   },
+   "altAnywhere": false,
+   "image": "K-K-2-es-390.png"
+  },
+  {
+   "id": "K-2",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "Do I have to talk to a salesperson first?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "You don't need a sales call: you request the Essential trial and we write to you to set it up with you.",
+    "w": 660,
+    "h": 76,
+    "top": 465,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2289
+   },
+   "altAnywhere": false,
+   "image": "K-K-2-en-1366.png"
+  },
+  {
+   "id": "K-2",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "Do I have to talk to a salesperson first?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "You don't need a sales call: you request the Essential trial and we write to you to set it up with you.",
+    "w": 308,
+    "h": 99,
+    "top": 503,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2720
+   },
+   "altAnywhere": false,
+   "image": "K-K-2-en-390.png"
+  },
+  {
+   "id": "K-3a",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "SPAN",
+    "text": "Empiezan tus 14 días. Las consultas en español reciben respuesta, y todas quedan en su ficha, con su prioridad y su motivo.",
+    "w": 564,
+    "h": 73,
+    "top": 2197,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 0.998457,
+    "visible": true,
+    "docTop": 11217
+   },
+   "altAnywhere": false,
+   "image": "K-K-3a-es-1366.png"
+  },
+  {
+   "id": "K-3a",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "SPAN",
+    "text": "Your 14 days begin. Enquiries in Spanish get a reply, and every one lands on its record, with its priority and reason.",
+    "w": 564,
+    "h": 73,
+    "top": 2178,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 0.997836,
+    "visible": true,
+    "docTop": 11272
+   },
+   "altAnywhere": false,
+   "image": "K-K-3a-en-1366.png"
+  },
+  {
+   "id": "K-3b",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/contact?interes=trial&plan=essential",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "SPAN",
+    "text": "Empiezan tus 14 días. Las consultas en español reciben respuesta, y todas quedan en su ficha, con su prioridad y su motivo.",
+    "w": 485,
+    "h": 45,
+    "top": 932,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 932
+   },
+   "altAnywhere": false,
+   "image": "K-K-3b-es-1366.png"
+  },
+  {
+   "id": "K-3b",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/contact?interes=trial&plan=essential",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "SPAN",
+    "text": "Empiezan tus 14 días. Las consultas en español reciben respuesta, y todas quedan en su ficha, con su prioridad y su motivo.",
+    "w": 318,
+    "h": 68,
+    "top": 910,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 910
+   },
+   "altAnywhere": false,
+   "image": "K-K-3b-es-390.png"
+  },
+  {
+   "id": "K-3b",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/contact?interes=trial&plan=essential",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "SPAN",
+    "text": "Your 14 days begin. Enquiries in Spanish get a reply, and every one lands on its record, with its priority and reason.",
+    "w": 485,
+    "h": 45,
+    "top": 864,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 864
+   },
+   "altAnywhere": false,
+   "image": "K-K-3b-en-1366.png"
+  },
+  {
+   "id": "K-3b",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/contact?interes=trial&plan=essential",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "SPAN",
+    "text": "Your 14 days begin. Enquiries in Spanish get a reply, and every one lands on its record, with its priority and reason.",
+    "w": 318,
+    "h": 68,
+    "top": 870,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 870
+   },
+   "altAnywhere": false,
+   "image": "K-K-3b-en-390.png"
+  },
+  {
+   "id": "K-4",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "LI",
+    "text": "Cada semana, un informe con lo que entró y lo que sigue abierto.",
+    "w": 324,
+    "h": 42,
+    "top": 1085,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 11568
+   },
+   "altAnywhere": false,
+   "image": "K-K-4-es-390.png"
+  },
+  {
+   "id": "K-4",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "LI",
+    "text": "Every week, a report on what came in and what is still open.",
+    "w": 324,
+    "h": 42,
+    "top": 1069,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 11645
+   },
+   "altAnywhere": false,
+   "image": "K-K-4-en-390.png"
+  },
+  {
+   "id": "K-5",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/platform/crm",
+   "note": null,
+   "altAnywhere": false,
+   "image": "K-K-5-es-1366.png"
+  },
+  {
+   "id": "K-5",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/platform/crm",
+   "note": null,
+   "altAnywhere": false,
+   "image": "K-K-5-es-390.png"
+  },
+  {
+   "id": "K-5",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/platform/crm",
+   "note": null,
+   "altAnywhere": false,
+   "image": "K-K-5-en-1366.png"
+  },
+  {
+   "id": "K-5",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/platform/crm",
+   "note": null,
+   "altAnywhere": false,
+   "image": "K-K-5-en-390.png"
+  },
+  {
+   "id": "K-6",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "Conectamos contigo tu buzón de Gmail o de Outlook.",
+    "w": 636,
+    "h": 19,
+    "top": 422,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 10851
+   },
+   "altAnywhere": false,
+   "image": "K-K-6-es-1366.png"
+  },
+  {
+   "id": "K-6",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "Conectamos contigo tu buzón de Gmail o de Outlook.",
+    "w": 312,
+    "h": 38,
+    "top": 444,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 12274
+   },
+   "altAnywhere": false,
+   "image": "K-K-6-es-390.png"
+  },
+  {
+   "id": "K-6",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "We connect your Gmail or Outlook mailbox with you.",
+    "w": 636,
+    "h": 19,
+    "top": 423,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 10906
+   },
+   "altAnywhere": false,
+   "image": "K-K-6-en-1366.png"
+  },
+  {
+   "id": "K-6",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "We connect your Gmail or Outlook mailbox with you.",
+    "w": 312,
+    "h": 38,
+    "top": 445,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 12311
+   },
+   "altAnywhere": false,
+   "image": "K-K-6-en-390.png"
+  },
+  {
+   "id": "K-7",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "Lo preparamos contigo y lo usas con nosotros al lado.",
+    "w": 326,
+    "h": 51,
+    "top": 438,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 12743
+   },
+   "altAnywhere": false,
+   "image": "K-K-7-es-390.png"
+  },
+  {
+   "id": "K-7",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "We set it up with you, and you use it with us alongside.",
+    "w": 326,
+    "h": 51,
+    "top": 439,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 12787
+   },
+   "altAnywhere": false,
+   "image": "K-K-7-en-390.png"
+  },
+  {
+   "id": "K-8",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es",
+   "note": "not rendered on this build - absence check only",
+   "altAnywhere": false,
+   "image": "K-K-8-es-1366.png"
+  },
+  {
+   "id": "K-8",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es",
+   "note": "not rendered on this build - absence check only",
+   "altAnywhere": false,
+   "image": "K-K-8-es-390.png"
+  },
+  {
+   "id": "K-8",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": "not rendered on this build - absence check only",
+   "altAnywhere": false,
+   "image": "K-K-8-en-1366.png"
+  },
+  {
+   "id": "K-8",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": "not rendered on this build - absence check only",
+   "altAnywhere": false,
+   "image": "K-K-8-en-390.png"
+  },
+  {
+   "id": "K-9",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "¿Responde desde el WhatsApp de mi agencia?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "Sí. Damos de alta contigo el número de tu agencia y lo probamos con un mensaje real. Mientras tanto, puedes empezar con el número de NuovaSolution.",
+    "w": 660,
+    "h": 76,
+    "top": 465,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2050
+   },
+   "image": "K-K-9-es-1366.png"
+  },
+  {
+   "id": "K-9",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "¿Responde desde el WhatsApp de mi agencia?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "Sí. Damos de alta contigo el número de tu agencia y lo probamos con un mensaje real. Mientras tanto, puedes empezar con el número de NuovaSolution.",
+    "w": 308,
+    "h": 152,
+    "top": 503,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2449
+   },
+   "image": "K-K-9-es-390.png"
+  },
+  {
+   "id": "K-9",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "Does it reply from my agency's WhatsApp?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "Yes. We register your agency's number with you and test it with a real message. Until then, you can start on NuovaSolution's number.",
+    "w": 660,
+    "h": 76,
+    "top": 465,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2025
+   },
+   "image": "K-K-9-en-1366.png"
+  },
+  {
+   "id": "K-9",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "Does it reply from my agency's WhatsApp?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "Yes. We register your agency's number with you and test it with a real message. Until then, you can start on NuovaSolution's number.",
+    "w": 308,
+    "h": 126,
+    "top": 503,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2472
+   },
+   "image": "K-K-9-en-390.png"
+  },
+  {
+   "id": "K-10",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "Si indico mi horario, ¿lo respeta el asistente?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "La respuesta a un mensaje sale cuando llega, a cualquier hora. Tu horario cuenta para los recordatorios a tu equipo y, en el teléfono, dirige el asistente.",
+    "w": 660,
+    "h": 76,
+    "top": 465,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2833
+   },
+   "altAnywhere": false,
+   "image": "K-K-10-es-1366.png"
+  },
+  {
+   "id": "K-10",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/es/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "Si indico mi horario, ¿lo respeta el asistente?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "La respuesta a un mensaje sale cuando llega, a cualquier hora. Tu horario cuenta para los recordatorios a tu equipo y, en el teléfono, dirige el asistente.",
+    "w": 308,
+    "h": 152,
+    "top": 504,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 3396
+   },
+   "altAnywhere": false,
+   "image": "K-K-10-es-390.png"
+  },
+  {
+   "id": "K-10",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "If I enter my opening hours, does the assistant respect them?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "A reply to a message goes out when it arrives, at any hour. Your hours count for the reminders to your team and, on the phone, they steer the assistant.",
+    "w": 660,
+    "h": 76,
+    "top": 465,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 2808
+   },
+   "image": "K-K-10-en-1366.png"
+  },
+  {
+   "id": "K-10",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en/faq",
+   "note": null,
+   "opened": {
+    "clicked": true,
+    "label": "If I enter my opening hours, does the assistant respect them?",
+    "expanded": "false"
+   },
+   "neu": {
+    "inScope": true,
+    "tag": "DIV",
+    "text": "A reply to a message goes out when it arrives, at any hour. Your hours count for the reminders to your team and, on the phone, they steer the assistant.",
+    "w": 308,
+    "h": 126,
+    "top": 503,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 3349
+   },
+   "image": "K-K-10-en-390.png"
+  },
+  {
+   "id": "K-11a",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "SPAN",
+    "text": "Properties that fit, and follow-up with permission",
+    "w": 331,
+    "h": 48,
+    "top": 384,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 9911
+   },
+   "altAnywhere": false,
+   "image": "K-K-11a-en-1366.png"
+  },
+  {
+   "id": "K-11b",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/en",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "LI",
+    "text": "Suggests properties that fit each client.",
+    "w": 324,
+    "h": 21,
+    "top": 374,
+    "display": "flex",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 11123
+   },
+   "altAnywhere": false,
+   "image": "K-K-11b-en-390.png"
+  },
+  {
+   "id": "K-14",
+   "locale": "es",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/api/bff/auth/login?stub=1&next=/es/app/reports/email",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "Un email corto con las cifras principales y un botón al informe completo. Llega a tu agencia cada lunes, con el mismo diseño que todos los correos de NuovaSolution.",
+    "w": 620,
+    "h": 91,
+    "top": 300,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 300
+   },
+   "altAnywhere": false,
+   "image": "K-K-14-es-1366.png"
+  },
+  {
+   "id": "K-14",
+   "locale": "es",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/api/bff/auth/login?stub=1&next=/es/app/reports/email",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "Un email corto con las cifras principales y un botón al informe completo. Llega a tu agencia cada lunes, con el mismo diseño que todos los correos de NuovaSolution.",
+    "w": 358,
+    "h": 109,
+    "top": 343,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 343
+   },
+   "altAnywhere": false,
+   "image": "K-K-14-es-390.png"
+  },
+  {
+   "id": "K-14",
+   "locale": "en",
+   "width": 1366,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/api/bff/auth/login?stub=1&next=/en/app/reports/email",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "A short email with the main figures and one button to the full report. It reaches your agency every Monday, in the same design as every NuovaSolution email.",
+    "w": 620,
+    "h": 91,
+    "top": 357,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 357
+   },
+   "altAnywhere": false,
+   "image": "K-K-14-en-1366.png"
+  },
+  {
+   "id": "K-14",
+   "locale": "en",
+   "width": 390,
+   "url": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/api/bff/auth/login?stub=1&next=/en/app/reports/email",
+   "note": null,
+   "neu": {
+    "inScope": true,
+    "tag": "P",
+    "text": "A short email with the main figures and one button to the full report. It reaches your agency every Monday, in the same design as every NuovaSolution email.",
+    "w": 358,
+    "h": 109,
+    "top": 343,
+    "display": "block",
+    "visibility": "visible",
+    "opacity": 1,
+    "visible": true,
+    "docTop": 343
+   },
+   "altAnywhere": false,
+   "image": "K-K-14-en-390.png"
+  }
+ ]
+}

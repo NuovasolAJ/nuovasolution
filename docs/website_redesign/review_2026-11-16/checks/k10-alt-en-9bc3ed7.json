@@ -1,0 +1,19 @@
+{
+ "probe": "k10en3",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "pin_start": "9bc3ed7614cdf0e6bf78e97e8196c69d688ee339|dpl_ASMhkMsnnRPYiDbLwkepCreZScS2",
+ "pin_end": "9bc3ed7614cdf0e6bf78e97e8196c69d688ee339|dpl_ASMhkMsnnRPYiDbLwkepCreZScS2",
+ "pinned": true,
+ "when": "2026-11-30T16:08:36.475Z",
+ "res": {
+  "clicked": true,
+  "label": "If I enter my opening hours, does the assistant respect them?",
+  "expanded": "true",
+  "newFull": true,
+  "newFragment": true,
+  "oldFull": false,
+  "oldFragment1": false,
+  "oldFragment2": false,
+  "bodyLen": 47110
+ }
+}

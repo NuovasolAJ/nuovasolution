@@ -1,0 +1,533 @@
+{
+ "probe": "anker2-1130",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "question": "after a direct anchor jump to #plans, are the plan blocks drawn without any scroll?",
+ "pin_start": "9bc3ed7614cdf0e6bf78e97e8196c69d688ee339|dpl_ASMhkMsnnRPYiDbLwkepCreZScS2",
+ "pin_end": "9bc3ed7614cdf0e6bf78e97e8196c69d688ee339|dpl_ASMhkMsnnRPYiDbLwkepCreZScS2",
+ "pinned": true,
+ "when": "2026-11-30T16:12:24.378Z",
+ "rows": [
+  {
+   "locale": "es",
+   "viewport": "390x844",
+   "selector": "[data-plan-card]",
+   "measuredSomething": true,
+   "marks": {
+    "t1000": {
+     "scrollY": 11112,
+     "sectionTop": 144,
+     "sectionVisiblePx": 700,
+     "nodeCount": 3,
+     "nodes": [
+      {
+       "key": "essential",
+       "top": 277,
+       "h": 480,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 764,
+       "h": 444,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 1217,
+       "h": 343,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": false,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    },
+    "t2500": {
+     "scrollY": 11112,
+     "sectionTop": 144,
+     "sectionVisiblePx": 700,
+     "nodeCount": 3,
+     "nodes": [
+      {
+       "key": "essential",
+       "top": 277,
+       "h": 480,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 764,
+       "h": 444,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 1217,
+       "h": 343,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": false,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    },
+    "t6000": {
+     "scrollY": 11112,
+     "sectionTop": 144,
+     "sectionVisiblePx": 700,
+     "nodeCount": 3,
+     "nodes": [
+      {
+       "key": "essential",
+       "top": 277,
+       "h": 480,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 764,
+       "h": 444,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 1217,
+       "h": 343,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": false,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    }
+   },
+   "image": "ANKER2-9bc3ed7-es-390x844.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "390x844",
+   "selector": "[data-plan-card]",
+   "measuredSomething": true,
+   "marks": {
+    "t1000": {
+     "scrollY": 11190,
+     "sectionTop": 144,
+     "sectionVisiblePx": 700,
+     "nodeCount": 3,
+     "nodes": [
+      {
+       "key": "essential",
+       "top": 276,
+       "h": 444,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 728,
+       "h": 441,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 1177,
+       "h": 343,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": false,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    },
+    "t2500": {
+     "scrollY": 11190,
+     "sectionTop": 144,
+     "sectionVisiblePx": 700,
+     "nodeCount": 3,
+     "nodes": [
+      {
+       "key": "essential",
+       "top": 276,
+       "h": 444,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 728,
+       "h": 441,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 1177,
+       "h": 343,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": false,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    },
+    "t6000": {
+     "scrollY": 11190,
+     "sectionTop": 144,
+     "sectionVisiblePx": 700,
+     "nodeCount": 3,
+     "nodes": [
+      {
+       "key": "essential",
+       "top": 276,
+       "h": 444,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 728,
+       "h": 441,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 1177,
+       "h": 343,
+       "opacity": 1,
+       "display": "grid",
+       "inWindow": false,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    }
+   },
+   "image": "ANKER2-9bc3ed7-en-390x844.png"
+  },
+  {
+   "locale": "es",
+   "viewport": "1366x768",
+   "selector": "[data-plan],[data-plans-table]",
+   "measuredSomething": true,
+   "marks": {
+    "t1000": {
+     "scrollY": 8668,
+     "sectionTop": 168,
+     "sectionVisiblePx": 600,
+     "nodeCount": 4,
+     "nodes": [
+      {
+       "key": "DIV",
+       "top": 466,
+       "h": 1804,
+       "opacity": 1,
+       "display": "block",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "essential",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    },
+    "t2500": {
+     "scrollY": 8668,
+     "sectionTop": 168,
+     "sectionVisiblePx": 600,
+     "nodeCount": 4,
+     "nodes": [
+      {
+       "key": "DIV",
+       "top": 466,
+       "h": 1804,
+       "opacity": 1,
+       "display": "block",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "essential",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    },
+    "t6000": {
+     "scrollY": 8668,
+     "sectionTop": 168,
+     "sectionVisiblePx": 600,
+     "nodeCount": 4,
+     "nodes": [
+      {
+       "key": "DIV",
+       "top": 466,
+       "h": 1804,
+       "opacity": 1,
+       "display": "block",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "essential",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    }
+   },
+   "image": "ANKER2-9bc3ed7-es-1366x768.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "1366x768",
+   "selector": "[data-plan],[data-plans-table]",
+   "measuredSomething": true,
+   "marks": {
+    "t1000": {
+     "scrollY": 8681,
+     "sectionTop": 168,
+     "sectionVisiblePx": 600,
+     "nodeCount": 4,
+     "nodes": [
+      {
+       "key": "DIV",
+       "top": 465,
+       "h": 1786,
+       "opacity": 1,
+       "display": "block",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "essential",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    },
+    "t2500": {
+     "scrollY": 8681,
+     "sectionTop": 168,
+     "sectionVisiblePx": 600,
+     "nodeCount": 4,
+     "nodes": [
+      {
+       "key": "DIV",
+       "top": 465,
+       "h": 1786,
+       "opacity": 1,
+       "display": "block",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "essential",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    },
+    "t6000": {
+     "scrollY": 8681,
+     "sectionTop": 168,
+     "sectionVisiblePx": 600,
+     "nodeCount": 4,
+     "nodes": [
+      {
+       "key": "DIV",
+       "top": 465,
+       "h": 1786,
+       "opacity": 1,
+       "display": "block",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "essential",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "growth",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      },
+      {
+       "key": "enterprise",
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "display": "flex",
+       "inWindow": true,
+       "drawn": true
+      }
+     ],
+     "hiddenBlocksInWindow": 0
+    }
+   },
+   "image": "ANKER2-9bc3ed7-en-1366x768.png"
+  }
+ ]
+}
