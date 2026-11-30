@@ -2420,3 +2420,23 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 /* K-16 (the owner, 30.11., via Audit): the three black plan buttons in the table's foot stand at one height — the row stretches its cells and
    each action column starts at the top, so Enterprise (no direct link under its button) no longer sits lower; layout only, no text */
 @media (min-width: 1024px) { .plans-row-foot { align-items: stretch; } .plans-row-foot .plans-cell-cta { align-items: flex-start; } }
+/* K-15 (the owner, 30.11.): the example day as six cards — a picture cut from a product view, the time, what the agent gains, one
+   sentence; a row to swipe through on the phone (one card and the edge of the next), three columns on the desktop; one accent only */
+.at-day-k15 .at-day-title { margin: 0; }
+.at-day-k15 .at-day-line { margin-top: 8px; max-width: 60ch; font-size: 1.0625rem; line-height: 1.5; color: var(--text-secondary); }
+.at-day-k15 .at-day-mark { margin-top: 6px; font-size: 0.8125rem; color: var(--text-muted); }
+.at-day-k15 .at-strip { gap: 12px; margin-top: 18px; padding-bottom: 8px; scroll-snap-type: x mandatory; scroll-padding-left: 2px; }
+.at-day-k15 .at-moment { flex: 0 0 82%; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 12px 12px 16px; scroll-snap-align: start; }
+.at-day-k15 .at-moment-pic { display: block; overflow: hidden; margin-bottom: 8px; border-radius: 10px; background: var(--surface-sunken); box-shadow: inset 0 0 0 1px var(--border-hairline); aspect-ratio: 4 / 3; }
+.at-day-k15 .at-moment-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.at-day-k15 .at-moment-time { padding: 0 4px; font-size: 0.9375rem; line-height: 1.2; letter-spacing: 0; color: var(--text-muted); }
+.at-day-k15 .at-moment-title { padding: 0 4px; font-size: 1.125rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--text-primary); text-wrap: balance; }
+.at-day-k15 .at-moment-text { padding: 0 4px; font-size: 0.9375rem; line-height: 1.5; color: var(--text-secondary); }
+.at-day-k15 .at-day-close { margin-top: 18px; max-width: 60ch; font-size: 1.0625rem; font-weight: 500; line-height: 1.5; color: var(--text-primary); }
+@media (min-width: 768px) { .at-day-k15 .at-moment { flex: 0 0 calc((100% - 24px) / 2.4); } }
+@media (min-width: 1024px) {
+  .at-day-k15 .at-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; overflow: visible; scroll-snap-type: none; }
+  .at-day-k15 .at-moment { flex: none; padding: 14px 14px 20px; }
+  .at-day-k15 .at-moment-title { font-size: 1.25rem; }
+  .at-day-k15 .at-moment-text { font-size: 1rem; }
+}

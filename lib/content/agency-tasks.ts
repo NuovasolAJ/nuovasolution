@@ -59,17 +59,24 @@ export const agencyTasks = {
   ] satisfies AgencyTask[],
   /** T-6 as one quiet line under the tasks (3D is optional with any plan) */
   model3d: { line: T("Opcional con cualquier plan: tu plano en 3D, vacío y amueblado, con imágenes para tus anuncios.", "Optional with any plan: your floor plan in 3D, empty and furnished, with images for your listings."), label: T("Ver el 3D", "See the 3D"), href: "#model-3d" },
-  /** §C "Un día con NuovaSolution" as a strip of six moments (Copy's `short` parts) */
+  /**
+   * K-15 (the owner, 30.11.: option A with 11:39-W, way 1; Copy 6542bb8 + 2b872a4): an example day, six cards — the time, what the
+   * agent gains, one sentence on what NuovaSolution did, and one small picture cut from a product view the site already renders with
+   * example data (`public/media/day/<id>-<locale>.webp`, made by `evidence/k15-capture.mjs`; no view drawn for this block). The mark
+   * names it a product demo with fictional data. Copy checks every picture before the push.
+   */
   day: {
-    title: T("Un día con NuovaSolution", "A day with NuovaSolution"),
+    title: T("Un día de ejemplo en tu agencia", "An example day at your agency"),
+    line: T("Esto hace NuovaSolution por tu equipo mientras trabajáis.", "This is what NuovaSolution does for your team while you work."),
     moments: [
-      { time: "08:30", keys: ["taskList"] as ClaimKey[], text: T("tu día", "your day") },
-      { time: "11:39", keys: ["phoneAssistant"] as ClaimKey[], text: T("llamada atendida", "call answered") },
-      { time: "13:20", keys: ["reminders"] as ClaimKey[], text: T("pasa a Carlos", "passed to Carlos") },
-      { time: "16:00", keys: ["matching"] as ClaimKey[], text: T("piso que encaja", "a listing that fits") },
-      { time: "18:00", keys: ["followup"] as ClaimKey[], text: T("seguimiento", "follow-up") },
-      { time: "23:40", keys: ["replyOutOfHours"] as ClaimKey[], text: T("respuesta de noche", "a night-time reply") },
+      { time: "08:30", id: "0830", keys: ["taskList"] as ClaimKey[], title: T("Tu día, ya ordenado", "Your day, already sorted"), text: T("Marta abre su lista: sabe qué toca hoy y con quién.", "Marta opens her list: she knows what's on today and with whom.") },
+      { time: "11:39", id: "1139", keys: ["replyWhatsapp"] as ClaimKey[], title: T("El cliente, ya respondido", "The client, already answered"), text: T("Marta está en una visita: Álvaro escribe por WhatsApp y recibe respuesta en el mismo minuto.", "Marta is at a viewing: Álvaro writes on WhatsApp and gets a reply within the same minute.") },
+      { time: "13:20", id: "1320", keys: ["reminders"] as ClaimKey[], title: T("Un recordatorio a tiempo", "A reminder in time"), text: T("Nadie ha contestado a Laura en una hora: NuovaSolution se lo recuerda a Carlos.", "Nobody has answered Laura for an hour: NuovaSolution reminds Carlos.") },
+      { time: "16:00", id: "1600", keys: ["matching"] as ClaimKey[], title: T("El piso, para el cliente adecuado", "The flat, for the right client"), text: T("Entra un piso nuevo en Estepona: NuovaSolution ve que encaja con lo que busca Elena y te lo señala.", "A new flat comes in in Estepona: NuovaSolution sees that it fits what Elena wants and points it out to you.") },
+      { time: "18:00", id: "1800", keys: ["followup"] as ClaimKey[], title: T("El seguimiento, hecho", "The follow-up, done"), text: T("Pablo no ha vuelto a escribir desde la semana pasada: recibe un seguimiento, porque dio su permiso.", "Pablo hasn't written since last week: he gets a follow-up, because he gave his permission.") },
+      { time: "23:40", id: "2340", keys: ["replyOutOfHours"] as ClaimKey[], title: T("Respondido, con la oficina cerrada", "Answered, with the office closed"), text: T("Llega una consulta de noche: NuovaSolution responde, y a las 8:30 la tienes en tu lista.", "An enquiry arrives at night: NuovaSolution replies, and at 8:30 it's on your list.") },
     ],
-    mark: T("Ejemplo · nombres ficticios", "Example · fictional names"),
+    close: T("Tú atiendes a las personas. Cada consulta te llega en su ficha, con su prioridad y su motivo.", "You look after the people. Every enquiry reaches you on its record, with its priority and the reason."),
+    mark: T("Demostración del producto · datos ficticios", "Product demo · fictional data"),
   },
 };

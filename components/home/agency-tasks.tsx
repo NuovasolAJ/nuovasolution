@@ -88,18 +88,26 @@ export function AgencyTasks({ locale, view }: { locale: Locale; view: ClaimView 
         {live(["model3d"], view) && (
           <p className="at-3d" data-task-3d>{l(w.model3d.line)} <a href={w.model3d.href} className="at-3d-link">{l(w.model3d.label)}</a></p>
         )}
-        {/* §C the day as a strip: six moments, scrollable on the phone, no text block */}
-        <Rise className="at-day" data-task-day>
-          <p className="at-day-title">{l(w.day.title)}</p>
+        {/* K-15: the example day as six cards, each with its time, what the agent gains, one sentence and one picture from a product
+            view; three columns on the desktop, a row to swipe through on the phone */}
+        <Rise className="at-day at-day-k15" data-task-day>
+          <h3 className="at-day-title">{l(w.day.title)}</h3>
+          <p className="at-day-line">{l(w.day.line)}</p>
+          <p className="at-day-mark">{l(w.day.mark)}</p>
           <ol className="at-strip">
             {moments.map((m) => (
               <li key={m.time} className="at-moment" data-day-moment={m.time}>
+                <span className="at-moment-pic">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/media/day/${m.id}-${locale}.webp`} alt="" width={640} height={480} loading="lazy" decoding="async" />
+                </span>
                 <span className="at-moment-time tnum">{m.time}</span>
+                <span className="at-moment-title">{l(m.title)}</span>
                 <span className="at-moment-text">{l(m.text)}</span>
               </li>
             ))}
           </ol>
-          <p className="at-proof-mark">{l(w.day.mark)}</p>
+          <p className="at-day-close">{l(w.day.close)}</p>
         </Rise>
       </div>
     </section>
