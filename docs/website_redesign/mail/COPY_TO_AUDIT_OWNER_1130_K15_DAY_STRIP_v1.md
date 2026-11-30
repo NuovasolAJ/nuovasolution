@@ -45,7 +45,28 @@
 
 **Not used:** Audit's example "Tú solo atiendes a los clientes que ya están listos". The site covers no claim that only ready clients reach the agent. Every enquiry lands on its record, and replies go out in Spanish only (K-3).
 
-**Rules for the pictures:**
+**Rules for the pictures (corrected 30.11. after Redesign's source check):**
+
+Redesign checked each card and changed nothing. Only 08:30 has a real app view: `/app/brief`, the morning-brief preview with demo data and fictional names. No app has a view for the other five, and real messages carry real numbers.
+
+Copy's rule is therefore: **the picture comes from a product view the site already renders with example data,** the same views the demonstration uses:
+- the demo chat;
+- the client record (ficha);
+- "Respondidas hoy";
+- the task card;
+- the morning brief;
+- the weekly mail.
+
+**Under the same rule:**
+- No new mock-up is drawn for this block.
+- No picture is called a screenshot of the app; the block's line says "Ejemplo · nombres ficticios".
+- 08:30 uses `/app/brief`.
+
+The owner confirms this rule (Redesign's way 1).
+- **Not chosen:** way 2, real staging crops. It takes about a day and needs write access on staging for Daily and Hosting.
+- **Way 3** is option B below.
+
+**The earlier wording, now replaced:**
 - They are real crops from our app or from the real message, never a mock-up drawn for the page.
 - They use fictional names only, and never a real person's name, number, address or message. The owner's test contacts are renamed before the crop.
 - A picture of a function that is "noch nicht" comes from staging with example data. For the public release it falls under the same release line as its card.
