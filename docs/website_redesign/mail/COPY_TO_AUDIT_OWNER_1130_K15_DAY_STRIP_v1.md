@@ -1,0 +1,80 @@
+# Copy → Audit, Owner (cc Redesign): K-15, the block "Un día con NuovaSolution", rewritten with a picture on each card · ES + EN · 30.11.2026
+
+**Finding:** the owner, 30.11. about 16:4x, on the preview `9bc3ed7` / `dpl_ASMhkMsnnRPYiDbLwkepCreZScS2`: "total verwirrend, was sind die Zeiten?"
+
+**The owner's additions (via Audit):**
+- **16:5x:** "ganz easy". The agent should see at once that NuovaSolution does everything for them.
+- **17:0x:** pictures, not emojis and not icons. Each card gets a small picture that shows what happens. The preferred source is a real crop of our app, never a bought stock photo.
+
+**Source:** `lib/content/agency-tasks.ts:63–74` (`day`).
+
+**Status:** an editorial and technical check, not a legal approval. Nothing is built; Redesign builds only after the owner chooses.
+
+**Claim status:** taken from Part 2 of `COPY_TO_REDESIGN_AUDIT_1130_V1A_TEXT_CHECK_AND_PROD_LIST_v1.md`. It decides the public release only.
+
+**V-1 = A and the phone card:**
+- **Audit's order:** do not show the phone card as live.
+- **The owner's line V-1 = A:** no "Próximamente" anywhere on the page.
+- **What this file offers instead:** for 11:39, two versions. **11:39-P** is the phone at 100 %. **11:39-W** is WhatsApp, which is live today, and Copy recommends it.
+
+## Option A: the rewritten block
+
+**Heading:**
+- **ES:** Un día de ejemplo en tu agencia
+- **EN:** An example day at your agency
+
+**Line under it (it replaces the separate tag "Ejemplo · nombres ficticios"):**
+- **ES:** Esto hace NuovaSolution por tu equipo mientras trabajáis. Nombres ficticios.
+- **EN:** This is what NuovaSolution does for your team while you work. Fictional names.
+
+**Each card:** the time, a short title with what the agent gains, one sentence on what NuovaSolution did, and one small picture.
+
+| Time | Title ES / EN | Sentence ES | Sentence EN | Picture (one line) | Claim (Part 2) |
+|---|---|---|---|---|---|
+| 08:30 | Tu día, ya ordenado / Your day, already sorted | Marta abre su lista: sabe qué toca hoy y con quién. | Marta opens her list: she knows what's on today and with whom. | A crop of the app's day list: three tasks with times and fictional names | `taskList` row 23: **ja**, our agency |
+| 11:39-W **(recommended)** | El cliente, ya respondido / The client, already answered | Marta está en una visita: Álvaro escribe por WhatsApp y recibe respuesta en el mismo minuto. | Marta is at a viewing: Álvaro writes on WhatsApp and gets a reply within the same minute. | A crop of the WhatsApp chat: Álvaro's question and the reply, with both times visible | rows 2 and 5: **ja**, on our number, measured in our agency |
+| 11:39-P | La llamada, atendida / The call, answered | Marta está en una visita: NuovaSolution atiende la llamada de Álvaro y le deja una nota y una tarea. | Marta is at a viewing: NuovaSolution takes Álvaro's call and leaves her a note and a task. | A crop of Álvaro's record after the call: the call note and the new task | `phoneAssistant` row 9: **noch nicht** (topics 18/21). The picture exists only on staging |
+| 13:20 | Un recordatorio a tiempo / A reminder in time | Nadie ha contestado a Laura en una hora: NuovaSolution se lo recuerda a Carlos. | Nobody has answered Laura for an hour: NuovaSolution reminds Carlos. | A crop of the reminder mail "Recordatorio · Atender la consulta de Laura sigue sin asignar" | `reminders` row 18: **ja**, within office hours. The old "pasa a Carlos" is row 19, **open at Audit**, so the line says "recuerda" |
+| 16:00 | El piso, para el cliente adecuado / The flat, for the right client | Entra un piso nuevo en Estepona: NuovaSolution ve que encaja con lo que busca Elena y te lo señala. | A new flat comes in in Estepona: NuovaSolution sees that it fits what Elena wants and points it out to you. | A crop of Elena's record with the matching flat: reference, price and bedrooms | `matching` row 26: **noch nicht** (topic 31). Staging only |
+| 18:00 | El seguimiento, hecho / The follow-up, done | Pablo no ha vuelto a escribir desde la semana pasada: recibe un seguimiento, porque dio su permiso. | Pablo hasn't written since last week: he gets a follow-up, because he gave his permission. | A crop of Pablo's conversation: the follow-up message, with the permission marked on his record | `followup` row 27: **noch nicht** (counsel E1; F19/F59). Staging only |
+| 23:40 | Respondido, con la oficina cerrada / Answered, with the office closed | Llega una consulta de noche: NuovaSolution responde, y a las 8:30 la tienes en tu lista. | An enquiry arrives at night: NuovaSolution replies, and at 8:30 it's on your list. | A crop of the email thread: the enquiry at 23:40 and the reply a few minutes later | `replyOutOfHours` row 4: **noch nicht belegt** (built; one Prod run is missing) |
+
+**Closing line (rows 11 and 12 are ja, so it is covered):**
+- **ES:** Tú atiendes a las personas. Cada consulta te llega en su ficha, con su prioridad y su motivo.
+- **EN:** You look after the people. Every enquiry reaches you on its record, with its priority and the reason.
+
+**Not used:** Audit's example "Tú solo atiendes a los clientes que ya están listos". The site covers no claim that only ready clients reach the agent. Every enquiry lands on its record, and replies go out in Spanish only (K-3).
+
+**Rules for the pictures:**
+- They are real crops from our app or from the real message, never a mock-up drawn for the page.
+- They use fictional names only, and never a real person's name, number, address or message. The owner's test contacts are renamed before the crop.
+- A picture of a function that is "noch nicht" comes from staging with example data. For the public release it falls under the same release line as its card.
+- Each picture sits on the same white card in the stacked rhythm, with one accent. Redesign sets the size.
+- **Who takes the pictures:** Redesign, from the staging or Prod app, with example data. **Copy sees each picture before it is built in,** to check that it shows what its sentence says.
+
+**Score for the public release with 11:39-W and the new 13:20:** 3 of 6 proven (08:30, 11:39, 13:20). With 11:39-P: 2 of 6.
+
+## Option B: remove the block
+
+**Why:**
+1. **The owner's verdict is "confusing".** A strip of times only works with explanation and pictures, and then it is a second section of tasks.
+2. **Each moment already appears on the page with more context:**
+   - the four task cards;
+   - the demonstration;
+   - the areas Atiende / Organiza / Crece;
+   - the FAQ.
+3. **For the public release, 4 of the 6 moments are "noch nicht" with 11:39-P** (11:39-P, 16:00, 18:00, 23:40), **and 3 of 6 with 11:39-W.**
+4. **`CLAUDE.md` asks for fewer, stronger sections.**
+
+**What B means for Redesign:**
+- Remove the `day` block from the home page.
+- Delete `day` from `agency-tasks.ts`.
+- RV6 measures the page again afterwards (the fold and the section order).
+
+## Copy's recommendation
+
+**A with 11:39-W.** The owner's wish is the clear message "NuovaSolution macht alles für mich", and the block with pictures can carry it. 11:39-W keeps the most important moment (a client gets an answer while the agent is busy) true today.
+
+If the owner does not want pictures taken from the app, then **B**.
+
+**Order:** Redesign builds only on the owner's line, and only after RV6's measurement on `9bc3ed7`.
