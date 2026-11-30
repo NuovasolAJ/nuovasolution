@@ -197,7 +197,7 @@ export const home1103 = {
         },
       },
       matching: {
-        title: T("Encajan con Laura · de tu cartera", "Fit Laura · from your portfolio"),
+        title: T("Encajan con Laura · de tu cartera", "Matches for Laura · from your portfolio"),
         because: T("Estepona · 2 dormitorios · hasta 320.000 €", "Estepona · 2 bedrooms · up to €320,000"),
         rows: {
           es: [{ ref: "EST-204", t: "Piso de 2 dormitorios con terraza", place: "Estepona · zona puerto", price: "315.000 €", fit: "zona, dormitorios, precio", photo: "/media/world/listing-est204.webp", alt: "Salón abierto a una terraza · foto de muestra" }, { ref: "EST-231", t: "Ático de 2 dormitorios con vistas", place: "Estepona · Seghers", price: "319.000 €", fit: "zona, dormitorios, precio", photo: "/media/world/listing-est231.webp", alt: "Edificio blanco con balcones · foto de muestra" }],
@@ -224,14 +224,14 @@ export const home1103 = {
         take: T("Tomar", "Take"),
         demo: T("Demo", "Demo"),
         taken: T("Tomada · Elena", "Taken · Elena"),
-        assistant: T("Primero Laura: pidió visita y nombró zona y presupuesto.", "Laura first: she asked for a viewing and named area and budget."),
+        assistant: T("Primero Laura: pidió visita y nombró zona y presupuesto.", "Laura first: she asked for a viewing and named an area and a budget."),
         /** The small Daily view (after the team's app, staff-v13): the list; the voice bar only while `dailyVoice` is live (§18 S-6). */
         daily: {
           title: T("Tareas · Elena", "Tasks · Elena"),
           app: T("La app del equipo", "The team's app"),
           sections: { es: ["Urgentes (1)", "Hoy (2)"], en: ["Urgent (1)", "Today (2)"] },
           question: T("¿Qué tengo hoy?", "What do I have today?"),
-          answer: T("Tienes 3 tareas. Primero Laura Serrano: pidió visita y nombró zona y presupuesto. Después la valoración de Carmen Ortega y la llamada a Álvaro Pons a partir de las 16:00.", "You have 3 tasks. Laura Serrano first: she asked for a viewing and named area and budget. Then Carmen Ortega's valuation and the call to Álvaro Pons from 16:00."),
+          answer: T("Tienes 3 tareas. Primero Laura Serrano: pidió visita y nombró zona y presupuesto. Después la valoración de Carmen Ortega y la llamada a Álvaro Pons a partir de las 16:00.", "You have 3 tasks. Laura Serrano first: she asked for a viewing and named an area and a budget. Then Carmen Ortega's valuation and the call to Álvaro Pons from 16:00."),
           mic: T("Pregunta en voz alta", "Ask out loud"),
           close: T("Cerrar", "Close"),
           note: T("Vista de ejemplo de la app del equipo", "Example view of the team's app"),

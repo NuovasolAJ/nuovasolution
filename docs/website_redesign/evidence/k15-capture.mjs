@@ -11,7 +11,7 @@ const CARDS = [
   { id: "1142", route: "", kind: "sel", sel: "[data-task-proof='chat']" },
   { id: "1121", route: "", kind: "scene", area: "organise", key: "priority", align: "bottom" },
   { id: "1600", route: "", kind: "scene", area: "grow", key: "matching" },
-  { id: "1800", route: "", kind: "scene", area: "grow", key: "followup" },
+  { id: "1800", route: "", kind: "scene", area: "grow", key: "followup", cutBefore: ".ps-action" },
   { id: "2340", route: "", kind: "scene", area: "attend", key: "reply" },
 ];
 const b = await chromium.launch();
@@ -39,14 +39,16 @@ for (const locale of ["es", "en"]) {
       // the stacked task cards slide over each other on the phone: for the capture only, they stand one under the other
       await p.addStyleTag({ content: ".at-stack .at-card{position:static!important;transform:none!important;top:auto!important}" });
       const sel = c.kind === "scene" ? `[data-fn-surface-inline='${c.key}']` : c.sel;
-      clip = await p.evaluate(([sel, align]) => {
+      clip = await p.evaluate(([sel, align, cutBefore]) => {
         const e = [...document.querySelectorAll(sel)].find((x) => x.getBoundingClientRect().height > 0);
         e.scrollIntoView({ block: "start" }); window.scrollBy(0, -16);
         const r = e.getBoundingClientRect(); const hh = Math.min(r.height, r.width * 0.75);
         // bottom: the crop starts at the first whole row inside the 4:3 window (Copy 30.11.: no cut line at the top), the rest is padded
         if (align === "bottom") { const lim = r.bottom - hh; const tops = [...e.querySelectorAll(".ps-head, .ps-row, [data-ps-alert]")].map((x) => x.getBoundingClientRect().top).filter((t) => t >= lim - 0.5); const top = Math.min(...tops); return { x: r.left, y: top, width: r.width, height: r.bottom - top, full: r.height }; }
-        return { x: r.left, y: r.top, width: r.width, height: hh, full: r.height };
-      }, [sel, c.align]);
+        // cutBefore (Copy 30.11.): a block that starts inside the window but does not fit (the black button) is left out whole, not cut
+        let height = hh; if (cutBefore) { const cb = e.querySelector(cutBefore)?.getBoundingClientRect(); if (cb && cb.top < r.top + hh && cb.bottom > r.top + hh) height = cb.top - r.top - 4; }
+        return { x: r.left, y: r.top, width: r.width, height, full: r.height };
+      }, [sel, c.align, c.cutBefore]);
     }
     await p.waitForTimeout(900);
     const png = await p.screenshot({ clip: { x: clip.x, y: clip.y, width: clip.width, height: clip.height } });
