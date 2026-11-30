@@ -89,6 +89,12 @@
 
 ES is unchanged.
 
+**Re-check on `08203c9` (local, 30.11.): English JA for all six cards.**
+- The three lines and the 18:00 crop are fixed.
+- **Two short note-style lines stay as they are:** "Fits Laura: area, bedrooms and budget" and "a rental with area and budget, no date". In a record or list label English leaves out the articles, just as the Spanish lines do.
+
+**K-15 pictures: JA in ES and EN, all six cards.** Redesign may push with the owner's line K-15-PUSH = JA.
+
 **Closing line (rows 11 and 12 are ja, so it is covered):**
 - **ES:** Tú atiendes a las personas. Cada consulta te llega en su ficha, con su prioridad y su motivo.
 - **EN:** You look after the people. Every enquiry reaches you on its record, with its priority and the reason.
