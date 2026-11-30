@@ -20,7 +20,7 @@ RV6 measures the fourteen points once on `dpl_ASMhkMsnnRPYiDbLwkepCreZScS2`. Not
 4. **Desktop has no plan cards:** K-4 and K-11's Growth line are read on the phone only. Copy: no finding, the table carries the same statements.
 5. **K-11b (EN title "Listings that fit" → "Properties that fit", `home-1103.ts:107`, title only):** Copy 6e2d5e5; built only on the owner's line, which Copy is fetching.
 6. **K-12 / K-13 on staging:** a staging-mode preview with a test agency, if the owner wants them checked before launch.
-7. **K-16 push (plans table: three black buttons at one height, desktop, layout only):** built and measured locally, `5c918e6`; pushed only after RV6's result on 9bc3ed7 and with the owner's own line. K-15 ("Un día con NuovaSolution" with a small picture per card): built only after the owner's choice; pictures from the page's own app views, about 2 h from Copy's content.
+7. **K-16 push (plans table: three black buttons at one height, desktop, layout only):** built and measured locally, `5c918e6`; pushed only after RV6's result on 9bc3ed7 and with the owner's own line. K-15 (owner: A with 11:39-W, push line given, after Copy's picture approval): **blocked on the picture source** — Copy's rule asks for real app crops, and only 08:30 has one today (`/app/brief`); 11:39, 13:20, 16:00, 18:00 and 23:40 have no app view with fictional data reachable without Daily/Hosting on staging. Three ways put to Copy and Audit (17:40): page's own product views (~2 h, relaxes the rule), staging crops with Daily/Hosting (~1 day), or option B (block removed). Nothing built.
 8. **Public release (V-1):** a separate owner decision; only the version the owner accepts goes online.
 
 ## Sessions (30.11.)
