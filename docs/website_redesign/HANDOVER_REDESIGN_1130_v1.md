@@ -1,6 +1,6 @@
 # Redesign handover · Mon 30.11.2026, 16:30 Madrid (Audit's saving plan)
 
-**State on the protected preview:** `9bc3ed7` = `dpl_ASMhkMsnnRPYiDbLwkepCreZScS2` (K-BAU: Copy's K-1…K-14 ES/EN on top of `6129177`). Public release closed.
+**State on the protected preview (18:12):** `7bfb496` = `dpl_3ZAH5N1yenfLfGvmbiy3foK6UiZE` — K-BAU (9bc3ed7, RV6 ba287be: 44/44, K-12/K-13 unchecked with reason) + K-16 (5c918e6, plan buttons at one height) + K-15 (example day, six cards with pictures from the site's own product views, Copy JA 7bfb496). Public release closed. RV6 has not measured K-16/K-15 on the deployment; that is Audit's call.
 **Local, not pushed (pushing would move the alias RV6 measures):** `1ca6b7b` (K-BAU location list, probes, hero side-by-side) and this handover.
 
 ## Done today
