@@ -16,9 +16,9 @@ RV6 measures the fourteen points once on `dpl_ASMhkMsnnRPYiDbLwkepCreZScS2`. Not
 ## Open owner lines
 1. **Hero photo:** K1, K2 or keep C. A choice = code change (four WebP widths, credit, FOTOS_LIZENZ row) + push line + fold re-measure (F22a EN has 43 px reserve).
 2. **360-px button:** at 360 × 640 EN the main action is 26 px below the fold (ES on the edge); the task card stands. Hold the button there too, or not.
-3. **Q-2 ("7 días más"):** undecided; K-7 carries no number.
-4. **Desktop has no plan cards:** K-4 and K-11's Growth line are read on the phone only. Accept, or add the differences to the desktop.
-5. **EN "Listings that fit"** remains as the matching title in the opened Grow area (not in Copy's list) — Copy to decide with a line.
+3. **Q-2:** decided by the owner on 30.11. (relayed by Copy): the site names 14 days; the 7 days only once the pilot terms are fixed. K-7 without a number is final — nothing to build.
+4. **Desktop has no plan cards:** K-4 and K-11's Growth line are read on the phone only. Copy: no finding, the table carries the same statements.
+5. **K-11b (EN title "Listings that fit" → "Properties that fit", `home-1103.ts:107`, title only):** Copy 6e2d5e5; built only on the owner's line, which Copy is fetching.
 6. **K-12 / K-13 on staging:** a staging-mode preview with a test agency, if the owner wants them checked before launch.
 7. **Public release (V-1):** a separate owner decision; only the version the owner accepts goes online.
 
