@@ -1,0 +1,16 @@
+K-3 1366 /es: span.  ← nothing hides it (visible on scroll)
+K-4 1366 /es: li.plans-diff  ← hidden by display:none on ol.plans-cards data-plans-cards
+K-4 1366 /es/packages: li.plans-diff  ← hidden by display:none on ol.plans-cards data-plans-cards
+K-6 1366 /es: p.entry-small data-entry-small ← nothing hides it (visible on scroll)
+K-7 1366 /es: p.m-only.closing-line data-phone-core ← hidden by display:none on p.m-only.closing-line data-phone-core
+K-11 1366 /en: li.plans-diff  ← hidden by display:none on ol.plans-cards data-plans-cards
+K-11 1366 /en: span.  ← nothing hides it (visible on scroll)
+K-1 1366 /es/faq: noscript.  ← nothing hides it (visible on scroll)
+K-3 390 /es: span.  ← hidden by display:none on ol.trust-steps.m-hide data-trust-steps
+K-4 390 /es: li.plans-diff  ← nothing hides it (visible on scroll)
+K-4 390 /es/packages: li.plans-diff  ← nothing hides it (visible on scroll)
+K-6 390 /es: p.entry-small data-entry-small ← nothing hides it (visible on scroll)
+K-7 390 /es: p.m-only.closing-line data-phone-core ← nothing hides it (visible on scroll)
+K-11 390 /en: li.plans-diff  ← nothing hides it (visible on scroll)
+K-11 390 /en: span.  ← hidden by display:none on div.plans-table data-plans-table
+K-1 390 /es/faq: noscript.  ← nothing hides it (visible on scroll)
