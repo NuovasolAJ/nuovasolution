@@ -67,6 +67,28 @@
 
 **Score for the public release:** 3 of 6 proven (08:30, 11:21, 11:42).
 
+### Copy's picture check on `21f7d7f` (local, 30.11.)
+
+**Spanish: JA for all six cards.**
+- No real contact data.
+- Each picture matches its sentence.
+- Every visible statement is covered by `claims.ts`.
+- The 11:21 crop is clean.
+- The 23:40 client is "Mónica R." (`home-1103.ts:137/142`).
+
+**English: NEIN for three cards until these lines are fixed.** All three sit in the demo views and show up in the pictures:
+
+| Card | Source | Today | New EN |
+|---|---|---|---|
+| 08:30 | `home-1103.ts:227` | Laura first: she asked for a viewing and named area and budget. | Laura first: she asked for a viewing and named an area and a budget. |
+| 08:30 (the same sentence in the answer) | `home-1103.ts:234` | …she asked for a viewing and named area and budget… | …she asked for a viewing and named an area and a budget… |
+| 16:00 | `home-1103.ts:200` | Fit Laura · from your portfolio | Matches for Laura · from your portfolio |
+| 18:00 | picture `1800-en.webp` | a black bar is cut off at the bottom edge, under "Laura's permission…" | crop it above the bar, as in the Spanish picture |
+
+**JA for the other three English cards:** 11:21, 11:42 and 23:40.
+
+ES is unchanged.
+
 **Closing line (rows 11 and 12 are ja, so it is covered):**
 - **ES:** Tú atiendes a las personas. Cada consulta te llega en su ficha, con su prioridad y su motivo.
 - **EN:** You look after the people. Every enquiry reaches you on its record, with its priority and the reason.
