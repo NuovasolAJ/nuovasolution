@@ -12,11 +12,13 @@ Audit's order of Mon 30.11. (ccb26221), point 2, confirmed by the owner's line o
 | Licence | Pexels License — the page shows "License ✓ Free" (`hero_candidates_1130/licence-K1-pexels-34688219-page.png`) | Pexels License — "License ✓ Free" (`hero_candidates_1130/licence-K2-pexels-20200279-page.png`) |
 | Size on Pexels | 5872 × 4000 | 6716 × 4477 |
 | Picture | bright white room, marble floor, sheer curtains in front of a window wall, white and sand sofas, one teal sofa; European switch plates; no people, no logos | whitewashed stone villa room, glass doors onto a pool terrace, white sofa, sand armchairs; wooden beamed ceiling (brown, the owner's taste rule), a wall air-conditioner; no people, no logos |
-| Fit to the owner's rules | neutral, one accent (teal), no brown; closest to photo C's calm | Mediterranean and bright, but the ceiling and the furniture carry brown; shown so the owner can compare |
+| Fit to the owner's rules | bright and white, no brown; but busier than C — a gold-patterned sofa and armchair in the foreground next to the teal one (RV6's reading of 30.11., corrected here: not "calm like C") | Mediterranean and bright, but the ceiling and the furniture carry brown; shown so the owner can compare |
 | Sockets | none of the US type visible | none of the US type visible (a European double socket by the glass door, white) |
 | In the hero (local, 6129177, no code change) | `hero_candidates_1130/hero-K1-34688219-d1366-{es,en}.png`, `hero-K1-34688219-m390-{es,en}.png` | `hero_candidates_1130/hero-K2-20200279-d1366-{es,en}.png`, `hero-K2-20200279-m390-{es,en}.png` |
 
 Pexels License (https://www.pexels.com/license/): free to use, commercial use allowed, no attribution required (given anyway, as for photo C in `FOTOS_LIZENZ_1124_v1.md`), no identifiable people in these pictures. The licence page itself answered the probe browser only with Cloudflare's verification screen; the proof here is each photo page's own "License · Free" line in the screenshots above, read on 30.11. 07:39–07:44 Madrid.
+
+**On the phone the choice hardly shows** (RV6, 30.11.): at 390 the shade behind the words and the task cards cover the photo almost completely, so K1 and K2 are barely distinguishable there; the choice works on the desktop. The hero's photo is a desktop decision.
 
 ## What was looked at and set aside
 

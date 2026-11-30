@@ -2,10 +2,12 @@ desktop-1366 es 01-hero: desktop-1366-es-01-hero.png
 desktop-1366 es 02-pain: desktop-1366-es-02-pain.png
 desktop-1366 es 03-demo: desktop-1366-es-03-demo.png
 desktop-1366 es 04-functions: desktop-1366-es-04-functions.png
+desktop-1366 es 05-tasks: nudged (a hidden block in the window; still hidden after: false)
 desktop-1366 es 05-tasks: desktop-1366-es-05-tasks.png
 desktop-1366 es 06-day: desktop-1366-es-06-day.png
 desktop-1366 es 07-report: desktop-1366-es-07-report.png
 desktop-1366 es 08-compare: desktop-1366-es-08-compare.png
+desktop-1366 es 09-plans: nudged (a hidden block in the window; still hidden after: false)
 desktop-1366 es 09-plans: desktop-1366-es-09-plans.png
 desktop-1366 es 10-faq: desktop-1366-es-10-faq.png
 desktop-1366 es 11-closing: desktop-1366-es-11-closing.png
@@ -15,10 +17,12 @@ desktop-1366 en 01-hero: desktop-1366-en-01-hero.png
 desktop-1366 en 02-pain: desktop-1366-en-02-pain.png
 desktop-1366 en 03-demo: desktop-1366-en-03-demo.png
 desktop-1366 en 04-functions: desktop-1366-en-04-functions.png
+desktop-1366 en 05-tasks: nudged (a hidden block in the window; still hidden after: false)
 desktop-1366 en 05-tasks: desktop-1366-en-05-tasks.png
 desktop-1366 en 06-day: desktop-1366-en-06-day.png
 desktop-1366 en 07-report: desktop-1366-en-07-report.png
 desktop-1366 en 08-compare: desktop-1366-en-08-compare.png
+desktop-1366 en 09-plans: nudged (a hidden block in the window; still hidden after: false)
 desktop-1366 en 09-plans: desktop-1366-en-09-plans.png
 desktop-1366 en 10-faq: desktop-1366-en-10-faq.png
 desktop-1366 en 11-closing: desktop-1366-en-11-closing.png
