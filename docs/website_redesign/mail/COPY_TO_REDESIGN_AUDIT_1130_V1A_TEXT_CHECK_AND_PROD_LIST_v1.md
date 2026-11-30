@@ -80,7 +80,8 @@ These pages are not the public home, but an agency sees them. The rule is the sa
 **How to read it:**
 - **"ja"** always means proven for our own agency `nuovasolution`. **No row is proven for a pilot agency in Prod** (register §C). For a new agency, three things are missing: A12 (connecting its mailbox), AGENCY-HOURS-PROD and F12 (the AI notice per agency).
 - **Run IDs** are copied from the register and the error list. Copy ran nothing.
-- **Owner lines:** where one exists (TEAMROLES-PROD, AGENCY-HOURS-PROD, T33-TEXT-PROD), Copy did not find the record that the change is live in Prod. **Audit enters it.**
+- **Owner lines (corrected 30.11., Audit):** TEAMROLES_PROD_v1 (ed06e1aa), AGENCY_HOURS_v1 (d15dfb0b) and T33-TEXT-PROD are **not in Prod** (`governance/evidence/prod_migrations.jsonl`). An owner line alone proves nothing.
+- **Rows without a run ID (corrected 30.11., Audit):** rows 4, 6 and 13 count as "noch nicht" until a Prod run proves them.
 
 ### 2.1 Channels and replies
 
@@ -91,7 +92,7 @@ These pages are not the public home, but an agency sees them. The rule is the sa
 | 3 | WhatsApp con el número de tu agencia / on your agency's number | `whatsappOwnNumber` | **noch nicht** | Meta verification (owner exception E3), Thema 13/20 |
 | 4 | también de noche / also at night | `replyOutOfHours` | **noch nicht belegt** | built; no Prod run with a reply out of hours since V3 (Lead: none arrived). One Prod run ID is missing |
 | 5 | Contesta en segundos por WhatsApp y en minutos por email; "Medido en nuestra agencia: email, unos 2 minutos; WhatsApp, el mismo minuto" | E-1 | **ja**, the owner's measurement of 13.11. | a register line with run IDs is open (Copy `6beb985`) |
-| 6 | Reconoce el idioma; responde automáticamente solo en español / recognises the language, replies automatically in Spanish only | `languageNoted` | **ja** | register line 5 (no run ID read); "Otros idiomas" not rendered (`HIDDEN_BOTH`) |
+| 6 | Reconoce el idioma; responde automáticamente solo en español / recognises the language, replies automatically in Spanish only | `languageNoted` | **noch nicht belegt** | register line 5 says `included`, but there is no run ID; a Prod run is missing. "Otros idiomas" is not rendered (`HIDDEN_BOTH`) |
 | 7 | Tu correo de Gmail o de Outlook / Your Gmail or Outlook mailbox | `mailboxConnection`, `outlook` | **noch nicht** | A12; Outlook: Thema 5 open (F63 Microsoft 5.7.708, F65 branding, F66) |
 | 8 | formulario web (demo, fourth channel) | `webform` | **noch nicht** | Thema 34 (T34-PROD, expected Tue 01.12.) |
 | 9 | teléfono / phone (demo, plans, FAQ) | `phoneAssistant` | **noch nicht** | Prod phone Thema 21 (counsel E1); staging Version C 6/6 ES/EN/DE (Voice cea416e3) |
@@ -103,7 +104,7 @@ These pages are not the public home, but an agency sees them. The rule is the sa
 |---|---|---|---|---|
 | 11 | Cada consulta en su ficha / Every enquiry on its record | `crm` | **ja** | Thema 1 (V3) |
 | 12 | con su prioridad y su motivo / with its priority and reason | `priorityWithReason` | **ja** | Thema 1; owner probe 27.11. (HOT card A2 222845) |
-| 13 | el canal de origen / channel of origin | `origin` | **ja** | register line 13 (no run ID read) |
+| 13 | el canal de origen / channel of origin | `origin` | **noch nicht belegt** | register line 13 says `included`, but there is no run ID; a Prod run is missing |
 | 14 | Etiquetas en tu bandeja de Gmail / Labels in your Gmail inbox | `labels` | **ja** (Gmail) | register line 14; open: wrong label "Information" (F43d-1, F62) |
 | 15 | Una ficha por persona entre canales / One record per person across channels | `oneRecordAcrossChannels` | **noch nicht** for a pilot | only `nuovasolution` (API cee6992); Thema 30 |
 | 16 | Lee el anuncio que te envía el cliente / reads the listing the client sends | `listingLink` | **ja** | D10 175669/175671; F41 209750→209751 (PM e0e529dd); F45 closed in Prod (222820) |
@@ -115,12 +116,12 @@ These pages are not the public home, but an agency sees them. The rule is the sa
 |---|---|---|---|---|
 | 18 | Una hora sin respuesta: recordatorio al responsable / one hour, a reminder | `reminders` | **ja**, only with office hours | 195149; owner probe 27.11.: four reminders with names (223100, 223146 and others), E19 211925 (F46 closed) |
 | 19 | Dos horas: pasa a la siguiente persona / two hours, the next person | `reminders` | **ja** as a step | 195288; 27.11. 223184: the step is written with **no mail** (`owner_f1_no_escalation_mail`). **Audit checks:** does the step hand the task to the next person, as the card says? |
-| 20 | (carries 18/19) the agency's office hours | AGENCY-HOURS-PROD | **owner line exists; Audit enters it** | without hours there is no reminder for a new agency (register line 19) |
+| 20 | (carries 18/19) the agency's office hours | AGENCY-HOURS-PROD | **noch nicht** | AGENCY_HOURS_v1 (d15dfb0b) is not in Prod (Audit 30.11.). Without hours there is no reminder for a new agency (register line 19). Rows 18/19 hold for our agency, which has hours |
 | 21 | Aviso a la persona que toca / Alert to the right person | `alert` | **ja** by mail to our team mailbox | owner probe 27.11. A2 222845, F47 closed. **noch nicht:** WhatsApp alert to an agency (F40-PROD today 12:15–12:45), "the right person" for a pilot (Thema 29) |
 | 22 | Task title with the client's name ("Devolver la llamada por el piso de Nerja", demo "Llamar a Mila por el piso de Nerja") | P-11 | **ja** for the name; **noch nicht** for the property in the title | F18 closed in Prod (C1 222795 → task 90ec9ce3 "Atender la consulta de Lana…"). Prod titles name the person and the request, not the flat |
 | 23 | Cada persona, su lista de tareas del día / Everyone gets their task list | `taskList` | **ja** for our agency | F23 closed 29.11. (Prod app "Fuera de plazo", task 7dab9f75); morning brief 188254. As a Growth difference: no plan layer (Thema 23) |
 | 24 | «¿Qué tengo hoy?» / voice day assistant | `dailyVoice` | **noch nicht** | `dg_jarvis_action_log` 0 rows in Prod |
-| 25 | Hasta 50 personas en la cuenta; invitar al equipo con roles | `teamRoles` | **owner line exists (26.11., probe 11/11); Audit enters it** | the limit per plan only with Thema 23 |
+| 25 | Hasta 50 personas en la cuenta; invitar al equipo con roles | `teamRoles` | **noch nicht** | TEAMROLES_PROD_v1 (ed06e1aa) is not in Prod (Audit 30.11.), although the owner line of 26.11. exists. The limit per plan comes only with Thema 23 |
 | 26 | Propone inmuebles que encajan / Suggests properties | `matching` | **noch nicht** | `pm_certified = false`, Thema 31 |
 | 27 | Seguimiento con su permiso; reactiva contactos | `followup` | **noch nicht** | the Prod sender is inactive; counsel E1; opt-out F19/F59 in Prod |
 
@@ -128,7 +129,7 @@ These pages are not the public home, but an agency sees them. The rule is the sa
 
 | # | Statement | Key | In Prod belegt? | Proof, or the missing step |
 |---|---|---|---|---|
-| 28 | Informe en el acceso de tu agencia / Report in your login | `reportInLogin` | **ja** | report a5be0d24 (16.–22.11.); T33-TEXT-PROD owner line (Audit enters it) |
+| 28 | Informe en el acceso de tu agencia / Report in your login | `reportInLogin` | **ja** | report a5be0d24 (16.–22.11.); in Prod only REPORT_WEEKLY_CORE_v1 and PROD_GENERATE_REPORT_WEEKLY_v1. T33-TEXT-PROD (07e4c4d7) is **not** in Prod (Audit 30.11.) |
 | 29 | Resumen semanal por email; "Lunes · llega el informe de tu semana" | `weeklyEmail` | **ja** for our agency only | runs 208009/208010. **noch nicht** for a pilot (Thema 33) |
 | 30 | Informe ampliado: evolución, canales y conclusiones | `reportTrend` | **noch nicht** | extended tier empty; events without a channel (Thema 33) |
 
@@ -160,12 +161,12 @@ These pages are not the public home, but an agency sees them. The rule is the sa
 | propone inmuebles | 26 | noch nicht |
 | te muestra qué merece tu atención | 12 (priority) · 30 (extended report) | priority ja; extended report noch nicht |
 
-**Count (37 rows):**
-- **ja, at least for our agency:** 1, 2, 5, 6, 11, 12, 13, 14, 16, 17, 18, 19, 21, 22, 23, 28, 29.
+**Count (37 rows, corrected 30.11. after Audit):**
+- **ja, at least for our agency:** 1, 2, 5, 11, 12, 14, 16, 17, 18, 19, 21, 22, 23, 28, 29.
   - Rows 2, 21, 22 and 29 are only partly proven; the column says which part.
-- **owner line, Audit enters it:** 20 and 25. Row 28 is already "ja"; only its report text waits on the entry.
+  - Row 19 stays open on one point: whether the 2-hour step (223184) hands the task on.
 - **owner exception:** 34.
-- **noch nicht:** 3, 4, 7, 8, 9, 10, 15, 24, 26, 27, 30, 31, 32, 33, 35, 36, 37.
+- **noch nicht:** 3, 4, 6, 7, 8, 9, 10, 13, 15, 20, 24, 25, 26, 27, 30, 31, 32, 33, 35, 36, 37.
 
 ---
 
@@ -175,5 +176,5 @@ These pages are not the public home, but an agency sees them. The rule is the sa
 |---|---|
 | **Owner** | Part 1: the line for Redesign to build K-1 to K-14 (text only) |
 | **Owner** | K-7: is "7 días más" ever said? (Q-2) Until then the line goes |
-| **Audit** | Part 2: enter TEAMROLES-PROD, AGENCY-HOURS-PROD and T33-TEXT-PROD if they are live; rows 4, 6 and 13 still lack a run ID; row 19: does the 2-hour step reassign the task? |
+| **Audit** | answered 30.11.: TEAMROLES, AGENCY_HOURS and T33-TEXT are not in Prod; rows 4, 6 and 13 count as "noch nicht" (entered above). Still open: the run IDs for rows 4, 6 and 13, and row 19 (does the 2-hour step 223184 hand the task on?), until a Prod run proves them |
 | **Audit** | Part 2 replaces nothing in the register 704960b6. It is the same register, updated to 29.11. with the error list |
