@@ -8,8 +8,8 @@ const [base, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const CARDS = [
   { id: "0830", route: "", kind: "scene", area: "organise", key: "team" },
-  { id: "1139", route: "", kind: "sel", sel: "[data-task-proof='chat']" },
-  { id: "1320", route: "", kind: "scene", area: "organise", key: "priority", align: "bottom" },
+  { id: "1142", route: "", kind: "sel", sel: "[data-task-proof='chat']" },
+  { id: "1121", route: "", kind: "scene", area: "organise", key: "priority", align: "bottom" },
   { id: "1600", route: "", kind: "scene", area: "grow", key: "matching" },
   { id: "1800", route: "", kind: "scene", area: "grow", key: "followup" },
   { id: "2340", route: "", kind: "scene", area: "attend", key: "reply" },
@@ -42,7 +42,10 @@ for (const locale of ["es", "en"]) {
       clip = await p.evaluate(([sel, align]) => {
         const e = [...document.querySelectorAll(sel)].find((x) => x.getBoundingClientRect().height > 0);
         e.scrollIntoView({ block: "start" }); window.scrollBy(0, -16);
-        const r = e.getBoundingClientRect(); const hh = Math.min(r.height, r.width * 0.75); return { x: r.left, y: align === "bottom" ? r.bottom - hh : r.top, width: r.width, height: hh, full: r.height };
+        const r = e.getBoundingClientRect(); const hh = Math.min(r.height, r.width * 0.75);
+        // bottom: the crop starts at the first whole row inside the 4:3 window (Copy 30.11.: no cut line at the top), the rest is padded
+        if (align === "bottom") { const lim = r.bottom - hh; const tops = [...e.querySelectorAll(".ps-head, .ps-row, [data-ps-alert]")].map((x) => x.getBoundingClientRect().top).filter((t) => t >= lim - 0.5); const top = Math.min(...tops); return { x: r.left, y: top, width: r.width, height: r.bottom - top, full: r.height }; }
+        return { x: r.left, y: r.top, width: r.width, height: hh, full: r.height };
       }, [sel, c.align]);
     }
     await p.waitForTimeout(900);

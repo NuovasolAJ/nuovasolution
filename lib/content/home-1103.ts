@@ -134,12 +134,12 @@ export const home1103 = {
         title: T("Respondidas hoy", "Answered today"),
         rows: {
           es: [
-            { t: "23:40", ch: "WhatsApp", who: "Marta R.", what: "Ático en Benalmádena, hasta 280.000 €", s: "Respondida 23:41" },
+            { t: "23:40", ch: "WhatsApp", who: "Mónica R.", what: "Ático en Benalmádena, hasta 280.000 €", s: "Respondida 23:41" },
             { t: "07:15", ch: "Email", who: "Tomás V.", what: "Vender piso en Mijas, pide valoración", s: "Respondida 07:16" },
             { t: "11:20", ch: "WhatsApp", who: "Laura S.", what: "2 dormitorios en Estepona, hasta 320.000 €", s: "Respondida 11:21" },
           ],
           en: [
-            { t: "23:40", ch: "WhatsApp", who: "Marta R.", what: "Penthouse in Benalmádena, up to €280,000", s: "Answered 23:41" },
+            { t: "23:40", ch: "WhatsApp", who: "Mónica R.", what: "Penthouse in Benalmádena, up to €280,000", s: "Answered 23:41" },
             { t: "07:15", ch: "E-mail", who: "Tomás V.", what: "Selling a flat in Mijas, asks for a valuation", s: "Answered 07:16" },
             { t: "11:20", ch: "WhatsApp", who: "Laura S.", what: "2 bedrooms in Estepona, up to €320,000", s: "Answered 11:21" },
           ],
