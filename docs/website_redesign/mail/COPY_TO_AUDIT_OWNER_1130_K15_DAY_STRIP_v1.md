@@ -23,9 +23,15 @@
 - **ES:** Un día de ejemplo en tu agencia
 - **EN:** An example day at your agency
 
-**Line under it (it replaces the separate tag "Ejemplo · nombres ficticios"):**
-- **ES:** Esto hace NuovaSolution por tu equipo mientras trabajáis. Nombres ficticios.
-- **EN:** This is what NuovaSolution does for your team while you work. Fictional names.
+**Line under it:**
+- **ES:** Esto hace NuovaSolution por tu equipo mientras trabajáis.
+- **EN:** This is what NuovaSolution does for your team while you work.
+
+**Label (the owner, 30.11. 17:4x; it replaces "Ejemplo · nombres ficticios"):**
+- **ES:** Demostración del producto · datos ficticios
+- **EN:** Product demo · fictional data
+
+**The owner chose Redesign's way 1 at 17:4x:** the pictures come from the product views the site already renders with example data.
 
 **Each card:** the time, a short title with what the agent gains, one sentence on what NuovaSolution did, and one small picture.
 
