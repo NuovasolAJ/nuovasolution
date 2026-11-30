@@ -1,0 +1,631 @@
+{
+ "probe": "inkscan2-1130",
+ "dir": "c:/Users/Usuario/Desktop/Nuovasolution/docs/website_redesign/v1_1130_100prozent_dpl",
+ "when": "2026-11-30T09:22:40.297Z",
+ "rows": [
+  {
+   "file": "desktop-1366-en-01-hero.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    48,
+    48,
+    48
+   ],
+   "bgShare": 6.5,
+   "top": 86.11,
+   "bottom": 82.59
+  },
+  {
+   "file": "desktop-1366-en-02-pain.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 34.1,
+   "top": 37.12,
+   "bottom": 19.74
+  },
+  {
+   "file": "desktop-1366-en-03-demo.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 43.1,
+   "top": 7.28,
+   "bottom": 45.1
+  },
+  {
+   "file": "desktop-1366-en-04-functions.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 80,
+   "top": 5,
+   "bottom": 10.57
+  },
+  {
+   "file": "desktop-1366-en-05-tasks.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 46.7,
+   "top": 3.58,
+   "bottom": 22.25
+  },
+  {
+   "file": "desktop-1366-en-06-day.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 42.2,
+   "top": 16.65,
+   "bottom": 4.59
+  },
+  {
+   "file": "desktop-1366-en-07-report.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 55.5,
+   "top": 3.72,
+   "bottom": 10.98
+  },
+  {
+   "file": "desktop-1366-en-08-compare.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 76.5,
+   "top": 18.06,
+   "bottom": 15.9
+  },
+  {
+   "file": "desktop-1366-en-09-plans.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 56.9,
+   "top": 2.12,
+   "bottom": 5.69
+  },
+  {
+   "file": "desktop-1366-en-10-faq.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 79,
+   "top": 3.53,
+   "bottom": 39.57
+  },
+  {
+   "file": "desktop-1366-en-11-closing.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 32.9,
+   "top": 55.79,
+   "bottom": 78.12
+  },
+  {
+   "file": "desktop-1366-en-12-footer.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    8,
+    8,
+    8
+   ],
+   "bgShare": 76.6,
+   "top": 35.67,
+   "bottom": 1.48
+  },
+  {
+   "file": "desktop-1366-es-01-hero.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    48,
+    48,
+    48
+   ],
+   "bgShare": 7.5,
+   "top": 85.64,
+   "bottom": 80.57
+  },
+  {
+   "file": "desktop-1366-es-02-pain.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 31.5,
+   "top": 36.88,
+   "bottom": 25.81
+  },
+  {
+   "file": "desktop-1366-es-03-demo.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 41.2,
+   "top": 7.05,
+   "bottom": 48.75
+  },
+  {
+   "file": "desktop-1366-es-04-functions.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 79.9,
+   "top": 4.37,
+   "bottom": 10.59
+  },
+  {
+   "file": "desktop-1366-es-05-tasks.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 45.2,
+   "top": 3.44,
+   "bottom": 24.32
+  },
+  {
+   "file": "desktop-1366-es-06-day.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 43.4,
+   "top": 17.21,
+   "bottom": 3.81
+  },
+  {
+   "file": "desktop-1366-es-07-report.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 52.6,
+   "top": 2.22,
+   "bottom": 9.77
+  },
+  {
+   "file": "desktop-1366-es-08-compare.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 76.7,
+   "top": 17.08,
+   "bottom": 15.85
+  },
+  {
+   "file": "desktop-1366-es-09-plans.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 56.5,
+   "top": 2.69,
+   "bottom": 6.01
+  },
+  {
+   "file": "desktop-1366-es-10-faq.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 78.8,
+   "top": 4.01,
+   "bottom": 39.25
+  },
+  {
+   "file": "desktop-1366-es-11-closing.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 32.9,
+   "top": 55.54,
+   "bottom": 77.97
+  },
+  {
+   "file": "desktop-1366-es-12-footer.png",
+   "w": 1366,
+   "h": 768,
+   "bg": [
+    8,
+    8,
+    8
+   ],
+   "bgShare": 76.5,
+   "top": 35.63,
+   "bottom": 1.71
+  },
+  {
+   "file": "phone-390-en-01-hero.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    240,
+    240,
+    248
+   ],
+   "bgShare": 14.6,
+   "top": 88.58,
+   "bottom": 62.49
+  },
+  {
+   "file": "phone-390-en-02-pain.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 35.5,
+   "top": 33.78,
+   "bottom": 35.89
+  },
+  {
+   "file": "phone-390-en-03-demo.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 36.2,
+   "top": 19.7,
+   "bottom": 54.13
+  },
+  {
+   "file": "phone-390-en-04-functions.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 72.1,
+   "top": 10.15,
+   "bottom": 23.02
+  },
+  {
+   "file": "phone-390-en-05-tasks.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 40.3,
+   "top": 16.35,
+   "bottom": 50.13
+  },
+  {
+   "file": "phone-390-en-06-day.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 38.1,
+   "top": 21.67,
+   "bottom": 17.17
+  },
+  {
+   "file": "phone-390-en-07-report.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 50.5,
+   "top": 8.3,
+   "bottom": 28.09
+  },
+  {
+   "file": "phone-390-en-08-compare.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 69.6,
+   "top": 36.1,
+   "bottom": 28.63
+  },
+  {
+   "file": "phone-390-en-09-plans.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 75.9,
+   "top": 11.82,
+   "bottom": 25.54
+  },
+  {
+   "file": "phone-390-en-10-faq.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 70.8,
+   "top": 10.15,
+   "bottom": 49.9
+  },
+  {
+   "file": "phone-390-en-11-closing.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    8,
+    8,
+    8
+   ],
+   "bgShare": 30.9,
+   "top": 99.41,
+   "bottom": 32.1
+  },
+  {
+   "file": "phone-390-en-12-footer.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    8,
+    8,
+    8
+   ],
+   "bgShare": 86.7,
+   "top": 3.19,
+   "bottom": 10.75
+  },
+  {
+   "file": "phone-390-es-01-hero.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    240,
+    240,
+    248
+   ],
+   "bgShare": 14.7,
+   "top": 88.83,
+   "bottom": 62.12
+  },
+  {
+   "file": "phone-390-es-02-pain.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 30.8,
+   "top": 33.32,
+   "bottom": 46.89
+  },
+  {
+   "file": "phone-390-es-03-demo.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 31.5,
+   "top": 19.66,
+   "bottom": 64.72
+  },
+  {
+   "file": "phone-390-es-04-functions.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 72.1,
+   "top": 9.97,
+   "bottom": 23.1
+  },
+  {
+   "file": "phone-390-es-05-tasks.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 39.8,
+   "top": 16.89,
+   "bottom": 50.66
+  },
+  {
+   "file": "phone-390-es-06-day.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 38.5,
+   "top": 22.01,
+   "bottom": 17.26
+  },
+  {
+   "file": "phone-390-es-07-report.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 50.6,
+   "top": 8.17,
+   "bottom": 28.16
+  },
+  {
+   "file": "phone-390-es-08-compare.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 70.3,
+   "top": 33.31,
+   "bottom": 29.2
+  },
+  {
+   "file": "phone-390-es-09-plans.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 73.4,
+   "top": 13.55,
+   "bottom": 29.43
+  },
+  {
+   "file": "phone-390-es-10-faq.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    248,
+    248,
+    248
+   ],
+   "bgShare": 70.7,
+   "top": 11.78,
+   "bottom": 49.33
+  },
+  {
+   "file": "phone-390-es-11-closing.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    8,
+    8,
+    8
+   ],
+   "bgShare": 30.7,
+   "top": 99.43,
+   "bottom": 32.48
+  },
+  {
+   "file": "phone-390-es-12-footer.png",
+   "w": 390,
+   "h": 844,
+   "bg": [
+    8,
+    8,
+    8
+   ],
+   "bgShare": 86.1,
+   "top": 3.78,
+   "bottom": 11.41
+  }
+ ]
+}

@@ -153,4 +153,36 @@ Lesende Prüfung von 48 Abschnittsbildern und vier Bögen, dazu zwei eigene Kont
 
 ---
 
+## 9. Nachtrag, 30.11. 10:05 — der Befund ist behoben, und die offene Beobachtung ist gemessen
+
+Redesign hat die Strecke nach meinem Befund neu aufgenommen (`e00c412`, lokal). Nachgeprüft, nicht geglaubt:
+
+**Der Befund aus §2 ist weg.** Derselbe Scan auf der neu aufgenommenen bau-gebundenen Strecke (`checks/bildscan-dpl-1130-nach.json`), Vorschau meldet weiterhin denselben Stand:
+
+| | vorher | nachher |
+|---|---|---|
+| `desktop-1366-es-09-plans.png`, unteres Band | 0,18 % | **6,01 %** |
+| `desktop-1366-en-09-plans.png`, unteres Band | 0,15 % | **5,69 %** |
+| Bilder unter 1 % im unteren Band | 2 von 48 | **0 von 48** |
+
+Das Bild zeigt jetzt die Zeile „Essential se prueba gratis 14 días, sin tarjeta…", die drei Spalten Essential / Growth / Enterprise und die erste Tabellenzeile. Die Aufgaben-Bilder, die Redesign ebenfalls gestupst hat, haben sich nur unwesentlich bewegt (22,11 → 22,25 % EN, 24,25 → 24,32 % ES) — dort war schon vorher Inhalt im Bild.
+
+**Zu §3, Bögen:** Redesign nennt die Ursache — ein Bogen ist kein Ganzseitenbild, sondern zwölf gestapelte Fensterrahmen (12 × 780 = 9360 px), so steht es im Skriptkopf. Meine Zahl war richtig, meine Lesart daneben: der Bogen soll gar nicht die Seite sein. **§3 ist damit erledigt** und nur als das zu lesen, was ich dort auch geschrieben habe — ein Bogen belegt nicht, dass eine Stelle auf der Seite fehlt.
+
+**Zu §4, K-8:** Redesign meldet von Copy (`68f6cdd`), dass `plans.proof` auf `6129177` von keiner Komponente gerendert wird. Das deckt sich mit dem, was ich gesehen habe — die Zeile war in keinem Bild. Meine Zeile „Desktop-Rahmen leer" bleibt richtig, trifft aber nicht den Grund: für K-8 gibt es nichts zu fotografieren.
+
+**Redesigns offene Beobachtung — gemessen.** „Ein Besucher, der per Anker direkt auf `#plans` springt, könnte die Tabelle bis zum nächsten Scrollen unsichtbar sehen." Probe `checks/ankersprung1130.mjs` → `checks/ankersprung-6129177-1130.json`, auf dem eingefrorenen Stand, Bau an beiden Enden gebunden, ohne Scrollen, Wischen oder Tippen:
+
+| Fenster | Abschnitt im Bild | Deckkraft der drei Blöcke bei 1,0 s / 2,5 s / 6,0 s | Blöcke mit Deckkraft 0 im Fenster |
+|---|---|---|---|
+| 1366 × 768 es | 600 px | 1 / 1 / 1 | 0 zu jedem Zeitpunkt |
+| 1366 × 768 en | 600 px | 1 / 1 / 1 | 0 zu jedem Zeitpunkt |
+| 390 × 844 es / en | 700 px | — (siehe unten) | 0 zu jedem Zeitpunkt |
+
+**Am Desktop reproduziert sich die Sorge nicht:** der Ankersprung lässt rund 600 px des Abschnitts im Fenster, deutlich über der Schwelle, und die Tabelle steht schon nach einer Sekunde mit Deckkraft 1 da (Oberkante 466, Höhe 1804 px, 302 px davon im Bild). Bilder: `shots/ANKER-6129177-{es,en}-1366x768.png`.
+
+**Für das Telefon sage ich weniger**, und zwar ausdrücklich: meine Deckkraft-Lesung der Paketblöcke hat bei 390 × 844 **nichts gefunden**, was sie messen konnte — dort trägt der Abschnitt eine andere Struktur. Nach meiner eigenen Regel ist das kein Ergebnis. Geblieben ist nur die allgemeine Lesung „kein Block mit Deckkraft 0 im Fenster", und die hielt zu allen drei Zeitpunkten. Das widerspricht der Sorge, belegt sie aber nicht als ausgeräumt. Wer für das Telefon Gewissheit will, braucht eine Probe, die die dortigen Karten benennt.
+
+---
+
 *RV6, 30.11.2026. Belege: `checks/bildscan1130.mjs`, `checks/bildscan-dpl-1130.json`, `checks/plansanchor1130.mjs`, `checks/plansanchor-6129177-1130.json`, `checks/zoom1130.mjs`, `shots/PLANS-kontrolle-6129177-{es,en}-1366x768.png`, `shots/HERO-fotoC-steckdose-zoom3x.png`.*

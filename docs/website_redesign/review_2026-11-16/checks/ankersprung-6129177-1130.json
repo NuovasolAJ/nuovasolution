@@ -1,0 +1,363 @@
+{
+ "probe": "ankersprung1130",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "question": "does the plans table stay invisible after a direct anchor jump to #plans, with no scroll?",
+ "pin_start": "6129177e283605549508015cf303a9fdec86d818|dpl_2xTUU8Qk1Dv7iNdEep9yJHToatyC",
+ "pin_end": "6129177e283605549508015cf303a9fdec86d818|dpl_2xTUU8Qk1Dv7iNdEep9yJHToatyC",
+ "pinned": true,
+ "when": "2026-11-30T09:24:14.858Z",
+ "rows": [
+  {
+   "locale": "es",
+   "viewport": "1366x768",
+   "marks": {
+    "t1000": {
+     "found": true,
+     "scrollY": 8668,
+     "sectionTop": 168,
+     "sectionH": 2241,
+     "sectionVisiblePx": 599.578125,
+     "cards": [
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      }
+     ],
+     "table": {
+      "top": 466,
+      "h": 1804,
+      "opacity": 1,
+      "inView": true,
+      "visiblePx": 302.40032958984375
+     },
+     "hiddenInWindow": 0
+    },
+    "t2500": {
+     "found": true,
+     "scrollY": 8668,
+     "sectionTop": 168,
+     "sectionH": 2241,
+     "sectionVisiblePx": 599.578125,
+     "cards": [
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      }
+     ],
+     "table": {
+      "top": 466,
+      "h": 1804,
+      "opacity": 1,
+      "inView": true,
+      "visiblePx": 302.40625
+     },
+     "hiddenInWindow": 0
+    },
+    "t6000": {
+     "found": true,
+     "scrollY": 8668,
+     "sectionTop": 168,
+     "sectionH": 2241,
+     "sectionVisiblePx": 599.578125,
+     "cards": [
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 467,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      }
+     ],
+     "table": {
+      "top": 466,
+      "h": 1804,
+      "opacity": 1,
+      "inView": true,
+      "visiblePx": 302.40625
+     },
+     "hiddenInWindow": 0
+    }
+   },
+   "image": "ANKER-6129177-es-1366x768.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "1366x768",
+   "marks": {
+    "t1000": {
+     "found": true,
+     "scrollY": 8681,
+     "sectionTop": 168,
+     "sectionH": 2223,
+     "sectionVisiblePx": 599.71875,
+     "cards": [
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      }
+     ],
+     "table": {
+      "top": 465,
+      "h": 1786,
+      "opacity": 1,
+      "inView": true,
+      "visiblePx": 302.546875
+     },
+     "hiddenInWindow": 0
+    },
+    "t2500": {
+     "found": true,
+     "scrollY": 8681,
+     "sectionTop": 168,
+     "sectionH": 2223,
+     "sectionVisiblePx": 599.71875,
+     "cards": [
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      }
+     ],
+     "table": {
+      "top": 465,
+      "h": 1786,
+      "opacity": 1,
+      "inView": true,
+      "visiblePx": 302.546875
+     },
+     "hiddenInWindow": 0
+    },
+    "t6000": {
+     "found": true,
+     "scrollY": 8681,
+     "sectionTop": 168,
+     "sectionH": 2223,
+     "sectionVisiblePx": 599.71875,
+     "cards": [
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      },
+      {
+       "top": 466,
+       "h": 120,
+       "opacity": 1,
+       "inView": true,
+       "visiblePx": 120
+      }
+     ],
+     "table": {
+      "top": 465,
+      "h": 1786,
+      "opacity": 1,
+      "inView": true,
+      "visiblePx": 302.546875
+     },
+     "hiddenInWindow": 0
+    }
+   },
+   "image": "ANKER-6129177-en-1366x768.png"
+  },
+  {
+   "locale": "es",
+   "viewport": "390x844",
+   "marks": {
+    "t1000": {
+     "found": true,
+     "scrollY": 11112,
+     "sectionTop": 144,
+     "sectionH": 1652,
+     "sectionVisiblePx": 699.75,
+     "cards": [],
+     "table": {
+      "top": 0,
+      "h": 0,
+      "opacity": 1,
+      "inView": false,
+      "visiblePx": 0
+     },
+     "hiddenInWindow": 0
+    },
+    "t2500": {
+     "found": true,
+     "scrollY": 11112,
+     "sectionTop": 144,
+     "sectionH": 1652,
+     "sectionVisiblePx": 699.75,
+     "cards": [],
+     "table": {
+      "top": 0,
+      "h": 0,
+      "opacity": 1,
+      "inView": false,
+      "visiblePx": 0
+     },
+     "hiddenInWindow": 0
+    },
+    "t6000": {
+     "found": true,
+     "scrollY": 11112,
+     "sectionTop": 144,
+     "sectionH": 1652,
+     "sectionVisiblePx": 699.75,
+     "cards": [],
+     "table": {
+      "top": 0,
+      "h": 0,
+      "opacity": 1,
+      "inView": false,
+      "visiblePx": 0
+     },
+     "hiddenInWindow": 0
+    }
+   },
+   "image": "ANKER-6129177-es-390x844.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "390x844",
+   "marks": {
+    "t1000": {
+     "found": true,
+     "scrollY": 11190,
+     "sectionTop": 144,
+     "sectionH": 1613,
+     "sectionVisiblePx": 700.15625,
+     "cards": [],
+     "table": {
+      "top": 0,
+      "h": 0,
+      "opacity": 1,
+      "inView": false,
+      "visiblePx": 0
+     },
+     "hiddenInWindow": 0
+    },
+    "t2500": {
+     "found": true,
+     "scrollY": 11190,
+     "sectionTop": 144,
+     "sectionH": 1613,
+     "sectionVisiblePx": 700.15625,
+     "cards": [],
+     "table": {
+      "top": 0,
+      "h": 0,
+      "opacity": 1,
+      "inView": false,
+      "visiblePx": 0
+     },
+     "hiddenInWindow": 0
+    },
+    "t6000": {
+     "found": true,
+     "scrollY": 11190,
+     "sectionTop": 144,
+     "sectionH": 1613,
+     "sectionVisiblePx": 700.15625,
+     "cards": [],
+     "table": {
+      "top": 0,
+      "h": 0,
+      "opacity": 1,
+      "inView": false,
+      "visiblePx": 0
+     },
+     "hiddenInWindow": 0
+    }
+   },
+   "image": "ANKER-6129177-en-390x844.png"
+  }
+ ]
+}
