@@ -18,6 +18,14 @@
 - **F16, F27:** closed.
 - **Roadmap for Audit (30.11.):** the earliest window for topic 16 is Wed 02.12., if the owner's line comes today. This is Copy's estimate; Redesign confirms.
 
+- **K-15** (the owner's finding on "Un día con NuovaSolution"):
+  - rewritten, with a picture from the product views on each card and the label "Demostración del producto · datos ficticios";
+  - Copy checked the pictures and gave JA in ES and EN (`7bfb496`);
+  - pushed by Redesign as `7bfb496` = `dpl_3ZAH5N1yenfLfGvmbiy3foK6UiZE`; RV6 has not measured it yet;
+  - 3 of 6 cards are proven in Prod.
+- **K-11b** ("Properties that fit", EN title): waits for the owner's line, after RV6.
+- **Pilot terms draft:** `1e8f523`.
+
 ## Proofs (commits)
 | What | Commit / file |
 |---|---|
