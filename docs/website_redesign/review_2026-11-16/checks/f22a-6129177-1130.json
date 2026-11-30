@@ -1,0 +1,90 @@
+{
+ "probe": "f22a1130",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "question": "F22a: hero main action [data-hero-cta=task] above the fold at 1366x768, ES and EN?",
+ "pin_start": "6129177e283605549508015cf303a9fdec86d818|dpl_2xTUU8Qk1Dv7iNdEep9yJHToatyC|preview|stub",
+ "pin_end": "6129177e283605549508015cf303a9fdec86d818|dpl_2xTUU8Qk1Dv7iNdEep9yJHToatyC|preview|stub",
+ "pinned": true,
+ "when": "2026-11-30T06:34:26.678Z",
+ "aboveFoldEverywhere": true,
+ "rows": [
+  {
+   "locale": "es",
+   "viewport": "1366x768",
+   "removedNodes": 3,
+   "with": {
+    "found": true,
+    "text": "Ver cómo queda la tarea",
+    "tag": "A",
+    "href": "#demo",
+    "top": 626,
+    "bottom": 682,
+    "w": 255,
+    "h": 56,
+    "headroom": 86,
+    "aboveFold": true,
+    "scrollY": 0,
+    "furniturePx": 189,
+    "furnitureNodes": 3
+   },
+   "without": {
+    "found": true,
+    "text": "Ver cómo queda la tarea",
+    "tag": "A",
+    "href": "#demo",
+    "top": 533,
+    "bottom": 589,
+    "w": 255,
+    "h": 56,
+    "headroom": 179,
+    "aboveFold": true,
+    "scrollY": 0,
+    "furniturePx": 0,
+    "furnitureNodes": 0
+   },
+   "images": {
+    "with": "F22a-6129177-es-1366x768-with-preview-band.png",
+    "without": "F22a-6129177-es-1366x768-without-preview-band.png"
+   }
+  },
+  {
+   "locale": "en",
+   "viewport": "1366x768",
+   "removedNodes": 3,
+   "with": {
+    "found": true,
+    "text": "See the finished task",
+    "tag": "A",
+    "href": "#demo",
+    "top": 669,
+    "bottom": 725,
+    "w": 228,
+    "h": 56,
+    "headroom": 43,
+    "aboveFold": true,
+    "scrollY": 0,
+    "furniturePx": 161,
+    "furnitureNodes": 3
+   },
+   "without": {
+    "found": true,
+    "text": "See the finished task",
+    "tag": "A",
+    "href": "#demo",
+    "top": 576,
+    "bottom": 632,
+    "w": 228,
+    "h": 56,
+    "headroom": 136,
+    "aboveFold": true,
+    "scrollY": 0,
+    "furniturePx": 0,
+    "furnitureNodes": 0
+   },
+   "images": {
+    "with": "F22a-6129177-en-1366x768-with-preview-band.png",
+    "without": "F22a-6129177-en-1366x768-without-preview-band.png"
+   }
+  }
+ ]
+}
