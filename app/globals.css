@@ -2417,3 +2417,6 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 @media (max-width: 767px) { .cmpb-v-text .cmpb-v-figure { white-space: normal; max-width: 11ch; text-align: center; } }
 /* the stacked task cards on the Rundgang were 4 % transparent, so the card underneath ghosted through the one on top: opaque */
 [data-tour] .at-stack .at-card { background: #fff; }
+/* K-16 (the owner, 30.11., via Audit): the three black plan buttons in the table's foot stand at one height — the row stretches its cells and
+   each action column starts at the top, so Enterprise (no direct link under its button) no longer sits lower; layout only, no text */
+@media (min-width: 1024px) { .plans-row-foot { align-items: stretch; } .plans-row-foot .plans-cell-cta { align-items: flex-start; } }
