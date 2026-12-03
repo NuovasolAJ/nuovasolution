@@ -1,0 +1,308 @@
+{
+ "probe": "k16b-1203",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "criterion": "1366x768 ES+EN: height spread <= 1 px AND top spread == 0; 390x844 read but not graded (Audit 03.12.)",
+ "pin_start": "903b8492789e4b8ef8c9a9989296bc65196a37e8|dpl_57Q4Evm5FbQF6f54yUraahN7v8Eg|preview|stub",
+ "pin_end": "903b8492789e4b8ef8c9a9989296bc65196a37e8|dpl_57Q4Evm5FbQF6f54yUraahN7v8Eg|preview|stub",
+ "pinned": true,
+ "when": "2026-12-03T20:00:32.366Z",
+ "verdict": "JA",
+ "rows": [
+  {
+   "locale": "es",
+   "viewport": "1366x768",
+   "selector": "[data-plan-cta=\"essential\"],[data-plan-cta=\"growth\"],[data-plan-cta=\"enterprise\"]",
+   "graded": true,
+   "verdict": "JA",
+   "image": "K16b-es-1366x768.png",
+   "found": 3,
+   "rows": [
+    {
+     "key": "essential",
+     "text": "Prueba Essential gratis durante 14 días",
+     "lines": 3,
+     "alignSelf": "stretch",
+     "top": 10800,
+     "topRaw": 10799.61,
+     "h": 66,
+     "hRaw": 66,
+     "bottom": 10866
+    },
+    {
+     "key": "growth",
+     "text": "Pide una demo de Growth",
+     "lines": 3,
+     "alignSelf": "stretch",
+     "top": 10800,
+     "topRaw": 10799.61,
+     "h": 66,
+     "hRaw": 66,
+     "bottom": 10866
+    },
+    {
+     "key": "enterprise",
+     "text": "Habla con nosotros sobre Enterprise",
+     "lines": 3,
+     "alignSelf": "stretch",
+     "top": 10800,
+     "topRaw": 10799.61,
+     "h": 66,
+     "hRaw": 66,
+     "bottom": 10866
+    }
+   ],
+   "grade": true,
+   "heightSpread": 0,
+   "topSpread": 0,
+   "subgridSupported": true,
+   "footRow": {
+    "rows": "80px 34.375px 30.9375px 62px",
+    "display": "grid"
+   },
+   "footCells": [
+    {
+     "gridRow": "1 / -1",
+     "rows": "none",
+     "display": "flex"
+    },
+    {
+     "gridRow": "1 / -1",
+     "rows": "subgrid [] [] [] [] []",
+     "display": "grid"
+    },
+    {
+     "gridRow": "1 / -1",
+     "rows": "subgrid [] [] [] [] []",
+     "display": "grid"
+    },
+    {
+     "gridRow": "1 / -1",
+     "rows": "subgrid [] [] [] [] []",
+     "display": "grid"
+    }
+   ]
+  },
+  {
+   "locale": "en",
+   "viewport": "1366x768",
+   "selector": "[data-plan-cta=\"essential\"],[data-plan-cta=\"growth\"],[data-plan-cta=\"enterprise\"]",
+   "graded": true,
+   "verdict": "JA",
+   "image": "K16b-en-1366x768.png",
+   "found": 3,
+   "rows": [
+    {
+     "key": "essential",
+     "text": "Try Essential free for 14 days",
+     "lines": 3,
+     "alignSelf": "stretch",
+     "top": 10897,
+     "topRaw": 10897.31,
+     "h": 66,
+     "hRaw": 66,
+     "bottom": 10963
+    },
+    {
+     "key": "growth",
+     "text": "Book a Growth demo",
+     "lines": 3,
+     "alignSelf": "stretch",
+     "top": 10897,
+     "topRaw": 10897.31,
+     "h": 66,
+     "hRaw": 66,
+     "bottom": 10963
+    },
+    {
+     "key": "enterprise",
+     "text": "Talk to us about Enterprise",
+     "lines": 3,
+     "alignSelf": "stretch",
+     "top": 10897,
+     "topRaw": 10897.31,
+     "h": 66,
+     "hRaw": 66,
+     "bottom": 10963
+    }
+   ],
+   "grade": true,
+   "heightSpread": 0,
+   "topSpread": 0,
+   "subgridSupported": true,
+   "footRow": {
+    "rows": "80px 34.375px 30.9375px 62px",
+    "display": "grid"
+   },
+   "footCells": [
+    {
+     "gridRow": "1 / -1",
+     "rows": "none",
+     "display": "flex"
+    },
+    {
+     "gridRow": "1 / -1",
+     "rows": "subgrid [] [] [] [] []",
+     "display": "grid"
+    },
+    {
+     "gridRow": "1 / -1",
+     "rows": "subgrid [] [] [] [] []",
+     "display": "grid"
+    },
+    {
+     "gridRow": "1 / -1",
+     "rows": "subgrid [] [] [] [] []",
+     "display": "grid"
+    }
+   ]
+  },
+  {
+   "locale": "es",
+   "viewport": "390x844",
+   "selector": "[data-plan-cta^=\"card-\"]",
+   "graded": false,
+   "verdict": "not graded (Audit 03.12.)",
+   "image": "K16b-es-390x844.png",
+   "found": 3,
+   "rows": [
+    {
+     "key": "card-essential",
+     "text": "Prueba Essential gratis durante 14 días",
+     "lines": 3,
+     "alignSelf": "auto",
+     "top": 12113,
+     "topRaw": 12113.06,
+     "h": 66,
+     "hRaw": 66,
+     "bottom": 12179
+    },
+    {
+     "key": "card-growth",
+     "text": "Pide una demo de Growth",
+     "lines": 2,
+     "alignSelf": "auto",
+     "top": 12601,
+     "topRaw": 12600.8,
+     "h": 48,
+     "hRaw": 48,
+     "bottom": 12649
+    },
+    {
+     "key": "card-enterprise",
+     "text": "Habla con nosotros sobre Enterprise",
+     "lines": 2,
+     "alignSelf": "auto",
+     "top": 12984,
+     "topRaw": 12984.06,
+     "h": 48,
+     "hRaw": 48,
+     "bottom": 13032
+    }
+   ],
+   "grade": false,
+   "heightSpread": 18,
+   "topSpread": 871,
+   "subgridSupported": true,
+   "footRow": {
+    "rows": "none",
+    "display": "block"
+   },
+   "footCells": [
+    {
+     "gridRow": "auto",
+     "rows": "none",
+     "display": "block"
+    },
+    {
+     "gridRow": "auto",
+     "rows": "none",
+     "display": "block"
+    },
+    {
+     "gridRow": "auto",
+     "rows": "none",
+     "display": "block"
+    },
+    {
+     "gridRow": "auto",
+     "rows": "none",
+     "display": "block"
+    }
+   ]
+  },
+  {
+   "locale": "en",
+   "viewport": "390x844",
+   "selector": "[data-plan-cta^=\"card-\"]",
+   "graded": false,
+   "verdict": "not graded (Audit 03.12.)",
+   "image": "K16b-en-390x844.png",
+   "found": 3,
+   "rows": [
+    {
+     "key": "card-essential",
+     "text": "Try Essential free for 14 days",
+     "lines": 2,
+     "alignSelf": "auto",
+     "top": 12168,
+     "topRaw": 12168.16,
+     "h": 48,
+     "hRaw": 48,
+     "bottom": 12216
+    },
+    {
+     "key": "card-growth",
+     "text": "Book a Growth demo",
+     "lines": 2,
+     "alignSelf": "auto",
+     "top": 12599,
+     "topRaw": 12599.42,
+     "h": 48,
+     "hRaw": 48,
+     "bottom": 12647
+    },
+    {
+     "key": "card-enterprise",
+     "text": "Talk to us about Enterprise",
+     "lines": 2,
+     "alignSelf": "auto",
+     "top": 13000,
+     "topRaw": 13000.16,
+     "h": 48,
+     "hRaw": 48,
+     "bottom": 13048
+    }
+   ],
+   "grade": false,
+   "heightSpread": 0,
+   "topSpread": 832,
+   "subgridSupported": true,
+   "footRow": {
+    "rows": "none",
+    "display": "block"
+   },
+   "footCells": [
+    {
+     "gridRow": "auto",
+     "rows": "none",
+     "display": "block"
+    },
+    {
+     "gridRow": "auto",
+     "rows": "none",
+     "display": "block"
+    },
+    {
+     "gridRow": "auto",
+     "rows": "none",
+     "display": "block"
+    },
+    {
+     "gridRow": "auto",
+     "rows": "none",
+     "display": "block"
+    }
+   ]
+  }
+ ]
+}
