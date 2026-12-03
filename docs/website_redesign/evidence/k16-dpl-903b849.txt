@@ -1,0 +1,4 @@
+dpl-903b849 es 1366: essential top 10706 h 66 | growth top 10706 h 66 | enterprise top 10706 h 66
+dpl-903b849 en 1366: essential top 10804 h 66 | growth top 10804 h 66 | enterprise top 10804 h 66
+dpl-903b849 es 390: card-essential top 11961 h 66 | card-growth top 12449 h 48 | card-enterprise top 12832 h 48
+dpl-903b849 en 390: card-essential top 12016 h 48 | card-growth top 12447 h 48 | card-enterprise top 12848 h 48
