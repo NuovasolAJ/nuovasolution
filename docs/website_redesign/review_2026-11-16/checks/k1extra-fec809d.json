@@ -1,0 +1,104 @@
+{
+ "probe": "k1extra-1203",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "pin_start": "fec809db1c965ccd9ae5e228301730740283967f|dpl_5J3kh4Chzqdu8ZvpbjfwKpnFja3W",
+ "pin_end": "fec809db1c965ccd9ae5e228301730740283967f|dpl_5J3kh4Chzqdu8ZvpbjfwKpnFja3W",
+ "pinned": true,
+ "when": "2026-12-03T19:36:10.227Z",
+ "rows": [
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "head": {
+    "preloadLinks": [
+     {
+      "rel": "preload",
+      "as": "image",
+      "href": "logo-tight.png",
+      "imagesrcset": "",
+      "imagesizes": null,
+      "fetchpriority": "high"
+     },
+     {
+      "rel": "preload",
+      "as": "image",
+      "href": "",
+      "imagesrcset": "/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w",
+      "imagesizes": "100vw",
+      "fetchpriority": "high"
+     },
+     {
+      "rel": "preload",
+      "as": "image",
+      "href": "hero-k1-1920.webp",
+      "imagesrcset": "",
+      "imagesizes": null,
+      "fetchpriority": null
+     }
+    ],
+    "imgFetchPriority": "high",
+    "imgLoading": null,
+    "imgSizes": "100vw",
+    "imgCurrent": "hero-k1-960.webp"
+   },
+   "fetched": [
+    {
+     "file": "hero-k1-960.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "es",
+     "bytes": 46441
+    },
+    {
+     "file": "hero-k1-1920.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "es",
+     "bytes": 152616
+    }
+   ]
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "head": {
+    "preloadLinks": [
+     {
+      "rel": "preload",
+      "as": "image",
+      "href": "logo-tight.png",
+      "imagesrcset": "",
+      "imagesizes": null,
+      "fetchpriority": "high"
+     },
+     {
+      "rel": "preload",
+      "as": "image",
+      "href": "",
+      "imagesrcset": "/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w",
+      "imagesizes": "100vw",
+      "fetchpriority": "high"
+     },
+     {
+      "rel": "preload",
+      "as": "image",
+      "href": "hero-k1-1920.webp",
+      "imagesrcset": "",
+      "imagesizes": null,
+      "fetchpriority": null
+     }
+    ],
+    "imgFetchPriority": "high",
+    "imgLoading": null,
+    "imgSizes": "100vw",
+    "imgCurrent": "hero-k1-1920.webp"
+   },
+   "fetched": [
+    {
+     "file": "hero-k1-1920.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "es",
+     "bytes": 152588
+    }
+   ]
+  }
+ ]
+}

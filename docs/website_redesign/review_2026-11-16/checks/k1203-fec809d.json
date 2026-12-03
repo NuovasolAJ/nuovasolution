@@ -1,0 +1,358 @@
+{
+ "probe": "k1203",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "pin_start": "fec809db1c965ccd9ae5e228301730740283967f|dpl_5J3kh4Chzqdu8ZvpbjfwKpnFja3W|preview|stub",
+ "when": "2026-12-03T19:30:04.748Z",
+ "hero": [
+  {
+   "locale": "es",
+   "viewport": "1366x768",
+   "imgFound": true,
+   "currentSrc": "hero-k1-1920.webp",
+   "naturalW": 1366,
+   "naturalH": 930,
+   "decoded": true,
+   "boxW": 1358,
+   "boxH": 772,
+   "wrapperAttr": "pexels-34688219",
+   "markTitle": "Foto: Moussa Idrissi · Pexels 34688219 · Pexels License",
+   "panelBefore": "url(\"https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/media/photos/hero-k1-960.webp\")",
+   "photoCInMarkupOrCss": false,
+   "photoCInSrcsets": false,
+   "k1InSrcsets": true,
+   "sheetsReadable": 3,
+   "sheetsBlocked": 0,
+   "sidewaysScroll": false,
+   "scrollWidth": 1351,
+   "clientWidth": 1351,
+   "image": "K1-fec809d-es-1366x768.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "1366x768",
+   "imgFound": true,
+   "currentSrc": "hero-k1-1920.webp",
+   "naturalW": 1366,
+   "naturalH": 930,
+   "decoded": true,
+   "boxW": 1358,
+   "boxH": 772,
+   "wrapperAttr": "pexels-34688219",
+   "markTitle": "Foto: Moussa Idrissi · Pexels 34688219 · Pexels License",
+   "panelBefore": "url(\"https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/media/photos/hero-k1-960.webp\")",
+   "photoCInMarkupOrCss": false,
+   "photoCInSrcsets": false,
+   "k1InSrcsets": true,
+   "sheetsReadable": 3,
+   "sheetsBlocked": 0,
+   "sidewaysScroll": false,
+   "scrollWidth": 1351,
+   "clientWidth": 1351,
+   "image": "K1-fec809d-en-1366x768.png"
+  },
+  {
+   "locale": "es",
+   "viewport": "390x844",
+   "imgFound": true,
+   "currentSrc": "hero-k1-1920.webp",
+   "naturalW": 389,
+   "naturalH": 265,
+   "decoded": true,
+   "boxW": 392,
+   "boxH": 688,
+   "wrapperAttr": "pexels-34688219",
+   "markTitle": "Foto: Moussa Idrissi · Pexels 34688219 · Pexels License",
+   "panelBefore": "url(\"https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/media/photos/hero-k1-960.webp\")",
+   "photoCInMarkupOrCss": false,
+   "photoCInSrcsets": false,
+   "k1InSrcsets": true,
+   "sheetsReadable": 3,
+   "sheetsBlocked": 0,
+   "sidewaysScroll": false,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "image": "K1-fec809d-es-390x844.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "390x844",
+   "imgFound": true,
+   "currentSrc": "hero-k1-1920.webp",
+   "naturalW": 389,
+   "naturalH": 265,
+   "decoded": true,
+   "boxW": 392,
+   "boxH": 688,
+   "wrapperAttr": "pexels-34688219",
+   "markTitle": "Foto: Moussa Idrissi · Pexels 34688219 · Pexels License",
+   "panelBefore": "url(\"https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/media/photos/hero-k1-960.webp\")",
+   "photoCInMarkupOrCss": false,
+   "photoCInSrcsets": false,
+   "k1InSrcsets": true,
+   "sheetsReadable": 3,
+   "sheetsBlocked": 0,
+   "sidewaysScroll": false,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "image": "K1-fec809d-en-390x844.png"
+  },
+  {
+   "locale": "es",
+   "viewport": "360x640",
+   "imgFound": true,
+   "currentSrc": "hero-k1-1920.webp",
+   "naturalW": 360,
+   "naturalH": 245,
+   "decoded": true,
+   "boxW": 362,
+   "boxH": 683,
+   "wrapperAttr": "pexels-34688219",
+   "markTitle": "Foto: Moussa Idrissi · Pexels 34688219 · Pexels License",
+   "panelBefore": "url(\"https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/media/photos/hero-k1-960.webp\")",
+   "photoCInMarkupOrCss": false,
+   "photoCInSrcsets": false,
+   "k1InSrcsets": true,
+   "sheetsReadable": 3,
+   "sheetsBlocked": 0,
+   "sidewaysScroll": false,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "image": "K1-fec809d-es-360x640.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "360x640",
+   "imgFound": true,
+   "currentSrc": "hero-k1-1920.webp",
+   "naturalW": 360,
+   "naturalH": 245,
+   "decoded": true,
+   "boxW": 362,
+   "boxH": 710,
+   "wrapperAttr": "pexels-34688219",
+   "markTitle": "Foto: Moussa Idrissi · Pexels 34688219 · Pexels License",
+   "panelBefore": "url(\"https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app/media/photos/hero-k1-960.webp\")",
+   "photoCInMarkupOrCss": false,
+   "photoCInSrcsets": false,
+   "k1InSrcsets": true,
+   "sheetsReadable": 3,
+   "sheetsBlocked": 0,
+   "sidewaysScroll": false,
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "image": "K1-fec809d-en-360x640.png"
+  }
+ ],
+ "k11b": [
+  {
+   "locale": "en",
+   "viewport": "1366x768",
+   "opener": true,
+   "expanded": "true",
+   "detailOpen": "true",
+   "titleExact": true,
+   "titleTag": "H4",
+   "titleVisible": true,
+   "titleTop": 316,
+   "phraseInDetail": true,
+   "oldPhraseAnywhere": false,
+   "wordListingsAnywhere": true,
+   "detailChars": 13683,
+   "image": "K11b-fec809d-en-1366x768.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "390x844",
+   "opener": true,
+   "expanded": "true",
+   "detailOpen": "true",
+   "titleExact": true,
+   "titleTag": "H4",
+   "titleVisible": true,
+   "titleTop": 852,
+   "phraseInDetail": true,
+   "oldPhraseAnywhere": false,
+   "wordListingsAnywhere": true,
+   "detailChars": 13683,
+   "image": "K11b-fec809d-en-390x844.png"
+  }
+ ],
+ "k16": [
+  {
+   "locale": "es",
+   "viewport": "1366x768",
+   "selector": "[data-plan-cta=\"essential\"],[data-plan-cta=\"growth\"],[data-plan-cta=\"enterprise\"]",
+   "found": 3,
+   "rows": [
+    {
+     "key": "essential",
+     "top": 10814,
+     "h": 66,
+     "text": "Prueba Essential gratis durante 14 días"
+    },
+    {
+     "key": "growth",
+     "top": 10814,
+     "h": 66,
+     "text": "Pide una demo de Growth"
+    },
+    {
+     "key": "enterprise",
+     "top": 10814,
+     "h": 66,
+     "text": "Habla con nosotros sobre Enterprise"
+    }
+   ],
+   "topSpread": 0,
+   "heightSpread": 0,
+   "image": "K16-fec809d-es-1366x768.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "1366x768",
+   "selector": "[data-plan-cta=\"essential\"],[data-plan-cta=\"growth\"],[data-plan-cta=\"enterprise\"]",
+   "found": 3,
+   "rows": [
+    {
+     "key": "essential",
+     "top": 10911,
+     "h": 66,
+     "text": "Try Essential free for 14 days"
+    },
+    {
+     "key": "growth",
+     "top": 10911,
+     "h": 48,
+     "text": "Book a Growth demo"
+    },
+    {
+     "key": "enterprise",
+     "top": 10911,
+     "h": 66,
+     "text": "Talk to us about Enterprise"
+    }
+   ],
+   "topSpread": 0,
+   "heightSpread": 18,
+   "image": "K16-fec809d-en-1366x768.png"
+  },
+  {
+   "locale": "es",
+   "viewport": "390x844",
+   "selector": "[data-plan-cta^=\"card-\"]",
+   "found": 3,
+   "rows": [
+    {
+     "key": "card-essential",
+     "top": 12113,
+     "h": 66,
+     "text": "Prueba Essential gratis durante 14 días"
+    },
+    {
+     "key": "card-growth",
+     "top": 12601,
+     "h": 48,
+     "text": "Pide una demo de Growth"
+    },
+    {
+     "key": "card-enterprise",
+     "top": 12984,
+     "h": 48,
+     "text": "Habla con nosotros sobre Enterprise"
+    }
+   ],
+   "topSpread": 871,
+   "heightSpread": 18,
+   "image": "K16-fec809d-es-390x844.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "390x844",
+   "selector": "[data-plan-cta^=\"card-\"]",
+   "found": 3,
+   "rows": [
+    {
+     "key": "card-essential",
+     "top": 12168,
+     "h": 48,
+     "text": "Try Essential free for 14 days"
+    },
+    {
+     "key": "card-growth",
+     "top": 12599,
+     "h": 48,
+     "text": "Book a Growth demo"
+    },
+    {
+     "key": "card-enterprise",
+     "top": 13000,
+     "h": 48,
+     "text": "Talk to us about Enterprise"
+    }
+   ],
+   "topSpread": 832,
+   "heightSpread": 0,
+   "image": "K16-fec809d-en-390x844.png"
+  }
+ ],
+ "k15": [
+  {
+   "locale": "es",
+   "viewport": "1366x768",
+   "blockFound": true,
+   "cards": 6,
+   "imgs": 6,
+   "decoded": 6,
+   "notDecoded": [],
+   "cardsWithPicture": 6,
+   "sidewaysScroll": false,
+   "scrollWidth": 1351,
+   "clientWidth": 1351,
+   "image": "K15-fec809d-es-1366x768.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "1366x768",
+   "blockFound": true,
+   "cards": 6,
+   "imgs": 6,
+   "decoded": 6,
+   "notDecoded": [],
+   "cardsWithPicture": 6,
+   "sidewaysScroll": false,
+   "scrollWidth": 1351,
+   "clientWidth": 1351,
+   "image": "K15-fec809d-en-1366x768.png"
+  },
+  {
+   "locale": "es",
+   "viewport": "390x844",
+   "blockFound": true,
+   "cards": 6,
+   "imgs": 6,
+   "decoded": 6,
+   "notDecoded": [],
+   "cardsWithPicture": 6,
+   "sidewaysScroll": false,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "image": "K15-fec809d-es-390x844.png"
+  },
+  {
+   "locale": "en",
+   "viewport": "390x844",
+   "blockFound": true,
+   "cards": 6,
+   "imgs": 6,
+   "decoded": 6,
+   "notDecoded": [],
+   "cardsWithPicture": 6,
+   "sidewaysScroll": false,
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "image": "K15-fec809d-en-390x844.png"
+  }
+ ],
+ "pin_end": "fec809db1c965ccd9ae5e228301730740283967f|dpl_5J3kh4Chzqdu8ZvpbjfwKpnFja3W|preview|stub",
+ "pinned": true
+}
