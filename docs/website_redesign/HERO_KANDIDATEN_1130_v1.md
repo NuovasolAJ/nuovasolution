@@ -24,6 +24,10 @@ Pexels License (https://www.pexels.com/license/): free to use, commercial use al
 
 Scouted on Pexels on 30.11. (search pages "mediterranean living room", "white living room marble", "modern villa living room", landscape only): 48 pictures, contact sheets in the session's scratchpad. Set aside: 37110043 (warm cove lighting, Persian rug — brown and busy), 28681145 (a rendering, not a photograph; brown slats), 29012619 (the candidate A of 24.11.: nearly square, not a hero format), the second sheet's dark-grey modern flats (not Mediterranean, not bright). Photo B of 24.11. (28586197) was not re-checked for sockets.
 
-## Next
+## Outcome (03.12.2026)
+
+The owner's line of 03.12.: **Hero = K1.** Built in `fec809d` (preview `dpl_5J3kh4Chzqdu8ZvpbjfwKpnFja3W`): the original downloaded free from the photo page (5872 × 4000, sha256 467b070e…), four WebP widths `public/media/photos/hero-k1-{960,1280,1920,2560}.webp`, credit in the caption title, the closing panel's faint picture follows; the record in `FOTOS_LIZENZ_1124_v1.md`. Fold rows unchanged (1366 × 768 main action ES 86 / EN 43 px with the preview band); at 360 × 640 the owner accepted the task card in the first screen with the main action after a short scroll. Checks: `evidence/k1-k11b-dpl-fec809d.txt`, shots `k1_1203/`. Status: implementiert und wartet auf unabhängige technische und finale Prüfung.
+
+## Next (as written on 30.11.)
 
 The owner chooses, or keeps C. If one is chosen: Redesign downloads the original from the photo page (free), cuts the four WebP widths as for C (`to-webp.mjs`, q 0.82), swaps the file paths and the credit in `components/home/hero-image.tsx` and the record in `FOTOS_LIZENZ_1124_v1.md`, measures the fold rows again (F22a), and names the commit — only on the owner's own push line. Status: implementiert und wartet auf unabhängige technische und finale Prüfung does not apply yet: nothing is built.
