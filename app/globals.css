@@ -2419,7 +2419,17 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 [data-tour] .at-stack .at-card { background: #fff; }
 /* K-16 (the owner, 30.11., via Audit): the three black plan buttons in the table's foot stand at one height — the row stretches its cells and
    each action column starts at the top, so Enterprise (no direct link under its button) no longer sits lower; layout only, no text */
-@media (min-width: 1024px) { .plans-row-foot { align-items: stretch; } .plans-row-foot .plans-cell-cta { align-items: flex-start; } }
+/* K-16 (the owner, 30.11.: the three black plan buttons at one height on the desktop; RV6 95cdd18 on fec809d: equal tops but one-line EN
+   "Book a Growth demo" ended 18 px above its two-line neighbours). The foot row owns four shared rows (button, line, next, direct way);
+   each action cell and its wrapper pass them through as a subgrid, so the button row is one height across the three columns and every
+   button stretches to it; the text under the buttons keeps its own rows. The fold is untouched (the table lies far below it). */
+@media (min-width: 1024px) {
+  .plans-row-foot { grid-template-rows: repeat(4, auto); row-gap: 4px; align-items: stretch; }
+  .plans-row-foot .plans-cell { grid-row: 1 / -1; }
+  .plans-row-foot .plans-cell-cta { display: grid; grid-template-rows: subgrid; justify-items: center; }
+  .plans-row-foot .plans-cell-cta .plans-ways { display: grid; grid-template-rows: subgrid; grid-row: 1 / -1; margin-top: 0; gap: 0; }
+  .plans-row-foot .plans-cell-cta .plans-cta { align-self: stretch; }
+}
 /* K-15 (the owner, 30.11.): the example day as six cards — a picture cut from a product view, the time, what the agent gains, one
    sentence; a row to swipe through on the phone (one card and the edge of the next), three columns on the desktop; one accent only */
 .at-day-k15 .at-day-title { margin: 0; }
