@@ -50,40 +50,44 @@ export function HeroImage({ alt, mark, credit }: { alt: string; mark: string; cr
   );
 }
 
-/** Photo C: Pexels 35419464 by Peter Vang, Pexels License (commercial use, no attribution required; given anyway). The record lives in docs/website_redesign/FOTOS_LIZENZ_1124_v1.md. */
-export const HERO_PHOTO_C = { src: "/media/photos/hero-c-1920.webp", credit: "Foto: Peter Vang · Pexels 35419464 · Pexels License" };
+/**
+ * Photo K1 (the owner's line of 03.12.2026, "Hero = K1"; replaces photo C, whose room showed North-American wall sockets): Pexels
+ * 34688219 by Moussa Idrissi, Pexels License (commercial use, no attribution required; given anyway). Original 5872 × 4000, sha256
+ * 467b070e…; the record lives in docs/website_redesign/FOTOS_LIZENZ_1124_v1.md and HERO_KANDIDATEN_1130_v1.md.
+ */
+export const HERO_PHOTO = { src: "/media/photos/hero-k1-1920.webp", credit: "Foto: Moussa Idrissi · Pexels 34688219 · Pexels License" };
 
 /**
- * The hero's picture for E2 (the owner's decision of 27.11., point 3): the free licensed photo C, served as WebP in four widths; the
- * slow drift of 24 s stays (CSS, still with reduced motion); no film — the 3D lane's loop belongs to the render, not to this photo. The
- * exposure stays neutral; the picture is darkened only behind the words (the E2 shade in globals.css), not tinted.
+ * The hero's picture for E2 (the owner's decision of 27.11., point 3; the photo itself K1 since 03.12.): a free licensed photo, served as
+ * WebP in four widths; the slow drift of 24 s stays (CSS, still with reduced motion); no film — the 3D lane's loop belongs to the render,
+ * not to this photo. The exposure stays neutral; the picture is darkened only behind the words (the E2 shade in globals.css), not tinted.
  */
 export function HeroPhoto({ alt, mark, stage = false }: { alt: string; mark: string; stage?: boolean }) {
   // on the Rundgang stage the fixed stage behind the page carries the picture and its shade; the hero keeps only its caption
   if (stage) {
     return (
       <div className="hf-media hf-media-stage" data-hf-image="stage">
-        <p className="hf-mark" data-hero-mark title={HERO_PHOTO_C.credit}>{mark}</p>
+        <p className="hf-mark" data-hero-mark title={HERO_PHOTO.credit}>{mark}</p>
       </div>
     );
   }
   return (
-    <div className="hf-media" data-hf-image="c" data-hf-photo="pexels-35419464">
+    <div className="hf-media" data-hf-image="k1" data-hf-photo="pexels-34688219">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={HERO_PHOTO_C.src}
-        srcSet="/media/photos/hero-c-960.webp 960w, /media/photos/hero-c-1280.webp 1280w, /media/photos/hero-c-1920.webp 1920w, /media/photos/hero-c-2560.webp 2560w"
+        src={HERO_PHOTO.src}
+        srcSet="/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w"
         sizes="100vw"
         alt={alt}
         width={1920}
-        height={1080}
+        height={1308}
         fetchPriority="high"
         decoding="async"
         className="hf-image"
         data-hero-image
       />
       <div className="hf-shade" aria-hidden="true" />
-      <p className="hf-mark" data-hero-mark title={HERO_PHOTO_C.credit}>{mark}</p>
+      <p className="hf-mark" data-hero-mark title={HERO_PHOTO.credit}>{mark}</p>
     </div>
   );
 }
