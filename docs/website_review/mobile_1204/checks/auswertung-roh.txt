@@ -1,0 +1,305 @@
+Build: 3446b18 dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z | gebunden: true
+Zeilen: 36  Fehler: 0
+
+===== home / es   doc m390=17101px  d1440=14834px   (Faktor 1.15)
+  h1 gleich: m="Haz crecer tu inmobiliaria. No tu carga de trabajo." (32.38px, 102.9px hoch, y=257)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 12, Schreibtisch 12
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 1 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 81 Stellen (davon 25 bei 12px), Schreibtisch 78
+     12px-Klassen: hf-scene-label x1, hf-scene-mark x1, xc-record-k x1, at-proof-mark x4, rep-card-next-k x3, rep-card-note x1, cmp-option-text x2, tc-no x4, plans-way-line x3, plans-way-next @12.48px x3, behind-way-label x2
+  Bilder am Handy: 10, verzerrt 0, ueberdimensioniert (>1,8x) 7
+     ueberdimensioniert 2.37x: 0830-es.webp natuerlich 640x480 fuer 269.5x202.2
+     ueberdimensioniert 2.37x: 1121-es.webp natuerlich 640x480 fuer 269.5x202.2
+     ueberdimensioniert 2.37x: 1142-es.webp natuerlich 640x480 fuer 269.5x202.2
+     ueberdimensioniert 2.37x: 1600-es.webp natuerlich 640x480 fuer 269.5x202.2
+     ueberdimensioniert 10x: house-ground-loop-poster-1600.webp natuerlich 1600x900 fuer 160x90
+  abgeschnitten am Handy: 4
+     div.ch-visual Kasten 334x150 Inhalt 334x335 (hidden/hidden/hidden) "Respondidas hoy 24 h 23:40 Mónica R. Ático en "
+     div.ch-visual Kasten 334x150 Inhalt 334x381 (hidden/hidden/hidden) "Ficha de Laura CRM INTENCIÓN compra ZONA Estep"
+     div.ch-visual Kasten 334x150 Inhalt 334x300 (hidden/hidden/hidden) "Canal de origen CRM Laura Serrano Piso de 2 do"
+     ol.at-strip Kasten 358x419 Inhalt 1821x419 (auto/auto/auto) "08:30 Tu día, ya ordenado Elena abre su lista:"
+  Cada consulta, atendida y  .ch-extra-row: Spalten Handy 1, Schreibtisch 2 (grid)
+  Dónde está tu potencial .rep-cards: Spalten Handy 1, Schreibtisch 3 (grid)
+  Dónde está tu potencial ul: Spalten Handy 1, Schreibtisch 3 (grid)
+  Hinweise zu den Aufnahmen: Ganzseite: 1 von 12 Querbaendern einfarbig — diese Baender sind VOID (content-visibility), nicht als Befund lesen | Ganzseite: 1 von 12 Querbaendern einfarbig — diese Baender sind VOID (content-visibility), nicht als Befund lesen
+
+===== home / en   doc m390=16987px  d1440=14620px   (Faktor 1.16)
+  h1 gleich: m="Grow your agency. Not your workload." (32.38px, 68.6px hoch, y=230)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 12, Schreibtisch 12
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 1 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 82 Stellen (davon 25 bei 12px), Schreibtisch 79
+     12px-Klassen: hf-scene-label x1, hf-scene-mark x1, xc-record-k x1, at-proof-mark x4, rep-card-next-k x3, rep-card-note x1, cmp-option-text x2, tc-no x4, plans-way-line x3, plans-way-next @12.48px x3, behind-way-label x2
+  Bilder am Handy: 10, verzerrt 0, ueberdimensioniert (>1,8x) 7
+     ueberdimensioniert 2.37x: 0830-en.webp natuerlich 640x480 fuer 269.5x202.2
+     ueberdimensioniert 2.37x: 1121-en.webp natuerlich 640x480 fuer 269.5x202.2
+     ueberdimensioniert 2.37x: 1142-en.webp natuerlich 640x480 fuer 269.5x202.2
+     ueberdimensioniert 2.37x: 1600-en.webp natuerlich 640x480 fuer 269.5x202.2
+     ueberdimensioniert 10x: house-ground-loop-poster-1600.webp natuerlich 1600x900 fuer 160x90
+  abgeschnitten am Handy: 4
+     div.ch-visual Kasten 334x150 Inhalt 334x335 (hidden/hidden/hidden) "Answered today 24 h 23:40 Mónica R. Penthouse "
+     div.ch-visual Kasten 334x150 Inhalt 334x381 (hidden/hidden/hidden) "Laura's record CRM INTENT buying AREA Estepona"
+     div.ch-visual Kasten 334x150 Inhalt 334x300 (hidden/hidden/hidden) "Channel of origin CRM Laura Serrano Two-bedroo"
+     ol.at-strip Kasten 358x396 Inhalt 1821x396 (auto/auto/auto) "08:30 Your day, already sorted Elena opens her"
+  Every enquiry, answered an .ch-extra-row: Spalten Handy 1, Schreibtisch 2 (grid)
+  Where your potential is .rep-cards: Spalten Handy 1, Schreibtisch 3 (grid)
+  Where your potential is ul: Spalten Handy 1, Schreibtisch 3 (grid)
+  Hinweise zu den Aufnahmen: Ganzseite: 1 von 12 Querbaendern einfarbig — diese Baender sind VOID (content-visibility), nicht als Befund lesen | Ganzseite: 1 von 12 Querbaendern einfarbig — diese Baender sind VOID (content-visibility), nicht als Befund lesen
+
+===== platform / es   doc m390=5889px  d1440=4021px   (Faktor 1.46)
+  h1 gleich: m="Todo lo que necesita una consulta, en un solo lugar" (38.44px, 159.9px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 5, Schreibtisch 5
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 11 Stellen (davon 3 bei 12px), Schreibtisch 11
+     12px-Klassen: t-eyebrow x3
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+  Atender consultas [data-platform-sections]: Spalten Handy 1, Schreibtisch 2 (grid)
+
+===== platform / en   doc m390=5849px  d1440=3951px   (Faktor 1.48)
+  h1 gleich: m="Everything one enquiry needs, in one place" (38.44px, 119.9px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 5, Schreibtisch 5
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 11 Stellen (davon 3 bei 12px), Schreibtisch 11
+     12px-Klassen: t-eyebrow x3
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+  Answer enquiries [data-platform-sections]: Spalten Handy 1, Schreibtisch 2 (grid)
+
+===== cap-ai-sales-agent / es   doc m390=4899px  d1440=3448px   (Faktor 1.42)
+  h1 gleich: m="Tus consultas reciben respuesta aunque estés en una visita." (32.19px, 104.3px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 6, Schreibtisch 6
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 19 Stellen (davon 4 bei 12px), Schreibtisch 19
+     12px-Klassen: t-eyebrow x2, mb-1.5 x1, t-heading-s x1
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+  Qué hace ul: Spalten Handy 1, Schreibtisch 2 (grid)
+
+===== cap-lead-intelligence / es   doc m390=4761px  d1440=3377px   (Faktor 1.41)
+  h1 gleich: m="Guarda lo que te ha contado cada cliente." (32.19px, 69.5px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 6, Schreibtisch 6
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 22 Stellen (davon 4 bei 12px), Schreibtisch 22
+     12px-Klassen: t-eyebrow x3, t-heading-s x1
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+
+===== cap-crm / es   doc m390=4948px  d1440=3342px   (Faktor 1.48)
+  h1 gleich: m="Tus canales conectados, una ficha por consulta." (32.19px, 104.3px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 6, Schreibtisch 6
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 25 Stellen (davon 4 bei 12px), Schreibtisch 25
+     12px-Klassen: t-eyebrow x3, t-heading-s x1
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+  Qué hace ul: Spalten Handy 1, Schreibtisch 2 (grid)
+
+===== cap-daily-assistant / es   doc m390=5062px  d1440=3512px   (Faktor 1.44)
+  h1 gleich: m="La petición pasa a ser una tarea con dueño." (32.19px, 69.5px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 6, Schreibtisch 6
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 22 Stellen (davon 3 bei 12px), Schreibtisch 22
+     12px-Klassen: t-eyebrow x2, t-heading-s x1
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+  Qué hace ul: Spalten Handy 1, Schreibtisch 2 (grid)
+
+===== packages / es   doc m390=5669px  d1440=5160px   (Faktor 1.10)
+  h1 gleich: m="Elige tu plan" (38.44px, 40px hoch, y=282)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 5, Schreibtisch 5
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 15 Stellen (davon 9 bei 12px), Schreibtisch 18
+     12px-Klassen: t-eyebrow x3, plans-way-line x3, plans-way-next @12.48px x3
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+  Una factura, pagada por tr ol: Spalten Handy 1, Schreibtisch 4 (grid)
+
+===== packages / en   doc m390=5545px  d1440=5074px   (Faktor 1.09)
+  h1 gleich: m="Choose your plan" (38.44px, 40px hoch, y=282)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 5, Schreibtisch 5
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 15 Stellen (davon 9 bei 12px), Schreibtisch 18
+     12px-Klassen: t-eyebrow x3, plans-way-line x3, plans-way-next @12.48px x3
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+  An invoice, paid by bank t ol: Spalten Handy 1, Schreibtisch 4 (grid)
+
+===== faq / es   doc m390=5688px  d1440=4713px   (Faktor 1.21)
+  h1 gleich: m="Respuestas claras sobre lo que hace NuovaSolution" (38.44px, 119.9px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 7, Schreibtisch 7
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 1 Stellen (davon 1 bei 12px), Schreibtisch 1
+     12px-Klassen: t-eyebrow x1
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+
+===== faq / en   doc m390=5665px  d1440=4688px   (Faktor 1.21)
+  h1 gleich: m="Straight answers about what NuovaSolution does" (38.44px, 119.9px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 7, Schreibtisch 7
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 1 Stellen (davon 1 bei 12px), Schreibtisch 1
+     12px-Klassen: t-eyebrow x1
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+
+===== contact / es   doc m390=2791px  d1440=1637px   (Faktor 1.70)
+  h1 gleich: m="Habla con una persona." (38.44px, 79.9px hoch, y=233)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 1, Schreibtisch 1
+  Tap-Ziele < 44px am Handy: 1 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+     215x24  input  ""  [Habla con una persona.]
+  Schrift < 14px: Handy 4 Stellen (davon 4 bei 12px), Schreibtisch 4
+     12px-Klassen: t-eyebrow x4
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+
+===== example-report / es   doc m390=7064px  d1440=4278px   (Faktor 1.65)
+  h1 gleich: m="Lo que ve una agencia al final de la semana" (32.19px, 69.5px hoch, y=315)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 7, Schreibtisch 7
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 33 Stellen (davon 2 bei 12px), Schreibtisch 31
+     12px-Klassen: cmp-option-text x2
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+  abgeschnitten am Handy: 1
+     div.xr-table-wrap Kasten 316x548 Inhalt 777x548 (auto/auto/auto) "QUIÉN QUÉ PIDE CANAL PRIORIDAD SIGUIENTE PASO "
+
+===== legal-privacy / es   doc m390=3903px  d1440=2931px   (Faktor 1.33)
+  h1 gleich: m="Aviso de privacidad" (28.25px, 31.6px hoch, y=203)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 9, Schreibtisch 9
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 2 Stellen (davon 0 bei 12px), Schreibtisch 2
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+
+===== login / es   doc m390=2323px  d1440=1735px   (Faktor 1.34)
+  h1 gleich: m="Iniciar sesión" (32.19px, 34.8px hoch, y=257)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 1, Schreibtisch 1
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 2 Stellen (davon 1 bei 12px), Schreibtisch 2
+     12px-Klassen: t-eyebrow x1
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+
+===== signup / es   doc m390=2711px  d1440=2131px   (Faktor 1.27)
+  h1 gleich: m="Crea la cuenta de tu agencia" (32.19px, 69.5px hoch, y=257)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 1, Schreibtisch 1
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 0 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 2 Stellen (davon 1 bei 12px), Schreibtisch 2
+     12px-Klassen: t-eyebrow x1
+  Bilder am Handy: 0, verzerrt 0, ueberdimensioniert (>1,8x) 0
+
+===== rundgang / es   doc m390=16602px  d1440=14984px   (Faktor 1.11)
+  h1 gleich: m="Haz crecer tu inmobiliaria. No tu carga de trabajo." (32.38px, 102.9px hoch, y=257)
+  Ueberlauf: Handy 0, Schreibtisch 0
+  Abschnitte: Handy 12, Schreibtisch 12
+  Tap-Ziele < 44px am Handy: 0 echte, 0 in Fliesztext, 1 1-px (Tastaturhilfen)
+  Schrift < 14px: Handy 81 Stellen (davon 25 bei 12px), Schreibtisch 78
+     12px-Klassen: hf-scene-label x1, hf-scene-mark x1, xc-record-k x1, at-proof-mark x4, rep-card-next-k x3, rep-card-note x1, cmp-option-text x2, tc-no x4, plans-way-line x3, plans-way-next @12.48px x3, behind-way-label x2
+  Bilder am Handy: 9, verzerrt 0, ueberdimensioniert (>1,8x) 7
+     ueberdimensioniert 2.39x: 0830-es.webp natuerlich 640x480 fuer 267.9x200.9
+     ueberdimensioniert 2.39x: 1121-es.webp natuerlich 640x480 fuer 267.9x200.9
+     ueberdimensioniert 2.39x: 1142-es.webp natuerlich 640x480 fuer 267.9x200.9
+     ueberdimensioniert 2.39x: 1600-es.webp natuerlich 640x480 fuer 267.9x200.9
+     ueberdimensioniert 10x: house-ground-loop-poster-1600.webp natuerlich 1600x900 fuer 160x90
+  abgeschnitten am Handy: 4
+     div.ch-visual Kasten 332x150 Inhalt 332x335 (hidden/hidden/hidden) "Respondidas hoy 24 h 23:40 Mónica R. Ático en "
+     div.ch-visual Kasten 332x150 Inhalt 332x399 (hidden/hidden/hidden) "Ficha de Laura CRM INTENCIÓN compra ZONA Estep"
+     div.ch-visual Kasten 332x150 Inhalt 332x300 (hidden/hidden/hidden) "Canal de origen CRM Laura Serrano Piso de 2 do"
+     ol.at-strip Kasten 356x418 Inhalt 1811x418 (auto/auto/auto) "08:30 Tu día, ya ordenado Elena abre su lista:"
+  Cada consulta, atendida y  .ch-extra-row: Spalten Handy 1, Schreibtisch 2 (grid)
+  Dónde está tu potencial .rep-cards: Spalten Handy 1, Schreibtisch 3 (grid)
+  Dónde está tu potencial ul: Spalten Handy 1, Schreibtisch 3 (grid)
+
+
+################ BEFUNDE GESAMMELT ################
+insgesamt 29: blockiert 0, stoert 5, kosmetisch 24
+[stört] home/es · Nuevos clientes. Contactos que vuelven. 
+    Waagerecht abgeschnitten: ol.at-strip Kasten 358x419 gegen Inhalt 1821x419 — "08:30 Tu día, ya ordenado Elena abre su lista:"
+    -> Umbruch erlauben oder Kasten verbreitern
+[stört] home/en · New clients. Contacts who come back. Mor
+    Waagerecht abgeschnitten: ol.at-strip Kasten 358x396 gegen Inhalt 1821x396 — "08:30 Your day, already sorted Elena opens her"
+    -> Umbruch erlauben oder Kasten verbreitern
+[stört] contact/es · Habla con una persona.
+    Tap-Ziel 215x24px unter 44px: input ""
+    -> Trefferflaeche auf >= 44px bringen (Polsterung mit negativem Rand, wie auth-forms.tsx:431)
+[stört] example-report/es · Casos abiertos
+    Waagerecht abgeschnitten: div.xr-table-wrap Kasten 316x548 gegen Inhalt 777x548 — "QUIÉN QUÉ PIDE CANAL PRIORIDAD SIGUIENTE PASO "
+    -> Umbruch erlauben oder Kasten verbreitern
+[stört] rundgang/es · Nuevos clientes. Contactos que vuelven. 
+    Waagerecht abgeschnitten: ol.at-strip Kasten 356x418 gegen Inhalt 1811x418 — "08:30 Tu día, ya ordenado Elena abre su lista:"
+    -> Umbruch erlauben oder Kasten verbreitern
+[kosmetisch] home/es · Bild
+    Am Handy wird 0830-es.webp mit 640px Breite geladen fuer 269.5px Anzeige (Faktor 2.37)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/es · Bild
+    Am Handy wird 1121-es.webp mit 640px Breite geladen fuer 269.5px Anzeige (Faktor 2.37)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/es · Bild
+    Am Handy wird 1142-es.webp mit 640px Breite geladen fuer 269.5px Anzeige (Faktor 2.37)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/es · Bild
+    Am Handy wird 1600-es.webp mit 640px Breite geladen fuer 269.5px Anzeige (Faktor 2.37)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/es · Bild
+    Am Handy wird house-ground-loop-poster-1600.webp mit 1600px Breite geladen fuer 160px Anzeige (Faktor 10)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/es · Cada consulta, atendida y en su sitio.
+    Senkrecht abgeschnitten: div.ch-visual Kasten 334x150 gegen Inhalt 334x335 — "Respondidas hoy 24 h 23:40 Mónica R. Ático en "
+    -> Hoehe freigeben oder Inhalt kuerzen
+[kosmetisch] home/es · Cada consulta, atendida y en su sitio.
+    Senkrecht abgeschnitten: div.ch-visual Kasten 334x150 gegen Inhalt 334x381 — "Ficha de Laura CRM INTENCIÓN compra ZONA Estep"
+    -> Hoehe freigeben oder Inhalt kuerzen
+[kosmetisch] home/es · Cada consulta, atendida y en su sitio.
+    Senkrecht abgeschnitten: div.ch-visual Kasten 334x150 gegen Inhalt 334x300 — "Canal de origen CRM Laura Serrano Piso de 2 do"
+    -> Hoehe freigeben oder Inhalt kuerzen
+[kosmetisch] home/en · Bild
+    Am Handy wird 0830-en.webp mit 640px Breite geladen fuer 269.5px Anzeige (Faktor 2.37)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/en · Bild
+    Am Handy wird 1121-en.webp mit 640px Breite geladen fuer 269.5px Anzeige (Faktor 2.37)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/en · Bild
+    Am Handy wird 1142-en.webp mit 640px Breite geladen fuer 269.5px Anzeige (Faktor 2.37)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/en · Bild
+    Am Handy wird 1600-en.webp mit 640px Breite geladen fuer 269.5px Anzeige (Faktor 2.37)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/en · Bild
+    Am Handy wird house-ground-loop-poster-1600.webp mit 1600px Breite geladen fuer 160px Anzeige (Faktor 10)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] home/en · Every enquiry, answered and in its place
+    Senkrecht abgeschnitten: div.ch-visual Kasten 334x150 gegen Inhalt 334x335 — "Answered today 24 h 23:40 Mónica R. Penthouse "
+    -> Hoehe freigeben oder Inhalt kuerzen
+[kosmetisch] home/en · Every enquiry, answered and in its place
+    Senkrecht abgeschnitten: div.ch-visual Kasten 334x150 gegen Inhalt 334x381 — "Laura's record CRM INTENT buying AREA Estepona"
+    -> Hoehe freigeben oder Inhalt kuerzen
+[kosmetisch] home/en · Every enquiry, answered and in its place
+    Senkrecht abgeschnitten: div.ch-visual Kasten 334x150 gegen Inhalt 334x300 — "Channel of origin CRM Laura Serrano Two-bedroo"
+    -> Hoehe freigeben oder Inhalt kuerzen
+[kosmetisch] rundgang/es · Bild
+    Am Handy wird 0830-es.webp mit 640px Breite geladen fuer 267.9px Anzeige (Faktor 2.39)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] rundgang/es · Bild
+    Am Handy wird 1121-es.webp mit 640px Breite geladen fuer 267.9px Anzeige (Faktor 2.39)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] rundgang/es · Bild
+    Am Handy wird 1142-es.webp mit 640px Breite geladen fuer 267.9px Anzeige (Faktor 2.39)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] rundgang/es · Bild
+    Am Handy wird 1600-es.webp mit 640px Breite geladen fuer 267.9px Anzeige (Faktor 2.39)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] rundgang/es · Bild
+    Am Handy wird house-ground-loop-poster-1600.webp mit 1600px Breite geladen fuer 160px Anzeige (Faktor 10)
+    -> sizes/srcset fuer 390px ergaenzen
+[kosmetisch] rundgang/es · Cada consulta, atendida y en su sitio.
+    Senkrecht abgeschnitten: div.ch-visual Kasten 332x150 gegen Inhalt 332x335 — "Respondidas hoy 24 h 23:40 Mónica R. Ático en "
+    -> Hoehe freigeben oder Inhalt kuerzen
+[kosmetisch] rundgang/es · Cada consulta, atendida y en su sitio.
+    Senkrecht abgeschnitten: div.ch-visual Kasten 332x150 gegen Inhalt 332x399 — "Ficha de Laura CRM INTENCIÓN compra ZONA Estep"
+    -> Hoehe freigeben oder Inhalt kuerzen
+[kosmetisch] rundgang/es · Cada consulta, atendida y en su sitio.
+    Senkrecht abgeschnitten: div.ch-visual Kasten 332x150 gegen Inhalt 332x300 — "Canal de origen CRM Laura Serrano Piso de 2 do"
+    -> Hoehe freigeben oder Inhalt kuerzen

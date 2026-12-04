@@ -1,0 +1,38 @@
+Build Anfang: 3446b18 dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z
+home-es-m390  doc=17101  secs=12  overX_max=0  taps<44=1  overEl=9  first=390x844(179kB)  full=390x17101(0.8MB)  | Ganzseite: 1 von 12 Querbaendern einfarbig — diese Baender sind VOID (content-visibility), nicht als Befund lesen
+home-en-m390  doc=16987  secs=12  overX_max=0  taps<44=1  overEl=9  first=390x844(177kB)  full=390x16987(0.8MB)  | Ganzseite: 1 von 12 Querbaendern einfarbig — diese Baender sind VOID (content-visibility), nicht als Befund lesen
+platform-es-m390  doc=5889  secs=5  overX_max=0  taps<44=0  overEl=0  first=390x844(57kB)  full=390x5889(0.4MB)
+platform-en-m390  doc=5849  secs=5  overX_max=0  taps<44=0  overEl=0  first=390x844(57kB)  full=390x5849(0.4MB)
+cap-ai-sales-agent-es-m390  doc=4899  secs=6  overX_max=0  taps<44=0  overEl=0  first=390x844(64kB)
+cap-lead-intelligence-es-m390  doc=4761  secs=6  overX_max=0  taps<44=0  overEl=0  first=390x844(62kB)
+cap-crm-es-m390  doc=4948  secs=6  overX_max=0  taps<44=0  overEl=0  first=390x844(61kB)
+cap-daily-assistant-es-m390  doc=5062  secs=6  overX_max=0  taps<44=0  overEl=0  first=390x844(59kB)
+packages-es-m390  doc=5669  secs=5  overX_max=0  taps<44=0  overEl=0  first=390x844(59kB)  full=390x5669(0.5MB)
+packages-en-m390  doc=5545  secs=5  overX_max=0  taps<44=0  overEl=0  first=390x844(61kB)  full=390x5545(0.5MB)
+faq-es-m390  doc=5688  secs=7  overX_max=0  taps<44=0  overEl=0  first=390x844(69kB)  full=390x5688(0.6MB)
+faq-en-m390  doc=5665  secs=7  overX_max=0  taps<44=0  overEl=0  first=390x844(70kB)  full=390x5665(0.6MB)
+contact-es-m390  doc=2791  secs=1  overX_max=0  taps<44=1  overEl=2  first=390x844(50kB)
+example-report-es-m390  doc=7064  secs=7  overX_max=0  taps<44=0  overEl=8  first=390x844(62kB)
+legal-privacy-es-m390  doc=3903  secs=9  overX_max=0  taps<44=0  overEl=0  first=390x844(74kB)
+login-es-m390  doc=2323  secs=1  overX_max=0  taps<44=0  overEl=0  first=390x844(60kB)
+signup-es-m390  doc=2711  secs=1  overX_max=0  taps<44=0  overEl=0  first=390x844(63kB)
+rundgang-es-m390  doc=16602  secs=12  overX_max=0  taps<44=1  overEl=8  first=390x844(173kB)
+home-es-d1440  doc=14834  secs=12  overX_max=0  taps<44=1  overEl=1  first=1440x900(908kB)  full=1425x14834(2.1MB)  | Ganzseite: 1 von 12 Querbaendern einfarbig — diese Baender sind VOID (content-visibility), nicht als Befund lesen
+home-en-d1440  doc=14620  secs=12  overX_max=0  taps<44=1  overEl=1  first=1440x900(903kB)  full=1425x14870(2.0MB)  | Ganzseite: 1 von 12 Querbaendern einfarbig — diese Baender sind VOID (content-visibility), nicht als Befund lesen
+platform-es-d1440  doc=4021  secs=5  overX_max=0  taps<44=0  overEl=0  first=1440x900(116kB)  full=1425x4021(0.5MB)
+platform-en-d1440  doc=3951  secs=5  overX_max=0  taps<44=0  overEl=0  first=1440x900(116kB)  full=1425x3951(0.5MB)
+cap-ai-sales-agent-es-d1440  doc=3448  secs=6  overX_max=0  taps<44=0  overEl=0  first=1440x900(180kB)
+cap-lead-intelligence-es-d1440  doc=3377  secs=6  overX_max=0  taps<44=0  overEl=0  first=1440x900(186kB)
+cap-crm-es-d1440  doc=3342  secs=6  overX_max=0  taps<44=0  overEl=0  first=1440x900(189kB)
+cap-daily-assistant-es-d1440  doc=3512  secs=6  overX_max=0  taps<44=0  overEl=0  first=1440x900(185kB)
+packages-es-d1440  doc=5160  secs=5  overX_max=0  taps<44=0  overEl=0  first=1440x900(71kB)  full=1425x5160(0.8MB)
+packages-en-d1440  doc=5074  secs=5  overX_max=0  taps<44=0  overEl=0  first=1440x900(71kB)  full=1425x5074(0.7MB)
+faq-es-d1440  doc=4713  secs=7  overX_max=0  taps<44=0  overEl=0  first=1440x900(162kB)  full=1425x4713(1.3MB)
+faq-en-d1440  doc=4688  secs=7  overX_max=0  taps<44=0  overEl=0  first=1440x900(157kB)  full=1425x4688(1.2MB)
+contact-es-d1440  doc=1637  secs=1  overX_max=0  taps<44=1  overEl=2  first=1440x900(106kB)
+example-report-es-d1440  doc=4278  secs=7  overX_max=0  taps<44=0  overEl=0  first=1440x900(131kB)
+legal-privacy-es-d1440  doc=2931  secs=9  overX_max=0  taps<44=0  overEl=0  first=1440x900(237kB)
+login-es-d1440  doc=1735  secs=1  overX_max=0  taps<44=0  overEl=0  first=1440x900(206kB)
+signup-es-d1440  doc=2131  secs=1  overX_max=0  taps<44=0  overEl=0  first=1440x900(196kB)
+rundgang-es-d1440  doc=14984  secs=12  overX_max=0  taps<44=1  overEl=0  first=1440x900(911kB)
+Build Ende: 3446b18 — gebunden

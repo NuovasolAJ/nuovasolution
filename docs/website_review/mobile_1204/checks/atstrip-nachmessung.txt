@@ -1,0 +1,47 @@
+Build: 3446b18 dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z
+
+== es m390
+   Kasten 358x418.9  display=flex  overflowX=auto  scrollbarWidth=none  snap=x mandatory
+   scrollWidth=1821 clientWidth=358  wischbar=true (maxScrollLeft=1463)
+   Karten: 6, davon ganz im Blick: 1
+      i0 293.5x410.9 left=16 right=309.5 ganzImBlick=true  "08:30 Tu día, ya ordenado Elena abre su lista:"
+      i1 293.5x410.9 left=321.5 right=615.1 ganzImBlick=false  "11:21 Lo importante, primero Laura pide visita"
+      i2 293.5x410.9 left=627.1 right=920.6 ganzImBlick=false  "11:42 El cliente, ya respondido Marta está en "
+      i3 293.5x410.9 left=932.6 right=1226.2 ganzImBlick=false  "16:00 El piso, para el cliente adecuado Laura "
+      i4 293.5x410.9 left=1238.2 right=1531.7 ganzImBlick=false  "18:00 El seguimiento, hecho Entra un piso nuev"
+      i5 293.5x410.9 left=1543.7 right=1837.3 ganzImBlick=false  "23:40 Respondido, con la oficina cerrada Llega"
+
+== en m390
+   Kasten 358x396.4  display=flex  overflowX=auto  scrollbarWidth=none  snap=x mandatory
+   scrollWidth=1821 clientWidth=358  wischbar=true (maxScrollLeft=1463)
+   Karten: 6, davon ganz im Blick: 1
+      i0 293.5x388.4 left=16 right=309.5 ganzImBlick=true  "08:30 Your day, already sorted Elena opens her"
+      i1 293.5x388.4 left=321.5 right=615.1 ganzImBlick=false  "11:21 What matters, first Laura asks for a vie"
+      i2 293.5x388.4 left=627.1 right=920.6 ganzImBlick=false  "11:42 The client, already answered Marta is at"
+      i3 293.5x388.4 left=932.6 right=1226.2 ganzImBlick=false  "16:00 The flat, for the right client Laura is "
+      i4 293.5x388.4 left=1238.2 right=1531.7 ganzImBlick=false  "18:00 The follow-up, done A new flat comes in "
+      i5 293.5x388.4 left=1543.7 right=1837.3 ganzImBlick=false  "23:40 Answered, with the office closed An enqu"
+
+== es d1440
+   Kasten 1200x918  display=grid  overflowX=visible  scrollbarWidth=none  snap=none
+   scrollWidth=1200 clientWidth=1200  wischbar=false (maxScrollLeft=0)
+   Karten: 6, davon ganz im Blick: 6
+      i0 388x446 left=112.5 right=500.5 ganzImBlick=true  "08:30 Tu día, ya ordenado Elena abre su lista:"
+      i1 388x446 left=518.5 right=906.5 ganzImBlick=true  "11:21 Lo importante, primero Laura pide visita"
+      i2 388x446 left=924.5 right=1312.5 ganzImBlick=true  "11:42 El cliente, ya respondido Marta está en "
+      i3 388x446 left=112.5 right=500.5 ganzImBlick=true  "16:00 El piso, para el cliente adecuado Laura "
+      i4 388x446 left=518.5 right=906.5 ganzImBlick=true  "18:00 El seguimiento, hecho Entra un piso nuev"
+      i5 388x446 left=924.5 right=1312.5 ganzImBlick=true  "23:40 Respondido, con la oficina cerrada Llega"
+
+== en d1440
+   Kasten 1200x918  display=grid  overflowX=visible  scrollbarWidth=none  snap=none
+   scrollWidth=1200 clientWidth=1200  wischbar=false (maxScrollLeft=0)
+   Karten: 6, davon ganz im Blick: 6
+      i0 388x446 left=112.5 right=500.5 ganzImBlick=true  "08:30 Your day, already sorted Elena opens her"
+      i1 388x446 left=518.5 right=906.5 ganzImBlick=true  "11:21 What matters, first Laura asks for a vie"
+      i2 388x446 left=924.5 right=1312.5 ganzImBlick=true  "11:42 The client, already answered Marta is at"
+      i3 388x446 left=112.5 right=500.5 ganzImBlick=true  "16:00 The flat, for the right client Laura is "
+      i4 388x446 left=518.5 right=906.5 ganzImBlick=true  "18:00 The follow-up, done A new flat comes in "
+      i5 388x446 left=924.5 right=1312.5 ganzImBlick=true  "23:40 Answered, with the office closed An enqu"
+
+Build Ende: 3446b18 — gebunden
