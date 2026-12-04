@@ -1,0 +1,3266 @@
+{
+ "probe": "k19b-1204",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "criterion": "|button centre - column cell centre| <= 1 px and edges <= 1 px for both columns; .cmpb-h == 0; exactly one visible element whose whole text equals each label (sr-only excluded); two <button> >= 44 px with a border; exactly one aria-pressed=true, that one rgb(14,14,15) on white; swap in both directions with the start state returning; no horizontal page scroll",
+ "registered": "BEFORE the build existed (RV6 <-> Redesign, 04.12.; Audit's order of 04.12.)",
+ "not_graded": "the gap between the buttons and the substring count of the labels; /<locale>/example-report (outside the owner's scope, read and reported)",
+ "pin_start": "9fcddb422949efc449a71cf339e9a984d8029f14|dpl_3k15XX8pR5CYzLZsPYDiZ6i6TKRD|preview|stub",
+ "pin_end": "9fcddb422949efc449a71cf339e9a984d8029f14|dpl_3k15XX8pR5CYzLZsPYDiZ6i6TKRD|preview|stub",
+ "pinned": true,
+ "when": "2026-12-04T08:51:11.192Z",
+ "verdict": "JA",
+ "rows": [
+  {
+   "viewport": "360x640",
+   "locale": "es",
+   "page": "/",
+   "graded": true,
+   "verdict": "JA",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-es-360x640-home-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 135.66,
+      "right": 224.31,
+      "top": 340.31,
+      "centre": 179.98,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 234.31,
+      "right": 322.98,
+      "top": 340.31,
+      "centre": 278.65,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.66,
+      "right": 224.33,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.33,
+      "right": 322.98,
+      "centre": 278.66,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Sin NuovaSolution",
+      "left": 135.66,
+      "right": 224.31,
+      "top": 340.31,
+      "centre": 179.98,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Con NuovaSolution",
+      "left": 234.31,
+      "right": 322.98,
+      "top": 340.31,
+      "centre": 278.65,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.66,
+      "right": 224.33,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.33,
+      "right": 322.98,
+      "centre": 278.66,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 135.66,
+      "right": 224.31,
+      "top": 340.31,
+      "centre": 179.98,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 234.31,
+      "right": 322.98,
+      "top": 340.31,
+      "centre": 278.65,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.66,
+      "right": 224.33,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.33,
+      "right": 322.98,
+      "centre": 278.66,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   }
+  },
+  {
+   "viewport": "360x640",
+   "locale": "es",
+   "page": "/example-report",
+   "graded": false,
+   "verdict": "not graded (outside the owner's scope, reported)",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-es-360x640-report-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 135.33,
+      "right": 224.66,
+      "top": 339.91,
+      "centre": 179.99,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 234.66,
+      "right": 324,
+      "top": 339.91,
+      "centre": 279.33,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.33,
+      "right": 224.66,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.66,
+      "right": 324,
+      "centre": 279.33,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Sin NuovaSolution",
+      "left": 135.33,
+      "right": 224.66,
+      "top": 339.91,
+      "centre": 179.99,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Con NuovaSolution",
+      "left": 234.66,
+      "right": 324,
+      "top": 339.91,
+      "centre": 279.33,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.33,
+      "right": 224.66,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.66,
+      "right": 324,
+      "centre": 279.33,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 135.33,
+      "right": 224.66,
+      "top": 339.91,
+      "centre": 179.99,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 234.66,
+      "right": 324,
+      "top": 339.91,
+      "centre": 279.33,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.33,
+      "right": 224.66,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.66,
+      "right": 324,
+      "centre": 279.33,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   }
+  },
+  {
+   "viewport": "360x640",
+   "locale": "en",
+   "page": "/",
+   "graded": true,
+   "verdict": "JA",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-en-360x640-home-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 135.66,
+      "right": 224.31,
+      "top": 340.02,
+      "centre": 179.98,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 234.31,
+      "right": 322.98,
+      "top": 340.02,
+      "centre": 278.65,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.66,
+      "right": 224.33,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.33,
+      "right": 322.98,
+      "centre": 278.66,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Without NuovaSolution",
+      "left": 135.66,
+      "right": 224.31,
+      "top": 340.02,
+      "centre": 179.98,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "With NuovaSolution",
+      "left": 234.31,
+      "right": 322.98,
+      "top": 340.02,
+      "centre": 278.65,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.66,
+      "right": 224.33,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.33,
+      "right": 322.98,
+      "centre": 278.66,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 135.66,
+      "right": 224.31,
+      "top": 340.02,
+      "centre": 179.98,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 234.31,
+      "right": 322.98,
+      "top": 340.02,
+      "centre": 278.65,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.66,
+      "right": 224.33,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.33,
+      "right": 322.98,
+      "centre": 278.66,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   }
+  },
+  {
+   "viewport": "360x640",
+   "locale": "en",
+   "page": "/example-report",
+   "graded": false,
+   "verdict": "not graded (outside the owner's scope, reported)",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-en-360x640-report-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 135.33,
+      "right": 224.66,
+      "top": 339.81,
+      "centre": 179.99,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 234.66,
+      "right": 324,
+      "top": 339.81,
+      "centre": 279.33,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.33,
+      "right": 224.66,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.66,
+      "right": 324,
+      "centre": 279.33,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Without NuovaSolution",
+      "left": 135.33,
+      "right": 224.66,
+      "top": 339.81,
+      "centre": 179.99,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "With NuovaSolution",
+      "left": 234.66,
+      "right": 324,
+      "top": 339.81,
+      "centre": 279.33,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.33,
+      "right": 224.66,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.66,
+      "right": 324,
+      "centre": 279.33,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 135.33,
+      "right": 224.66,
+      "top": 339.81,
+      "centre": 179.99,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 234.66,
+      "right": 324,
+      "top": 339.81,
+      "centre": 279.33,
+      "w": 89,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 135.33,
+      "right": 224.66,
+      "centre": 179.99,
+      "w": 89
+     },
+     "with": {
+      "left": 234.66,
+      "right": 324,
+      "centre": 279.33,
+      "w": 89
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "page": "/",
+   "graded": true,
+   "verdict": "JA",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-es-390x844-home-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 145.66,
+      "right": 244.31,
+      "top": 442.25,
+      "centre": 194.98,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 254.31,
+      "right": 352.98,
+      "top": 442.25,
+      "centre": 303.65,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.66,
+      "right": 244.33,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.33,
+      "right": 352.98,
+      "centre": 303.66,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Sin NuovaSolution",
+      "left": 145.66,
+      "right": 244.31,
+      "top": 442.25,
+      "centre": 194.98,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Con NuovaSolution",
+      "left": 254.31,
+      "right": 352.98,
+      "top": 442.25,
+      "centre": 303.65,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.66,
+      "right": 244.33,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.33,
+      "right": 352.98,
+      "centre": 303.66,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 145.66,
+      "right": 244.31,
+      "top": 442.25,
+      "centre": 194.98,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 254.31,
+      "right": 352.98,
+      "top": 442.25,
+      "centre": 303.65,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.66,
+      "right": 244.33,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.33,
+      "right": 352.98,
+      "centre": 303.66,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "page": "/example-report",
+   "graded": false,
+   "verdict": "not graded (outside the owner's scope, reported)",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-es-390x844-report-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 145.33,
+      "right": 244.66,
+      "top": 441.53,
+      "centre": 194.99,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 254.66,
+      "right": 354,
+      "top": 441.53,
+      "centre": 304.33,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.33,
+      "right": 244.66,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.66,
+      "right": 354,
+      "centre": 304.33,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Sin NuovaSolution",
+      "left": 145.33,
+      "right": 244.66,
+      "top": 441.53,
+      "centre": 194.99,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Con NuovaSolution",
+      "left": 254.66,
+      "right": 354,
+      "top": 441.53,
+      "centre": 304.33,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.33,
+      "right": 244.66,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.66,
+      "right": 354,
+      "centre": 304.33,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 145.33,
+      "right": 244.66,
+      "top": 441.53,
+      "centre": 194.99,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 254.66,
+      "right": 354,
+      "top": 441.53,
+      "centre": 304.33,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.33,
+      "right": 244.66,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.66,
+      "right": 354,
+      "centre": 304.33,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "page": "/",
+   "graded": true,
+   "verdict": "JA",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-en-390x844-home-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 145.66,
+      "right": 244.31,
+      "top": 441.58,
+      "centre": 194.98,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 254.31,
+      "right": 352.98,
+      "top": 441.58,
+      "centre": 303.65,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.66,
+      "right": 244.33,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.33,
+      "right": 352.98,
+      "centre": 303.66,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Without NuovaSolution",
+      "left": 145.66,
+      "right": 244.31,
+      "top": 441.58,
+      "centre": 194.98,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "With NuovaSolution",
+      "left": 254.31,
+      "right": 352.98,
+      "top": 441.58,
+      "centre": 303.65,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.66,
+      "right": 244.33,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.33,
+      "right": 352.98,
+      "centre": 303.66,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 145.66,
+      "right": 244.31,
+      "top": 441.58,
+      "centre": 194.98,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 254.31,
+      "right": 352.98,
+      "top": 441.58,
+      "centre": 303.65,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.66,
+      "right": 244.33,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.33,
+      "right": 352.98,
+      "centre": 303.66,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0.01,
+     "with": 0.01
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0.02
+     },
+     "with": {
+      "left": 0.02,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "page": "/example-report",
+   "graded": false,
+   "verdict": "not graded (outside the owner's scope, reported)",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-en-390x844-report-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 145.33,
+      "right": 244.66,
+      "top": 441.67,
+      "centre": 194.99,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 254.66,
+      "right": 354,
+      "top": 441.67,
+      "centre": 304.33,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.33,
+      "right": 244.66,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.66,
+      "right": 354,
+      "centre": 304.33,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Without NuovaSolution",
+      "left": 145.33,
+      "right": 244.66,
+      "top": 441.67,
+      "centre": 194.99,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "With NuovaSolution",
+      "left": 254.66,
+      "right": 354,
+      "top": 441.67,
+      "centre": 304.33,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.33,
+      "right": 244.66,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.66,
+      "right": 354,
+      "centre": 304.33,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 145.33,
+      "right": 244.66,
+      "top": 441.67,
+      "centre": 194.99,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 254.66,
+      "right": 354,
+      "top": 441.67,
+      "centre": 304.33,
+      "w": 99,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 145.33,
+      "right": 244.66,
+      "centre": 194.99,
+      "w": 99
+     },
+     "with": {
+      "left": 254.66,
+      "right": 354,
+      "centre": 304.33,
+      "w": 99
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 10,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "page": "/",
+   "graded": true,
+   "verdict": "JA",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-es-1366x768-home-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 500.02,
+      "right": 684.02,
+      "top": 389.72,
+      "centre": 592.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 702.02,
+      "right": 886.02,
+      "top": 389.72,
+      "centre": 794.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 500.02,
+      "right": 684.02,
+      "centre": 592.02,
+      "w": 184
+     },
+     "with": {
+      "left": 702.02,
+      "right": 886.02,
+      "centre": 794.02,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Sin NuovaSolution",
+      "left": 500.02,
+      "right": 684.02,
+      "top": 389.72,
+      "centre": 592.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Con NuovaSolution",
+      "left": 702.02,
+      "right": 886.02,
+      "top": 389.72,
+      "centre": 794.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 500.02,
+      "right": 684.02,
+      "centre": 592.02,
+      "w": 184
+     },
+     "with": {
+      "left": 702.02,
+      "right": 886.02,
+      "centre": 794.02,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 500.02,
+      "right": 684.02,
+      "top": 389.72,
+      "centre": 592.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 702.02,
+      "right": 886.02,
+      "top": 389.72,
+      "centre": 794.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 500.02,
+      "right": 684.02,
+      "centre": 592.02,
+      "w": 184
+     },
+     "with": {
+      "left": 702.02,
+      "right": 886.02,
+      "centre": 794.02,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "page": "/example-report",
+   "graded": false,
+   "verdict": "not graded (outside the owner's scope, reported)",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-es-1366x768-report-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 499.69,
+      "right": 683.69,
+      "top": 410.44,
+      "centre": 591.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 701.69,
+      "right": 885.69,
+      "top": 410.44,
+      "centre": 793.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 499.69,
+      "right": 683.69,
+      "centre": 591.69,
+      "w": 184
+     },
+     "with": {
+      "left": 701.69,
+      "right": 885.69,
+      "centre": 793.69,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Sin NuovaSolution",
+      "left": 499.69,
+      "right": 683.69,
+      "top": 410.44,
+      "centre": 591.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Con NuovaSolution",
+      "left": 701.69,
+      "right": 885.69,
+      "top": 410.44,
+      "centre": 793.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 499.69,
+      "right": 683.69,
+      "centre": 591.69,
+      "w": 184
+     },
+     "with": {
+      "left": 701.69,
+      "right": 885.69,
+      "centre": 793.69,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Sin NuovaSolution",
+      "left": 499.69,
+      "right": 683.69,
+      "top": 410.44,
+      "centre": 591.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Con NuovaSolution",
+      "left": 701.69,
+      "right": 885.69,
+      "top": 410.44,
+      "centre": 793.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 499.69,
+      "right": 683.69,
+      "centre": 591.69,
+      "w": 184
+     },
+     "with": {
+      "left": 701.69,
+      "right": 885.69,
+      "centre": 793.69,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "page": "/",
+   "graded": true,
+   "verdict": "JA",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-en-1366x768-home-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 500.02,
+      "right": 684.02,
+      "top": 390.38,
+      "centre": 592.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 702.02,
+      "right": 886.02,
+      "top": 390.38,
+      "centre": 794.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 500.02,
+      "right": 684.02,
+      "centre": 592.02,
+      "w": 184
+     },
+     "with": {
+      "left": 702.02,
+      "right": 886.02,
+      "centre": 794.02,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Without NuovaSolution",
+      "left": 500.02,
+      "right": 684.02,
+      "top": 390.38,
+      "centre": 592.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "With NuovaSolution",
+      "left": 702.02,
+      "right": 886.02,
+      "top": 390.38,
+      "centre": 794.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 500.02,
+      "right": 684.02,
+      "centre": 592.02,
+      "w": 184
+     },
+     "with": {
+      "left": 702.02,
+      "right": 886.02,
+      "centre": 794.02,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 500.02,
+      "right": 684.02,
+      "top": 390.38,
+      "centre": 592.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 702.02,
+      "right": 886.02,
+      "top": 390.38,
+      "centre": 794.02,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 500.02,
+      "right": 684.02,
+      "centre": 592.02,
+      "w": 184
+     },
+     "with": {
+      "left": 702.02,
+      "right": 886.02,
+      "centre": 794.02,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "rep-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "page": "/example-report",
+   "graded": false,
+   "verdict": "not graded (outside the owner's scope, reported)",
+   "swapped": true,
+   "returned": true,
+   "image": "K19b-en-1366x768-report-a.png",
+   "a": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 499.69,
+      "right": 683.69,
+      "top": 409.94,
+      "centre": 591.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 701.69,
+      "right": 885.69,
+      "top": 409.94,
+      "centre": 793.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 499.69,
+      "right": 683.69,
+      "centre": 591.69,
+      "w": 184
+     },
+     "with": {
+      "left": 701.69,
+      "right": 885.69,
+      "centre": 793.69,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   },
+   "b": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "Without NuovaSolution",
+      "left": 499.69,
+      "right": 683.69,
+      "top": 409.94,
+      "centre": 591.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "With NuovaSolution",
+      "left": 701.69,
+      "right": 885.69,
+      "top": 409.94,
+      "centre": 793.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 499.69,
+      "right": 683.69,
+      "centre": 591.69,
+      "w": 184
+     },
+     "with": {
+      "left": 701.69,
+      "right": 885.69,
+      "centre": 793.69,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "without",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   },
+   "back": {
+    "found": true,
+    "buttons": {
+     "without": {
+      "tag": "BUTTON",
+      "pressed": "false",
+      "isOn": false,
+      "text": "Without NuovaSolution",
+      "left": 499.69,
+      "right": 683.69,
+      "top": 409.94,
+      "centre": 591.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(255, 255, 255)",
+      "color": "rgb(69, 69, 74)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     },
+     "with": {
+      "tag": "BUTTON",
+      "pressed": "true",
+      "isOn": true,
+      "text": "With NuovaSolution",
+      "left": 701.69,
+      "right": 885.69,
+      "top": 409.94,
+      "centre": 793.69,
+      "w": 184,
+      "h": 44,
+      "bg": "rgb(14, 14, 15)",
+      "color": "rgb(255, 255, 255)",
+      "borderWidth": "1px",
+      "borderStyle": "solid"
+     }
+    },
+    "cells": {
+     "without": {
+      "left": 499.69,
+      "right": 683.69,
+      "centre": 591.69,
+      "w": 184
+     },
+     "with": {
+      "left": 701.69,
+      "right": 885.69,
+      "centre": 793.69,
+      "w": 184
+     }
+    },
+    "centreOffset": {
+     "without": 0,
+     "with": 0
+    },
+    "edgeDiff": {
+     "without": {
+      "left": 0,
+      "right": 0
+     },
+     "with": {
+      "left": 0,
+      "right": 0
+     }
+    },
+    "columnCentreSpread": {
+     "without": 0,
+     "with": 0
+    },
+    "cmpbH": 0,
+    "rows": 8,
+    "labelExact": {
+     "without": 1,
+     "with": 1
+    },
+    "labelSubstring": {
+     "without": 1,
+     "with": 3
+    },
+    "gap": 18,
+    "pressedCount": 1,
+    "mode": "with",
+    "role": "group",
+    "labelledBy": "xr-cmp-label",
+    "overflow": false,
+    "scrollWidth": 1351,
+    "innerWidth": 1366
+   }
+  }
+ ]
+}
