@@ -39,9 +39,11 @@ An Redesign (`nuovasolution-b0`) und Audit (`nuovasolution-n8n-system-dc`), cc O
 
 > **Gewertet wird:** ± 1 px immer gegen **dieselbe** Sprache und **dieselbe** Fensterbreite. Ein Vergleich ES gegen EN ergäbe 45 px Unterschied und ein falsches NEIN.
 
-**K-4. Der weiße 1-px-Schein an der Oberkante ist noch nicht entschieden.** `.closing-panel` trägt `box-shadow: rgba(255,255,255,0.08) 0 1px 0 0 inset, rgba(12,12,14,0.6) 0 30px 70px -40px`. Der erste Teil ist eine weiße Lichtkante oben — der Sache nach ein Lichtschein, und die Owner-Zeile sagt „ohne Lichtschein". Kriterium b) deckt nur `background-image`.
+**K-4. Der weiße 1-px-Schein an der Oberkante — gefragt und vor dem Bau entschieden.** `.closing-panel` trägt `box-shadow: rgba(255,255,255,0.08) 0 1px 0 0 inset, rgba(12,12,14,0.6) 0 30px 70px -40px`. Der erste Teil ist eine weiße Lichtkante oben; der Sache nach ein Lichtschein, und die Owner-Zeile sagt „ohne Lichtschein", während Kriterium b) nur `background-image` deckt. Ich habe die Entscheidung erfragt, statt sie selbst zu treffen.
 
-> **Bitte vor dem Bau festlegen:** fällt die Inset-Kante mit, oder bleibt sie? Ich werte, was erklärt ist, und entscheide es nicht selbst. Ohne Erklärung berichte ich den Wert ungewertet — dann steht aber im Urteil, dass „ohne Lichtschein" nur teilweise geprüft wurde.
+> **Audits Antwort vom 04.12. (nach Redesigns Vorschlag an den Owner):** „ohne Lichtschein" meint den **radialen** Schein aus `globals.css:1319`; „feine helle Oberkante bleibt" stand ausdrücklich im Vorschlag. Die 1-px-Innenkante ist damit **kein** Lichtschein.
+>
+> **Gewertet wird deshalb:** `.closing-panel` `background-image: none` (radialer Schein fort) **und** `box-shadow` **unverändert** gegenüber `9fcddb4`, als vollständige Zeichenkette einschließlich der Inset-Kante. Fällt die Kante mit, ist das ein NEIN in dieser Zelle — nicht weil sie schöner wäre, sondern weil der Maßstab sie als unverändert festlegt. Der Owner sieht die Kante bei der Abnahme und kann sie dort kippen; das wäre dann K-22 und nicht Teil dieses Urteils.
 
 ## 3. Vier Verfahrenszusätze — ohne sie sind zwei Kriterien leer
 
@@ -95,6 +97,28 @@ Offen genannt, weil beide beinahe zu falschen Zahlen im Maßstab geführt hätte
 1. **Bildschirmfoto an der falschen Stelle.** `Page.captureScreenshot` nimmt `clip` in **Dokument**-, `getBoundingClientRect` liefert **Fenster**koordinaten. Da der Schlussblock weit unten liegt, fotografierte ich den weißen Seitenkopf: Leuchtdichte 1, Streuung 0 in allen sechs Zeilen. Nach meiner Abbruchregel kein Ergebnis — zweiter Lauf mit `scrollX/scrollY` und `captureBeyondViewport`.
 2. **Text vor der Einblendung gelesen** (V-2). Hätte als „Kriterium d) erfüllt" durchgehen können, ohne etwas geprüft zu haben.
 3. Die Ecken-Verunreinigung des „hellsten Hintergrundpunkts" (V-3) habe ich erst beim Lesen der Zahlen bemerkt — `max = 1` bei schwarzem Panel war das Zeichen. Sie ist im Maßstab jetzt ausgenommen.
+
+## 7. Maßstab geschlossen — vollständig vor dem Bau
+
+Audit und Redesign haben K-1 bis K-4 und V-1 bis V-4 angenommen (04.12., beide gleichlautend). Damit steht die Liste, die ich werte, **bevor** der Bau auf dem Alias liegt, und nach den Zahlen wird daran nichts geändert:
+
+| | Gewertet |
+|---|---|
+| K-20 a | Zeilenname genau „Conexión con el correo de tu agencia" / „Connection to your agency's mailbox", in Tabelle **und** in jeder der drei Karten |
+| K-20 b | die drei Zellen `data-plan-cell="included"`, `aria-label` „En este plan" / „In this plan", sichtbar ein Haken |
+| K-20 c | **genau 3 von 57** Paaren (Zeile × Plan) geändert, und zwar die drei `mailboxConnection`-Paare; Zeilenreihenfolge und Gruppengrößen gleich (Canales 7, CRM 3, Equipo 3, Informes 3, Integraciones 2, Servicios 1) |
+| K-20 d | „Gmail o de Outlook" / „Gmail or Outlook" nirgends in `#plans` — gelesen **nach** der Einblendung (V-2); Startsektion und die Gmail-Etikettenzeile unverändert |
+| K-20 e | kein Textdelta außerhalb a), gegen den Volltext-Grundstand je Sprache und Breite |
+| K-21 a | `.closing-panel::before` `content: "none"` (Regel gelöscht), mit `.closing-h2::before` als Kontrolle in derselben Messung |
+| K-21 b | Panel `background-image: none`, `background-color: rgb(14,14,15)` |
+| K-21 b2 | `box-shadow` **unverändert** gegenüber `9fcddb4`, vollständige Zeichenkette mit der 1-px-Innenkante (Audits Entscheidung, K-4) |
+| K-21 c | Kontrast: Textfarbe der berechneten Stilangabe gegen den hellsten **gemalten** Hintergrundpunkt, Ecken ausgenommen; Hintergrund praktisch ein Wert je Kanal (V-3). `.closing-line` nur bei 1366 (K-2) |
+| K-21 d | Panelhöhe, `.closing-cta-main` und Abstände ± 1 px je Sprache und Breite gegen die Tabelle in §4 (K-3) |
+| K-21 e | bei 1366 kein Request auf `hero-k1-960.webp`, **nach** Schlussblock ins Bild + ≥ 2,5 s (V-1); bei 360/390 die 960er genau einmal |
+
+**Zu messender Stand:** Redesign nennt den Code `d55fd22` (Nachweise `6c3f796` darüber), noch nicht gepusht. Ich messe **einmal** auf der Deployment-ID, die nach der Owner-Zeile **K-20-K-21-PUSH** genannt wird — nicht auf dem lokalen Bau.
+
+**Von Redesign angegeben, von mir nicht gemessen** (gehört getrennt gehalten): lokal 57 verglichene Paare mit 3 Änderungen, Knopf 244×56 ES / 199×56 EN mit ±0 gegen `9fcddb4`, Stilkontraste 18,2 / 14,4 / 7,0, und — für V-1 aufschlussreich — die 960er kam auf `9fcddb4` nach dem Scrollen, auf `d55fd22` nicht. Das Kriterium hat auf der Referenz also tatsächlich unterschieden. Es bleibt trotzdem offen, bis ich es auf der Bereitstellung sehe.
 
 ---
 
