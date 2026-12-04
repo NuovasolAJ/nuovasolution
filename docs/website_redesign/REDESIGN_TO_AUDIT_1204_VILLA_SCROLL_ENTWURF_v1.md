@@ -74,14 +74,39 @@ Redesign's recommendation: Way 1 for the page, with the ride's stop table as the
 | Card choreography of the chosen variant (A: the stack anchor, enter / slip-back / leave; B or C similar) | 0.5 |
 | Phone: stop stills with focal points now; the portrait set when it lands (another 0.5 then) | 0.5 |
 | Measurement + evidence (throttled phone, contrast on the lightest/darkest frame, keyboard/nav independence, the probe for RV6) | 1 |
-| **Total** | **≈ 4 days ± 1**, then the owner's viewing, then the push on his line |
+| **Total** | ~~≈ 4 days ± 1~~ → superseded by §6: **4 working days fixed** for C on Way 1, plus 0.5 for the portrait set |
 
 ## 4. Open with the owner (nothing decided here)
 
 1. ~~Variant A, B or C (Redesign: A).~~ **Decided: C**, collapsed heads kept small (the owner, 04.12. evening, via Audit).
-2. Way 1 (stage behind the page) or Way 2 (pinned chapter) (Redesign: Way 1) — the owner decides next, Audit relays.
+2. ~~Way 1 (stage behind the page) or Way 2 (pinned chapter) (Redesign: Way 1).~~ **Decided: Way 1** (the owner, 04.12. evening, via Audit, be160ac0) — the stage behind the page as on `/rundgang`, frames instead of stills, the rail of variant C over it. See §6 for the fixed effort and §7 for what Redesign needs from 3D.
 3. The team-roles card: Copy's text and product view (the mock marks it).
 4. Whether the five preview boards from the 3D chat should replace the Pexels stand-ins in a second mockup round (15 min once they are in `docs/`).
+
+## 6. The build as decided: variant C on Way 1 — fixed effort (Audit's request, for Mon 09:00)
+
+**4 working days after the frame zip is in Redesign's hands, as one named local state; plus 0.5 day when the portrait set lands.** Not ±1: the two unknowns that made the range (which variant, which scroll model) are decided. What the four days contain, in build order:
+
+| Day | Step | Named result |
+|---|---|---|
+| 1 (0.5) | Asset pipeline: `sharp` script → 1920 / 1366 / 960 WebP, black-and-white, quality 78; the twelve held frames as the stop stills; poster = stop 1 at each width; size table in `evidence/` | `villa-frames.mjs` + the size table (bytes per width, total) |
+| 1–2 (1.5) | Frame engine in `tour-stage.tsx`: `MAP` maps each section span to a stop (held frame at the span's top, the stop's remaining frames and the move to the next stop over the span's last part — today's crossfade zone); loader stop-first then by distance; decode window ≤ 32 bitmaps; one canvas, cover-fit, DPR ≤ 2; stills mode for reduced motion / Save-Data / 2g-3g / load error; back-scroll exact | `/rundgang` scrubs the ride on the desktop; the page's sections, actions, bar, keyboard untouched |
+| 3 (0.5) | The rail (variant C): `components/home/tour-rail.tsx` + CSS; four heads 01–04 at 13 px / 36 px, the open card = the agency task card (`.at-card` markup reused, same texts, same actions); open/closed crossfade without reflow; appears at the hall, leaves in the pan; phone: open card + one slim row of the four labels; the rail is `aria-hidden` duplicate of nothing — the agency tasks section stays as the real, focusable content | the rail at the four stops, ES/EN, 1366 and 390 |
+| 3 (0.25) | Phone until the portrait set: the twelve stop stills with 3D's focal points, no scrubbing | 360/390 show the right still per stop |
+| 4 (1) | Measurement + evidence + the yardstick for RV6 (fixed before any push): throttled phone first screen and whole ride; bytes and frame count per width; decode memory; contrast on the lightest and darkest frame used under the rail and the hero, ES/EN; the frame reached at every section edge, both directions; stills mode; the bar over no action; the page text character-equal to the home | `evidence/villa-*.txt`, shots, the handover; then the owner's viewing, then the push on his line |
+| later (0.5) | The portrait set `mobile_1080x1920`: 120 frames at 720 / 1080 wide, the phone scrubs | |
+
+Not in the four days: Copy's text and product view for the team-roles card (Copy), the 3D render itself, the owner's viewing round, RV6's run.
+
+## 7. What Redesign needs from 3D (exact list)
+
+1. **The frame zip** `deliverables/villa/renders/desktop_1920x1080/frame-001.png … frame-240.png`: 8-bit sRGB PNG, no alpha, no letterbox, constant exposure, no vignette (as specified), **in colour** — Redesign derives the black-and-white and the web sizes (the owner's spec of 27.11.). A `SHA256SUMS` beside the frames and the release tag/commit of `nuova-3d`, so the state is named.
+2. **The stop table as a file** (`stops.json` or `.md`): per stop its name, the first and last frame of the hold (the ~7 identical frames — the exact numbers, not "~7"), and the first frame of the move to the next stop. Redesign takes the first held frame as the stop still; if a stop's held frames are not bit-identical, 3D names the canonical one.
+3. **The final frames 220–240 with the logo rendered in** (the original mark from `public/images/`, in the pool floor, in perspective) — no separate logo layer needed; and one note which frame is the "final picture" the closing stands on (Redesign assumes 240).
+4. **Focal points for the phone, per stop** (12 rows: stop, x %, y % in the desktop frame) — the point the portrait crop centres on until the portrait set exists; and the **calm readable area at the four card stops** (hall, bedroom, balcony, pool): confirmation that the **left ~30 % of the frame** is quiet during those holds, because variant C's rail stands there (if a hold is busy on the left, say so now; the rail cannot move to the right per stop — one anchor).
+5. **The portrait set** `mobile_1080x1920/frame-001 … 240` later, with its own camera crops per the owner's spec, same stop table.
+6. **The five preview boards** from the 3D chat into `docs/website_redesign/villa_scroll_1204/boards/` (PNG), for a second mockup round on the real villa (15 min on Redesign's side).
+7. **One line for the licence record** (`FOTOS_LIZENZ_1124_v1.md`): own Blender render, CC0 Poly Haven textures, no third-party stock in the scene — so the public use is recorded as 3D states it.
 
 ## 5. Audit's Monday list — effort per point, one line each (Audit's addendum of 04.12., Copy's texts in `mail/COPY_TO_AUDIT_0412_TEXTE_v1.md`, d020f99; build only on the owner's line, no push)
 
