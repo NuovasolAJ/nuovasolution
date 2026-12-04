@@ -1,0 +1,278 @@
+{
+ "probe": "pix9fcddb4",
+ "purpose": "painted backdrop of the closing panel on 9fcddb4 (baseline for K-21)",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "note": "first run void: clip was passed in viewport coordinates, captured white page head instead of the panel",
+ "pin_start": "9fcddb422949efc449a71cf339e9a984d8029f14|dpl_3k15XX8pR5CYzLZsPYDiZ6i6TKRD",
+ "pin_end": "9fcddb422949efc449a71cf339e9a984d8029f14|dpl_3k15XX8pR5CYzLZsPYDiZ6i6TKRD",
+ "pinned": true,
+ "when": "2026-12-04T12:34:38.948Z",
+ "rows": [
+  {
+   "viewport": "360x640",
+   "locale": "es",
+   "clip": {
+    "w": 328,
+    "h": 332
+   },
+   "panel": {
+    "x": 16,
+    "y": 195.58,
+    "w": 328,
+    "h": 332.39
+   },
+   "backdrop": {
+    "n": 57356,
+    "min": 0.003702,
+    "p10": 0.014553,
+    "mean": 0.049184,
+    "p95": 0.105302,
+    "max": 1,
+    "sd": 0.132886,
+    "distinctR": 228,
+    "distinctG": 229,
+    "distinctB": 231
+   },
+   "texts": {
+    "h2": {
+     "color": "rgb(248, 248, 249)",
+     "glyph_p95": 0.939308,
+     "backdrop_p10": 0.021219,
+     "contrast_glyph_vs_own_backdrop": 13.89,
+     "contrast_glyph_vs_lightest_backdrop": 1.06
+    },
+    "small": {
+     "color": "rgb(155, 155, 162)",
+     "glyph_p95": 0.251929,
+     "backdrop_p10": 0.015388,
+     "contrast_glyph_vs_own_backdrop": 4.62,
+     "contrast_glyph_vs_lightest_backdrop": 3.48
+    }
+   }
+  },
+  {
+   "viewport": "360x640",
+   "locale": "en",
+   "clip": {
+    "w": 328,
+    "h": 332
+   },
+   "panel": {
+    "x": 16,
+    "y": 195.64,
+    "w": 328,
+    "h": 332.39
+   },
+   "backdrop": {
+    "n": 60116,
+    "min": 0.003702,
+    "p10": 0.014553,
+    "mean": 0.047986,
+    "p95": 0.093537,
+    "max": 1,
+    "sd": 0.129818,
+    "distinctR": 227,
+    "distinctG": 229,
+    "distinctB": 231
+   },
+   "texts": {
+    "h2": {
+     "color": "rgb(248, 248, 249)",
+     "glyph_p95": 0.939308,
+     "backdrop_p10": 0.021219,
+     "contrast_glyph_vs_own_backdrop": 13.89,
+     "contrast_glyph_vs_lightest_backdrop": 1.06
+    },
+    "small": {
+     "color": "rgb(155, 155, 162)",
+     "glyph_p95": 0.225398,
+     "backdrop_p10": 0.015388,
+     "contrast_glyph_vs_own_backdrop": 4.21,
+     "contrast_glyph_vs_lightest_backdrop": 3.81
+    }
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "clip": {
+    "w": 358,
+    "h": 334
+   },
+   "panel": {
+    "x": 16,
+    "y": 297.22,
+    "w": 358,
+    "h": 334.36
+   },
+   "backdrop": {
+    "n": 63712,
+    "min": 0.003702,
+    "p10": 0.014606,
+    "mean": 0.046574,
+    "p95": 0.059511,
+    "max": 1,
+    "sd": 0.126276,
+    "distinctR": 228,
+    "distinctG": 228,
+    "distinctB": 232
+   },
+   "texts": {
+    "h2": {
+     "color": "rgb(248, 248, 249)",
+     "glyph_p95": 0.939308,
+     "backdrop_p10": 0.020289,
+     "contrast_glyph_vs_own_backdrop": 14.07,
+     "contrast_glyph_vs_lightest_backdrop": 1.06
+    },
+    "small": {
+     "color": "rgb(155, 155, 162)",
+     "glyph_p95": 0.244019,
+     "backdrop_p10": 0.015215,
+     "contrast_glyph_vs_own_backdrop": 4.51,
+     "contrast_glyph_vs_lightest_backdrop": 3.57
+    }
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "clip": {
+    "w": 358,
+    "h": 334
+   },
+   "panel": {
+    "x": 16,
+    "y": 296.41,
+    "w": 358,
+    "h": 334.36
+   },
+   "backdrop": {
+    "n": 66472,
+    "min": 0.003702,
+    "p10": 0.014553,
+    "mean": 0.045606,
+    "p95": 0.057929,
+    "max": 1,
+    "sd": 0.123661,
+    "distinctR": 228,
+    "distinctG": 228,
+    "distinctB": 232
+   },
+   "texts": {
+    "h2": {
+     "color": "rgb(248, 248, 249)",
+     "glyph_p95": 0.939308,
+     "backdrop_p10": 0.020554,
+     "contrast_glyph_vs_own_backdrop": 14.02,
+     "contrast_glyph_vs_lightest_backdrop": 1.06
+    },
+    "small": {
+     "color": "rgb(155, 155, 162)",
+     "glyph_p95": 0.20996,
+     "backdrop_p10": 0.014841,
+     "contrast_glyph_vs_own_backdrop": 4.01,
+     "contrast_glyph_vs_lightest_backdrop": 4.04
+    }
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "clip": {
+    "w": 1200,
+    "h": 409
+   },
+   "panel": {
+    "x": 75.5,
+    "y": 227.41,
+    "w": 1200,
+    "h": 408.78
+   },
+   "backdrop": {
+    "n": 376210,
+    "min": 0.003702,
+    "p10": 0.015289,
+    "mean": 0.031283,
+    "p95": 0.033105,
+    "max": 1,
+    "sd": 0.083258,
+    "distinctR": 156,
+    "distinctG": 154,
+    "distinctB": 155
+   },
+   "texts": {
+    "h2": {
+     "color": "rgb(248, 248, 249)",
+     "glyph_p95": 0.939308,
+     "backdrop_p10": 0.016749,
+     "contrast_glyph_vs_own_backdrop": 14.82,
+     "contrast_glyph_vs_lightest_backdrop": 1.06
+    },
+    "line": {
+     "color": "rgb(222, 222, 226)",
+     "glyph_p95": 0.653437,
+     "backdrop_p10": 0.013808,
+     "contrast_glyph_vs_own_backdrop": 11.02,
+     "contrast_glyph_vs_lightest_backdrop": 1.49
+    },
+    "small": {
+     "color": "rgb(155, 155, 162)",
+     "glyph_p95": 0.23243,
+     "backdrop_p10": 0.0151,
+     "contrast_glyph_vs_own_backdrop": 4.34,
+     "contrast_glyph_vs_lightest_backdrop": 3.72
+    }
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "clip": {
+    "w": 1200,
+    "h": 409
+   },
+   "panel": {
+    "x": 75.5,
+    "y": 227.11,
+    "w": 1200,
+    "h": 408.78
+   },
+   "backdrop": {
+    "n": 378333,
+    "min": 0.003702,
+    "p10": 0.015321,
+    "mean": 0.031311,
+    "p95": 0.033105,
+    "max": 1,
+    "sd": 0.083495,
+    "distinctR": 160,
+    "distinctG": 157,
+    "distinctB": 160
+   },
+   "texts": {
+    "h2": {
+     "color": "rgb(248, 248, 249)",
+     "glyph_p95": 0.939308,
+     "backdrop_p10": 0.016749,
+     "contrast_glyph_vs_own_backdrop": 14.82,
+     "contrast_glyph_vs_lightest_backdrop": 1.06
+    },
+    "line": {
+     "color": "rgb(222, 222, 226)",
+     "glyph_p95": 0.646499,
+     "backdrop_p10": 0.013808,
+     "contrast_glyph_vs_own_backdrop": 10.92,
+     "contrast_glyph_vs_lightest_backdrop": 1.51
+    },
+    "small": {
+     "color": "rgb(155, 155, 162)",
+     "glyph_p95": 0.206389,
+     "backdrop_p10": 0.0151,
+     "contrast_glyph_vs_own_backdrop": 3.94,
+     "contrast_glyph_vs_lightest_backdrop": 4.1
+    }
+   }
+  }
+ ]
+}
