@@ -29,6 +29,11 @@ const read = () => {
     liftedCol: { without: cw.classList.contains("is-on"), with: cc.classList.contains("is-on") },
     sr: { groupName: lbl ? lbl.textContent.trim() : null, cellWithout: cw.querySelector(".sr-only")?.textContent, cellWith: cc.querySelector(".sr-only")?.textContent },
     mode: blk.getAttribute("data-compare-mode"),
+    // RV6's additions (04.12.): the words stand exactly once as a VISIBLE element's whole text (the explanations "Con NuovaSolution, esas 9 …"
+    // carry the phrase inside a sentence and are not counted); K-19 kept: two <button>, each >= 44 px, exactly one aria-pressed=true; no sideways scroll
+    onceVisible: Object.fromEntries([a, bb].map((btn) => { const t = btn.textContent.trim(); const n = [...blk.querySelectorAll("*")].filter((e) => e.textContent.trim() === t && !e.closest(".sr-only") && e.getClientRects().length && getComputedStyle(e).visibility !== "hidden" && ![...e.children].some((c) => c.textContent.trim() === t)).length; return [t, n]; })),
+    buttons: ctl.querySelectorAll("button").length, pressedCount: ctl.querySelectorAll("[aria-pressed='true']").length, minH: Math.min(r(a).height, r(bb).height),
+    sideScroll: document.scrollingElement.scrollWidth > window.innerWidth,
   };
 };
 for (const [w, h] of [[360, 640], [390, 844], [1366, 768]]) for (const locale of ["es", "en"]) {
@@ -44,8 +49,12 @@ for (const [w, h] of [[360, 640], [390, 844], [1366, 768]]) for (const locale of
   await p.locator(`.cmp-control [data-compare-option='${other}']`).first().click(); await p.waitForTimeout(600);
   const after = await p.evaluate(read);
   await blk.screenshot({ path: `${out}/k19b-${label}-${locale}-${w}-b.png` });
+  // RV6: and back — the start state returns exactly
+  await p.locator(`.cmp-control [data-compare-option='${other === "with" ? "without" : "with"}']`).first().click(); await p.waitForTimeout(600);
+  const back = await p.evaluate(read);
+  const same = JSON.stringify({ a: before.a, b: before.b, lifted: before.liftedCol, mode: before.mode }) === JSON.stringify({ a: back.a, b: back.b, lifted: back.liftedCol, mode: back.mode });
   console.log(`K-19b ${label} ${locale} ${w}: BEFORE ${JSON.stringify(before)}`);
-  console.log(`K-19b ${label} ${locale} ${w}: after click on '${other}': mode ${after.mode}, pressed ${after.a.pressed}/${after.b.pressed}, bg ${after.a.bg}/${after.b.bg}, lifted ${JSON.stringify(after.liftedCol)}`);
+  console.log(`K-19b ${label} ${locale} ${w}: after click on '${other}': mode ${after.mode}, pressed ${after.a.pressed}/${after.b.pressed}, bg ${after.a.bg}/${after.b.bg}, lifted ${JSON.stringify(after.liftedCol)}; back: mode ${back.mode}, start state returned ${same}`);
   await ctx.close();
 }
 await b.close();
