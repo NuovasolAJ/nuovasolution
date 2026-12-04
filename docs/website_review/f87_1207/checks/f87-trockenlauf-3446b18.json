@@ -1,0 +1,905 @@
+{
+ "what": "F87 Pruefung Montagsbau",
+ "probe": "f87check.mjs",
+ "when": "2026-12-04T17:51:57.777Z",
+ "buildStart": {
+  "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+  "ref": "website_enterprise_redesign",
+  "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+  "env": "preview",
+  "mode": "stub"
+ },
+ "buildEnd": {
+  "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+  "ref": "website_enterprise_redesign",
+  "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+  "env": "preview",
+  "mode": "stub"
+ },
+ "pinned": true,
+ "refBuild": {
+  "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+  "ref": "website_enterprise_redesign",
+  "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+  "env": "preview",
+  "mode": "stub"
+ },
+ "verdicts": [
+  {
+   "path": "/es",
+   "width": "m390",
+   "pass": false
+  },
+  {
+   "path": "/en",
+   "width": "m390",
+   "pass": false
+  },
+  {
+   "path": "/es/rundgang",
+   "width": "m390",
+   "pass": false
+  },
+  {
+   "path": "/es",
+   "width": "d1440",
+   "pass": true
+  },
+  {
+   "path": "/en",
+   "width": "d1440",
+   "pass": true
+  },
+  {
+   "path": "/es/rundgang",
+   "width": "d1440",
+   "pass": true
+  }
+ ],
+ "allPass": false,
+ "rows": [
+  {
+   "path": "/es",
+   "width": "m390",
+   "got": {
+    "missing": false,
+    "box": {
+     "w": 358,
+     "h": 418.94
+    },
+    "display": "flex",
+    "overflowX": "auto",
+    "scrollbarWidth": "none",
+    "scrollSnapType": "x mandatory",
+    "gridTemplateColumns": "none",
+    "scrollWidth": 1821,
+    "clientWidth": 358,
+    "maxScrollLeft": 1463,
+    "count": 6,
+    "fullyInBox": 1,
+    "kids": [
+     {
+      "i": 0,
+      "full": "08:30Tu día, ya ordenadoElena abre su lista: sabe a quién atender primero y por qué.",
+      "w": 293.55,
+      "h": 410.94,
+      "left": 16,
+      "right": 309.55,
+      "top": 1210.14,
+      "fullyInBox": true
+     },
+     {
+      "i": 1,
+      "full": "11:21Lo importante, primeroLaura pide visita y nombra zona y presupuesto: NuovaSolution avisa a Elena con prioridad alta.",
+      "w": 293.55,
+      "h": 410.94,
+      "left": 321.55,
+      "right": 615.09,
+      "top": 1210.14,
+      "fullyInBox": false
+     },
+     {
+      "i": 2,
+      "full": "11:42El cliente, ya respondidoMarta está en una visita: Mila pregunta por WhatsApp por un piso y recibe respuesta en el mismo minuto.",
+      "w": 293.55,
+      "h": 410.94,
+      "left": 627.09,
+      "right": 920.64,
+      "top": 1210.14,
+      "fullyInBox": false
+     },
+     {
+      "i": 3,
+      "full": "16:00El piso, para el cliente adecuadoLaura busca en Estepona: NuovaSolution encuentra en tu cartera el piso que encaja y te lo señala.",
+      "w": 293.55,
+      "h": 410.94,
+      "left": 932.64,
+      "right": 1226.19,
+      "top": 1210.14,
+      "fullyInBox": false
+     },
+     {
+      "i": 4,
+      "full": "18:00El seguimiento, hechoEntra un piso nuevo que encaja con Laura: como dio su permiso, NuovaSolution se lo propone.",
+      "w": 293.55,
+      "h": 410.94,
+      "left": 1238.19,
+      "right": 1531.73,
+      "top": 1210.14,
+      "fullyInBox": false
+     },
+     {
+      "i": 5,
+      "full": "23:40Respondido, con la oficina cerradaLlega una consulta de noche: NuovaSolution responde, y a las 8:30 la tienes en tu lista.",
+      "w": 293.55,
+      "h": 410.94,
+      "left": 1543.73,
+      "right": 1837.28,
+      "top": 1210.14,
+      "fullyInBox": false
+     }
+    ],
+    "tapsUnder44": [],
+    "fontSizes": {
+     "15.00": 12,
+     "18.00": 6
+    },
+    "overflowProbes": [
+     {
+      "at": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "over": 0
+     },
+     {
+      "at": 5579,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "over": 0
+     },
+     {
+      "at": 11157,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "over": 0
+     },
+     {
+      "at": 16257,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "over": 0
+     }
+    ]
+   },
+   "clauses": {
+    "F87-1": {
+     "pass": true,
+     "why": "Karten 6 (Ausgangszustand 6); verlangt genau 6"
+    },
+    "F87-3": {
+     "pass": true,
+     "compared": 6,
+     "why": "alle 6 Volltexte zeichengleich und in derselben Folge"
+    },
+    "F87-4": {
+     "pass": true,
+     "compared": 4,
+     "why": "groesster Seitenueberlauf 0 px an 4 Scrollstaenden"
+    },
+    "F87-7": {
+     "pass": true,
+     "why": "0 erreichbare Tap-Ziele unter 44 px; kleinste Schrift 15 px"
+    },
+    "F87-2": {
+     "pass": false,
+     "why": "scrollWidth 1821 / clientWidth 358, maxScrollLeft 1463, im Kasten 1 von 6 (Ausgangszustand 1 von 6)"
+    },
+    "F87-5": {
+     "pass": false,
+     "why": "overflow-x auto (verlangt visible), scroll-snap-type x mandatory (verlangt none), display flex, Spalten none"
+    }
+   }
+  },
+  {
+   "path": "/en",
+   "width": "m390",
+   "got": {
+    "missing": false,
+    "box": {
+     "w": 358,
+     "h": 396.44
+    },
+    "display": "flex",
+    "overflowX": "auto",
+    "scrollbarWidth": "none",
+    "scrollSnapType": "x mandatory",
+    "gridTemplateColumns": "none",
+    "scrollWidth": 1821,
+    "clientWidth": 358,
+    "maxScrollLeft": 1463,
+    "count": 6,
+    "fullyInBox": 1,
+    "kids": [
+     {
+      "i": 0,
+      "full": "08:30Your day, already sortedElena opens her list: she knows who to see to first, and why.",
+      "w": 293.55,
+      "h": 388.44,
+      "left": 16,
+      "right": 309.55,
+      "top": 1211.97,
+      "fullyInBox": true
+     },
+     {
+      "i": 1,
+      "full": "11:21What matters, firstLaura asks for a viewing and names an area and a budget: NuovaSolution alerts Elena, with high priority.",
+      "w": 293.55,
+      "h": 388.44,
+      "left": 321.55,
+      "right": 615.09,
+      "top": 1211.97,
+      "fullyInBox": false
+     },
+     {
+      "i": 2,
+      "full": "11:42The client, already answeredMarta is at a viewing: Mila asks about a flat on WhatsApp and gets a reply within the same minute.",
+      "w": 293.55,
+      "h": 388.44,
+      "left": 627.09,
+      "right": 920.64,
+      "top": 1211.97,
+      "fullyInBox": false
+     },
+     {
+      "i": 3,
+      "full": "16:00The flat, for the right clientLaura is looking in Estepona: NuovaSolution finds the flat in your portfolio that fits and points it out to you.",
+      "w": 293.55,
+      "h": 388.44,
+      "left": 932.64,
+      "right": 1226.19,
+      "top": 1211.97,
+      "fullyInBox": false
+     },
+     {
+      "i": 4,
+      "full": "18:00The follow-up, doneA new flat comes in that fits Laura: since she gave her permission, NuovaSolution suggests it to her.",
+      "w": 293.55,
+      "h": 388.44,
+      "left": 1238.19,
+      "right": 1531.73,
+      "top": 1211.97,
+      "fullyInBox": false
+     },
+     {
+      "i": 5,
+      "full": "23:40Answered, with the office closedAn enquiry arrives at night: NuovaSolution replies, and at 8:30 it's on your list.",
+      "w": 293.55,
+      "h": 388.44,
+      "left": 1543.73,
+      "right": 1837.28,
+      "top": 1211.97,
+      "fullyInBox": false
+     }
+    ],
+    "tapsUnder44": [],
+    "fontSizes": {
+     "15.00": 12,
+     "18.00": 6
+    },
+    "overflowProbes": [
+     {
+      "at": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "over": 0
+     },
+     {
+      "at": 5587,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "over": 0
+     },
+     {
+      "at": 11174,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "over": 0
+     },
+     {
+      "at": 15828,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "over": 0
+     }
+    ]
+   },
+   "clauses": {
+    "F87-1": {
+     "pass": true,
+     "why": "Karten 6 (Ausgangszustand 6); verlangt genau 6"
+    },
+    "F87-3": {
+     "pass": true,
+     "compared": 6,
+     "why": "alle 6 Volltexte zeichengleich und in derselben Folge"
+    },
+    "F87-4": {
+     "pass": true,
+     "compared": 4,
+     "why": "groesster Seitenueberlauf 0 px an 4 Scrollstaenden"
+    },
+    "F87-7": {
+     "pass": true,
+     "why": "0 erreichbare Tap-Ziele unter 44 px; kleinste Schrift 15 px"
+    },
+    "F87-2": {
+     "pass": false,
+     "why": "scrollWidth 1821 / clientWidth 358, maxScrollLeft 1463, im Kasten 1 von 6 (Ausgangszustand 1 von 6)"
+    },
+    "F87-5": {
+     "pass": false,
+     "why": "overflow-x auto (verlangt visible), scroll-snap-type x mandatory (verlangt none), display flex, Spalten none"
+    }
+   }
+  },
+  {
+   "path": "/es/rundgang",
+   "width": "m390",
+   "got": {
+    "missing": false,
+    "box": {
+     "w": 356,
+     "h": 417.7
+    },
+    "display": "flex",
+    "overflowX": "auto",
+    "scrollbarWidth": "none",
+    "scrollSnapType": "x mandatory",
+    "gridTemplateColumns": "none",
+    "scrollWidth": 1811,
+    "clientWidth": 356,
+    "maxScrollLeft": 1455,
+    "count": 6,
+    "fullyInBox": 1,
+    "kids": [
+     {
+      "i": 0,
+      "full": "08:30Tu día, ya ordenadoElena abre su lista: sabe a quién atender primero y por qué.",
+      "w": 291.91,
+      "h": 409.7,
+      "left": 25,
+      "right": 316.91,
+      "top": 1221.14,
+      "fullyInBox": true
+     },
+     {
+      "i": 1,
+      "full": "11:21Lo importante, primeroLaura pide visita y nombra zona y presupuesto: NuovaSolution avisa a Elena con prioridad alta.",
+      "w": 291.91,
+      "h": 409.7,
+      "left": 328.91,
+      "right": 620.81,
+      "top": 1221.14,
+      "fullyInBox": false
+     },
+     {
+      "i": 2,
+      "full": "11:42El cliente, ya respondidoMarta está en una visita: Mila pregunta por WhatsApp por un piso y recibe respuesta en el mismo minuto.",
+      "w": 291.91,
+      "h": 409.7,
+      "left": 632.81,
+      "right": 924.72,
+      "top": 1221.14,
+      "fullyInBox": false
+     },
+     {
+      "i": 3,
+      "full": "16:00El piso, para el cliente adecuadoLaura busca en Estepona: NuovaSolution encuentra en tu cartera el piso que encaja y te lo señala.",
+      "w": 291.91,
+      "h": 409.7,
+      "left": 936.72,
+      "right": 1228.63,
+      "top": 1221.14,
+      "fullyInBox": false
+     },
+     {
+      "i": 4,
+      "full": "18:00El seguimiento, hechoEntra un piso nuevo que encaja con Laura: como dio su permiso, NuovaSolution se lo propone.",
+      "w": 291.91,
+      "h": 409.7,
+      "left": 1240.63,
+      "right": 1532.53,
+      "top": 1221.14,
+      "fullyInBox": false
+     },
+     {
+      "i": 5,
+      "full": "23:40Respondido, con la oficina cerradaLlega una consulta de noche: NuovaSolution responde, y a las 8:30 la tienes en tu lista.",
+      "w": 291.91,
+      "h": 409.7,
+      "left": 1544.53,
+      "right": 1836.44,
+      "top": 1221.14,
+      "fullyInBox": false
+     }
+    ],
+    "tapsUnder44": [],
+    "fontSizes": {
+     "15.00": 12,
+     "18.00": 6
+    },
+    "overflowProbes": [
+     {
+      "at": 0,
+      "scrollWidth": 398,
+      "innerWidth": 398,
+      "over": 0
+     },
+     {
+      "at": 5721,
+      "scrollWidth": 398,
+      "innerWidth": 398,
+      "over": 0
+     },
+     {
+      "at": 11442,
+      "scrollWidth": 398,
+      "innerWidth": 398,
+      "over": 0
+     },
+     {
+      "at": 16965,
+      "scrollWidth": 398,
+      "innerWidth": 398,
+      "over": 0
+     }
+    ]
+   },
+   "clauses": {
+    "F87-1": {
+     "pass": true,
+     "why": "Karten 6 (Ausgangszustand 6); verlangt genau 6"
+    },
+    "F87-3": {
+     "pass": true,
+     "compared": 6,
+     "why": "alle 6 Volltexte zeichengleich und in derselben Folge"
+    },
+    "F87-4": {
+     "pass": true,
+     "compared": 4,
+     "why": "groesster Seitenueberlauf 0 px an 4 Scrollstaenden"
+    },
+    "F87-7": {
+     "pass": true,
+     "why": "0 erreichbare Tap-Ziele unter 44 px; kleinste Schrift 15 px"
+    },
+    "F87-2": {
+     "pass": false,
+     "why": "scrollWidth 1811 / clientWidth 356, maxScrollLeft 1455, im Kasten 1 von 6 (Ausgangszustand 1 von 6)"
+    },
+    "F87-5": {
+     "pass": false,
+     "why": "overflow-x auto (verlangt visible), scroll-snap-type x mandatory (verlangt none), display flex, Spalten none"
+    }
+   }
+  },
+  {
+   "path": "/es",
+   "width": "d1440",
+   "got": {
+    "missing": false,
+    "box": {
+     "w": 1200,
+     "h": 918
+    },
+    "display": "grid",
+    "overflowX": "visible",
+    "scrollbarWidth": "none",
+    "scrollSnapType": "none",
+    "gridTemplateColumns": "388px 388px 388px",
+    "scrollWidth": 1200,
+    "clientWidth": 1200,
+    "maxScrollLeft": 0,
+    "count": 6,
+    "fullyInBox": 6,
+    "kids": [
+     {
+      "i": 0,
+      "full": "08:30Tu día, ya ordenadoElena abre su lista: sabe a quién atender primero y por qué.",
+      "w": 388,
+      "h": 446,
+      "left": 112.5,
+      "right": 500.5,
+      "top": 788.38,
+      "fullyInBox": true
+     },
+     {
+      "i": 1,
+      "full": "11:21Lo importante, primeroLaura pide visita y nombra zona y presupuesto: NuovaSolution avisa a Elena con prioridad alta.",
+      "w": 388,
+      "h": 446,
+      "left": 518.5,
+      "right": 906.5,
+      "top": 788.38,
+      "fullyInBox": true
+     },
+     {
+      "i": 2,
+      "full": "11:42El cliente, ya respondidoMarta está en una visita: Mila pregunta por WhatsApp por un piso y recibe respuesta en el mismo minuto.",
+      "w": 388,
+      "h": 446,
+      "left": 924.5,
+      "right": 1312.5,
+      "top": 788.38,
+      "fullyInBox": true
+     },
+     {
+      "i": 3,
+      "full": "16:00El piso, para el cliente adecuadoLaura busca en Estepona: NuovaSolution encuentra en tu cartera el piso que encaja y te lo señala.",
+      "w": 388,
+      "h": 446,
+      "left": 112.5,
+      "right": 500.5,
+      "top": 1252.38,
+      "fullyInBox": true
+     },
+     {
+      "i": 4,
+      "full": "18:00El seguimiento, hechoEntra un piso nuevo que encaja con Laura: como dio su permiso, NuovaSolution se lo propone.",
+      "w": 388,
+      "h": 446,
+      "left": 518.5,
+      "right": 906.5,
+      "top": 1252.38,
+      "fullyInBox": true
+     },
+     {
+      "i": 5,
+      "full": "23:40Respondido, con la oficina cerradaLlega una consulta de noche: NuovaSolution responde, y a las 8:30 la tienes en tu lista.",
+      "w": 388,
+      "h": 446,
+      "left": 924.5,
+      "right": 1312.5,
+      "top": 1252.38,
+      "fullyInBox": true
+     }
+    ],
+    "tapsUnder44": [],
+    "fontSizes": {
+     "15.00": 6,
+     "20.00": 6,
+     "16.00": 6
+    },
+    "overflowProbes": [
+     {
+      "at": 0,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 4829,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 9658,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 13934,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     }
+    ]
+   },
+   "clauses": {
+    "F87-1": {
+     "pass": true,
+     "why": "Karten 6 (Ausgangszustand 6); verlangt genau 6"
+    },
+    "F87-3": {
+     "pass": true,
+     "compared": 6,
+     "why": "alle 6 Volltexte zeichengleich und in derselben Folge"
+    },
+    "F87-4": {
+     "pass": true,
+     "compared": 4,
+     "why": "groesster Seitenueberlauf 0 px an 4 Scrollstaenden"
+    },
+    "F87-7": {
+     "pass": true,
+     "why": "0 erreichbare Tap-Ziele unter 44 px; kleinste Schrift 15 px"
+    },
+    "F87-6": {
+     "pass": true,
+     "why": "im Kasten 6 von 6; Kasten 1200x918 gegen 1200x918; Karten alle innerhalb +-2 px"
+    }
+   }
+  },
+  {
+   "path": "/en",
+   "width": "d1440",
+   "got": {
+    "missing": false,
+    "box": {
+     "w": 1200,
+     "h": 918
+    },
+    "display": "grid",
+    "overflowX": "visible",
+    "scrollbarWidth": "none",
+    "scrollSnapType": "none",
+    "gridTemplateColumns": "388px 388px 388px",
+    "scrollWidth": 1200,
+    "clientWidth": 1200,
+    "maxScrollLeft": 0,
+    "count": 6,
+    "fullyInBox": 6,
+    "kids": [
+     {
+      "i": 0,
+      "full": "08:30Your day, already sortedElena opens her list: she knows who to see to first, and why.",
+      "w": 388,
+      "h": 446,
+      "left": 112.5,
+      "right": 500.5,
+      "top": 790.08,
+      "fullyInBox": true
+     },
+     {
+      "i": 1,
+      "full": "11:21What matters, firstLaura asks for a viewing and names an area and a budget: NuovaSolution alerts Elena, with high priority.",
+      "w": 388,
+      "h": 446,
+      "left": 518.5,
+      "right": 906.5,
+      "top": 790.08,
+      "fullyInBox": true
+     },
+     {
+      "i": 2,
+      "full": "11:42The client, already answeredMarta is at a viewing: Mila asks about a flat on WhatsApp and gets a reply within the same minute.",
+      "w": 388,
+      "h": 446,
+      "left": 924.5,
+      "right": 1312.5,
+      "top": 790.08,
+      "fullyInBox": true
+     },
+     {
+      "i": 3,
+      "full": "16:00The flat, for the right clientLaura is looking in Estepona: NuovaSolution finds the flat in your portfolio that fits and points it out to you.",
+      "w": 388,
+      "h": 446,
+      "left": 112.5,
+      "right": 500.5,
+      "top": 1254.08,
+      "fullyInBox": true
+     },
+     {
+      "i": 4,
+      "full": "18:00The follow-up, doneA new flat comes in that fits Laura: since she gave her permission, NuovaSolution suggests it to her.",
+      "w": 388,
+      "h": 446,
+      "left": 518.5,
+      "right": 906.5,
+      "top": 1254.08,
+      "fullyInBox": true
+     },
+     {
+      "i": 5,
+      "full": "23:40Answered, with the office closedAn enquiry arrives at night: NuovaSolution replies, and at 8:30 it's on your list.",
+      "w": 388,
+      "h": 446,
+      "left": 924.5,
+      "right": 1312.5,
+      "top": 1254.08,
+      "fullyInBox": true
+     }
+    ],
+    "tapsUnder44": [],
+    "fontSizes": {
+     "15.00": 6,
+     "20.00": 6,
+     "16.00": 6
+    },
+    "overflowProbes": [
+     {
+      "at": 0,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 4841,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 9682,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 13970,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     }
+    ]
+   },
+   "clauses": {
+    "F87-1": {
+     "pass": true,
+     "why": "Karten 6 (Ausgangszustand 6); verlangt genau 6"
+    },
+    "F87-3": {
+     "pass": true,
+     "compared": 6,
+     "why": "alle 6 Volltexte zeichengleich und in derselben Folge"
+    },
+    "F87-4": {
+     "pass": true,
+     "compared": 4,
+     "why": "groesster Seitenueberlauf 0 px an 4 Scrollstaenden"
+    },
+    "F87-7": {
+     "pass": true,
+     "why": "0 erreichbare Tap-Ziele unter 44 px; kleinste Schrift 15 px"
+    },
+    "F87-6": {
+     "pass": true,
+     "why": "im Kasten 6 von 6; Kasten 1200x918 gegen 1200x918; Karten alle innerhalb +-2 px"
+    }
+   }
+  },
+  {
+   "path": "/es/rundgang",
+   "width": "d1440",
+   "got": {
+    "missing": false,
+    "box": {
+     "w": 1198,
+     "h": 916.98
+    },
+    "display": "grid",
+    "overflowX": "visible",
+    "scrollbarWidth": "none",
+    "scrollSnapType": "none",
+    "gridTemplateColumns": "387.328px 387.328px 387.344px",
+    "scrollWidth": 1198,
+    "clientWidth": 1198,
+    "maxScrollLeft": 0,
+    "count": 6,
+    "fullyInBox": 6,
+    "kids": [
+     {
+      "i": 0,
+      "full": "08:30Tu día, ya ordenadoElena abre su lista: sabe a quién atender primero y por qué.",
+      "w": 387.33,
+      "h": 445.5,
+      "left": 113.5,
+      "right": 500.83,
+      "top": 780.38,
+      "fullyInBox": true
+     },
+     {
+      "i": 1,
+      "full": "11:21Lo importante, primeroLaura pide visita y nombra zona y presupuesto: NuovaSolution avisa a Elena con prioridad alta.",
+      "w": 387.33,
+      "h": 445.5,
+      "left": 518.83,
+      "right": 906.16,
+      "top": 780.38,
+      "fullyInBox": true
+     },
+     {
+      "i": 2,
+      "full": "11:42El cliente, ya respondidoMarta está en una visita: Mila pregunta por WhatsApp por un piso y recibe respuesta en el mismo minuto.",
+      "w": 387.34,
+      "h": 445.5,
+      "left": 924.16,
+      "right": 1311.5,
+      "top": 780.38,
+      "fullyInBox": true
+     },
+     {
+      "i": 3,
+      "full": "16:00El piso, para el cliente adecuadoLaura busca en Estepona: NuovaSolution encuentra en tu cartera el piso que encaja y te lo señala.",
+      "w": 387.33,
+      "h": 445.48,
+      "left": 113.5,
+      "right": 500.83,
+      "top": 1243.88,
+      "fullyInBox": true
+     },
+     {
+      "i": 4,
+      "full": "18:00El seguimiento, hechoEntra un piso nuevo que encaja con Laura: como dio su permiso, NuovaSolution se lo propone.",
+      "w": 387.33,
+      "h": 445.48,
+      "left": 518.83,
+      "right": 906.16,
+      "top": 1243.88,
+      "fullyInBox": true
+     },
+     {
+      "i": 5,
+      "full": "23:40Respondido, con la oficina cerradaLlega una consulta de noche: NuovaSolution responde, y a las 8:30 la tienes en tu lista.",
+      "w": 387.34,
+      "h": 445.48,
+      "left": 924.16,
+      "right": 1311.5,
+      "top": 1243.88,
+      "fullyInBox": true
+     }
+    ],
+    "tapsUnder44": [],
+    "fontSizes": {
+     "15.00": 6,
+     "20.00": 6,
+     "16.00": 6
+    },
+    "overflowProbes": [
+     {
+      "at": 0,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 4762,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 9523,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     },
+     {
+      "at": 14084,
+      "scrollWidth": 1425,
+      "innerWidth": 1440,
+      "over": 0
+     }
+    ]
+   },
+   "clauses": {
+    "F87-1": {
+     "pass": true,
+     "why": "Karten 6 (Ausgangszustand 6); verlangt genau 6"
+    },
+    "F87-3": {
+     "pass": true,
+     "compared": 6,
+     "why": "alle 6 Volltexte zeichengleich und in derselben Folge"
+    },
+    "F87-4": {
+     "pass": true,
+     "compared": 4,
+     "why": "groesster Seitenueberlauf 0 px an 4 Scrollstaenden"
+    },
+    "F87-7": {
+     "pass": true,
+     "why": "0 erreichbare Tap-Ziele unter 44 px; kleinste Schrift 15 px"
+    },
+    "F87-6": {
+     "pass": true,
+     "why": "im Kasten 6 von 6; Kasten 1198x916.98 gegen 1198x916.98; Karten alle innerhalb +-2 px"
+    }
+   }
+  }
+ ]
+}
