@@ -504,7 +504,7 @@ export const home1103 = {
     rows: [
       { g: 0, icon: "reply", key: "replyWhatsapp" as ClaimKey, name: T("Respuestas en español por ⟦canales⟧", "Replies in Spanish on ⟦canales⟧") },
       { g: 0, icon: "languages", key: "languageNoted" as ClaimKey, name: T("Detección del idioma", "Language detection") },
-      { g: 0, icon: "mail", key: "mailboxConnection" as ClaimKey, name: T("Tu correo de Gmail o de Outlook", "Your Gmail or Outlook mailbox") }, // Copy 018ba6c §6.4: Outlook is a mailbox, not a CRM
+      { g: 0, icon: "mail", key: "mailboxConnection" as ClaimKey, name: T("Conexión con el correo de tu agencia", "Connection to your agency's mailbox") }, // Copy 018ba6c §6.4: Outlook is a mailbox, not a CRM; K-20 (the owner, 04.12., Copy da2d407 A): no brand names in the row, those stay in `entry.small` (:559)
       { g: 0, icon: "mail", key: "labels" as ClaimKey, name: T("Etiquetas en tu bandeja de Gmail", "Labels in your Gmail inbox") }, // Copy 31d749b D-8 (register line 14: Outlook has no labels)
       { g: 0, icon: "whatsapp", key: "whatsappOwnNumber" as ClaimKey, name: T("WhatsApp, con el número de tu agencia o con el nuestro", "WhatsApp, on your agency's number or on ours") }, // Copy 018ba6c §6.4 (register line 3)
       { g: 0, icon: "phone", key: "phoneAssistant" as ClaimKey, name: T("Asistente telefónico", "Phone assistant") },

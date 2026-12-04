@@ -173,7 +173,7 @@ export function PlansTable({ locale, view, headed = true }: { locale: Locale; vi
                             const Icon = ICONS[r.icon] ?? Box;
                             const s = planCell(r.key, code, view);
                             return (
-                              <li key={r.key} className="plans-card-row" data-state={s}>
+                              <li key={r.key} className="plans-card-row" data-plan-row={r.key} data-state={s}>
                                 <span className="plans-icon" aria-hidden="true"><Icon size={16} strokeWidth={1.9} /></span>
                                 <span className="plans-card-row-name">{name(r)}</span>
                                 <Cell status={s} locale={locale} compact />

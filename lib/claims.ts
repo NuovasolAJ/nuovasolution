@@ -133,6 +133,7 @@ export const planRows: { key: ClaimKey; plans: PlanCode[] }[] = [
   { key: "replyWhatsapp", plans: ALL },
   { key: "languageNoted", plans: ALL },
   { key: "labels", plans: ALL },
+  { key: "mailboxConnection", plans: ALL }, // K-20 (the owner, 04.12., Copy da2d407 A): the agency's mailbox row carried by every plan — missing since the row's arrival on 23.11. (018ba6c §6.4), which showed "–" in all three
   { key: "whatsappOwnNumber", plans: ALL },
   { key: "otherLanguages", plans: ALL },
   { key: "phoneAssistant", plans: GE },
