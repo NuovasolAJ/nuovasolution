@@ -40,11 +40,13 @@ Every card arrives at the same anchor (desktop: right column, vertically centred
 
 Exactly one card per stop, always at the same calm place (desktop: lower left, in the "calm readable area" 3D leaves in every frame; phone: bottom). It fades in with a 12 px rise over the held frames and fades out over the first six moving frames when the camera leaves the stop; nothing stacks, the picture does the moving. The quietest of the three; the visitor does not see the four as a set, which the stack gives for free.
 
-### Variant C — the chapter rail
+### Variant C — the chapter rail · **CHOSEN by the owner (04.12. evening, relayed by Audit, d8c68d09)**
+
+**The owner's note from the comparison:** keep the collapsed heads small so that as much villa as possible stays visible on the left. For the build this means: the closed heads at caption size (13 px, one line, 36 px tall each, the three closed ones ≈ 110 px together), the rail no wider than the open card (≈ 400 px on the desktop, ≤ 30 % of 1366), the panel's own padding 8 px, and nothing else on the rail; on the phone the closed heads sit as one slim row of four short labels under the open card, not as a list. Way 1 / Way 2 is still the owner's, Audit relays it. No build before the render and without his own line (K-22).
 
 A light limestone panel (translucent paper, blur on the desktop; the Rundgang panels' look) stands from the hall to the pool with the four heads 01–04; the current one is open as the full card, the passed ones are ticked, the coming ones wait below. The rail tells the visitor there are four and where they are, at the price of a persistent UI element over the villa and more height on the phone (the rail becomes a bottom sheet). Heads only change state; the open card crossfades, so nothing reflows.
 
-**Redesign's recommendation: A.** It is the owner's own pattern (stacked cards), keeps one anchor and one accent, needs no persistent chrome, and leaves the picture free. B is the fallback if the owner wants the villa to carry the scene alone. C only if he wants the four announced up front.
+**Redesign's recommendation was A; the owner chose C** (04.12. evening, via Audit, d8c68d09) with the note above. A and B stay in this file as the compared alternatives only.
 
 ## 2. Technical proposal — the scroll control
 
@@ -76,8 +78,8 @@ Redesign's recommendation: Way 1 for the page, with the ride's stop table as the
 
 ## 4. Open with the owner (nothing decided here)
 
-1. Variant A, B or C (Redesign: A).
-2. Way 1 (stage behind the page) or Way 2 (pinned chapter) (Redesign: Way 1).
+1. ~~Variant A, B or C (Redesign: A).~~ **Decided: C**, collapsed heads kept small (the owner, 04.12. evening, via Audit).
+2. Way 1 (stage behind the page) or Way 2 (pinned chapter) (Redesign: Way 1) — the owner decides next, Audit relays.
 3. The team-roles card: Copy's text and product view (the mock marks it).
 4. Whether the five preview boards from the 3D chat should replace the Pexels stand-ins in a second mockup round (15 min once they are in `docs/`).
 
