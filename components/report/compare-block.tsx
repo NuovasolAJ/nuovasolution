@@ -29,15 +29,14 @@ export function CompareBlock({ locale, view, id = "cmp" }: { locale: Locale; vie
   return (
     <section className="cmpb" aria-label={`${l(w.without)} · ${l(w.with)}`} data-compare-block data-compare-mode={mode}>
       <div className="cmpb-head">
-        <CompareToggle locale={locale} mode={mode} onChange={setMode} label={l(w.mark)} without={l(w.without)} with_={l(w.with)} id={id} />
+        <span className="cmp-label" id={`${id}-label`}>{l(w.mark)}</span>
         <p className="cmpb-lead">{l(w.lead)}</p>
       </div>
-      {/* one header row names the two columns; the cells carry only the figures */}
-      <div className="cmpb-row cmpb-row-head" aria-hidden="true">
-        <span className="cmpb-k" />
-        <span className={cn("cmpb-h cmpb-v-without", mode === "without" && "is-on")}>{l(w.without)}</span>
-        <span className={cn("cmpb-h cmpb-v-with", mode === "with" && "is-on")}>{l(w.with)}</span>
-        <span className="cmpb-d" />
+      {/* K-19b (the owner, 04.12.): the two buttons ARE the head row — each stands over its own figure column (the control spans the
+          two column tracks, `.cmpb-row-head .cmp-control`); the words are written once. The cells keep their own sr-only column prefix. */}
+      <div className="cmpb-row cmpb-row-head">
+        <span className="cmpb-k" aria-hidden="true" />
+        <CompareToggle locale={locale} mode={mode} onChange={setMode} labelledBy={`${id}-label`} without={l(w.without)} with_={l(w.with)} />
       </div>
       <dl className="cmpb-rows">
         {rows.map((r, i) => (

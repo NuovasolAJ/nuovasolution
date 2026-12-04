@@ -1145,17 +1145,21 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 /* the switch "Sin / Con NuovaSolution" (components/report/compare-toggle.tsx; 06.11., point 15) */
 .rep-compare { display: grid; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--border-hairline); background: var(--paper); }
 .rep-compare-note, .xr-compare-note { font-size: 0.9375rem; line-height: 1.5; color: var(--text-secondary); max-width: 72ch; }
-.cmp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .cmp-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-600); }
 /* K-19 (the owner, 04.12.): two visibly separate buttons with a gap — each its own bordered pill on the paper, the chosen one black with
-   white text (aria-pressed carries the state); no shared ground, no sliding thumb */
-.cmp-control { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.cmp-option { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--paper); font-size: 0.9375rem; font-weight: 500; color: var(--ink-700); white-space: nowrap; cursor: pointer; transition: color var(--motion-control) var(--ease-standard), background-color var(--motion-control) var(--ease-standard), border-color var(--motion-control) var(--ease-standard); }
+   white text (aria-pressed carries the state); no shared ground, no sliding thumb.
+   K-19b (the owner, 04.12., afternoon): the pair is the head row of the figures — the control spans the two figure columns of
+   `.cmpb-row` and splits them with the row's own column gap, so each button fills exactly its column (the columns are equal tracks,
+   see .cmpb-row). A phone shows the label on two lines inside the 44-px button; the desktop column holds it on one line. */
+.cmp-control { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; min-width: 0; grid-column: without-start / with-end; grid-row: without; }
+.cmp-option { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--paper); font-size: 0.75rem; line-height: 1.2; font-weight: 500; color: var(--ink-700); text-align: center; cursor: pointer; transition: color var(--motion-control) var(--ease-standard), background-color var(--motion-control) var(--ease-standard), border-color var(--motion-control) var(--ease-standard); }
 .cmp-option:hover { color: var(--ink-950); border-color: var(--border-interactive); }
 .cmp-option.is-on { color: #fff; background: var(--ink-950); border-color: var(--ink-950); }
 .cmp-option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .cmp-option-text { position: relative; }
-@media (max-width: 639px) { .cmp { display: grid; } .cmp-control { width: 100%; gap: 10px; } .cmp-option { min-height: 44px; padding: 6px 10px; font-size: 0.875rem; } }
+@media (min-width: 768px) { .cmp-control { gap: 18px; } .cmp-option { padding: 6px 10px; font-size: 0.875rem; white-space: nowrap; } }
+/* at 360 px the figure column is 89 px and the word "NuovaSolution" at 12 px is 84 px: one size down keeps it inside the pill */
+@media (max-width: 374px) { .cmp-option { padding: 6px 2px; font-size: 0.6875rem; } }
 /* 17.11. (owner 6): a word in the figure column takes the explanation's size and stays on one line */
 .cmpb-v-text .cmpb-v-figure { font-size: 0.8125rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; white-space: nowrap; }
 .xr-compare { display: grid; gap: 10px; }
@@ -1432,10 +1436,9 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 .cmpb-head { display: grid; gap: 10px; }
 .cmpb-lead { font-size: 1rem; line-height: 1.5; color: var(--text-primary); max-width: 64ch; }
 .cmpb-rows { display: grid; gap: 0; margin: 0; }
-.cmpb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "k without with" "d d d"; align-items: center; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
-.cmpb-row-head { margin-top: 16px; padding: 6px 0; border-top: 1px solid var(--border-hairline); }
-.cmpb-h { display: block; text-align: center; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; color: var(--ink-500); transition: color 360ms var(--ease-out); }
-.cmpb-h.is-on { color: var(--brand-ink); }
+/* K-19b: the two figure columns are equal tracks at every width, so the head row's buttons stand exactly over them */
+.cmpb-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "k without with" "d d d"; align-items: center; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); }
+.cmpb-row-head { margin-top: 16px; padding: 8px 0; border-top: 1px solid var(--border-hairline); }
 .cmpb-k { grid-area: k; font-size: 0.9375rem; font-weight: 600; color: var(--text-primary); }
 .cmpb-d { grid-area: d; margin: 0; font-size: 0.8125rem; line-height: 1.4; color: var(--text-muted); }
 .cmpb-v { display: grid; justify-items: center; margin: 0; padding: 6px 8px; border-radius: 12px; color: var(--ink-500); transition: background-color 360ms var(--ease-out), color 360ms var(--ease-out); }
@@ -1465,10 +1468,10 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 @media (min-width: 768px) {
   .cmpb { padding: 22px 28px 20px; }
   .cmpb-head { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
-  .cmpb-row { grid-template-columns: minmax(0, 1.1fr) 150px 150px minmax(0, 1fr); grid-template-areas: "k without with d"; gap: 12px 18px; }
+  .cmpb-row { grid-template-columns: minmax(0, 1.1fr) 184px 184px minmax(0, 1fr); grid-template-areas: "k without with d"; gap: 12px 18px; }
   .cmpb-close-text { position: absolute; inset: 0; }
 }
-@media (max-width: 767px) { .cmpb-close { min-height: 0; } .cmpb-h { font-size: 0.8125rem; } }
+@media (max-width: 767px) { .cmpb-close { min-height: 0; } }
 .cmpb .cmp-label { font-size: 0.8125rem; }
 /* the way in (§20) */
 .entry { display: grid; gap: 12px; padding: 22px 22px 20px; border-radius: 22px; background: var(--paper); color: var(--text-primary); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-card); }
