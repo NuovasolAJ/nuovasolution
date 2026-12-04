@@ -67,6 +67,54 @@ Four conditions:
 
 ---
 
+## 2b. Correction after Audit's answer (04.12., Lead at P1 246129): this replaces the action column of §2
+
+**Audit's answer:** in Prod, a web-form enquiry gets **no automatic reply**. The form channel is not approved for replies (`channel_outside_approval`). What happens instead:
+- the agent gets an alert mail, the note "Contesta tú …" and a task;
+- the record stores the channel `form` with the source "Website Form";
+- the agent's card says "Por el formulario web".
+
+**The rule for ⟦canales⟧:**
+- The default for ⟦canales⟧ becomes `REPLY_CHANNELS`: "WhatsApp y email" / "WhatsApp and e-mail", as today.
+- **Only row 7** (`home-1103.ts:106`, "De dónde llega cada consulta") lists every arrival channel, the web form included. Its condition is met: Prod stores the origin.
+
+**Copy's earlier list, corrected:**
+- **:62 is not a plain arrival line.** The flow's next step is "Responde en nombre de tu agencia". With the form listed in step 1, the reader concludes the form gets an automatic reply. So :62 stays `REPLY_CHANNELS`.
+- **:505 is a reply row,** not an arrival row. Copy's earlier message listed it among the arrival sentences; that was wrong. It stays "por WhatsApp y email".
+
+| # | Place | Now |
+|---|---|---|
+| 1 | `meta.description` | **no new text**: the sentence of today stays, filled from `REPLY_CHANNELS`. The shortened text of §2 is withdrawn |
+| 2 | `q5` | stays, `REPLY_CHANNELS` |
+| 3 | `faq.ts:53–54` | stays, `REPLY_CHANNELS` |
+| 4 | FAQ Q-02 | the question stays "¿Qué canales se responden?"; the new question of §2 is withdrawn. **The answer gets a second sentence** (below) |
+| 5 | `home-1103.ts:62` flow | stays, `REPLY_CHANNELS` |
+| 6 | `home-1103.ts:100` "Consultas respondidas" | **no new text**: the sentence of today stays, `REPLY_CHANNELS`. The new text of §2 is withdrawn |
+| 7 | `home-1103.ts:106` origin | **all arrival channels**: "…: WhatsApp, email y formulario web. Así ves qué canal te trae clientes." / "…: WhatsApp, e-mail and web form. So you see which channel brings you clients." |
+| 8 | `home-1103.ts:505` plans row | stays "por WhatsApp y email" |
+| 9 | `home-1103.ts:591` home FAQ | stays, `REPLY_CHANNELS` |
+| 10 | `platform-map.ts:47` | stays, `REPLY_CHANNELS` |
+
+**FAQ Q-02, the answer** (on the website the reader is the agency, so it is addressed to the agency, not to the end customer; Audit's "un compañero te contesta" speaks to the customer):
+
+| | Answer |
+|---|---|
+| **ES** | Consultas por ⟦canales⟧. Las del formulario web te llegan con su ficha y una tarea, y las contesta tu equipo. |
+| **EN** | Enquiries on ⟦canales⟧. Those from the web form reach you with their record and a task, and your team answers them. |
+
+The second sentence follows the key `webform`.
+
+**For the owner: the demonstration contradicts Prod.** These places show an automatic reply to a web form:
+- The web-form run of the demonstration (`home-demo.ts:238–241`) shows "Respuesta por email · martes 11:33" with an automatic reply to Sofía, two minutes after "Enviar".
+- The task card "Gana nuevos clientes" (`agency-tasks.ts:42`) shows a valuation form marked "Pide valoración · respondida".
+
+The question for the owner:
+- **Does the finished product answer a web form automatically?**
+  - If yes: the preview stays as it is under V-1 = A. For the public release this is a "noch nicht" line, with the reply approval for the form channel as its condition.
+  - If no: Copy writes the form run to end with the task, "Contesta tu equipo", and the card to say "Pide valoración · tarea para tu equipo".
+
+---
+
 ## 3. FAQ Q-20 (Outlook)
 
 - Copy confirms that the answer stays as delivered in `d020f99` §3a while Outlook is not live.
