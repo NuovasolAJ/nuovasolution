@@ -1,10 +1,9 @@
-import { preload } from "react-dom";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
 import { brief1120 } from "@/lib/content/brief-1120";
 import type { ClaimView } from "@/lib/claims";
-import { HeroPhoto, HERO_PHOTO } from "./hero-image";
+import { HeroPhoto } from "./hero-image";
 import { ChevronDown } from "lucide-react";
 import { HeroDemo } from "./hero-demo";
 import { PainBand } from "./pain-band";
@@ -24,16 +23,15 @@ import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
 /* RV6 b9b3984: the room is measured against a 100svh probe element, the same unit the CSS decides with — innerHeight grows when a phone's
    browser bar collapses mid-scroll and would flip the mode under the visitor; svh does not move */
 const HERO_FIT_SCRIPT = `(function(){var s=document.querySelector('section[data-hero="film"]');if(!s)return;var c=s.querySelector('.hf-content');var p=s.querySelector('.hf-svh');function f(){if(!c||window.innerWidth>=1024){s.removeAttribute('data-hero-fit');return;}var svh=p?p.getBoundingClientRect().height:window.innerHeight;var room=svh-c.getBoundingClientRect().height;s.setAttribute('data-hero-fit',room>=150?'peek':'edge');}f();window.addEventListener('resize',f);window.addEventListener('load',f);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(f);}})();`;
-const PICTURE = HERO_PHOTO.src; // the owner, 27.11.: a licensed photo for E2 (the 3D render stays in the repository for the later stage); 03.12.: photo K1
-
 export function Hero({ locale, view, stage = false }: { locale: Locale; view: ClaimView; stage?: boolean }) {
   const w = home1103.hero;
   const b = brief1120.hero;
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const p = (path: string) => localePath(locale, path);
   const mila = b.bubbles[0];
-  // the picture is the first paint of the page: preloaded so the largest paint does not wait for it (on the Rundgang stage the stage carries it)
-  if (!stage) preload(PICTURE, { as: "image" });
+  // K-17 (RV6 95cdd18, 03.12.): the picture's preload comes from the <img fetchPriority="high"> itself — the server writes one responsive
+  // <link rel="preload" as="image" imageSrcSet imageSizes> for it, so the phone fetches only its 960 file. The earlier manual
+  // preload(src) without widths made every phone load the 1920 file beside it (+149 kB) and is gone.
 
   return (
     <>
