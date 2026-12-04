@@ -1,0 +1,91 @@
+# The villa scroll ride · card choreography, scroll engine, effort — Redesign's draft for Audit and the owner (v1, Thu 04.12.2026)
+
+**What this is.** Pre-work on the owner's order (relayed by Audit, 04.12. 16:xx): mockups of where the four cards appear along the 3D lane's 240-frame ride and how they come and go, a technical proposal for the scroll control, and an effort estimate for the build after the render. Nothing is built into the site, nothing deployed, nothing pushed; the protected preview stays on `3446b18` = `dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z`. The build itself starts only on the owner's line "K-22" (Audit, 04.12.), and only after the render exists.
+
+**Inputs.** 3D's spec of 04.12. 15:45: 240 PNG frames 1920 × 1080, `frame-001 … frame-240`, order = scroll order, repo `nuova-3d` `deliverables/villa/renders/desktop_1920x1080/` (release zip), constant exposure, no vignette; web sizes / WebP / black-and-white derived by Redesign (the owner's spec of 27.11.); portrait `mobile_1080x1920` later; desktop expected Saturday evening. Stops: 1–21 entrance → door · 22–41 door · 42–61 hall · 62–81 hall → stairs · 82–101 stairs → gallery · 102–121 gallery → bedroom · 122–141 bedroom · 142–161 transition to the balcony · 162–181 balcony → pool · 182–201 pool · 202–219 pan · 220–240 bird's eye with the logo (final picture). At every stop the first ~7 frames stand still.
+
+**Placeholders.** The five preview boards from the 3D chat were not in Redesign's hands this afternoon; the mockups use the licensed black-and-white stills of the Rundgang prototype (`public/media/tour/`, Pexels License, `FOTOS_LIZENZ_1124_v1.md`) as neutral stand-ins, one per stop, each labelled with the frame number it stands for. They show card placement and choreography, not the villa.
+
+## 1. The mockups (`villa_scroll_1204/`)
+
+| File | What it shows |
+|---|---|
+| `villa-A-kontaktbogen.png`, `villa-B-…`, `villa-C-…` | one contact sheet per variant: desktop 1366 × 768 at the entrance (hero), the hall mid-entry, hall, bedroom, balcony, pool, final picture; phone 390 × 844 at the hall and the pool |
+| `villa-mock.html` + `villa-render.mjs` | the mockup page (variant, stop, device as URL parameters) and the Playwright script that rendered it; tokens, card markup and type copied from `app/globals.css` / `.at-card`; the mock never ships. The single frames (`villa-<A|B|C>-<desktop|phone>-halt<0–5>[-enter].png`, 27 files, 17 MB) are not committed — `node villa-render.mjs <mock> <stills dir> <out>` regenerates them in a minute |
+
+**Card texts** are the site's own (Copy's lines in `lib/content/agency-tasks.ts`: "Atiende por ti" with Mila's WhatsApp exchange, "Cada mañana, el día claro" with the 08:30 list, "Reactiva tus contactos" with the Benalmádena match). The "team roles" card has no card on the site yet: the mock uses Copy's existing lines ("Tu equipo y sus roles", `capabilities.ts:291`; "Quién hace qué hoy, y qué ya está hecho.", `platform-map.ts:76`; the FAQ answer on roles, `faq.ts:177`) and marks that Copy chooses the product view. The action label "Ver cómo se reparte el día" is a WORKING placeholder for Copy. Every line stays Copy's to confirm; nothing here is a new claim.
+
+### Where the cards appear (the same in all three variants)
+
+| Stop (frames) | What stands over the picture | Why here |
+|---|---|---|
+| Entrance 001–021 | the hero as today (words, the finished task card, the main action) | unchanged |
+| Door 022–041 | the pain line (B2) on its panel | the threshold = the enquiry left waiting |
+| **Hall 042–061** | **card 1 · Posteingang** "Atiende por ti" (Mila's WhatsApp) | the first room: the enquiry arrives, the reply is already there |
+| 062–121 (hall → stairs → gallery → bedroom) | nothing new | pure camera moves; short in scroll terms (§2) |
+| **Bedroom 122–141** | **card 2 · Aufgaben** "Cada mañana, el día claro" (08:30 list) | the calm room = the morning list |
+| 142–161 (to the balcony) | nothing new | |
+| **Balcony 162–181** | **card 3 · Teamrollen** "Tu equipo y sus roles" | the overview from above = who does what |
+| **Pool 182–201** | **card 4 · Objektvorschlag** "Reactiva tus contactos" (Benalmádena) | the last room before the finale |
+| Pan 202–219 | the cards leave (per variant) | |
+| Bird's eye with logo 220–240 | the closing panel (K-21, flat `--ink-950`) with "Prueba Essential gratis"; the logo lies in the pool floor from the render | unchanged closing |
+
+The report, the plans table, trust and FAQ are not part of the ride: they follow the ride as normal sections, as today (the owner's rule of 27.11.: the architecture must not force extra scroll distance; see §2 for the two ways to place the ride).
+
+### Variant A — the stack on the right (recommended)
+
+Every card arrives at the same anchor (desktop: right column, vertically centred; phone: above the fixed bar). It rises 24 px and fades in over the stop's seven held frames, stands while the reader reads, and when the next card arrives it slips 12 px up and shrinks to 96.5 % behind the new one, showing only its head line ("01 · Atiende por ti"). By the pool the four tasks stand collected as one stack, the current on top — the same sticky-stack pattern the site already uses for the agency tasks (`.at-card`). In the pan (202–219) the stack slides off to the right and fades; the closing panel rises over the bird's eye. One accent (the black button on white cards), no zigzag (one anchor throughout). Phone: the same anchor at the bottom, stack offsets 8 px; the fixed bar never covers a card (the anchor sits above it).
+
+### Variant B — one card, the calm zone
+
+Exactly one card per stop, always at the same calm place (desktop: lower left, in the "calm readable area" 3D leaves in every frame; phone: bottom). It fades in with a 12 px rise over the held frames and fades out over the first six moving frames when the camera leaves the stop; nothing stacks, the picture does the moving. The quietest of the three; the visitor does not see the four as a set, which the stack gives for free.
+
+### Variant C — the chapter rail
+
+A light limestone panel (translucent paper, blur on the desktop; the Rundgang panels' look) stands from the hall to the pool with the four heads 01–04; the current one is open as the full card, the passed ones are ticked, the coming ones wait below. The rail tells the visitor there are four and where they are, at the price of a persistent UI element over the villa and more height on the phone (the rail becomes a bottom sheet). Heads only change state; the open card crossfades, so nothing reflows.
+
+**Redesign's recommendation: A.** It is the owner's own pattern (stacked cards), keeps one anchor and one accent, needs no persistent chrome, and leaves the picture free. B is the fallback if the owner wants the villa to carry the scene alone. C only if he wants the four announced up front.
+
+## 2. Technical proposal — the scroll control
+
+**Frame sequence drawn to a canvas, not video scrubbing.** A scrubbed MP4 needs every frame to be a keyframe to seek exactly (all-intra, 20–30 MB at 1080p), seeking backwards stutters, iOS Safari throttles `currentTime` seeks and needs a gesture to load, and the stop stills would still be extra assets. Frames: exact, both directions, stills are a subset, per-stop loading. The reference pages of 27.11. use both; the one with readable product layers (solstice) uses frames.
+
+**Assets (derived by Redesign from the 240 PNGs with one `sharp` script, committed under `evidence/`).** Desktop: three widths, 1920 / 1366 / 960, WebP, quality ~78, black-and-white per the owner's look; the twelve stop stills additionally as `<img>`-ready files (poster + fallback). Expected sizes for an architectural render (to be measured on the real frames, not promised): ~90–120 kB per 1920 frame → ~24 MB for 240; ~55 kB at 1366 → ~13 MB; ~30 kB at 960 → ~7 MB. Phone: once `mobile_1080x1920` lands, 720 and 1080 wide, every second frame (120 frames; the held frames are duplicates anyway) → ~3 MB at 720. Until then the phone shows the stop stills only (cropped per stop with a focal point) and does not scrub — no desktop frame is cropped into a portrait ride.
+
+**Loading order.** The first frame as the poster at the viewport width (one request, in the first screen's budget); then the twelve stop stills (~0.7 MB desktop) — they are the reduced-motion / Save-Data / slow-connection / error fallback and the thing the reader sees while the in-between frames arrive; then the moving frames in order of distance from the current stop, six in flight, over HTTP/2. Decode budget: a sliding window of at most 32 decoded `ImageBitmap`s around the current frame (240 decoded 1080p frames would be ~2 GB); the compressed files stay in the browser cache. Canvas sized to the viewport × DPR (DPR capped at 2), `drawImage` with cover-fit; the frame index = the scroll progress mapped through the stop table, written from one passive scroll listener + `requestAnimationFrame`, no React state per frame (as `tour-stage.tsx` does today).
+
+**Where the ride sits on the page — the owner's call (one question, §4).**
+- *Way 1 — the stage behind the page* (what `/rundgang` does today with eight stills): one fixed full-window layer, the existing sections ride over it; each section span maps to a stop (the held frame while the section is read, the twenty moving frames over the section's last part, as the crossfade zone today). No extra scroll distance, nothing pinned, every section and action stays as it is. The four cards would be the agency-task cards riding where they already are; the choreography of §1 applies to how they enter.
+- *Way 2 — the ride as one pinned chapter* between the hero and the report: a sticky `100svh` stage with a track of ~4 000 px on the desktop (240 frames at ~10 px per frame plus a reading hold of ~400 px per stop), the four cards absolutely placed over the canvas as in the mockups, the rest of the page after it. Exact card timing, but it adds that scroll distance (the owner's rule of 27.11. speaks against corridors; the holds carry the reading, the moves are ~200 px each).
+Redesign's recommendation: Way 1 for the page, with the ride's stop table as the single mapping (`MAP` in `tour-stage.tsx` already is that table, scenes become frame ranges); Way 2 only if the owner wants the ride as its own chapter with the cards exactly as mocked.
+
+**Widths.** 1366 (and up): the full ride. 390 / 360: stop stills until the portrait set exists, then the 120-frame portrait ride; the fixed bar "Prueba Essential gratis" stays independent of the ride (it is `position: fixed` outside the stage, as today); tap targets ≥ 44 px; the card never under the bar. **Reduced motion / Save-Data / 2g-3g / load error:** the stop stills switch at the stop boundaries, cards appear without the rise, everything readable and every action usable; the page offers all sections without the film (the owner's rule of 27.11.). **Navigation, jump links, keyboard:** untouched by the ride (the stage takes no pointer events, `aria-hidden`).
+
+**Measurement before the state is named (RV6's yardstick fixed before the build):** throttled phone (slow 4G, 4× CPU) first screen and whole ride; frame count and bytes per width; decode memory on the phone; text contrast on the lightest and the darkest frame used, both languages; the stop frames reached at the section edges; back-scroll reaches the same frame; reduced-motion stills; the bar over no action.
+
+## 3. Effort after the render (working days; the owner's viewing round not included)
+
+| Step | Effort |
+|---|---|
+| Asset pipeline: `sharp` script, three widths + stop stills + poster, black-and-white, size table | 0.5 |
+| Frame engine: loader with the stop-first order, decode window, canvas draw, scroll → frame mapping, fallbacks (reduced motion / Save-Data / error), stills mode | 1.5 |
+| Card choreography of the chosen variant (A: the stack anchor, enter / slip-back / leave; B or C similar) | 0.5 |
+| Phone: stop stills with focal points now; the portrait set when it lands (another 0.5 then) | 0.5 |
+| Measurement + evidence (throttled phone, contrast on the lightest/darkest frame, keyboard/nav independence, the probe for RV6) | 1 |
+| **Total** | **≈ 4 days ± 1**, then the owner's viewing, then the push on his line |
+
+## 4. Open with the owner (nothing decided here)
+
+1. Variant A, B or C (Redesign: A).
+2. Way 1 (stage behind the page) or Way 2 (pinned chapter) (Redesign: Way 1).
+3. The team-roles card: Copy's text and product view (the mock marks it).
+4. Whether the five preview boards from the 3D chat should replace the Pexels stand-ins in a second mockup round (15 min once they are in `docs/`).
+
+## 5. Audit's Monday list — effort per point, one line each (Audit's addendum of 04.12., Copy's texts in `mail/COPY_TO_AUDIT_0412_TEXTE_v1.md`, d020f99; build only on the owner's line, no push)
+
+- **(a) Gmail line and FAQ Q-20:** `home-1103.ts:559` → "Conectamos contigo tu buzón de Gmail." / "We connect your Gmail mailbox with you."; `faq.ts:334` → Copy's Q-20 answer (ES/EN from the file); text only, no "pronto" — **~20 min + build + probe (text equality ES/EN, register: the FAQ carries `keys: ["outlook"]`, which Audit/API should re-check against the new answer).**
+- **(b) `.closing-line` height 0 on the phone:** already measured on `dpl_CDv6A5…`: the desktop line is `m-hide` (height 0 below 640 by design), the phone line `.m-only.closing-line` renders with its own text ("Lo preparamos contigo y lo usas con nosotros al lado.", contrast 14.38) — `evidence/k20-k21-dpl-3446b18.txt` 360/390; **nothing to fix; 15 min to write the proof for RV6 if wanted.**
+- **(c) /packages: the 14-day line only as the page's entry (`es.ts:378`):** `PlansTable` already takes `headed={false}` on /packages, but the pilot lines `brief-1120.ts:109/110` render unconditionally at `plans-table.tsx:110–111`; gate them with `headed` (or an own prop `pilotLine`) so the home keeps them and /packages loses both the desktop line and its phone short form; the caption under the closing button and the home untouched — **~20 min + build + probe (line absent on /packages ES/EN 360/1366, present on the home).**
+- **(d) platform-map entries without a sub-page (matching, posts, comments, ads → `#functions`):** `platform-map.ts:121` sends an entry to `/platform/<slug>` only when its capability page is published; posts/comments/ads have slugs (social-growth, lead-acquisition) and fall back while those pages are unpublished, matching has no slug. Proposal: keep the link, make it land on the right area opened — `#functions` with `data-chapter-jump="grow"` for all four (the detail buttons already do this, the owner's line of 27.11.) — **~45 min + build + probe (Enter/click lands on "Crece" opened, focus on the area's button)**; publishing the sub-pages is API/Audit's register call, removing the link Copy's/the owner's.
+
+Status: implementiert und wartet auf unabhängige technische und finale Prüfung — applies to nothing here yet; this file is a draft for the owner's decision.

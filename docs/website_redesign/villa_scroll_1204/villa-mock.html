@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa scroll ride · card mockups (A / B / C)</title>
+<style>
+  /* tokens copied from app/globals.css (read 04.12.) — the mockup never ships */
+  :root { --ink-950:#0e0e0f; --ink-900:#18181a; --ink-700:#45454a; --ink-600:#5b5b61; --ink-400:#9b9ba2; --ink-200:#dedee2; --ink-100:#ebebee; --ink-50:#f4f4f6; --ivory:#f8f8f9; --paper:#fff; --text-muted:#5f5f66; --hair:#ebebee; --wa-chrome:#075e54; --wa-wall:#e5ddd5; --wa-out:#dcf8c6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink-950); background: var(--ink-950); }
+  body { position: relative; width: 100vw; height: 100vh; }
+  /* the stage: one frame, full window; a placeholder still stands in for the render */
+  .stage { position: absolute; inset: 0; overflow: hidden; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focal, 50% 50%); filter: grayscale(1); }
+  .stage .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,15,.18) 0%, rgba(14,14,15,0) 30%, rgba(14,14,15,0) 70%, rgba(14,14,15,.28) 100%); }
+  .chip { position: absolute; left: 16px; bottom: 14px; padding: 5px 9px; border-radius: 8px; background: rgba(14,14,15,.72); color: #fff; font-size: 11px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  /* header as on the site (reduced) */
+  header { position: absolute; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; z-index: 5; }
+  .wordmark { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .wordmark i { width: 22px; height: 22px; border-radius: 6px; background: #fff; display: inline-block; }
+  .hbtn { min-height: 40px; padding: 0 16px; border-radius: 10px; background: var(--ink-950); color: #fff; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+  /* cards (the agency task card of the site, .at-card) */
+  .card { width: 400px; display: grid; gap: 12px; padding: 18px 16px 16px; border-radius: 20px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--hair), 0 18px 40px -28px rgba(26,25,23,.55); }
+  .no { font-size: 13px; font-weight: 600; letter-spacing: .06em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  .words { display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 10px; align-items: baseline; }
+  .title { margin: 0; font-size: 22px; line-height: 1.15; letter-spacing: -.02em; font-weight: 600; }
+  .line { grid-column: 2; margin: 6px 0 0; max-width: 32ch; font-size: 15px; line-height: 1.45; color: var(--ink-700); }
+  .action { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 16px; border-radius: 10px; background: var(--ink-950); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .proof { position: relative; display: grid; gap: 6px; padding: 12px 12px 10px; border-radius: 14px; background: var(--ink-50); box-shadow: inset 0 0 0 1px var(--hair); font-size: 14px; line-height: 1.4; }
+  .proof.chat { background: var(--wa-wall); }
+  .chat-head { display: flex; align-items: center; gap: 6px; margin: -12px -12px 2px; padding: 7px 12px; border-radius: 14px 14px 0 0; background: var(--wa-chrome); color: #fff; font-size: 13px; font-weight: 600; }
+  .bub { max-width: 85%; padding: 7px 10px; border-radius: 12px; }
+  .in { justify-self: start; background: #fff; border-top-left-radius: 2px; }
+  .out { justify-self: end; background: var(--wa-out); border-top-right-radius: 2px; }
+  .mark { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+  .proof p, .proof li { margin: 0; }
+  .proof ol, .proof ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .proof b { font-weight: 600; }
+  .src { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  /* anchors */
+  .anchor { position: absolute; z-index: 4; }
+  [data-dev="desktop"] .anchor-right { right: 72px; top: 50%; transform: translateY(-50%); }
+  [data-dev="desktop"] .anchor-left { left: 72px; bottom: 72px; }
+  [data-dev="phone"] .card { width: calc(100vw - 32px); padding: 14px 14px 12px; }
+  [data-dev="phone"] .anchor-right, [data-dev="phone"] .anchor-left { left: 16px; right: 16px; top: auto; bottom: 84px; transform: none; }
+  [data-dev="phone"] .title { font-size: 19px; }
+  [data-dev="phone"] .line { font-size: 14px; }
+  [data-dev="phone"] header { height: 60px; padding: 0 16px; }
+  /* the phone bar of the site */
+  .mbar { display: none; position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px 14px; background: rgba(248,248,249,.92); backdrop-filter: blur(8px); z-index: 6; }
+  .mbar a { display: flex; justify-content: center; align-items: center; min-height: 48px; border-radius: 12px; background: var(--ink-950); color: #fff; font-weight: 600; text-decoration: none; }
+  [data-dev="phone"] .mbar { display: block; }
+  /* card states */
+  .card { opacity: 0; visibility: hidden; transform: translateY(24px); }
+  .card.on { opacity: 1; visibility: visible; transform: none; }
+  .card.entering { opacity: .5; visibility: visible; transform: translateY(12px); }
+  /* A: the stack — the current on top, the earlier ones behind it (as the site's sticky stack) */
+  [data-v="A"] .anchor-right { display: grid; }
+  [data-v="A"] .anchor-right .card { grid-area: 1 / 1; transform-origin: 50% 0; }
+  [data-v="A"] .card.behind1 { opacity: 1; visibility: visible; transform: translateY(-12px) scale(.965); }
+  [data-v="A"] .card.behind2 { opacity: 1; visibility: visible; transform: translateY(-24px) scale(.93); }
+  [data-v="A"] .card.behind3 { opacity: 1; visibility: visible; transform: translateY(-36px) scale(.895); }
+  [data-v="A"] .card.behind1 > *, [data-v="A"] .card.behind2 > *, [data-v="A"] .card.behind3 > * { visibility: hidden; }
+  [data-v="A"] .card.behind1::after, [data-v="A"] .card.behind2::after, [data-v="A"] .card.behind3::after { content: attr(data-head); position: absolute; left: 16px; top: 14px; font-size: 13px; font-weight: 600; color: var(--text-muted); visibility: visible; }
+  [data-v="A"] .card { position: relative; }
+  [data-v="A"] .card.behind1 { z-index: 2; } [data-v="A"] .card.behind2 { z-index: 1; } [data-v="A"] .card.behind3 { z-index: 0; } [data-v="A"] .card.on { z-index: 3; }
+  /* C: the chapter rail — a light panel with the four heads; the current one open */
+  .rail { display: none; position: absolute; z-index: 4; width: 420px; left: 72px; top: 50%; transform: translateY(-50%); padding: 10px; border-radius: 24px; background: rgba(248,248,249,.82); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), 0 30px 70px -40px rgba(12,12,14,.6); }
+  [data-v="C"] .rail { display: grid; gap: 6px; }
+  [data-v="C"] .anchor-right, [data-v="C"] .anchor-left { display: none; }
+  .rail .head { display: flex; gap: 10px; align-items: baseline; padding: 10px 12px; border-radius: 12px; font-weight: 600; font-size: 15px; color: var(--ink-700); }
+  .rail .head .no { color: var(--ink-400); }
+  .rail .head.past { color: var(--ink-400); }
+  .rail .head.past::after { content: "✓"; margin-left: auto; color: var(--ink-400); font-weight: 600; }
+  .rail .card { width: auto; opacity: 1; visibility: visible; transform: none; }
+  [data-dev="phone"] .rail { width: auto; left: 12px; right: 12px; top: auto; bottom: 80px; transform: none; padding: 8px; }
+  [data-dev="phone"] .rail .head { padding: 7px 10px; font-size: 13px; }
+  /* the closing (the flat panel of K-21) over the bird view, the logo lies in the pool from the render */
+  .closing { display: none; position: absolute; z-index: 4; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(720px, calc(100vw - 32px)); padding: 44px 24px; border-radius: 28px; background: var(--ink-950); color: var(--ivory); text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 30px 70px -40px rgba(12,12,14,.6); }
+  .closing.on { display: block; }
+  .closing h2 { margin: 0 auto; max-width: 22ch; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -.02em; font-weight: 600; text-wrap: balance; }
+  .closing p { margin: 14px auto 0; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--ink-200); }
+  .closing .btn { display: inline-flex; align-items: center; min-height: 56px; margin-top: 22px; padding: 0 26px; border-radius: 999px; background: #fff; color: var(--ink-950); font-weight: 600; font-size: 16px; text-decoration: none; }
+  .closing small { display: block; margin-top: 14px; font-size: 13px; color: var(--ink-400); }
+  .logo-in-pool { position: absolute; left: 50%; top: 58%; width: 120px; height: 120px; transform: translate(-50%,-50%) rotate(16deg); border-radius: 28px; background: rgba(255,255,255,.55); mix-blend-mode: multiply; opacity: .55; }
+  .logo-in-pool::after { content: "N"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 72px; font-weight: 700; color: var(--ink-950); opacity: .7; }
+  /* hero words for stop 0 */
+  .hero { display: none; position: absolute; z-index: 4; left: 72px; top: 50%; transform: translateY(-50%); max-width: 680px; color: #fff; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
+  .hero.on { display: block; }
+  .hero h1 { margin: 0; font-size: 64px; line-height: 1.04; letter-spacing: -.025em; font-weight: 600; }
+  .hero p { margin: 18px 0 0; font-size: 20px; line-height: 1.5; max-width: 42ch; color: var(--ink-100); }
+  .hero .btn { display: inline-flex; align-items: center; min-height: 56px; margin-top: 22px; padding: 0 24px; border-radius: 12px; background: var(--ink-950); color: #fff; font-weight: 600; text-decoration: none; }
+  [data-dev="phone"] .hero { left: 16px; right: 16px; top: 42%; max-width: none; }
+  [data-dev="phone"] .hero h1 { font-size: 34px; }
+  [data-dev="phone"] .hero p { font-size: 16px; }
+  /* legend */
+  .legend { position: absolute; right: 16px; bottom: 14px; z-index: 7; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,.9); font-size: 11px; color: var(--ink-700); font-variant-numeric: tabular-nums; }
+  [data-dev="phone"] .legend { right: 12px; bottom: auto; top: 66px; }
+  [data-dev="phone"] .chip { left: 12px; bottom: auto; top: 66px; max-width: 200px; }
+  [data-dev="phone"] .legend { display: none; }
+</style>
+</head>
+<body data-v="A" data-stop="1" data-dev="desktop">
+  <div class="stage"><img id="frame" alt=""><div class="veil"></div><div class="logo-in-pool" id="pool-logo" hidden></div><div class="chip" id="chip"></div></div>
+  <header><span class="wordmark"><i></i>NuovaSolution</span><span class="hbtn">Prueba Essential gratis</span></header>
+
+  <div class="hero" id="hero">
+    <h1>Mientras tú enseñas una casa, otro cliente te escribe.</h1>
+    <p>NuovaSolution responde por tu agencia, deja cada consulta en su ficha y te avisa de la que importa.</p>
+    <a class="btn" href="#">Ver la tarea terminada</a>
+  </div>
+
+  <!-- C: the chapter rail -->
+  <div class="rail" id="rail"></div>
+
+  <!-- A and B: the anchors -->
+  <div class="anchor anchor-right" id="anchor"></div>
+
+  <template id="cards">
+    <article class="card" data-card="1" data-head="01 · Atiende por ti">
+      <div class="words"><p class="no">01</p><h3 class="title">Atiende por ti</h3><p class="line">WhatsApp, email y teléfono: cada consulta recibe respuesta y queda en su ficha.</p><a class="action" href="#">Ver cómo responde</a></div>
+      <div class="proof chat"><p class="chat-head">WhatsApp · 11:42</p><p class="bub in">¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?</p><p class="bub out">Hola, Mila, soy el asistente de Marta. La disponibilidad de la ref. 9895153 te la confirma ella por teléfono. ¿A qué hora te viene bien que te llame?</p><p class="mark">Ejemplo · datos ficticios</p></div>
+    </article>
+    <article class="card" data-card="2" data-head="02 · Cada mañana, el día claro">
+      <div class="words"><p class="no">02</p><h3 class="title">Cada mañana, el día claro</h3><p class="line">Cada persona sabe qué toca hoy, y el lunes ves la semana en un informe.</p><a class="action" href="#">Ver el informe de ejemplo</a></div>
+      <div class="proof"><p><b>08:30 · Buenos días, Marta. Hoy, 3 cosas:</b></p><ol><li>Proponer fecha a los Keller</li><li>Devolver la llamada a Álvaro, desde las 16:00</li><li>Enviar a Sofía lo disponible en alquiler</li></ol><p style="color:var(--ink-700)">Lunes · llega el informe de tu semana</p><p class="mark">Ejemplo · datos ficticios</p></div>
+    </article>
+    <article class="card" data-card="3" data-head="03 · Tu equipo y sus roles">
+      <div class="words"><p class="no">03</p><h3 class="title">Tu equipo y sus roles</h3><p class="line">Quién hace qué hoy, y qué ya está hecho.</p><a class="action" href="#">Ver cómo se reparte el día</a></div>
+      <div class="proof"><p class="src">Texto de Copy (FAQ) · la vista de producto la elige Copy</p><p>Invitas a tu equipo y defines un rol para cada persona, y los roles deciden qué ven y qué hacen.</p><p class="mark">Ejemplo · datos ficticios</p></div>
+    </article>
+    <article class="card" data-card="4" data-head="04 · Reactiva tus contactos">
+      <div class="words"><p class="no">04</p><h3 class="title">Reactiva tus contactos</h3><p class="line">Entra un inmueble que encaja y volvemos a escribir a quien buscaba algo así, con su permiso.</p><a class="action" href="#">Ver cómo propone inmuebles</a></div>
+      <div class="proof"><p><b>Entra: ático en Benalmádena, 275.000 €</b></p><p>Javier buscaba en marzo: ático, hasta 280.000 €</p><p>«¿Sigues buscando?» · «Sí, ¿cuándo puedo verlo?»</p><p class="mark">Ejemplo · datos ficticios</p></div>
+    </article>
+  </template>
+
+  <div class="closing" id="closing">
+    <h2>14 días con Essential para ver qué consultas se te escapan.</h2>
+    <p>Te enseñamos el sistema, lo preparamos contigo y lo usas en tu agencia con nosotros al lado. Todo por escrito.</p>
+    <a class="btn" href="#">Prueba Essential gratis</a>
+    <small>Sin tarjeta. Las condiciones, por escrito.</small>
+  </div>
+
+  <div class="mbar"><a href="#">Prueba Essential gratis</a></div>
+  <div class="legend" id="legend"></div>
+
+<script>
+  // stops: frame ranges from 3D (04.12., 15:45) — the first ~7 frames of each stop stand still
+  const STOPS = [
+    { n: 0, name: "Eingang", frames: "001–021", hold: "001–007", still: "s1-entrance", focal: "50% 50%", card: 0 },
+    { n: 1, name: "Halle", frames: "042–061", hold: "042–048", still: "s3-hall", focal: "50% 50%", card: 1 },
+    { n: 2, name: "Schlafzimmer", frames: "122–141", hold: "122–128", still: "s4-rooms", focal: "40% 50%", card: 2 },
+    { n: 3, name: "Balkon", frames: "162–181", hold: "162–168", still: "s7-balcony", focal: "50% 50%", card: 3 },
+    { n: 4, name: "Pool", frames: "182–201", hold: "182–188", still: "s8-pool", focal: "50% 50%", card: 4 },
+    { n: 5, name: "Vogelperspektive mit Logo", frames: "220–240", hold: "220–226", still: "s8-pool", focal: "50% 60%", card: 0, closing: true },
+  ];
+  const q = new URLSearchParams(location.search);
+  const v = q.get("v") || "A", stop = +(q.get("stop") || 1), dev = q.get("dev") || "desktop", t = q.get("t"); // t=enter → the entering state of the current card
+  const stillsBase = q.get("stills") || "../../../../../../../../Desktop/Nuovasolution/public/media/tour";
+  document.body.dataset.v = v; document.body.dataset.stop = stop; document.body.dataset.dev = dev;
+  const S = STOPS[stop];
+  const img = document.getElementById("frame");
+  img.src = `${stillsBase}/${S.still}-${dev === "phone" ? 960 : 1920}.webp`; img.style.setProperty("--focal", S.focal);
+  document.getElementById("chip").textContent = `frame-${S.frames.split("–")[0]} · ${S.name} · Haltepunkt ${S.hold} · Platzhalter: Rundgang-Standbild (Pexels)`;
+  document.getElementById("pool-logo").hidden = !S.closing;
+  document.getElementById("hero").classList.toggle("on", stop === 0);
+  document.getElementById("closing").classList.toggle("on", !!S.closing);
+  const tpl = document.getElementById("cards").content;
+  const cards = [...tpl.querySelectorAll(".card")].map((c) => c.cloneNode(true));
+  const cur = S.card;
+  if (v === "A") {
+    // the stack: the current on top, the earlier ones behind, nothing leaves until the closing
+    const host = document.getElementById("anchor");
+    cards.forEach((c) => { const k = +c.dataset.card; if (k < cur) c.classList.add(`behind${cur - k}`); else if (k === cur) c.classList.add(t === "enter" ? "entering" : "on"); host.appendChild(c); });
+    if (t === "enter" && cur > 1) cards[cur - 2].classList.remove(`behind1`), cards[cur - 2].classList.add("on"); // mid-entry: the previous still on top
+  } else if (v === "B") {
+    // one card at a time, always the same calm place (lower left on the desktop); fades at the stop, leaves when the camera moves
+    const host = document.getElementById("anchor"); host.classList.remove("anchor-right"); host.classList.add("anchor-left");
+    cards.forEach((c) => { const k = +c.dataset.card; if (k === cur) { c.classList.add(t === "enter" ? "entering" : "on"); host.appendChild(c); } }); // only the current card exists in B (a first render had all four in flow, the column ran off the top)
+  } else {
+    // C: the chapter rail — four heads, the current one open, the passed ones ticked; the rail stands from the hall to the pool
+    const rail = document.getElementById("rail");
+    if (cur) {
+      cards.forEach((c) => { const k = +c.dataset.card; if (k === cur) rail.appendChild(c); else { const h = document.createElement("div"); h.className = "head" + (k < cur ? " past" : ""); h.innerHTML = `<span class="no">0${k}</span><span>${c.dataset.head.slice(5)}</span>`; rail.appendChild(h); } });
+      // order: heads before the open card stay above it, later ones below
+      [...rail.children].sort((a, b) => (+(a.dataset.card || a.querySelector(".no").textContent)) - (+(b.dataset.card || b.querySelector(".no").textContent))).forEach((n) => rail.appendChild(n));
+    } else rail.style.display = "none";
+  }
+  document.getElementById("legend").textContent = `Variante ${v} · ${dev} · Halt ${stop} ${S.name} (frames ${S.frames})${t === "enter" ? " · Einblendung (Mitte)" : ""}`;
+</script>
+</body>
+</html>
