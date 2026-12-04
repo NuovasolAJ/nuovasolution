@@ -168,7 +168,9 @@ export const demoChannels: DemoChannel[] = [
       taskHead: T("Tarea para Marta", "Task for Marta"),
       note: T("Si nadie coge la tarea en una hora, se lo recordamos a Marta.", "If nobody takes the task within an hour, we remind Marta."),
     },
-    timings: [0, 700, 2300, 1600, 600, 1800, 500, 400, 400, 400, 600, 500, 600],
+    // K-18 (the owner, 04.12.): tighter — the first reply ~1.3 s after the start (and after "Repetir demo"), Marta's call-back task
+    // ~5.9 s; every message stays on the surface, only the pauses are shorter (was 3.0 s / 10.4 s)
+    timings: [0, 400, 900, 1300, 400, 700, 300, 300, 300, 300, 350, 300, 350],
   },
   {
     key: "email",

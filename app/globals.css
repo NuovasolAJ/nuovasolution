@@ -1147,14 +1147,15 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 .rep-compare-note, .xr-compare-note { font-size: 0.9375rem; line-height: 1.5; color: var(--text-secondary); max-width: 72ch; }
 .cmp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .cmp-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-600); }
-.cmp-control { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 999px; background: var(--ink-100); }
-.cmp-option { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; font-size: 0.9375rem; font-weight: 500; color: var(--ink-700); white-space: nowrap; cursor: pointer; transition: color var(--motion-control) var(--ease-standard); }
-.cmp-option:hover { color: var(--ink-950); }
-.cmp-option.is-on { color: #fff; background: var(--ink-950); }
+/* K-19 (the owner, 04.12.): two visibly separate buttons with a gap — each its own bordered pill on the paper, the chosen one black with
+   white text (aria-pressed carries the state); no shared ground, no sliding thumb */
+.cmp-control { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cmp-option { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 18px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--paper); font-size: 0.9375rem; font-weight: 500; color: var(--ink-700); white-space: nowrap; cursor: pointer; transition: color var(--motion-control) var(--ease-standard), background-color var(--motion-control) var(--ease-standard), border-color var(--motion-control) var(--ease-standard); }
+.cmp-option:hover { color: var(--ink-950); border-color: var(--border-interactive); }
+.cmp-option.is-on { color: #fff; background: var(--ink-950); border-color: var(--ink-950); }
 .cmp-option:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.cmp-thumb { position: absolute; inset: 0; border-radius: 999px; background: var(--ink-950); }
 .cmp-option-text { position: relative; }
-@media (max-width: 639px) { .cmp { display: grid; } .cmp-control { width: 100%; } .cmp-option { min-height: 44px; padding: 6px 10px; font-size: 0.875rem; } }
+@media (max-width: 639px) { .cmp { display: grid; } .cmp-control { width: 100%; gap: 10px; } .cmp-option { min-height: 44px; padding: 6px 10px; font-size: 0.875rem; } }
 /* 17.11. (owner 6): a word in the figure column takes the explanation's size and stays on one line */
 .cmpb-v-text .cmpb-v-figure { font-size: 0.8125rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; white-space: nowrap; }
 .xr-compare { display: grid; gap: 10px; }
