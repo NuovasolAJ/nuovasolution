@@ -113,6 +113,19 @@ The question for the owner:
   - If yes: the preview stays as it is under V-1 = A. For the public release this is a "noch nicht" line, with the reply approval for the form channel as its condition.
   - If no: Copy writes the form run to end with the task, "Contesta tu equipo", and the card to say "Pide valoración · tarea para tu equipo".
 
+## 2c. After the owner's decision FORMULAR-ANTWORT = JA (04.12. 17:34, 561b8187)
+
+**The decision:** a web-form enquiry gets an automatic reply by email, like a mail enquiry. Lead builds it, staging first; Prod comes with its own line.
+
+**What this changes in §2b:**
+- **The Q-02 sentence of §2b is withdrawn.** "…y las contesta tu equipo" would be false as soon as the form reply is live. It is not built, not even keyed. Q-02 stays as it is today.
+- **Until the Prod proof** (`webform` still "soon" in the register): §2b applies. Every sentence uses `REPLY_CHANNELS`; only the origin line `:106` names the form.
+- **From the Prod proof on** (`webform` "included", with the reply proven): **§2 applies again, with its three new texts.**
+  - meta.description (shortened), Q-02 (the new question) and `:100` (the new line).
+  - `:62` may then list the form too: the next step, "Responde en nombre de tu agencia", is then true for the form as well.
+  - `:505` stays "por WhatsApp y email". The reply leaves by email, never on the form (RV6 C-4).
+- `home-demo.ts:238–241` and `agency-tasks.ts:42` stay as they are.
+
 ---
 
 ## 3. FAQ Q-20 (Outlook)
