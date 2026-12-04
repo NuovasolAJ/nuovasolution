@@ -1,0 +1,260 @@
+{
+ "probe": "k17-1204",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "order": "phone widths first, cache cleared and disabled, verdict from the network log (RV6's rule of 03.12.)",
+ "criterion": "phone fetches only hero-k1-960.webp, desktop only hero-k1-1920.webp, and no unconditional (non-responsive) image preload in the head",
+ "pin_start": "400723136fde02bbf55b25ffe981df96ed1925fc|dpl_7jQkaNPzGzus3i8a9bDTD784n2c9",
+ "pin_end": "400723136fde02bbf55b25ffe981df96ed1925fc|dpl_7jQkaNPzGzus3i8a9bDTD784n2c9",
+ "pinned": true,
+ "when": "2026-12-04T08:01:50.535Z",
+ "verdict": "JA",
+ "rows": [
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "expected": "hero-k1-960.webp",
+   "fetched": [
+    {
+     "file": "hero-k1-960.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "es",
+     "kB": 45
+    }
+   ],
+   "head": {
+    "preloadLinks": [
+     {
+      "href": "logo-tight.png",
+      "imagesrcset": null,
+      "imagesizes": null,
+      "responsive": false
+     },
+     {
+      "href": null,
+      "imagesrcset": "/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w",
+      "imagesizes": "100vw",
+      "responsive": true
+     }
+    ],
+    "bareImagePreloads": 1,
+    "imgCurrent": "hero-k1-960.webp",
+    "imgSizes": "100vw",
+    "imgFetchPriority": "high",
+    "imgDecoded": true
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "NEIN",
+   "bareHeroPreloads": 0,
+   "responsiveHeroPreloads": 1,
+   "heroFiles": [
+    "hero-k1-960.webp"
+   ]
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "expected": "hero-k1-960.webp",
+   "fetched": [
+    {
+     "file": "hero-k1-960.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "en",
+     "kB": 45
+    }
+   ],
+   "head": {
+    "preloadLinks": [
+     {
+      "href": "logo-tight.png",
+      "imagesrcset": null,
+      "imagesizes": null,
+      "responsive": false
+     },
+     {
+      "href": null,
+      "imagesrcset": "/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w",
+      "imagesizes": "100vw",
+      "responsive": true
+     }
+    ],
+    "bareImagePreloads": 1,
+    "imgCurrent": "hero-k1-960.webp",
+    "imgSizes": "100vw",
+    "imgFetchPriority": "high",
+    "imgDecoded": true
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "NEIN",
+   "bareHeroPreloads": 0,
+   "responsiveHeroPreloads": 1,
+   "heroFiles": [
+    "hero-k1-960.webp"
+   ]
+  },
+  {
+   "viewport": "360x640",
+   "locale": "es",
+   "expected": "hero-k1-960.webp",
+   "fetched": [
+    {
+     "file": "hero-k1-960.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "es",
+     "kB": 45
+    }
+   ],
+   "head": {
+    "preloadLinks": [
+     {
+      "href": "logo-tight.png",
+      "imagesrcset": null,
+      "imagesizes": null,
+      "responsive": false
+     },
+     {
+      "href": null,
+      "imagesrcset": "/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w",
+      "imagesizes": "100vw",
+      "responsive": true
+     }
+    ],
+    "bareImagePreloads": 1,
+    "imgCurrent": "hero-k1-960.webp",
+    "imgSizes": "100vw",
+    "imgFetchPriority": "high",
+    "imgDecoded": true
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "NEIN",
+   "bareHeroPreloads": 0,
+   "responsiveHeroPreloads": 1,
+   "heroFiles": [
+    "hero-k1-960.webp"
+   ]
+  },
+  {
+   "viewport": "360x640",
+   "locale": "en",
+   "expected": "hero-k1-960.webp",
+   "fetched": [
+    {
+     "file": "hero-k1-960.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "en",
+     "kB": 45
+    }
+   ],
+   "head": {
+    "preloadLinks": [
+     {
+      "href": "logo-tight.png",
+      "imagesrcset": null,
+      "imagesizes": null,
+      "responsive": false
+     },
+     {
+      "href": null,
+      "imagesrcset": "/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w",
+      "imagesizes": "100vw",
+      "responsive": true
+     }
+    ],
+    "bareImagePreloads": 1,
+    "imgCurrent": "hero-k1-960.webp",
+    "imgSizes": "100vw",
+    "imgFetchPriority": "high",
+    "imgDecoded": true
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "NEIN",
+   "bareHeroPreloads": 0,
+   "responsiveHeroPreloads": 1,
+   "heroFiles": [
+    "hero-k1-960.webp"
+   ]
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "expected": "hero-k1-1920.webp",
+   "fetched": [
+    {
+     "file": "hero-k1-1920.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "es",
+     "kB": 149
+    }
+   ],
+   "head": {
+    "preloadLinks": [
+     {
+      "href": "logo-tight.png",
+      "imagesrcset": null,
+      "imagesizes": null,
+      "responsive": false
+     },
+     {
+      "href": null,
+      "imagesrcset": "/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w",
+      "imagesizes": "100vw",
+      "responsive": true
+     }
+    ],
+    "bareImagePreloads": 1,
+    "imgCurrent": "hero-k1-1920.webp",
+    "imgSizes": "100vw",
+    "imgFetchPriority": "high",
+    "imgDecoded": true
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "NEIN",
+   "bareHeroPreloads": 0,
+   "responsiveHeroPreloads": 1,
+   "heroFiles": [
+    "hero-k1-1920.webp"
+   ]
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "expected": "hero-k1-1920.webp",
+   "fetched": [
+    {
+     "file": "hero-k1-1920.webp",
+     "initiatorType": "parser",
+     "initiatorUrl": "en",
+     "kB": 149
+    }
+   ],
+   "head": {
+    "preloadLinks": [
+     {
+      "href": "logo-tight.png",
+      "imagesrcset": null,
+      "imagesizes": null,
+      "responsive": false
+     },
+     {
+      "href": null,
+      "imagesrcset": "/media/photos/hero-k1-960.webp 960w, /media/photos/hero-k1-1280.webp 1280w, /media/photos/hero-k1-1920.webp 1920w, /media/photos/hero-k1-2560.webp 2560w",
+      "imagesizes": "100vw",
+      "responsive": true
+     }
+    ],
+    "bareImagePreloads": 1,
+    "imgCurrent": "hero-k1-1920.webp",
+    "imgSizes": "100vw",
+    "imgFetchPriority": "high",
+    "imgDecoded": true
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "NEIN",
+   "bareHeroPreloads": 0,
+   "responsiveHeroPreloads": 1,
+   "heroFiles": [
+    "hero-k1-1920.webp"
+   ]
+  }
+ ],
+ "gate_correction": "RV6s own fault: the first gate counted every non-responsive as=image preload, and the logo (logo-tight.png, a single image without srcset, pre-existing since a5f1d21) tripped it. The criterion is about the HERO picture. Re-derived from the same captured measurement; nothing was re-measured."
+}

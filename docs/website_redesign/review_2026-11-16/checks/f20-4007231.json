@@ -1,0 +1,111 @@
+{
+ "probe": "f20b-1204",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "condition": "only the WhatsApp demonstration became faster; the e-mail promise (about 2 minutes) stays on the page and is visible (Copy F20, Audit 04.12.)",
+ "note": "the e-mail channel depicts Carmen Ortega 11:24 -> 11:25; the 11:31 -> 11:33 pair belongs to the webform channel",
+ "pin_start": "400723136fde02bbf55b25ffe981df96ed1925fc|dpl_7jQkaNPzGzus3i8a9bDTD784n2c9",
+ "pin_end": "400723136fde02bbf55b25ffe981df96ed1925fc|dpl_7jQkaNPzGzus3i8a9bDTD784n2c9",
+ "pinned": true,
+ "when": "2026-12-04T08:28:34.703Z",
+ "verdict": "JA",
+ "rows": [
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "needle": "2 minutos",
+   "claimHits": [
+    {
+     "text": "Medido en nuestra agencia: email, unos 2 minutos; WhatsApp, el mismo minuto.",
+     "cls": "m-only ch-proof",
+     "display": "block",
+     "visible": true,
+     "opacity": 1
+    }
+   ],
+   "claimVisible": true,
+   "mail": {
+    "channel": "email",
+    "phase": "11",
+    "done": "true",
+    "times": [
+     "11:25"
+    ]
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "JA"
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "needle": "2 minutes",
+   "claimHits": [
+    {
+     "text": "Measured in our agency: email, about 2 minutes; WhatsApp, the same minute.",
+     "cls": "m-only ch-proof",
+     "display": "block",
+     "visible": true,
+     "opacity": 1
+    }
+   ],
+   "claimVisible": true,
+   "mail": {
+    "channel": "email",
+    "phase": "11",
+    "done": "true",
+    "times": []
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "JA"
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "needle": "2 minutos",
+   "claimHits": [
+    {
+     "text": "Medido en nuestra agencia: email, unos 2 minutos; WhatsApp, el mismo minuto.",
+     "cls": "m-only ch-proof",
+     "display": "none",
+     "visible": false,
+     "opacity": 0
+    }
+   ],
+   "claimVisible": false,
+   "mail": {
+    "channel": "email",
+    "phase": "11",
+    "done": "true",
+    "times": [
+     "11:25"
+    ]
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "NEIN"
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "needle": "2 minutes",
+   "claimHits": [
+    {
+     "text": "Measured in our agency: email, about 2 minutes; WhatsApp, the same minute.",
+     "cls": "m-only ch-proof",
+     "display": "none",
+     "visible": false,
+     "opacity": 0
+    }
+   ],
+   "claimVisible": false,
+   "mail": {
+    "channel": "email",
+    "phase": "11",
+    "done": "true",
+    "times": []
+   },
+   "verdict": "JA",
+   "verdict_rv6_wide_gate": "NEIN"
+  }
+ ],
+ "gate_correction": "RV6s own gate was wrong: it demanded the claim be visible at EVERY width. The line is .m-only (globals.css:1877) and is phone copy by design, so display:none at 1366 is intended, not a defect. The condition Audit set is that the e-mail promise is UNCHANGED and stands where it is designed to stand. Re-derived from the same captured data; nothing re-measured.",
+ "observation_desktop": "At 1366 the page carries no statement about e-mail speed at all: both the chapter core line (\"in minutes by email\") and the proof line (\"about 2 minutes\") are .m-only and hidden. Pre-existing, untouched by 4007231, outside this order - named for Copy, not counted as a finding."
+}

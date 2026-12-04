@@ -1,0 +1,2163 @@
+{
+ "probe": "k18-1204",
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "criterion": "first reply 1300 ms +/- 250, Marta's task 5900 ms +/- 250, median of 3 runs, on start AND on replay; clock from >=30% intersection (start) resp. the replay click; measured on the VISIBLE element's onset",
+ "registered": "after the build existed, before any measurement (Audit, 04.12.)",
+ "pin_start": "400723136fde02bbf55b25ffe981df96ed1925fc|dpl_7jQkaNPzGzus3i8a9bDTD784n2c9|preview|stub",
+ "pin_end": "400723136fde02bbf55b25ffe981df96ed1925fc|dpl_7jQkaNPzGzus3i8a9bDTD784n2c9|preview|stub",
+ "pinned": true,
+ "when": "2026-12-04T07:59:05.732Z",
+ "verdict": "JA",
+ "summary": {
+  "es 390x844": {
+   "startReply": 1350.6,
+   "startTask": 5933.2,
+   "replayReply": 1335.6,
+   "replayTask": 5924.6,
+   "entered": [
+    "run",
+    "run",
+    "run"
+   ],
+   "itemsShown": [
+    "13/13",
+    "13/13",
+    "13/13"
+   ],
+   "replayRestarted": true,
+   "verdict": "JA"
+  },
+  "en 390x844": {
+   "startReply": 1366.4,
+   "startTask": 5933.6,
+   "replayReply": 1339,
+   "replayTask": 5939.8,
+   "entered": [
+    "run",
+    "run",
+    "run"
+   ],
+   "itemsShown": [
+    "13/13",
+    "13/13",
+    "13/13"
+   ],
+   "replayRestarted": true,
+   "verdict": "JA"
+  },
+  "es 1366x768": {
+   "startReply": 1350,
+   "startTask": 5966.7,
+   "replayReply": 1335,
+   "replayTask": 5935.3,
+   "entered": [
+    "run",
+    "run",
+    "run"
+   ],
+   "itemsShown": [
+    "13/13",
+    "13/13",
+    "13/13"
+   ],
+   "replayRestarted": true,
+   "verdict": "JA"
+  },
+  "en 1366x768": {
+   "startReply": 1333.6,
+   "startTask": 5937,
+   "replayReply": 1333.2,
+   "replayTask": 5933.1,
+   "entered": [
+    "run",
+    "run",
+    "run"
+   ],
+   "itemsShown": [
+    "13/13",
+    "13/13",
+    "13/13"
+   ],
+   "replayRestarted": true,
+   "verdict": "JA"
+  }
+ },
+ "rows": [
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "run": 1,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1316.8,
+     "replyOnset": 1350.6,
+     "replyFull": 1500.8,
+     "phase12": 5915.5,
+     "taskOnset": 5932,
+     "taskFull": 6083.7
+    },
+    "t0top": 90,
+    "t0ratio": 0.419,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1762,
+    "viewportH": 844,
+    "maxRatio": 0.479,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.419
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.8,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1350.6,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1500.8,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.5,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5932,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.7,
+      "v": 0.915
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1306.8,
+     "replyOnset": 1324.1,
+     "replyFull": 1473.8,
+     "phase12": 5923.8,
+     "taskOnset": 5940.5,
+     "taskFull": 6090.5
+    },
+    "t0top": 90,
+    "t0ratio": 0.419,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1762,
+    "viewportH": 844,
+    "maxRatio": 0.479,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.419
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.8,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1350.6,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1500.8,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.5,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5932,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.7,
+      "v": 0.915
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1306.8,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1324.1,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1473.8,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5923.8,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5940.5,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6090.5,
+      "v": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "run": 2,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1317.1,
+     "replyOnset": 1351.2,
+     "replyFull": 1500.2,
+     "phase12": 5916.5,
+     "taskOnset": 5933.7,
+     "taskFull": 6083.7
+    },
+    "t0top": 90,
+    "t0ratio": 0.419,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1762,
+    "viewportH": 844,
+    "maxRatio": 0.479,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.419
+     },
+     {
+      "e": "phase2",
+      "ms": 1317.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1351.2,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1500.2,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5916.5,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.7,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.7,
+      "v": 0.915
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1324.4,
+     "replyOnset": 1341.8,
+     "replyFull": 1491.6,
+     "phase12": 5907.2,
+     "taskOnset": 5924.6,
+     "taskFull": 6074.7
+    },
+    "t0top": 90,
+    "t0ratio": 0.419,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1762,
+    "viewportH": 844,
+    "maxRatio": 0.479,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.419
+     },
+     {
+      "e": "phase2",
+      "ms": 1317.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1351.2,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1500.2,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5916.5,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.7,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.7,
+      "v": 0.915
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1324.4,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1341.8,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1491.6,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5907.2,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5924.6,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6074.7,
+      "v": 0.916
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "es",
+   "run": 3,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1316.5,
+     "replyOnset": 1335.5,
+     "replyFull": 1486.5,
+     "phase12": 5916.6,
+     "taskOnset": 5933.2,
+     "taskFull": 6086.2
+    },
+    "t0top": 90,
+    "t0ratio": 0.419,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1762,
+    "viewportH": 844,
+    "maxRatio": 0.479,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.419
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.5,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1335.5,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1486.5,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5916.6,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.2,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6086.2,
+      "v": 0.916
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1318.5,
+     "replyOnset": 1335.6,
+     "replyFull": 1485.4,
+     "phase12": 5901.6,
+     "taskOnset": 5918.6,
+     "taskFull": 6068.3
+    },
+    "t0top": 90,
+    "t0ratio": 0.419,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1762,
+    "viewportH": 844,
+    "maxRatio": 0.479,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.419
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.5,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1335.5,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1486.5,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5916.6,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.2,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6086.2,
+      "v": 0.916
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1318.5,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1335.6,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1485.4,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5901.6,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5918.6,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6068.3,
+      "v": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "run": 1,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1332.1,
+     "replyOnset": 1383.9,
+     "replyFull": 1531.4,
+     "phase12": 5930.8,
+     "taskOnset": 5966.7,
+     "taskFull": 6113.8
+    },
+    "t0top": 90,
+    "t0ratio": 0.39,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1893,
+    "viewportH": 844,
+    "maxRatio": 0.446,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.39
+     },
+     {
+      "e": "phase2",
+      "ms": 1332.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1383.9,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1531.4,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5930.8,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5966.7,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6113.8,
+      "v": 0.915
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1322.9,
+     "replyOnset": 1340.1,
+     "replyFull": 1493.1,
+     "phase12": 5923,
+     "taskOnset": 5939.8,
+     "taskFull": 6090.4
+    },
+    "t0top": 90,
+    "t0ratio": 0.39,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1893,
+    "viewportH": 844,
+    "maxRatio": 0.446,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.39
+     },
+     {
+      "e": "phase2",
+      "ms": 1332.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1383.9,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1531.4,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5930.8,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5966.7,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6113.8,
+      "v": 0.915
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1322.9,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1340.1,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1493.1,
+      "v": 0.916
+     },
+     {
+      "e": "phase12",
+      "ms": 5923,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5939.8,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6090.4,
+      "v": 0.916
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "run": 2,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1316.2,
+     "replyOnset": 1350,
+     "replyFull": 1500.4,
+     "phase12": 5916.5,
+     "taskOnset": 5933.6,
+     "taskFull": 6083.9
+    },
+    "t0top": 90,
+    "t0ratio": 0.39,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1893,
+    "viewportH": 844,
+    "maxRatio": 0.446,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.39
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.2,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1350,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1500.4,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5916.5,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.6,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.9,
+      "v": 0.916
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1322.2,
+     "replyOnset": 1339,
+     "replyFull": 1490.5,
+     "phase12": 5922.6,
+     "taskOnset": 5956.8,
+     "taskFull": 6105.1
+    },
+    "t0top": 90,
+    "t0ratio": 0.39,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1893,
+    "viewportH": 844,
+    "maxRatio": 0.446,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.39
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.2,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1350,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1500.4,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5916.5,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.6,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.9,
+      "v": 0.916
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1322.2,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1339,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1490.5,
+      "v": 0.916
+     },
+     {
+      "e": "phase12",
+      "ms": 5922.6,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5956.8,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6105.1,
+      "v": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "390x844",
+   "locale": "en",
+   "run": 3,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1332.2,
+     "replyOnset": 1366.4,
+     "replyFull": 1518.6,
+     "phase12": 5915.8,
+     "taskOnset": 5932.6,
+     "taskFull": 6082.6
+    },
+    "t0top": 90,
+    "t0ratio": 0.39,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1893,
+    "viewportH": 844,
+    "maxRatio": 0.446,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.39
+     },
+     {
+      "e": "phase2",
+      "ms": 1332.2,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1366.4,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1518.6,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.8,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5932.6,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6082.6,
+      "v": 0.915
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1314.6,
+     "replyOnset": 1331.1,
+     "replyFull": 1483.4,
+     "phase12": 5914.5,
+     "taskOnset": 5931.9,
+     "taskFull": 6081.7
+    },
+    "t0top": 90,
+    "t0ratio": 0.39,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 1893,
+    "viewportH": 844,
+    "maxRatio": 0.446,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.39
+     },
+     {
+      "e": "phase2",
+      "ms": 1332.2,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1366.4,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1518.6,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.8,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5932.6,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6082.6,
+      "v": 0.915
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1314.6,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1331.1,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1483.4,
+      "v": 0.916
+     },
+     {
+      "e": "phase12",
+      "ms": 5914.5,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5931.9,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6081.7,
+      "v": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "run": 1,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1332.9,
+     "replyOnset": 1350,
+     "replyFull": 1500.9,
+     "phase12": 5934.2,
+     "taskOnset": 5966.7,
+     "taskFull": 6116.4
+    },
+    "t0top": 90,
+    "t0ratio": 0.831,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 815,
+    "viewportH": 768,
+    "maxRatio": 0.942,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.831
+     },
+     {
+      "e": "phase2",
+      "ms": 1332.9,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1350,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1500.9,
+      "v": 0.916
+     },
+     {
+      "e": "phase12",
+      "ms": 5934.2,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5966.7,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6116.4,
+      "v": 0.915
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1318,
+     "replyOnset": 1335,
+     "replyFull": 1484.8,
+     "phase12": 5918.3,
+     "taskOnset": 5935.3,
+     "taskFull": 6084.9
+    },
+    "t0top": 90,
+    "t0ratio": 0.831,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 815,
+    "viewportH": 768,
+    "maxRatio": 0.942,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.831
+     },
+     {
+      "e": "phase2",
+      "ms": 1332.9,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1350,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1500.9,
+      "v": 0.916
+     },
+     {
+      "e": "phase12",
+      "ms": 5934.2,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5966.7,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6116.4,
+      "v": 0.915
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1318,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1335,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1484.8,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5918.3,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5935.3,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6084.9,
+      "v": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "run": 2,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1315,
+     "replyOnset": 1332.7,
+     "replyFull": 1484.6,
+     "phase12": 5932.4,
+     "taskOnset": 5968.5,
+     "taskFull": 6116
+    },
+    "t0top": 90,
+    "t0ratio": 0.831,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 815,
+    "viewportH": 768,
+    "maxRatio": 0.942,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.831
+     },
+     {
+      "e": "phase2",
+      "ms": 1315,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1332.7,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1484.6,
+      "v": 0.916
+     },
+     {
+      "e": "phase12",
+      "ms": 5932.4,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5968.5,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6116,
+      "v": 0.915
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1310.5,
+     "replyOnset": 1342.9,
+     "replyFull": 1493.3,
+     "phase12": 5925.5,
+     "taskOnset": 5942.3,
+     "taskFull": 6092.3
+    },
+    "t0top": 90,
+    "t0ratio": 0.831,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 815,
+    "viewportH": 768,
+    "maxRatio": 0.942,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.831
+     },
+     {
+      "e": "phase2",
+      "ms": 1315,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1332.7,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1484.6,
+      "v": 0.916
+     },
+     {
+      "e": "phase12",
+      "ms": 5932.4,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5968.5,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6116,
+      "v": 0.915
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1310.5,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1342.9,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1493.3,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5925.5,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5942.3,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6092.3,
+      "v": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "es",
+   "run": 3,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1333.9,
+     "replyOnset": 1382.1,
+     "replyFull": 1531.2,
+     "phase12": 5929.8,
+     "taskOnset": 5946.7,
+     "taskFull": 6097.4
+    },
+    "t0top": 90,
+    "t0ratio": 0.831,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 815,
+    "viewportH": 768,
+    "maxRatio": 0.942,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.831
+     },
+     {
+      "e": "phase2",
+      "ms": 1333.9,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1382.1,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1531.2,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5929.8,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5946.7,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6097.4,
+      "v": 0.915
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1315.1,
+     "replyOnset": 1332.5,
+     "replyFull": 1481.8,
+     "phase12": 5915.7,
+     "taskOnset": 5932.6,
+     "taskFull": 6081.9
+    },
+    "t0top": 90,
+    "t0ratio": 0.831,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 815,
+    "viewportH": 768,
+    "maxRatio": 0.942,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "Asistente automático de la agenciaHola, Mila, soy el asistente de Marta. La disp",
+    "task": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La llamada sigue",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.831
+     },
+     {
+      "e": "phase2",
+      "ms": 1333.9,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1382.1,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1531.2,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5929.8,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5946.7,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6097.4,
+      "v": 0.915
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1315.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1332.5,
+      "v": "Asistente automático de la agenciaHola, Mila, soy el asistente de Mart"
+     },
+     {
+      "e": "replyFull",
+      "ms": 1481.8,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.7,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5932.6,
+      "v": "TareaLlamar a Mila por el piso de NerjaMila ya tiene respuesta. La lla"
+     },
+     {
+      "e": "taskFull",
+      "ms": 6081.9,
+      "v": 0.914
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "run": 1,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1316.3,
+     "replyOnset": 1333.2,
+     "replyFull": 1483.5,
+     "phase12": 5917.4,
+     "taskOnset": 5937,
+     "taskFull": 6083.2
+    },
+    "t0top": 90,
+    "t0ratio": 0.727,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 932,
+    "viewportH": 768,
+    "maxRatio": 0.824,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.727
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.3,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1333.2,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1483.5,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5917.4,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5937,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.2,
+      "v": 0.914
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1316.3,
+     "replyOnset": 1334.1,
+     "replyFull": 1484.3,
+     "phase12": 5915.9,
+     "taskOnset": 5933.1,
+     "taskFull": 6083
+    },
+    "t0top": 90,
+    "t0ratio": 0.727,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 932,
+    "viewportH": 768,
+    "maxRatio": 0.824,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.727
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.3,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1333.2,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1483.5,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5917.4,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5937,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.2,
+      "v": 0.914
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.3,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1334.1,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1484.3,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.9,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.1,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083,
+      "v": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "run": 2,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1316.1,
+     "replyOnset": 1333.6,
+     "replyFull": 1483.4,
+     "phase12": 5915.6,
+     "taskOnset": 5933.9,
+     "taskFull": 6083.5
+    },
+    "t0top": 90,
+    "t0ratio": 0.727,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 932,
+    "viewportH": 768,
+    "maxRatio": 0.824,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.727
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1333.6,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1483.4,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.6,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.9,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.5,
+      "v": 0.916
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1316.1,
+     "replyOnset": 1333.2,
+     "replyFull": 1483.5,
+     "phase12": 5915.4,
+     "taskOnset": 5931.9,
+     "taskFull": 6082.4
+    },
+    "t0top": 90,
+    "t0ratio": 0.727,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 932,
+    "viewportH": 768,
+    "maxRatio": 0.824,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.727
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1333.6,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1483.4,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.6,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5933.9,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6083.5,
+      "v": 0.916
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1316.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1333.2,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1483.5,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5915.4,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5931.9,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6082.4,
+      "v": 0.915
+     }
+    ]
+   }
+  },
+  {
+   "viewport": "1366x768",
+   "locale": "en",
+   "run": 3,
+   "start": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1331.1,
+     "replyOnset": 1348.1,
+     "replyFull": 1499.1,
+     "phase12": 5931.1,
+     "taskOnset": 5948.1,
+     "taskFull": 6098
+    },
+    "t0top": 90,
+    "t0ratio": 0.727,
+    "t0set": true,
+    "epoch": "start",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 932,
+    "viewportH": 768,
+    "maxRatio": 0.824,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.727
+     },
+     {
+      "e": "phase2",
+      "ms": 1331.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1348.1,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1499.1,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5931.1,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5948.1,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6098,
+      "v": 0.915
+     }
+    ]
+   },
+   "replay": {
+    "marks": {
+     "replyHidden": true,
+     "taskHidden": true,
+     "phase2": 1308.6,
+     "replyOnset": 1325.7,
+     "replyFull": 1475.4,
+     "phase12": 5925.1,
+     "taskOnset": 5978.4,
+     "taskFull": 6124.7
+    },
+    "t0top": 90,
+    "t0ratio": 0.727,
+    "t0set": true,
+    "epoch": "replay",
+    "last": {
+     "phase": "12",
+     "entered": "run",
+     "done": "true",
+     "channel": "whatsapp"
+    },
+    "rootH": 932,
+    "viewportH": 768,
+    "maxRatio": 0.824,
+    "items": 13,
+    "itemsShown": 13,
+    "itemsShownNoTyping": 13,
+    "reply": "The agency's automated assistantHola, Mila, soy el asistente de Marta. La dispon",
+    "task": "TaskCall Mila about the flat in NerjaMila already has her answer. The call is st",
+    "log": [
+     {
+      "e": "t0",
+      "top": 90,
+      "ratio": 0.727
+     },
+     {
+      "e": "phase2",
+      "ms": 1331.1,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1348.1,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1499.1,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5931.1,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5948.1,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6098,
+      "v": 0.915
+     },
+     {
+      "e": "epoch",
+      "name": "replay"
+     },
+     {
+      "e": "phase2",
+      "ms": 1308.6,
+      "v": "2"
+     },
+     {
+      "e": "replyOnset",
+      "ms": 1325.7,
+      "v": "The agency's automated assistantHola, Mila, soy el asistente de Marta."
+     },
+     {
+      "e": "replyFull",
+      "ms": 1475.4,
+      "v": 0.915
+     },
+     {
+      "e": "phase12",
+      "ms": 5925.1,
+      "v": "12"
+     },
+     {
+      "e": "taskOnset",
+      "ms": 5978.4,
+      "v": "TaskCall Mila about the flat in NerjaMila already has her answer. The "
+     },
+     {
+      "e": "taskFull",
+      "ms": 6124.7,
+      "v": 0.915
+     }
+    ]
+   }
+  }
+ ]
+}
