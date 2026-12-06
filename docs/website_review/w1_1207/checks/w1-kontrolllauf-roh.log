@@ -1,0 +1,51 @@
+Vorzustand: ../mobile_1204/mobile-1204-3446b18.json
+  36 Zeilen, 226 Abschnitte, 36 h1 | Build 3446b18 dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z | pinned true
+  V-0 erfuellt: Vergleich im Blick gegen im Blick (sections[].textChars), nie gegen inventory[].textChars.
+  Bekannt und deshalb kein Befund: 6 von 226 Abschnitten (section.flow.fs) weichen im Vorzustand zwischen Inventar und im-Blick um genau -1 ab.
+Neuer Lauf gegen: https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app
+  Modus: Messung auf der Deployment-Kennung | /api/build Anfang: 3446b18 dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z
+home-es-m390                 JA      Abschnitte 12/12  V-3=JA V-4=JA V-5=JA
+home-en-m390                 JA      Abschnitte 12/12  V-3=JA V-4=JA V-5=JA
+platform-es-m390             JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+platform-en-m390             JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+cap-ai-sales-agent-es-m390   JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-lead-intelligence-es-m390 JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-crm-es-m390              JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-daily-assistant-es-m390  JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+packages-es-m390             JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+packages-en-m390             JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+faq-es-m390                  JA      Abschnitte 7/7  V-3=JA V-4=JA V-5=JA
+faq-en-m390                  JA      Abschnitte 7/7  V-3=JA V-4=JA V-5=JA
+contact-es-m390              JA      Abschnitte 1/1  V-3=JA V-4=JA V-5=JA
+example-report-es-m390       JA      Abschnitte 7/7  V-3=JA V-4=JA V-5=JA
+legal-privacy-es-m390        JA      Abschnitte 9/9  V-3=JA V-4=JA V-5=JA
+login-es-m390                JA      Abschnitte 1/1  V-3=JA V-4=JA V-5=JA
+signup-es-m390               JA      Abschnitte 1/1  V-3=JA V-4=JA V-5=JA
+rundgang-es-m390             JA      Abschnitte 12/12  V-3=JA V-4=JA V-5=JA
+home-es-d1440                JA      Abschnitte 12/12  V-3=JA V-4=JA V-5=JA
+home-en-d1440                JA      Abschnitte 12/12  V-3=JA V-4=JA V-5=JA
+platform-es-d1440            JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+platform-en-d1440            JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+cap-ai-sales-agent-es-d1440  JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-lead-intelligence-es-d1440 JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-crm-es-d1440             JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-daily-assistant-es-d1440 JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+packages-es-d1440            JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+packages-en-d1440            JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+faq-es-d1440                 JA      Abschnitte 7/7  V-3=JA V-4=JA V-5=JA
+faq-en-d1440                 JA      Abschnitte 7/7  V-3=JA V-4=JA V-5=JA
+contact-es-d1440             JA      Abschnitte 1/1  V-3=JA V-4=JA V-5=JA
+example-report-es-d1440      JA      Abschnitte 7/7  V-3=JA V-4=JA V-5=JA
+legal-privacy-es-d1440       JA      Abschnitte 9/9  V-3=JA V-4=JA V-5=JA
+login-es-d1440               JA      Abschnitte 1/1  V-3=JA V-4=JA V-5=JA
+signup-es-d1440              JA      Abschnitte 1/1  V-3=JA V-4=JA V-5=JA
+rundgang-es-d1440            JA      Abschnitte 12/12  V-3=JA V-4=JA V-5=JA
+/api/build Ende: 3446b18 dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z — gebunden
+
+V-1 (alle 36 Zeilen ohne Fehler): JA - 36 Zeilen gelaufen, 0 mit Fehler
+V-6 (es wurde etwas verglichen): JA - 226 von 226 Abschnittspaaren, 36 von 36 h1-Paaren verglichen
+
+Befunde: 0
+
+GESAMTURTEIL W1-Abgleich: JA   [Messung auf der Deployment-Kennung]
+Ergebnis: checks/w1-kontrolllauf-3446b18.json

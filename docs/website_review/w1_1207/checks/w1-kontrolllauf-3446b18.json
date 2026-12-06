@@ -1,0 +1,1861 @@
+{
+ "what": "W1-Abgleich: hat das Entfernen toter pub-Zweige etwas Sichtbares entfernt?",
+ "probe": "w1check.mjs",
+ "when": "2026-12-06T10:10:23.104Z",
+ "modus": "Messung auf der Deployment-Kennung",
+ "local": false,
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "ref": "../mobile_1204/mobile-1204-3446b18.json",
+ "refBuild": {
+  "start": {
+   "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+   "ref": "website_enterprise_redesign",
+   "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+   "env": "preview",
+   "mode": "stub"
+  },
+  "end": {
+   "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+   "ref": "website_enterprise_redesign",
+   "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+   "env": "preview",
+   "mode": "stub"
+  },
+  "pinned": true
+ },
+ "buildStart": {
+  "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+  "ref": "website_enterprise_redesign",
+  "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+  "env": "preview",
+  "mode": "stub"
+ },
+ "buildEnd": {
+  "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+  "ref": "website_enterprise_redesign",
+  "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+  "env": "preview",
+  "mode": "stub"
+ },
+ "pinned": true,
+ "vergleichsart": "im Blick gegen im Blick (sections[].textChars); Abgleich gegen inventory[].textChars ist verboten (6 Abschnitte weichen dort um -1 ab)",
+ "erwartet": {
+  "zeilen": 36,
+  "abschnitte": 226,
+  "h1": 36
+ },
+ "verglichen": {
+  "abschnittspaare": 226,
+  "h1Paare": 36
+ },
+ "klauseln": {
+  "V-1": true,
+  "V-6": true
+ },
+ "partial": false,
+ "gesamturteil": "JA",
+ "findings": [],
+ "aborts": [],
+ "rows": [
+  {
+   "tag": "home-es-m390",
+   "path": "/es",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "12 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "12 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 12,
+    "ref": 12
+   },
+   "title": {
+    "got": "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias",
+    "ref": "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias"
+   },
+   "measured": 12,
+   "h1": {
+    "got": {
+     "text": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "textContent": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "fontSize": "32.38px",
+     "lineHeight": "34.3228px",
+     "w": 358,
+     "h": 102.9,
+     "y": 257
+    },
+    "ref": {
+     "text": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "fontSize": "32.38px",
+     "lineHeight": "34.3228px",
+     "w": 358,
+     "h": 102.9,
+     "y": 257
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "home-en-m390",
+   "path": "/en",
+   "width": "m390",
+   "locale": "en",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "12 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "12 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 12,
+    "ref": 12
+   },
+   "title": {
+    "got": "NuovaSolution · Enquiries answered and organised for real estate agencies",
+    "ref": "NuovaSolution · Enquiries answered and organised for real estate agencies"
+   },
+   "measured": 12,
+   "h1": {
+    "got": {
+     "text": "Grow your agency. Not your workload.",
+     "textContent": "Grow your agency. Not your workload.",
+     "fontSize": "32.38px",
+     "lineHeight": "34.3228px",
+     "w": 358,
+     "h": 68.6,
+     "y": 230
+    },
+    "ref": {
+     "text": "Grow your agency. Not your workload.",
+     "fontSize": "32.38px",
+     "lineHeight": "34.3228px",
+     "w": 358,
+     "h": 68.6,
+     "y": 230
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "platform-es-m390",
+   "path": "/es/platform",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "5 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "5 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 5,
+    "ref": 5
+   },
+   "title": {
+    "got": "Visión general · NuovaSolution",
+    "ref": "Visión general · NuovaSolution"
+   },
+   "measured": 5,
+   "h1": {
+    "got": {
+     "text": "Todo lo que necesita una consulta, en un solo lugar",
+     "textContent": "Todo lo que necesita una consulta, en un solo lugar",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 159.9,
+     "y": 233
+    },
+    "ref": {
+     "text": "Todo lo que necesita una consulta, en un solo lugar",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 159.9,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "platform-en-m390",
+   "path": "/en/platform",
+   "width": "m390",
+   "locale": "en",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "5 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "5 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 5,
+    "ref": 5
+   },
+   "title": {
+    "got": "Platform overview · NuovaSolution",
+    "ref": "Platform overview · NuovaSolution"
+   },
+   "measured": 5,
+   "h1": {
+    "got": {
+     "text": "Everything one enquiry needs, in one place",
+     "textContent": "Everything one enquiry needs, in one place",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 119.9,
+     "y": 233
+    },
+    "ref": {
+     "text": "Everything one enquiry needs, in one place",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 119.9,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "cap-ai-sales-agent-es-m390",
+   "path": "/es/platform/ai-sales-agent",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "6 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "6 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 6,
+    "ref": 6
+   },
+   "title": {
+    "got": "Asistente de consultas · NuovaSolution",
+    "ref": "Asistente de consultas · NuovaSolution"
+   },
+   "measured": 6,
+   "h1": {
+    "got": {
+     "text": "Tus consultas reciben respuesta aunque estés en una visita.",
+     "textContent": "Tus consultas reciben respuesta aunque estés en una visita.",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 104.3,
+     "y": 233
+    },
+    "ref": {
+     "text": "Tus consultas reciben respuesta aunque estés en una visita.",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 104.3,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "cap-lead-intelligence-es-m390",
+   "path": "/es/platform/lead-intelligence",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "6 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "6 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 6,
+    "ref": 6
+   },
+   "title": {
+    "got": "Ficha y prioridad · NuovaSolution",
+    "ref": "Ficha y prioridad · NuovaSolution"
+   },
+   "measured": 6,
+   "h1": {
+    "got": {
+     "text": "Guarda lo que te ha contado cada cliente.",
+     "textContent": "Guarda lo que te ha contado cada cliente.",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 69.5,
+     "y": 233
+    },
+    "ref": {
+     "text": "Guarda lo que te ha contado cada cliente.",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 69.5,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "cap-crm-es-m390",
+   "path": "/es/platform/crm",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "6 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "6 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 6,
+    "ref": 6
+   },
+   "title": {
+    "got": "CRM · NuovaSolution",
+    "ref": "CRM · NuovaSolution"
+   },
+   "measured": 6,
+   "h1": {
+    "got": {
+     "text": "Tus canales conectados, una ficha por consulta.",
+     "textContent": "Tus canales conectados, una ficha por consulta.",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 104.3,
+     "y": 233
+    },
+    "ref": {
+     "text": "Tus canales conectados, una ficha por consulta.",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 104.3,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "cap-daily-assistant-es-m390",
+   "path": "/es/platform/daily-assistant",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "6 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "6 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 6,
+    "ref": 6
+   },
+   "title": {
+    "got": "Tareas diarias · NuovaSolution",
+    "ref": "Tareas diarias · NuovaSolution"
+   },
+   "measured": 6,
+   "h1": {
+    "got": {
+     "text": "La petición pasa a ser una tarea con dueño.",
+     "textContent": "La petición pasa a ser una tarea con dueño.",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 69.5,
+     "y": 233
+    },
+    "ref": {
+     "text": "La petición pasa a ser una tarea con dueño.",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 69.5,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "packages-es-m390",
+   "path": "/es/packages",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "5 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "5 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 5,
+    "ref": 5
+   },
+   "title": {
+    "got": "Paquetes · NuovaSolution",
+    "ref": "Paquetes · NuovaSolution"
+   },
+   "measured": 5,
+   "h1": {
+    "got": {
+     "text": "Elige tu plan",
+     "textContent": "Elige tu plan",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 40,
+     "y": 282
+    },
+    "ref": {
+     "text": "Elige tu plan",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 40,
+     "y": 282
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "packages-en-m390",
+   "path": "/en/packages",
+   "width": "m390",
+   "locale": "en",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "5 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "5 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 5,
+    "ref": 5
+   },
+   "title": {
+    "got": "Packages · NuovaSolution",
+    "ref": "Packages · NuovaSolution"
+   },
+   "measured": 5,
+   "h1": {
+    "got": {
+     "text": "Choose your plan",
+     "textContent": "Choose your plan",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 40,
+     "y": 282
+    },
+    "ref": {
+     "text": "Choose your plan",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 40,
+     "y": 282
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "faq-es-m390",
+   "path": "/es/faq",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "7 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "7 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 7,
+    "ref": 7
+   },
+   "title": {
+    "got": "Respuestas claras sobre lo que hace NuovaSolution · NuovaSolution",
+    "ref": "Respuestas claras sobre lo que hace NuovaSolution · NuovaSolution"
+   },
+   "measured": 7,
+   "h1": {
+    "got": {
+     "text": "Respuestas claras sobre lo que hace NuovaSolution",
+     "textContent": "Respuestas claras sobre lo que hace NuovaSolution",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 119.9,
+     "y": 233
+    },
+    "ref": {
+     "text": "Respuestas claras sobre lo que hace NuovaSolution",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 119.9,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "faq-en-m390",
+   "path": "/en/faq",
+   "width": "m390",
+   "locale": "en",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "7 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "7 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 7,
+    "ref": 7
+   },
+   "title": {
+    "got": "Straight answers about what NuovaSolution does · NuovaSolution",
+    "ref": "Straight answers about what NuovaSolution does · NuovaSolution"
+   },
+   "measured": 7,
+   "h1": {
+    "got": {
+     "text": "Straight answers about what NuovaSolution does",
+     "textContent": "Straight answers about what NuovaSolution does",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 119.9,
+     "y": 233
+    },
+    "ref": {
+     "text": "Straight answers about what NuovaSolution does",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 119.9,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "contact-es-m390",
+   "path": "/es/contact",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "1 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "1 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 1,
+    "ref": 1
+   },
+   "title": {
+    "got": "Contacto · NuovaSolution",
+    "ref": "Contacto · NuovaSolution"
+   },
+   "measured": 1,
+   "h1": {
+    "got": {
+     "text": "Habla con una persona.",
+     "textContent": "Habla con una persona.",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 79.9,
+     "y": 233
+    },
+    "ref": {
+     "text": "Habla con una persona.",
+     "fontSize": "38.44px",
+     "lineHeight": "39.9776px",
+     "w": 358,
+     "h": 79.9,
+     "y": 233
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "example-report-es-m390",
+   "path": "/es/example-report",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "7 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "7 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 7,
+    "ref": 7
+   },
+   "title": {
+    "got": "Lo que ve una agencia al final de la semana · NuovaSolution",
+    "ref": "Lo que ve una agencia al final de la semana · NuovaSolution"
+   },
+   "measured": 7,
+   "h1": {
+    "got": {
+     "text": "Lo que ve una agencia al final de la semana",
+     "textContent": "Lo que ve una agencia al final de la semana",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 69.5,
+     "y": 315
+    },
+    "ref": {
+     "text": "Lo que ve una agencia al final de la semana",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 69.5,
+     "y": 315
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "legal-privacy-es-m390",
+   "path": "/es/legal/privacy",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "9 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "9 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 9,
+    "ref": 9
+   },
+   "title": {
+    "got": "Aviso de privacidad · NuovaSolution",
+    "ref": "Aviso de privacidad · NuovaSolution"
+   },
+   "measured": 9,
+   "h1": {
+    "got": {
+     "text": "Aviso de privacidad",
+     "textContent": "Aviso de privacidad",
+     "fontSize": "28.25px",
+     "lineHeight": "31.64px",
+     "w": 358,
+     "h": 31.6,
+     "y": 203
+    },
+    "ref": {
+     "text": "Aviso de privacidad",
+     "fontSize": "28.25px",
+     "lineHeight": "31.64px",
+     "w": 358,
+     "h": 31.6,
+     "y": 203
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "login-es-m390",
+   "path": "/es/login",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "1 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "1 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 1,
+    "ref": 1
+   },
+   "title": {
+    "got": "Iniciar sesión · NuovaSolution",
+    "ref": "Iniciar sesión · NuovaSolution"
+   },
+   "measured": 1,
+   "h1": {
+    "got": {
+     "text": "Iniciar sesión",
+     "textContent": "Iniciar sesión",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 34.8,
+     "y": 257
+    },
+    "ref": {
+     "text": "Iniciar sesión",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 34.8,
+     "y": 257
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "signup-es-m390",
+   "path": "/es/signup",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "1 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "1 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 1,
+    "ref": 1
+   },
+   "title": {
+    "got": "Crea la cuenta de tu agencia · NuovaSolution",
+    "ref": "Crea la cuenta de tu agencia · NuovaSolution"
+   },
+   "measured": 1,
+   "h1": {
+    "got": {
+     "text": "Crea la cuenta de tu agencia",
+     "textContent": "Crea la cuenta de tu agencia",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 69.5,
+     "y": 257
+    },
+    "ref": {
+     "text": "Crea la cuenta de tu agencia",
+     "fontSize": "32.19px",
+     "lineHeight": "34.7652px",
+     "w": 358,
+     "h": 69.5,
+     "y": 257
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "rundgang-es-m390",
+   "path": "/es/rundgang",
+   "width": "m390",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "12 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "12 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 12,
+    "ref": 12
+   },
+   "title": {
+    "got": "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias",
+    "ref": "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias"
+   },
+   "measured": 12,
+   "h1": {
+    "got": {
+     "text": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "textContent": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "fontSize": "32.38px",
+     "lineHeight": "34.3228px",
+     "w": 358,
+     "h": 102.9,
+     "y": 257
+    },
+    "ref": {
+     "text": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "fontSize": "32.38px",
+     "lineHeight": "34.3228px",
+     "w": 358,
+     "h": 102.9,
+     "y": 257
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "home-es-d1440",
+   "path": "/es",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "12 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "12 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 12,
+    "ref": 12
+   },
+   "title": {
+    "got": "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias",
+    "ref": "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias"
+   },
+   "measured": 12,
+   "h1": {
+    "got": {
+     "text": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "textContent": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "fontSize": "68.0005px",
+     "lineHeight": "71.4005px",
+     "w": 680,
+     "h": 214.2,
+     "y": 186
+    },
+    "ref": {
+     "text": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "fontSize": "68.0005px",
+     "lineHeight": "71.4005px",
+     "w": 680,
+     "h": 214.2,
+     "y": 186
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "home-en-d1440",
+   "path": "/en",
+   "width": "d1440",
+   "locale": "en",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "12 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "12 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 12,
+    "ref": 12
+   },
+   "title": {
+    "got": "NuovaSolution · Enquiries answered and organised for real estate agencies",
+    "ref": "NuovaSolution · Enquiries answered and organised for real estate agencies"
+   },
+   "measured": 12,
+   "h1": {
+    "got": {
+     "text": "Grow your agency. Not your workload.",
+     "textContent": "Grow your agency. Not your workload.",
+     "fontSize": "68.0005px",
+     "lineHeight": "71.4005px",
+     "w": 680,
+     "h": 142.8,
+     "y": 186
+    },
+    "ref": {
+     "text": "Grow your agency. Not your workload.",
+     "fontSize": "68.0005px",
+     "lineHeight": "71.4005px",
+     "w": 680,
+     "h": 142.8,
+     "y": 186
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "platform-es-d1440",
+   "path": "/es/platform",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "5 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "5 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 5,
+    "ref": 5
+   },
+   "title": {
+    "got": "Visión general · NuovaSolution",
+    "ref": "Visión general · NuovaSolution"
+   },
+   "measured": 5,
+   "h1": {
+    "got": {
+     "text": "Todo lo que necesita una consulta, en un solo lugar",
+     "textContent": "Todo lo que necesita una consulta, en un solo lugar",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 211.6,
+     "y": 235
+    },
+    "ref": {
+     "text": "Todo lo que necesita una consulta, en un solo lugar",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 211.6,
+     "y": 235
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "platform-en-d1440",
+   "path": "/en/platform",
+   "width": "d1440",
+   "locale": "en",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "5 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "5 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 5,
+    "ref": 5
+   },
+   "title": {
+    "got": "Platform overview · NuovaSolution",
+    "ref": "Platform overview · NuovaSolution"
+   },
+   "measured": 5,
+   "h1": {
+    "got": {
+     "text": "Everything one enquiry needs, in one place",
+     "textContent": "Everything one enquiry needs, in one place",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 141.1,
+     "y": 235
+    },
+    "ref": {
+     "text": "Everything one enquiry needs, in one place",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 141.1,
+     "y": 235
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "cap-ai-sales-agent-es-d1440",
+   "path": "/es/platform/ai-sales-agent",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "6 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "6 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 6,
+    "ref": 6
+   },
+   "title": {
+    "got": "Asistente de consultas · NuovaSolution",
+    "ref": "Asistente de consultas · NuovaSolution"
+   },
+   "measured": 6,
+   "h1": {
+    "got": {
+     "text": "Tus consultas reciben respuesta aunque estés en una visita.",
+     "textContent": "Tus consultas reciben respuesta aunque estés en una visita.",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 568,
+     "h": 175.7,
+     "y": 330
+    },
+    "ref": {
+     "text": "Tus consultas reciben respuesta aunque estés en una visita.",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 568,
+     "h": 175.7,
+     "y": 330
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "cap-lead-intelligence-es-d1440",
+   "path": "/es/platform/lead-intelligence",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "6 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "6 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 6,
+    "ref": 6
+   },
+   "title": {
+    "got": "Ficha y prioridad · NuovaSolution",
+    "ref": "Ficha y prioridad · NuovaSolution"
+   },
+   "measured": 6,
+   "h1": {
+    "got": {
+     "text": "Guarda lo que te ha contado cada cliente.",
+     "textContent": "Guarda lo que te ha contado cada cliente.",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 568,
+     "h": 117.1,
+     "y": 307
+    },
+    "ref": {
+     "text": "Guarda lo que te ha contado cada cliente.",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 568,
+     "h": 117.1,
+     "y": 307
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "cap-crm-es-d1440",
+   "path": "/es/platform/crm",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "6 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "6 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 6,
+    "ref": 6
+   },
+   "title": {
+    "got": "CRM · NuovaSolution",
+    "ref": "CRM · NuovaSolution"
+   },
+   "measured": 6,
+   "h1": {
+    "got": {
+     "text": "Tus canales conectados, una ficha por consulta.",
+     "textContent": "Tus canales conectados, una ficha por consulta.",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 568,
+     "h": 175.7,
+     "y": 283
+    },
+    "ref": {
+     "text": "Tus canales conectados, una ficha por consulta.",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 568,
+     "h": 175.7,
+     "y": 283
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "cap-daily-assistant-es-d1440",
+   "path": "/es/platform/daily-assistant",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "6 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "6 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 6,
+    "ref": 6
+   },
+   "title": {
+    "got": "Tareas diarias · NuovaSolution",
+    "ref": "Tareas diarias · NuovaSolution"
+   },
+   "measured": 6,
+   "h1": {
+    "got": {
+     "text": "La petición pasa a ser una tarea con dueño.",
+     "textContent": "La petición pasa a ser una tarea con dueño.",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 568,
+     "h": 117.1,
+     "y": 353
+    },
+    "ref": {
+     "text": "La petición pasa a ser una tarea con dueño.",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 568,
+     "h": 117.1,
+     "y": 353
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "packages-es-d1440",
+   "path": "/es/packages",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "5 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "5 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 5,
+    "ref": 5
+   },
+   "title": {
+    "got": "Paquetes · NuovaSolution",
+    "ref": "Paquetes · NuovaSolution"
+   },
+   "measured": 5,
+   "h1": {
+    "got": {
+     "text": "Elige tu plan",
+     "textContent": "Elige tu plan",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 70.5,
+     "y": 316
+    },
+    "ref": {
+     "text": "Elige tu plan",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 70.5,
+     "y": 316
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "packages-en-d1440",
+   "path": "/en/packages",
+   "width": "d1440",
+   "locale": "en",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "5 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "5 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 5,
+    "ref": 5
+   },
+   "title": {
+    "got": "Packages · NuovaSolution",
+    "ref": "Packages · NuovaSolution"
+   },
+   "measured": 5,
+   "h1": {
+    "got": {
+     "text": "Choose your plan",
+     "textContent": "Choose your plan",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 70.5,
+     "y": 316
+    },
+    "ref": {
+     "text": "Choose your plan",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 70.5,
+     "y": 316
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "faq-es-d1440",
+   "path": "/es/faq",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "7 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "7 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 7,
+    "ref": 7
+   },
+   "title": {
+    "got": "Respuestas claras sobre lo que hace NuovaSolution · NuovaSolution",
+    "ref": "Respuestas claras sobre lo que hace NuovaSolution · NuovaSolution"
+   },
+   "measured": 7,
+   "h1": {
+    "got": {
+     "text": "Respuestas claras sobre lo que hace NuovaSolution",
+     "textContent": "Respuestas claras sobre lo que hace NuovaSolution",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 211.6,
+     "y": 235
+    },
+    "ref": {
+     "text": "Respuestas claras sobre lo que hace NuovaSolution",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 211.6,
+     "y": 235
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "faq-en-d1440",
+   "path": "/en/faq",
+   "width": "d1440",
+   "locale": "en",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "7 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "7 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 7,
+    "ref": 7
+   },
+   "title": {
+    "got": "Straight answers about what NuovaSolution does · NuovaSolution",
+    "ref": "Straight answers about what NuovaSolution does · NuovaSolution"
+   },
+   "measured": 7,
+   "h1": {
+    "got": {
+     "text": "Straight answers about what NuovaSolution does",
+     "textContent": "Straight answers about what NuovaSolution does",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 211.6,
+     "y": 235
+    },
+    "ref": {
+     "text": "Straight answers about what NuovaSolution does",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 744,
+     "h": 211.6,
+     "y": 235
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "contact-es-d1440",
+   "path": "/es/contact",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "1 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "1 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 1,
+    "ref": 1
+   },
+   "title": {
+    "got": "Contacto · NuovaSolution",
+    "ref": "Contacto · NuovaSolution"
+   },
+   "measured": 1,
+   "h1": {
+    "got": {
+     "text": "Habla con una persona.",
+     "textContent": "Habla con una persona.",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 576,
+     "h": 141.1,
+     "y": 235
+    },
+    "ref": {
+     "text": "Habla con una persona.",
+     "fontSize": "67.84px",
+     "lineHeight": "70.5536px",
+     "w": 576,
+     "h": 141.1,
+     "y": 235
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "example-report-es-d1440",
+   "path": "/es/example-report",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "7 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "7 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 7,
+    "ref": 7
+   },
+   "title": {
+    "got": "Lo que ve una agencia al final de la semana · NuovaSolution",
+    "ref": "Lo que ve una agencia al final de la semana · NuovaSolution"
+   },
+   "measured": 7,
+   "h1": {
+    "got": {
+     "text": "Lo que ve una agencia al final de la semana",
+     "textContent": "Lo que ve una agencia al final de la semana",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 760,
+     "h": 117.1,
+     "y": 265
+    },
+    "ref": {
+     "text": "Lo que ve una agencia al final de la semana",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 760,
+     "h": 117.1,
+     "y": 265
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "legal-privacy-es-d1440",
+   "path": "/es/legal/privacy",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "9 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "9 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 9,
+    "ref": 9
+   },
+   "title": {
+    "got": "Aviso de privacidad · NuovaSolution",
+    "ref": "Aviso de privacidad · NuovaSolution"
+   },
+   "measured": 9,
+   "h1": {
+    "got": {
+     "text": "Aviso de privacidad",
+     "textContent": "Aviso de privacidad",
+     "fontSize": "44px",
+     "lineHeight": "49.28px",
+     "w": 720,
+     "h": 49.3,
+     "y": 205
+    },
+    "ref": {
+     "text": "Aviso de privacidad",
+     "fontSize": "44px",
+     "lineHeight": "49.28px",
+     "w": 720,
+     "h": 49.3,
+     "y": 205
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "login-es-d1440",
+   "path": "/es/login",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "1 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "1 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 1,
+    "ref": 1
+   },
+   "title": {
+    "got": "Iniciar sesión · NuovaSolution",
+    "ref": "Iniciar sesión · NuovaSolution"
+   },
+   "measured": 1,
+   "h1": {
+    "got": {
+     "text": "Iniciar sesión",
+     "textContent": "Iniciar sesión",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 560,
+     "h": 58.6,
+     "y": 235
+    },
+    "ref": {
+     "text": "Iniciar sesión",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 560,
+     "h": 58.6,
+     "y": 235
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "signup-es-d1440",
+   "path": "/es/signup",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "1 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "1 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 1,
+    "ref": 1
+   },
+   "title": {
+    "got": "Crea la cuenta de tu agencia · NuovaSolution",
+    "ref": "Crea la cuenta de tu agencia · NuovaSolution"
+   },
+   "measured": 1,
+   "h1": {
+    "got": {
+     "text": "Crea la cuenta de tu agencia",
+     "textContent": "Crea la cuenta de tu agencia",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 560,
+     "h": 117.1,
+     "y": 235
+    },
+    "ref": {
+     "text": "Crea la cuenta de tu agencia",
+     "fontSize": "54.24px",
+     "lineHeight": "58.5792px",
+     "w": 560,
+     "h": 117.1,
+     "y": 235
+    }
+   },
+   "urteil": "JA"
+  },
+  {
+   "tag": "rundgang-es-d1440",
+   "path": "/es/rundgang",
+   "width": "d1440",
+   "locale": "es",
+   "clauses": {
+    "V-3": {
+     "pass": true,
+     "why": "12 Abschnitte, je Index derselbe sel"
+    },
+    "V-4": {
+     "pass": true,
+     "why": "12 Zeichenzahlen gleich"
+    },
+    "V-5": {
+     "pass": true,
+     "why": "h1-Text zeichengleich"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 12,
+    "ref": 12
+   },
+   "title": {
+    "got": "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias",
+    "ref": "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias"
+   },
+   "measured": 12,
+   "h1": {
+    "got": {
+     "text": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "textContent": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "fontSize": "68.0005px",
+     "lineHeight": "71.4005px",
+     "w": 680,
+     "h": 214.2,
+     "y": 210
+    },
+    "ref": {
+     "text": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+     "fontSize": "68.0005px",
+     "lineHeight": "71.4005px",
+     "w": 680,
+     "h": 214.2,
+     "y": 210
+    }
+   },
+   "urteil": "JA"
+  }
+ ]
+}
