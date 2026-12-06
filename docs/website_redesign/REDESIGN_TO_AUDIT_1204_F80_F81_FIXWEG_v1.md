@@ -39,6 +39,8 @@ Delete the dead branches: the pub variants in `faq.ts`, `capabilities.ts`, `plat
 - Proof: ES/EN `/signup` → 302 to `/contact`; `/login` without the create link; `/trial` → the request form; nothing else changes (page-text equality elsewhere).
 - Effort: ~30 min + build + probe. Risk for 11/11: none (K-20/K-21 surfaces untouched; regression probe runs anyway). Works the same under W1 and W2.
 
+**BUILT LOCALLY (the owner's evening line of 04.12. via Audit; finished 06.12.) — step (1) = F81 + (a) + (c) + F87 + F87-4, one build, NOT pushed (push line K-22 still owed).** Evidence: `evidence/step1_1204/README-step1-1204.txt` and the files beside it (probe + results local vs alias 3446b18, the 72-page text dump diff, the K-20/K-21 regression 57/0). F87 built as a sticky pile like the four other rows (`.at-strip` not renamed); F87-4 needed one extra line because `/rundgang` was 8 px wider than the phone viewport on 3446b18 already (`globals.css:2343`). RV6's eight clauses hold on my own probe; RV6's verdict is its one run on the deployment after the push.
+
 ## Register catch-up (RV6 §3.1: `webform`, `model3d`, `taskList`, `dailyVoice` → "included")
 
 One line each in `claims.ts`. What each one changes on the page **today** (target view, `live` ignores the view):

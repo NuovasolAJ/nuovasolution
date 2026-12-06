@@ -2340,7 +2340,8 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 [data-tour] .m3d-pin.container-default { background: transparent; border: 0; box-shadow: none; padding-top: 0; padding-bottom: 0; backdrop-filter: none; }
 [data-tour] .at-stack .at-card { background: rgba(255, 255, 255, 0.96); }
 /* the phone: the panels run edge to edge with a small inset, no blur */
-@media (max-width: 639px) { [data-tour] section:not(.hf):not(.closing) > .container-default { border-radius: 18px; margin-left: 8px; margin-right: 8px; padding-top: 24px; padding-bottom: 24px; } }
+/* F87-4 (RV6 4bbdce0, found 04.12.): the 8 px side margins on a 100 %-wide container made /rundgang 8 px wider than the phone viewport on 3446b18 — the width gives the margins back */
+@media (max-width: 639px) { [data-tour] section:not(.hf):not(.closing) > .container-default { width: calc(100% - 16px); border-radius: 18px; margin-left: 8px; margin-right: 8px; padding-top: 24px; padding-bottom: 24px; } }
 /* the owner, 27.11. (point 4), after the first look at the Rundgang prototype: the agency-task proof's WhatsApp head was still teal because its
    own rule (.at-chat-head, above) came later in the file than the neutral-head rule — the neutral head holds here, at the end, for all three */
 .hf-scene-msg .hf-scene-label, .demo-chat-head, .at-chat-head { background: #f0f2f5; color: var(--ink-950); }
@@ -2434,7 +2435,18 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
   .plans-row-foot .plans-cell-cta .plans-cta { align-self: stretch; }
 }
 /* K-15 (the owner, 30.11.): the example day as six cards — a picture cut from a product view, the time, what the agent gains, one
-   sentence; a row to swipe through on the phone (one card and the edge of the next), three columns on the desktop; one accent only */
+   sentence; three columns on the desktop, a row (one card and the edge of the next) between 640 and 1023; one accent only.
+   F87 (RV6 0355f9c, 04.12.): on the phone NO row to swipe — the owner's rule of 16.11. (no swipe rows on the phone, as plans-cards /
+   trust-lines / rep-cards / ch-extra-row above): the six cards stand under each other and pile up while scrolling */
+@media (max-width: 639px) {
+  .at-day-k15 .at-strip { display: grid; gap: 12px; overflow: visible; scroll-snap-type: none; padding-bottom: 0; }
+  .at-day-k15 .at-moment { flex: none; position: sticky; top: calc(var(--header-h) + 12px); box-shadow: inset 0 0 0 1px var(--border-hairline), 0 12px 34px -16px rgba(26, 25, 23, 0.4); }
+  .at-day-k15 .at-moment:nth-child(2) { top: calc(var(--header-h) + 24px); }
+  .at-day-k15 .at-moment:nth-child(3) { top: calc(var(--header-h) + 36px); }
+  .at-day-k15 .at-moment:nth-child(4) { top: calc(var(--header-h) + 48px); }
+  .at-day-k15 .at-moment:nth-child(5) { top: calc(var(--header-h) + 60px); }
+  .at-day-k15 .at-moment:nth-child(6) { top: calc(var(--header-h) + 72px); }
+}
 .at-day-k15 .at-day-title { margin: 0; }
 .at-day-k15 .at-day-line { margin-top: 8px; max-width: 60ch; font-size: 1.0625rem; line-height: 1.5; color: var(--text-secondary); }
 .at-day-k15 .at-day-mark { margin-top: 6px; font-size: 0.8125rem; color: var(--text-muted); }

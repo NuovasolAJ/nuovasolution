@@ -192,7 +192,8 @@ export const ESSENTIAL_HREF = "/contact?interes=trial&plan=essential";
 /** Kept for the pages that still read it (the app's words); no offer hangs on it any more. */
 export const trialCta: { label: L; line: L } = { label: pilotCta.label, line: pilotCta.line };
 export const accessWords: { label: L; line: L; nav: L } = { label: pilotCta.label, line: pilotCta.line, nav: pilotCta.nav };
-export const trialLive = (view: ClaimView): boolean => live(["trial", "publicSignup"], view);
+/** F81 (RV6 08940bd, the owner 04.12.): the sign-up follows the REGISTER, not the view — `/signup` and the "create account" link stand only once `trial` and `publicSignup` are included. */
+export const trialLive = (_view: ClaimView = "target"): boolean => isIncluded("trial") && isIncluded("publicSignup");
 export type EntryKind = "pilot";
 export const entryAction = (locale: Locale, _view: ClaimView = "public"): { label: string; short: string; href: string; line: string; nav: string; kind: EntryKind } =>
   ({ label: pilotCta.label[locale], short: pilotCta.short[locale], href: ESSENTIAL_HREF, line: pilotCta.line[locale], nav: pilotCta.nav[locale], kind: "pilot" });

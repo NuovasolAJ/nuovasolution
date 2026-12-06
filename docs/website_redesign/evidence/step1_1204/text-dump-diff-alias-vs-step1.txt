@@ -1,0 +1,185 @@
+# Text dump diff: alias 3446b18 (dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z, preview env) vs local step-1 build (F81 + (a) + (c) + F87 + F87-4 rundgang width), 36 routes x ES/EN = 72 pages
+# instrument: text-dump.mjs with routes.txt (textContent incl. <noscript>, reduced motion, every route scrolled through); identical files are listed, then every differing line (< alias, > local)
+
+## identical (38 of 72)
+_routes.txt en__example-report.txt en__legal-data-deletion.txt en__legal-notice.txt en__legal-privacy.txt en__legal-terms.txt en__platform-ai-sales-agent.txt en__platform-crm.txt en__platform-daily-assistant.txt en__platform-lead-acquisition.txt en__platform-lead-intelligence.txt en__platform-property-experience.txt en__platform-property-matching.txt en__platform-social-growth.txt en__platform-voice.txt en__platform.txt en__preview-brief.txt en__preview-weekly.txt en__prueba-objeto.txt en__welcome.txt es__example-report.txt es__legal-data-deletion.txt es__legal-notice.txt es__legal-privacy.txt es__legal-terms.txt es__platform-ai-sales-agent.txt es__platform-crm.txt es__platform-daily-assistant.txt es__platform-lead-acquisition.txt es__platform-lead-intelligence.txt es__platform-property-experience.txt es__platform-property-matching.txt es__platform-social-growth.txt es__platform-voice.txt es__platform.txt es__preview-brief.txt es__preview-weekly.txt es__prueba-objeto.txt es__welcome.txt 
+
+## differing (34 of 72)
+### en__app-brief.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__app-reports-email.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__app-reports.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__app.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__contact.txt
+< Phone
+< +34603423161
+### en__faq.txt
+< <div class="pb-5 t-body-m text-text-secondary measure-body">Yes, with your agency&#x27;s mailbox, together with us.</div>
+> <div class="pb-5 t-body-m text-text-secondary measure-body">We connect Gmail mailboxes. If your agency works with Outlook or Microsoft 365, tell us and we look at it with you.</div>
+### en__home.txt
+< We connect your Gmail or Outlook mailbox with you.
+> We connect your Gmail mailbox with you.
+< NuovaSolution is a brand of Antonio Jesús Díaz Gómez. We built it for real estate agencies in Spain.
+> We built it for real estate agencies in Spain.
+< Phone
+< +34603423161
+### en__login.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__onboarding.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__packages.txt
+< You can try Essential free for 14 days, no card. Growth starts with a demo, Enterprise with a conversation.
+< 14 days free on Essential, no card.
+### en__rundgang.txt
+< We connect your Gmail or Outlook mailbox with you.
+> We connect your Gmail mailbox with you.
+< NuovaSolution is a brand of Antonio Jesús Díaz Gómez. We built it for real estate agencies in Spain.
+> We built it for real estate agencies in Spain.
+< Phone
+< +34603423161
+### en__signup.txt
+< final /en/signup
+< redirects -
+< title Create your agency account · NuovaSolution
+< description 14 days free on Essential, no card.
+> final /en/contact
+> redirects /en/signup
+> title Contact · NuovaSolution
+> description Direct human contact, in Spanish or English. We explain the plan that fits you and its price.
+< Your Essential trial
+< Create your agency account
+< 14 days free on Essential, no card.
+< Local stub dataLocal stub. This form does not create a real account until the backend connection is released.
+< Your name
+< Agency name
+< Work email
+< PasswordAt least 10 characters.
+< Language of your accountEspañolEnglishOnly for your account and our emails to you. The language used with your customers is set when you name your agency.
+< Create accountYour details are used to create your agency account. Privacy notice
+< Already have an account? Log in
+> Contact
+> Talk to a person.
+> Direct human contact, in Spanish or English. We explain the plan that fits you and its price.
+> Email
+> antonio@nuovasolution.com
+> Contact
+> Write to us
+> A person from our team answers, in Spanish or English.
+> Agency nameYour nameWork e-mailPhoneE-mail or phone, whichever you prefer.
+> What are you interested in?Free Essential trialGrowth demoEnterpriseHire a plan3D model of a propertySomething elseMessage (optional)
+> We use your details only to answer this request. More in the privacy policy.
+> Send
+> /en/contact
+### en__social-inbox.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__social-post.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__social-settings.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__social.txt
+< Log inForgot your password?No account yet? Create one
+> Log inForgot your password?
+### en__trial.txt
+< Phone
+< +34603423161
+### es__app-brief.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__app-reports-email.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__app-reports.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__app.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__contact.txt
+< Teléfono
+< +34603423161
+### es__faq.txt
+< <div class="pb-5 t-body-m text-text-secondary measure-body">Sí, con el buzón de tu agencia, junto con nosotros.</div>
+> <div class="pb-5 t-body-m text-text-secondary measure-body">Conectamos buzones de Gmail. Si tu agencia trabaja con Outlook o Microsoft 365, dínoslo y lo vemos contigo.</div>
+### es__home.txt
+< Conectamos contigo tu buzón de Gmail o de Outlook.
+> Conectamos contigo tu buzón de Gmail.
+< NuovaSolution es una marca de Antonio Jesús Díaz Gómez. La hemos hecho para agencias inmobiliarias en España.
+> La hemos hecho para agencias inmobiliarias en España.
+< Teléfono
+< +34603423161
+### es__login.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__onboarding.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__packages.txt
+< Essential se prueba gratis 14 días, sin tarjeta. Growth empieza con una demo y Enterprise, con una conversación.
+< 14 días gratis con Essential, sin tarjeta.
+### es__rundgang.txt
+< Conectamos contigo tu buzón de Gmail o de Outlook.
+> Conectamos contigo tu buzón de Gmail.
+< NuovaSolution es una marca de Antonio Jesús Díaz Gómez. La hemos hecho para agencias inmobiliarias en España.
+> La hemos hecho para agencias inmobiliarias en España.
+< Teléfono
+< +34603423161
+### es__signup.txt
+< final /es/signup
+< redirects -
+< title Crea la cuenta de tu agencia · NuovaSolution
+< description 14 días gratis con Essential, sin tarjeta.
+> final /es/contact
+> redirects /es/signup
+> title Contacto · NuovaSolution
+> description Contacto humano directo, en español o en inglés. Te explicamos el plan que te encaja y su precio.
+< Tu prueba de Essential
+< Crea la cuenta de tu agencia
+< 14 días gratis con Essential, sin tarjeta.
+< Datos locales de pruebaDatos locales de prueba. Este formulario no crea una cuenta real hasta que se libere la conexión con el backend.
+< Tu nombre
+< Nombre de la agencia
+< Email de trabajo
+< ContraseñaAl menos 10 caracteres.
+< Idioma de tu cuentaEspañolEnglishSolo para tu cuenta y nuestros correos. El idioma con tus clientes se elige al poner nombre a tu agencia.
+< Crear cuentaTus datos se usan para crear la cuenta de tu agencia. Aviso de privacidad
+< ¿Ya tienes cuenta? Iniciar sesión
+> Contacto
+> Habla con una persona.
+> Contacto humano directo, en español o en inglés. Te explicamos el plan que te encaja y su precio.
+> Email
+> antonio@nuovasolution.com
+> Contacto
+> Escríbenos
+> Te contesta una persona del equipo, en español o en inglés.
+> Nombre de la agenciaTu nombreEmail de trabajoTeléfonoEmail o teléfono, como prefieras.
+> ¿Qué te interesa?Prueba gratuita de EssentialDemo de GrowthEnterpriseContratar un planModelo 3D de un inmuebleOtra consultaMensaje (opcional)
+> Usamos tus datos solo para contestar a esta solicitud. Más información en la política de privacidad.
+> Enviar
+> /es/contact
+### es__social-inbox.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__social-post.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__social-settings.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__social.txt
+< Iniciar sesión¿Has olvidado la contraseña?¿Todavía no tienes cuenta? Crea una
+> Iniciar sesión¿Has olvidado la contraseña?
+### es__trial.txt
+< Teléfono
+< +34603423161

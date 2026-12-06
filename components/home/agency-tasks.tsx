@@ -89,7 +89,7 @@ export function AgencyTasks({ locale, view }: { locale: Locale; view: ClaimView 
           <p className="at-3d" data-task-3d>{l(w.model3d.line)} <a href={w.model3d.href} className="at-3d-link">{l(w.model3d.label)}</a></p>
         )}
         {/* K-15: the example day as six cards, each with its time, what the agent gains, one sentence and one picture from a product
-            view; three columns on the desktop, a row to swipe through on the phone */}
+            view; three columns on the desktop; on the phone the cards stand under each other and pile up (F87, the owner's rule of 16.11.: no swipe rows) */}
         <Rise className="at-day at-day-k15" data-task-day>
           <h3 className="at-day-title">{l(w.day.title)}</h3>
           <p className="at-day-line">{l(w.day.line)}</p>

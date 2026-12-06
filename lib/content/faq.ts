@@ -331,7 +331,8 @@ export const faqGroups: FaqGroup[] = [
       {
         kb: "Q-20",
         q: { en: "Does it work with Outlook or Microsoft 365?", es: "¿Funciona con Outlook o Microsoft 365?" },
-        a: { en: "Yes, with your agency's mailbox, together with us.", es: "Sí, con el buzón de tu agencia, junto con nosotros." },
+        // Copy d020f99 §3a (Monday (a)): while `outlook` is not live in production the answer names Gmail and offers the conversation; the question stays
+        a: { en: "We connect Gmail mailboxes. If your agency works with Outlook or Microsoft 365, tell us and we look at it with you.", es: "Conectamos buzones de Gmail. Si tu agencia trabaja con Outlook o Microsoft 365, dínoslo y lo vemos contigo." },
         keys: ["outlook"],
       },
       {

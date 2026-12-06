@@ -556,7 +556,7 @@ export const home1103 = {
       }[locale];
     },
     line: T("¿Growth o Enterprise? Te los enseñamos en una demo o en una conversación.", "Growth or Enterprise? We show you in a demo or a conversation."), // Copy stage 1 §3.1a: the line under the steps
-    small: T("Conectamos contigo tu buzón de Gmail o de Outlook.", "We connect your Gmail or Outlook mailbox with you."), // K-6 (Copy 29f08a9)
+    small: T("Conectamos contigo tu buzón de Gmail.", "We connect your Gmail mailbox with you."), // K-6 (Copy 29f08a9); Copy d020f99 §3a (Monday (a)): Outlook left out while `outlook` is not live in production — back to "Gmail o de Outlook" once it is
   },
   trust: {
     h2: T("Cómo empezar y qué pasa con los datos", "How to start and what happens with the data"),

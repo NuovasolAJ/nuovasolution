@@ -106,9 +106,10 @@ export function PlansTable({ locale, view, headed = true }: { locale: Locale; vi
         )}
 
         <Rise className="plans-table-wrap" y={24} delay={0.08}>
-          {/* Copy stage 1 §1 `plans.line` above the matrix; the phone's short form */}
-          <p className="plans-pilot-line m-hide" data-plans-pilot-line>{l(b.line)}</p>
-          <p className="plans-pilot-line m-only" data-plans-pilot-line-phone>{l(b.linePhone)}</p>
+          {/* Copy stage 1 §1 `plans.line` above the matrix; the phone's short form. Copy d020f99 §3b (Monday (c)): on /packages (`headed={false}`) the
+              page's own lead already says it, so neither line is rendered there; on the home page both stay (first mention in the section). */}
+          {headed && <p className="plans-pilot-line m-hide" data-plans-pilot-line>{l(b.line)}</p>}
+          {headed && <p className="plans-pilot-line m-only" data-plans-pilot-line-phone>{l(b.linePhone)}</p>}
           <div className="plans-table" role="table" aria-label={l(b.h2)} data-plans-table>
             <div className="plans-row plans-row-head" role="row">
               <div className="plans-cell plans-cell-name" role="columnheader" />
