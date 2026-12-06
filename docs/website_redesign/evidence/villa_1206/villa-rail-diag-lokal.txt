@@ -1,0 +1,10 @@
+villa-rail-diag.mjs — the open rail card at #report, local production build, /es/villa (06.12. evening)
+
+RUN 2 (door mapping fixed, card still a `Rise` inside the rail) — FINDING: desktop card invisible
+1366 {"cardOpacity":"0","cardInline":"--i:1;opacity:0;transform:translateY(18px)","cardTransform":"matrix(1, 0, 0, 1, 0, 18)","cardRect":[91,280,384,377],"wordsOpacity":"1","wordsRect":[103,297,148,344],"wordsVisibility":"visible","vrOpacity":"1","vrVis":"visible","vrRect":[83,96,400,622],"vrBackdrop":"blur(14px)","vrFilter":"none","open":"room"}
+390  {"cardOpacity":"1","cardInline":"--i:1;opacity:0;transform:translateY(18px)","cardTransform":"none","cardRect":[24,555,342,151],"wordsOpacity":"1","wordsRect":[36,567,318,129],"wordsVisibility":"visible","vrOpacity":"1","vrVis":"visible","vrRect":[16,547,358,224],"vrBackdrop":"blur(14px)","vrFilter":"none","open":"room"}
+-> the framer `Rise` reveal (initial opacity 0 / y 18, whileInView) never fired inside the fixed panel at 1366; the phone showed the card anyway.
+
+RUN 3 (TaskCard renders a plain `li` when `noFocus`, the rail crossfades it itself) — card visible on both
+1366 {"cardOpacity":"1","cardInline":"--i:1","cardTransform":"none","cardRect":[91,262,384,377],"wordsOpacity":"1","wordsRect":[103,279,148,344],"wordsVisibility":"visible","vrOpacity":"1","vrVis":"visible","vrRect":[83,96,400,622],"vrBackdrop":"blur(14px)","vrFilter":"none","open":"room"}
+390  {"cardOpacity":"1","cardInline":"--i:1","cardTransform":"none","cardRect":[24,555,342,151],"wordsOpacity":"1","wordsRect":[36,567,318,129],"wordsVisibility":"visible","vrOpacity":"1","vrVis":"visible","vrRect":[16,547,358,224],"vrBackdrop":"blur(14px)","vrFilter":"none","open":"room"}

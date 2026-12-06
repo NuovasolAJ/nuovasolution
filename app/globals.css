@@ -2465,3 +2465,44 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
   .at-day-k15 .at-moment-title { font-size: 1.25rem; }
   .at-day-k15 .at-moment-text { font-size: 1rem; }
 }
+
+/* ===== The villa scroll ride — scaffold 06.12. (the owner: Way 1 + variant C; components/home/villa-stage.tsx, tour-rail.tsx) =====
+   The stage: one fixed canvas behind the page (same place and ground as .tour). The veil keeps the text readable; at the entrance
+   (stop "front") it is the hero's dark shade, as .tour-scene[data-scene="s1"]. Tokens only; no new colour. */
+.villa { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #e9e7e2; pointer-events: none; }
+.villa-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.villa-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246, 246, 248, 0.18) 0%, rgba(246, 246, 248, 0.3) 100%); transition: background 400ms ease; }
+.villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(90deg, rgba(12, 12, 14, 0.8) 0%, rgba(12, 12, 14, 0.72) 40%, rgba(12, 12, 14, 0.5) 58%, rgba(12, 12, 14, 0.18) 76%, rgba(12, 12, 14, 0) 92%); }
+@media (max-width: 1023px) { .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(180deg, rgba(12, 12, 14, 0.62) 0%, rgba(12, 12, 14, 0.66) 50%, rgba(12, 12, 14, 0.74) 100%); } }
+/* The rail (variant C): a light limestone panel, the owner's note — closed heads small (13 px, 36 px), the rail no wider than the open card,
+   padding 8 px, nothing else on it. Anchored on --vr-side (left by default; the owner decides on the real frames). It never takes a pointer event. */
+.vr { --vr-side: left; position: fixed; z-index: 2; top: calc(var(--header-h) + 24px); width: min(400px, 30vw); display: grid; gap: 8px; padding: 8px; border-radius: 20px; background: rgba(250, 249, 246, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 30px 70px -44px rgba(26, 25, 23, 0.45); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms; }
+.vr[data-rail="shown"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.vr:not([style*="--vr-side: right"]) { left: max(var(--gutter), calc((100vw - 1200px) / 2)); }
+.vr-heads { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.vr-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 10px; font-size: 0.8125rem; line-height: 1; color: var(--text-secondary); }
+.vr-head[data-state="open"] { background: var(--paper); color: var(--text-primary); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border-hairline); }
+.vr-head[data-state="done"] { color: var(--text-muted); }
+.vr-no { font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
+.vr-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vr-tick { position: relative; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-300); }
+.vr-head[data-state="open"] .vr-tick { box-shadow: inset 0 0 0 4px var(--ink-950); }
+.vr-head[data-state="done"] .vr-tick { background: var(--ink-950); box-shadow: none; }
+.vr-head[data-state="done"] .vr-tick::after { content: ""; position: absolute; left: 4px; top: 3px; width: 6px; height: 3px; border-left: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: rotate(-45deg); }
+/* the four cards share one cell; only opacity changes, so nothing reflows */
+.vr-cards { display: grid; margin: 0; padding: 0; list-style: none; }
+.vr-card { grid-area: 1 / 1; opacity: 0; transition: opacity 320ms ease; }
+.vr-card[data-state="open"] { opacity: 1; }
+.vr-card-inner { margin: 0; padding: 0; list-style: none; }
+.vr .at-card { position: static; top: auto; padding: 14px 12px 12px; }
+/* phone: a sheet above the fixed bar; the open card without its proof (the page's section carries it), the four heads as one slim row under it */
+@media (max-width: 1023px) {
+  .vr, .vr:not([style*="--vr-side: right"]) { left: var(--gutter); right: var(--gutter); top: auto; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); width: auto; }
+  .vr-cards { order: 1; }
+  .vr-heads { order: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .vr-head { grid-template-columns: auto minmax(0, 1fr); height: 28px; padding: 0 6px; font-size: 0.75rem; }
+  .vr-head .vr-tick { display: none; }
+  .vr .at-proof { display: none; }
+  .vr .at-card { padding: 12px 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .vr, .vr-card, .villa-veil { transition: none; } }

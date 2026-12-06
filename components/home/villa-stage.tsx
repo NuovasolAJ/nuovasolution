@@ -1,0 +1,213 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_SOURCE, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
+
+/**
+ * The villa ride's stage — Way 1 (the owner, 04.12. via Audit): one fixed, full-window canvas BEHIND the page; the sections scroll over
+ * it as on /rundgang, nothing is pinned, no scroll distance is added. The scroll position is mapped through the stop table
+ * (lib/content/villa-ride.ts) to a frame index; the frame is drawn cover-fit on one canvas from a passive scroll listener +
+ * requestAnimationFrame, no React state per frame (as tour-stage.tsx does today). Both directions, exact, still the moment the scroll stops.
+ *
+ * Loading (draft §2): the current stop's held frame first, then every stop's held frame (they are the stills fallback), then the moving
+ * frames in order of distance from the current frame, `inFlight` at a time; decoded `ImageBitmap`s are kept only in a window of
+ * `decodeWindow` frames around the current one (240 decoded 1080p frames would be ~2 GB), the compressed files stay in the browser cache.
+ *
+ * Stills mode (reduced motion, Save-Data, 2g/3g, or a frame that fails to load): only the held frames are drawn and they switch at the
+ * middle of the move — every section and every action stays usable without the film (the owner's rule of 27.11.).
+ *
+ * SCAFFOLD (06.12.): with `VILLA_SOURCE.placeholder` the frame of a stop is one Rundgang still; where the ride would scrub between two
+ * stops the stage crossfades the two stills on the canvas. The real frames replace this by the flag alone.
+ *
+ * The stage takes no pointer event and is aria-hidden; it writes `data-villa-frame`, `data-villa-stop`, `data-villa-t` and
+ * `data-villa-mode` for the probes and dispatches `villa-stop` (detail: { stop, index, frame }) on the window when the stop changes —
+ * the rail (tour-rail.tsx) listens to that, nothing else couples them.
+ */
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
+
+type Span = { stop: number; top: number; bottom: number };
+
+export function VillaStage() {
+  const root = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const el = root.current, canvas = canvasRef.current;
+    if (!el || !canvas) return;
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) return;
+
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
+    let stills = reduce || !!nav.connection?.saveData || /(^|\b)(2g|3g)\b/.test(nav.connection?.effectiveType ?? "");
+    const setMode = () => el.setAttribute("data-villa-mode", stills ? "stills" : VILLA_SOURCE.placeholder ? "placeholder" : "film");
+    setMode();
+
+    // ---------- which file for which frame ----------
+    const stopOf = (frame: number): number => {
+      // the stop whose range [held[0], last] holds the frame; frames inside a "durchgang" belong to the stop they move away from
+      for (let i = VILLA_STOPS.length - 1; i >= 0; i--) if (frame >= VILLA_STOPS[i].held[0]) return i;
+      return 0;
+    };
+    const pickWidth = (list: readonly number[], need: number) => list.find((w) => w >= need) ?? list[list.length - 1];
+    const dpr = Math.min(VILLA_BUDGET.maxDpr, window.devicePixelRatio || 1);
+    const needW = () => Math.ceil(window.innerWidth * dpr);
+    const urlFor = (frame: number): string => {
+      if (VILLA_SOURCE.placeholder) return VILLA_SOURCE.placeholderSrc(VILLA_STOPS[stopOf(frame)].placeholder, pickWidth(VILLA_SOURCE.placeholderWidths, needW()));
+      return VILLA_SOURCE.src(pickWidth(VILLA_SOURCE.widths, needW()), frame);
+    };
+    // in placeholder mode every frame of a stop is the same file: key the cache by URL, not by frame
+    const bitmaps = new Map<string, ImageBitmap>();
+    const loading = new Map<string, Promise<ImageBitmap | null>>();
+    const failed = new Set<string>();
+    let inFlight = 0;
+    const queue: number[] = [];
+    const fetchBitmap = (url: string): Promise<ImageBitmap | null> => {
+      if (bitmaps.has(url)) return Promise.resolve(bitmaps.get(url)!);
+      if (loading.has(url)) return loading.get(url)!;
+      if (failed.has(url)) return Promise.resolve(null);
+      inFlight++;
+      const p = fetch(url, { cache: "force-cache" })
+        .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+        .then((b) => createImageBitmap(b))
+        .then((bm) => { bitmaps.set(url, bm); return bm; })
+        .catch(() => { failed.add(url); el.setAttribute("data-villa-failed", String(failed.size)); return null; })
+        .finally(() => { inFlight--; loading.delete(url); pump(); });
+      loading.set(url, p);
+      return p;
+    };
+    const pump = () => {
+      while (inFlight < VILLA_BUDGET.inFlight && queue.length) {
+        const f = queue.shift()!;
+        const url = urlFor(f);
+        if (!bitmaps.has(url) && !loading.has(url) && !failed.has(url)) fetchBitmap(url).then(() => schedule());
+      }
+    };
+    // the loading order around a frame: the held frames of every stop first (stills fallback), then by distance from `frame`
+    const plan = (frame: number) => {
+      queue.length = 0;
+      const seen = new Set<number>();
+      const push = (f: number) => { if (f >= 1 && f <= VILLA_FRAMES.total && !seen.has(f)) { seen.add(f); queue.push(f); } };
+      push(frame);
+      for (const s of VILLA_STOPS) push(s.held[0]);
+      if (!stills) for (let d = 1; d <= VILLA_FRAMES.total; d++) { push(frame + d); push(frame - d); if (seen.size >= VILLA_FRAMES.total) break; }
+      pump();
+    };
+    // the decode window: drop bitmaps whose frames are farther than the window (held frames of the stops stay — they are the fallback)
+    const trim = (frame: number) => {
+      if (VILLA_SOURCE.placeholder) return; // nine files in total
+      const keep = new Set<string>(VILLA_STOPS.map((s) => urlFor(s.held[0])));
+      for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f));
+      bitmaps.forEach((bm, url) => { if (!keep.has(url)) { bm.close(); bitmaps.delete(url); } });
+    };
+
+    // ---------- scroll -> frame ----------
+    let spans: Span[] = [];
+    const measure = () => {
+      const y = window.scrollY;
+      const raw: Span[] = [];
+      for (const [sel, key] of VILLA_MAP) {
+        const s = document.querySelector(sel);
+        const idx = stopIndex(key);
+        if (!s || idx < 0) continue;
+        const r = s.getBoundingClientRect();
+        const last = raw[raw.length - 1];
+        if (last && last.stop === idx) last.bottom = r.bottom + y;
+        else raw.push({ stop: idx, top: r.top + y, bottom: r.bottom + y });
+      }
+      spans = raw;
+      el.setAttribute("data-villa-spans", String(spans.length));
+    };
+    /** the frame for the scroll position, and the crossfade state for the placeholder/stills modes */
+    const frameAt = (): { frame: number; stop: VillaStop; stopIdx: number; next: VillaStop | null; t: number } => {
+      const y = window.scrollY, h = window.innerHeight;
+      const focal = y + h * 0.34; // the reader's eye after a scroll: upper third, under the header (as tour-stage.tsx)
+      let i = spans.findIndex((sp) => focal < sp.bottom);
+      if (i < 0) i = spans.length - 1;
+      const cur = spans[i], nxt = spans[i + 1];
+      const stop = VILLA_STOPS[cur.stop];
+      const next = nxt ? VILLA_STOPS[nxt.stop] : null;
+      const zone = nxt ? Math.min(h * 0.7, (cur.bottom - cur.top) * 0.5) : 0;
+      let t = nxt ? clamp01((focal - (nxt.top - zone)) / zone) : 0;
+      if (stills) t = t < 0.5 ? 0 : 1;
+      // held frame while the section is read; over the zone the ride moves from the stop's last held frame to the next stop's first
+      const from = stop.held[1], to = next ? next.held[0] : stop.held[1];
+      const frame = next ? Math.round(from + (to - from) * easeOut(t)) : from;
+      return { frame: Math.max(1, Math.min(VILLA_FRAMES.total, frame)), stop, stopIdx: cur.stop, next, t };
+    };
+
+    // ---------- draw ----------
+    const fit = () => {
+      const w = Math.ceil(window.innerWidth * dpr), h = Math.ceil(window.innerHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    };
+    const cover = (bm: ImageBitmap, alpha = 1) => {
+      const cw = canvas.width, ch = canvas.height;
+      const s = Math.max(cw / bm.width, ch / bm.height);
+      const dw = bm.width * s, dh = bm.height * s;
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(bm, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      ctx.globalAlpha = 1;
+    };
+    let lastStop = -1, lastDrawn = "";
+    const paint = () => {
+      if (!spans.length) return;
+      fit();
+      const { frame, stop, stopIdx, next, t } = frameAt();
+      const url = urlFor(frame);
+      const bm = bitmaps.get(url);
+      // placeholder mode: a move between two stops is a crossfade of their two stills; film mode: the frame itself
+      if (VILLA_SOURCE.placeholder && next && t > 0 && t < 1) {
+        const a = bitmaps.get(urlFor(stop.held[1])), b = bitmaps.get(urlFor(next.held[0]));
+        if (a) cover(a);
+        if (b) cover(b, easeOut(t));
+        else if (!a && bm) cover(bm);
+        lastDrawn = `${url}|${t.toFixed(2)}`;
+      } else if (bm) {
+        if (lastDrawn !== url) { cover(bm); lastDrawn = url; }
+      } else {
+        // not decoded yet: hold the nearest held frame that is (the stills fallback), never a blank
+        const fb = bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0]));
+        if (fb && lastDrawn !== "fb" + url) { cover(fb); lastDrawn = "fb" + url; }
+        if (!loading.has(url) && !failed.has(url)) fetchBitmap(url).then(() => schedule());
+      }
+      el.setAttribute("data-villa-frame", String(frame));
+      el.setAttribute("data-villa-t", t.toFixed(2));
+      if (stopIdx !== lastStop) {
+        lastStop = stopIdx;
+        el.setAttribute("data-villa-stop", stop.key);
+        window.dispatchEvent(new CustomEvent("villa-stop", { detail: { stop: stop.key, index: stopIdx, frame } }));
+        plan(frame);
+        trim(frame);
+      }
+    };
+    let raf = 0;
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
+    const onResize = () => { measure(); schedule(); };
+
+    // first paint: the first stop's held frame at the viewport width, then the plan
+    fetchBitmap(urlFor(VILLA_STOPS[0].held[0])).then(() => { measure(); paint(); plan(frameAt().frame); });
+    measure(); schedule();
+    const t1 = setTimeout(onResize, 600), t2 = setTimeout(onResize, 2000);
+    const ro = new ResizeObserver(onResize); ro.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", onResize);
+    // a failing frame set falls back to the stills (the held frames) for the rest of the visit
+    const onFail = () => { if (failed.size >= 3 && !stills) { stills = true; setMode(); } };
+    const fo = new MutationObserver(onFail); fo.observe(el, { attributes: true, attributeFilter: ["data-villa-failed"] });
+    return () => {
+      clearTimeout(t1); clearTimeout(t2); ro.disconnect(); fo.disconnect();
+      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", onResize);
+      if (raf) cancelAnimationFrame(raf);
+      bitmaps.forEach((bm) => bm.close());
+    };
+  }, []);
+
+  return (
+    <div ref={root} className="villa" data-villa-stage aria-hidden="true">
+      <canvas ref={canvasRef} className="villa-canvas" />
+      <div className="villa-veil" />
+    </div>
+  );
+}
