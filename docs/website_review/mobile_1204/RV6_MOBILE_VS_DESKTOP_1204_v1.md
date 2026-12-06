@@ -21,7 +21,7 @@
 
 Was ich **nicht** gefunden habe, und das ist der größere Teil der Antwort:
 
-- **Kein waagerechter Scrollbalken auf irgendeiner Seite.** `scrollWidth` = `innerWidth` = 390 px, geprüft an **vier** Scrollständen je Seite (oben, 33 %, 66 %, unten) auf allen 36 Durchgängen. 0 px Überlauf, ausnahmslos.
+- ~~**Kein waagerechter Scrollbalken auf irgendeiner Seite.** `scrollWidth` = `innerWidth` = 390 px, geprüft an **vier** Scrollständen je Seite (oben, 33 %, 66 %, unten) auf allen 36 Durchgängen. 0 px Überlauf, ausnahmslos.~~ → **zurückgezogen am 06.12., siehe §0.1. Richtig ist: 17 der 18 Telefonzeilen 0 px, `/es/rundgang` bei gesetzten 390 px 8 px zu breit.**
 - **Kein Abschnitt fehlt am Handy.** Gleiche Abschnittszahl in allen 18 Paaren (Start 12/12, Plattform 5/5, Fähigkeitsseiten 6/6, Pakete 5/5, FAQ 7/7, Kontakt 1/1, Beispielbericht 7/7, Datenschutz 9/9, Anmeldung 1/1).
 - **Hero-Text zeichengleich** zwischen Handy und Schreibtisch in allen 18 Paaren.
 - **Kein verzerrtes Bild.** 0 von 19 geprüften Bildern.
@@ -31,6 +31,28 @@ Was ich **nicht** gefunden habe, und das ist der größere Teil der Antwort:
 Die Ausnahme: **die Tagesreihe im Abschnitt „Nuevos clientes…" zeigt am Handy 1 von 6 Karten**, hinter einem Wischen mit **ausgeblendetem Scrollbalken**. Auf dem Schreibtisch stehen alle 6 gleichzeitig. Das ist die einzige Stelle, an der das Telefon die Geschichte der Seite nicht erzählt, und sie steht gegen die eigene Owner-Regel vom 16.11. („keine Reihen zum Wischen auf dem Telefon").
 
 Die Seiten sind am Handy **1,09–1,70 × länger** als auf dem Schreibtisch. Das ist normal und kein Befund; am stärksten gestreckt sind `/contact` (1,70) und `/example-report` (1,65).
+
+---
+
+## 0.1 · Berichtigung vom 06.12.2026 — mein Satz über den waagerechten Überlauf war falsch
+
+Der oben durchgestrichene Satz stimmt nicht. **`/es/rundgang` war auf `3446b18` bei gesetzten 390 px um 8 px zu breit.** Mein Maß konnte das nicht sehen.
+
+**Der Fehler im Maß.** Ich habe `documentElement.scrollWidth − window.innerWidth` gerechnet. Ist der Inhalt breiter als das Gerät, kann sich das **Layout-Fenster selbst verbreitern**; dann wachsen beide Werte gemeinsam und die Differenz bleibt 0. Genau das stand in meinen eigenen Rohdaten, an allen vier Scrollständen:
+
+| Zeile | gesetzt | `innerWidth` | `scrollWidth` | mein gemeldeter „Überlauf" | tatsächlich |
+|---|---|---|---|---|---|
+| `home-es-m390` | 390 | 390 | 390 | 0 px | 0 px ✓ |
+| `rundgang-es-m390` | 390 | **398** | **398** | **0 px** | **8 px zu breit** |
+
+17 der 18 Telefonzeilen lesen `vw = 390`, `rundgang-es-m390` liest `vw = 398` — die Abweichung war in `mobile-1204-3446b18.json` die ganze Zeit sichtbar, und meine Sonde hat sie als Bestätigung gelesen statt als Befund.
+
+**Wer es gefunden hat.** Nicht ich. Redesign hat die Ursache beim Bauen von `c5b6b2a` selbst gefunden und sie im Kommentar zur Korrektur in `app/globals.css` benannt: 8 px Seitenabstände auf einem 100 % breiten Behälter machten `/rundgang` um 8 px breiter als das Telefonfenster; die Korrektur gibt die Abstände über `width: calc(100% - 16px)` zurück. Mein Satz in diesem Bericht hatte das Gegenteil behauptet.
+
+**Was daraus folgt.**
+1. Dieser Punkt ist aus der Liste „was ich nicht gefunden habe" gestrichen. Die restlichen fünf Punkte dieser Liste sind davon nicht betroffen — sie messen Abschnittszahlen, Hero-Text, Bilder, Kartenreihenfolge und Tap-Ziele, keine Breiten.
+2. Die Klausel **F87-4** des Montagsmaßstabs trug denselben Fehler und hätte am Montag **leer bestanden**. Sie ist am 06.12. repariert und gegen diesen bekannten Fehlzustand trocken geprüft: `f87_1207/checks/f87-4-trockenlauf-rundgang-398.json`.
+3. **Instrumentenlehre:** Überlauf wird gegen die **gesetzte Gerätebreite** gemessen, nie gegen `window.innerWidth`. Und es ist zusätzlich zu verlangen, dass `window.innerWidth` die gesetzte Breite behält — sonst kann die Prüfung dort nicht durchfallen, wo sie gebraucht wird.
 
 ---
 

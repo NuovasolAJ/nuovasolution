@@ -25,7 +25,7 @@
 | `/en` | 1440 | grid | visible | none | 1200 × 918 | 1200 / 1200 | 0 | 6 von 6 |
 | `/es/rundgang` | 1440 | grid | visible | none | 1198 × 916,98 | 1198 / 1198 | 0 | 6 von 6 |
 
-Seitenüberlauf überall 0 px. Karten am Handy je 293,5 px breit, auf dem Schreibtisch 388 × 446.
+~~Seitenüberlauf überall 0 px.~~ **Falsch, berichtigt am 06.12. — siehe §2.1. Richtig: `/es` und `/en` bei 390 px 0 px, `/es/rundgang` bei gesetzten 390 px 8 px zu breit** (`innerWidth` und `scrollWidth` beide 398). Karten am Handy je 293,5 px breit, auf dem Schreibtisch 388 × 446.
 
 Die sechs Karten in dieser Folge (ES): **08:30** „Tu día, ya ordenado" · **11:21** „Lo importante, primero" · **11:42** „El cliente, ya respondido" · **16:00** „El piso, para el cliente adecuado" · **18:00** „El seguimiento, hecho" · **23:40** „Respondido, con la oficina cerrada". Die vollen Texte aller sechs liegen je Route und Breite zeichengleich in `f87-ref-3446b18.json`.
 
@@ -40,7 +40,7 @@ Audit hat vier genannt. Ich habe vier ergänzt, die **Schlupflöcher schließen*
 | **F87-1** | Es sind **genau 6** Karten | `.at-strip` hat 6 Kinder | RV6 (Schlupfloch: der Bau könnte bestehen, indem er Karten **löscht**) |
 | **F87-2** | Bei 390 px sind **alle 6 ohne waagerechtes Wischen** erreichbar | `scrollWidth − clientWidth` ≤ 1 **und** `maxScrollLeft` = 0 **und** alle 6 Karten liegen im Kasten | Audit |
 | **F87-3** | **Reihenfolge unverändert, kein Text verloren** | die 6 Volltexte zeichengleich mit `3446b18`, in derselben Folge; Vergleichszahl wird mitgeschrieben | Audit, gemessen von RV6 |
-| **F87-4** | **0 px Seitenüberlauf** | `documentElement.scrollWidth = innerWidth` an **vier** Scrollständen | Audit |
+| **F87-4** | **0 px Seitenüberlauf** | **repariert 06.12. (§2.1):** `documentElement.scrollWidth ≤ gesetzte Gerätebreite` **und** `window.innerWidth = gesetzte Gerätebreite`, an **vier** Scrollständen. ~~`documentElement.scrollWidth = innerWidth`~~ — so konnte die Klausel dort nicht durchfallen, wo sie gebraucht wird | Audit, Maß repariert von RV6 |
 | **F87-5** | **Gestapelt** wie `globals.css:1881–1885`, **kein bloßes Einblenden des Scrollbalkens** | `overflow-x: visible` **und** `scroll-snap-type: none` | Audit |
 | **F87-6** | **Schreibtisch 1440 unverändert** | 6 von 6 im Kasten, Raster, Kasten und alle Karten innerhalb ± 2 px gegen `3446b18` | RV6 (Schlupfloch: eine Handykorrektur, die den Schreibtisch mitreißt) |
 | **F87-7** | **Nichts kleingeschrumpft, um zu bestehen** | kein **erreichbares** Tap-Ziel in den Karten unter 44 px; kleinste Schrift ≥ 12 px | RV6 (Schlupfloch: sechs Karten passen auch, wenn man sie unlesbar macht) |
@@ -60,9 +60,41 @@ Damit Redesign freie Hand hat, wo sie zählt: die **Art** des Stapelns ist nicht
 
 ---
 
+## 2.1 · Reparatur der Klausel F87-4, 06.12.2026 — mein Maß war blind
+
+**Vor der Messung registriert, nicht danach.** Diese Verschärfung steht hier, bevor der Montagsbau existiert; sie ist kein Nachträgliches.
+
+**Was falsch war.** F87-4 rechnete `documentElement.scrollWidth − window.innerWidth`. Ist der Inhalt breiter als das Gerät, verbreitert sich das **Layout-Fenster selbst**; dann wachsen beide Werte gemeinsam und die Differenz bleibt 0. Die Klausel konnte also genau dort nicht durchfallen, wo sie gebraucht wird. In meinem eigenen Ausgangszustand steht der Beweis:
+
+| Zeile | gesetzt | `innerWidth` | `scrollWidth` | altes Urteil | neues Urteil |
+|---|---|---|---|---|---|
+| `/es` 390 | 390 | 390 | 390 | JA | JA |
+| `/en` 390 | 390 | 390 | 390 | JA | JA |
+| **`/es/rundgang` 390** | **390** | **398** | **398** | **JA** | **NEIN — 8 px** |
+| `/es`, `/en`, `/es/rundgang` 1440 | 1440 | 1440 | 1425 | JA | JA |
+
+**Wer es gefunden hat.** Redesign, beim Bauen von `c5b6b2a`, und zwar unabhängig von mir: 8 px Seitenabstände auf einem 100 % breiten Behälter machten `/rundgang` um 8 px breiter als das Telefonfenster; die Korrektur gibt die Abstände über `width: calc(100% - 16px)` zurück. Mein Bericht vom 04.12. hatte das Gegenteil behauptet (dort jetzt §0.1). Meine Sonde konnte den Fehler strukturell nicht sehen.
+
+**Wie repariert.** Gemessen wird gegen die **gesetzte Gerätebreite**, und zusätzlich muss `window.innerWidth` diese Breite behalten. Beides muss halten; die zweite Bedingung ist die, die den blinden Fleck schließt. Die Seite rechnet nichts mehr selbst aus — sie liefert nur Rohwerte (`scrollWidth`, `innerWidth`, `sollBreite`), das Urteil steht in `checks/f87_4.mjs`. **Damit prüft der Trockenlauf denselben Code, den die Sonde am Montag aufruft, und nicht eine Kopie davon.**
+
+**Trockenlauf** (`checks/f87-4-trockenlauf.mjs` → `checks/f87-4-trockenlauf-rundgang-398.json`), vier Bedingungen, alle erfüllt:
+
+1. Die bekannte Fehlzeile `/es/rundgang` 390 fällt neu durch, mit genau 8 px — **JA**
+2. Die anderen fünf Zeilen bestehen weiter; die Reparatur erfindet keine Befunde — **JA**
+3. Die alte Fassung ließ die Fehlzeile durch; der blinde Fleck ist damit belegt, nicht behauptet — **JA**
+4. Alle vier Abbruchwege (keine Messung, fehlender Rohwert, falsche Sollbreite im Wert, unbrauchbare Sollbreite) bestehen **nicht** — **JA**
+
+**Folge für das Montagsurteil.** F87-4 war in der Tabelle in §3 als „heute schon bestanden" geführt. Das gilt für `/es` und `/en`; für `/es/rundgang` bei 390 px ist es durch die Reparatur jetzt ein **NEIN auf dem Ausgangszustand**. Besteht die Zeile am Montag, ist das also eine echte Verbesserung und kein unverändertes Weiterbestehen.
+
+**Instrumentenlehre.** Überlauf nie gegen `window.innerWidth` messen — das Fenster ist kein fester Bezug, es ist selbst Messgröße. Und: eine Klausel, die auf dem Ausgangszustand besteht, ist nicht dadurch in Ordnung; sie kann auch nur blind sein. Prüfen, ob eine Klausel überhaupt durchfallen **kann**, gehört zum Trockenlauf.
+
+---
+
 ## 3 · Der Trockenlauf: die Sonde unterscheidet
 
 Eine Prüfung, die den bekannten Fehlzustand nicht durchfallen lässt, ist wertlos. Die Sonde lief deshalb heute gegen `3446b18` selbst:
+
+> **Berichtigung 06.12.:** Die Spalte F87-4 dieser Tabelle gilt nur für die **alte, blinde** Fassung der Klausel. Mit der reparierten Fassung (§2.1) lautet F87-4 in der Zeile `/es/rundgang` 390 **NEIN** (8 px zu breit), nicht JA. Die übrigen fünf Zeilen bleiben JA.
 
 | Route | Breite | Urteil | F87-1 | F87-2 | F87-3 | F87-4 | F87-5 | F87-6 | F87-7 |
 |---|---|---|---|---|---|---|---|---|---|

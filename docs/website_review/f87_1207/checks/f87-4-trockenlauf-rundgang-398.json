@@ -1,0 +1,121 @@
+{
+ "what": "Trockenlauf der reparierten Klausel F87-4 gegen den bekannten Fehlzustand",
+ "probe": "f87-4-trockenlauf.mjs",
+ "urteilsmodul": "f87_4.mjs",
+ "when": "2026-12-06T21:00:23.427Z",
+ "grundlage": {
+  "datei": "f87-ref-3446b18.json",
+  "build": {
+   "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+   "ref": "website_enterprise_redesign",
+   "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+   "env": "preview",
+   "mode": "stub"
+  },
+  "gebunden": true
+ },
+ "fehler": "Die erste Fassung rechnete scrollWidth - window.innerWidth. /es/rundgang@390 hat selbst innerWidth 398: beide Werte wuchsen gemeinsam, die Differenz blieb 0, 8 px Ueberbreite wurden als 0 gemeldet. Gefunden hat das Redesign (Kommentar in globals.css zu c5b6b2a), nicht ich - meine Sonde konnte es strukturell nicht sehen.",
+ "bedingungen": {
+  "fehlzeileFaelltDurch": true,
+  "andereBestehenWeiter": true,
+  "alteFassungLiessDurch": true,
+  "abbruchwegeBestehenNicht": true
+ },
+ "urteil": "JA",
+ "faelle": [
+  {
+   "zeile": "/es m390",
+   "sollBreite": 390,
+   "pageScrollWidth": 390,
+   "innerWidth": 390,
+   "altGemessen": 0,
+   "altUrteil": "JA",
+   "neuUrteil": "JA",
+   "neuMaxOver": 0,
+   "neuMaxStretch": 0,
+   "neuWhy": "groesster Seitenueberlauf 0 px gegen die gesetzten 390 px an 1 Scrollstaenden; Fenster gedehnt um hoechstens 0 px (innerWidth 390, scrollWidth 390)"
+  },
+  {
+   "zeile": "/en m390",
+   "sollBreite": 390,
+   "pageScrollWidth": 390,
+   "innerWidth": 390,
+   "altGemessen": 0,
+   "altUrteil": "JA",
+   "neuUrteil": "JA",
+   "neuMaxOver": 0,
+   "neuMaxStretch": 0,
+   "neuWhy": "groesster Seitenueberlauf 0 px gegen die gesetzten 390 px an 1 Scrollstaenden; Fenster gedehnt um hoechstens 0 px (innerWidth 390, scrollWidth 390)"
+  },
+  {
+   "zeile": "/es/rundgang m390",
+   "sollBreite": 390,
+   "pageScrollWidth": 398,
+   "innerWidth": 398,
+   "altGemessen": 0,
+   "altUrteil": "JA",
+   "neuUrteil": "NEIN",
+   "neuMaxOver": 8,
+   "neuMaxStretch": 8,
+   "neuWhy": "groesster Seitenueberlauf 8 px gegen die gesetzten 390 px an 1 Scrollstaenden; Fenster gedehnt um hoechstens 8 px (innerWidth 398, scrollWidth 398) - das Layout-Fenster ist mitgewachsen, die Seite ist zu breit"
+  },
+  {
+   "zeile": "/es d1440",
+   "sollBreite": 1440,
+   "pageScrollWidth": 1425,
+   "innerWidth": 1440,
+   "altGemessen": 0,
+   "altUrteil": "JA",
+   "neuUrteil": "JA",
+   "neuMaxOver": 0,
+   "neuMaxStretch": 0,
+   "neuWhy": "groesster Seitenueberlauf 0 px gegen die gesetzten 1440 px an 1 Scrollstaenden; Fenster gedehnt um hoechstens 0 px (innerWidth 1440, scrollWidth 1425)"
+  },
+  {
+   "zeile": "/en d1440",
+   "sollBreite": 1440,
+   "pageScrollWidth": 1425,
+   "innerWidth": 1440,
+   "altGemessen": 0,
+   "altUrteil": "JA",
+   "neuUrteil": "JA",
+   "neuMaxOver": 0,
+   "neuMaxStretch": 0,
+   "neuWhy": "groesster Seitenueberlauf 0 px gegen die gesetzten 1440 px an 1 Scrollstaenden; Fenster gedehnt um hoechstens 0 px (innerWidth 1440, scrollWidth 1425)"
+  },
+  {
+   "zeile": "/es/rundgang d1440",
+   "sollBreite": 1440,
+   "pageScrollWidth": 1425,
+   "innerWidth": 1440,
+   "altGemessen": 0,
+   "altUrteil": "JA",
+   "neuUrteil": "JA",
+   "neuMaxOver": 0,
+   "neuMaxStretch": 0,
+   "neuWhy": "groesster Seitenueberlauf 0 px gegen die gesetzten 1440 px an 1 Scrollstaenden; Fenster gedehnt um hoechstens 0 px (innerWidth 1440, scrollWidth 1425)"
+  }
+ ],
+ "abbruch": [
+  {
+   "name": "keine Messung",
+   "pass": false,
+   "why": "keine Ueberlaufmessung vorhanden - nichts verglichen, also kein Bestehen"
+  },
+  {
+   "name": "Rohwert fehlt",
+   "pass": false,
+   "why": "eine Ueberlaufmessung hat keine brauchbaren Rohwerte (scrollWidth/innerWidth/sollBreite) - kein Bestehen"
+  },
+  {
+   "name": "falsche Sollbreite im Wert",
+   "pass": false,
+   "why": "die Sondenwerte tragen nicht die gesetzte Breite 390 px (gefunden: 360) - nichts gueltig verglichen"
+  },
+  {
+   "name": "Sollbreite unbrauchbar",
+   "pass": false,
+   "why": "Sollbreite NaN ist keine brauchbare Zahl - nichts gueltig verglichen"
+  }
+ ]
+}

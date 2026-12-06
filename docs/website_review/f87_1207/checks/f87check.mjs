@@ -11,7 +11,11 @@
 //          scrollWidth == clientWidth (+-1), maxScrollLeft == 0, und alle 6 liegen im Kasten.
 //   F87-3  Reihenfolge unveraendert, und kein Kartentext verloren: die 6 Volltexte stimmen
 //          zeichengleich mit dem Ausgangszustand 3446b18 ueberein, in derselben Folge.
-//   F87-4  Seitenueberlauf 0 px, geprueft an vier Scrollstaenden.
+//   F87-4  Seitenueberlauf 0 px, geprueft an vier Scrollstaenden - gegen die GESETZTE
+//          Geraetebreite, und das Layout-Fenster muss diese Breite behalten.
+//          (Reparatur 06.12.: die erste Fassung rechnete gegen window.innerWidth und konnte
+//          deshalb nicht durchfallen, wenn das Fenster mit dem Inhalt mitwuchs. Nachweis:
+//          checks/f87-4-trockenlauf-rundgang-398.json.)
 //   F87-5  Gestapelt wie globals.css:1881-1885, NICHT bloss Scrollbalken eingeblendet:
 //          overflow-x: visible UND scroll-snap-type: none UND eine stapelnde Darstellung.
 //   F87-6  Schreibtisch 1440 unveraendert: 6 von 6 im Kasten, Raster, Kasten und Karten +-2 px.
@@ -26,6 +30,7 @@
 // Aufruf: node f87check.mjs <refJson> <outJson>
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
+import { urteilF87_4 } from "./f87_4.mjs";
 const PORT = 9486, EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const BASE = "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app";
 const REF = JSON.parse(readFileSync(process.argv[2], "utf8"));
@@ -88,14 +93,17 @@ const JS = `(async function(){
   }
   var before = s.scrollLeft; s.scrollLeft = 99999; var maxLeft = s.scrollLeft; s.scrollLeft = before;
 
-  // Seitenueberlauf an vier Scrollstaenden
+  // Seitenueberlauf an vier Scrollstaenden. Hier wird NUR gemessen, nicht geurteilt: das Urteil
+  // steht in checks/f87_4.mjs, damit der Trockenlauf denselben Code prueft und nicht eine Kopie.
+  // Die gesetzte Geraetebreite wird eingesetzt, weil window.innerWidth selbst mitwachsen kann.
+  var soll = __SOLLBREITE__;
   var de = document.documentElement, over = [];
   var stands = [0, Math.round(de.scrollHeight*0.33), Math.round(de.scrollHeight*0.66), de.scrollHeight];
   for (var i=0;i<stands.length;i++){
     window.scrollTo(0, stands[i]);
     await new Promise(function(x){ setTimeout(x, 650); });
     over.push({ at: Math.round(window.scrollY), scrollWidth: de.scrollWidth,
-      innerWidth: window.innerWidth, over: Math.max(0, de.scrollWidth - window.innerWidth) });
+      innerWidth: window.innerWidth, sollBreite: soll });
   }
   return { missing:false,
     box: { w:+r.width.toFixed(2), h:+r.height.toFixed(2) },
@@ -134,7 +142,11 @@ async function main() {
       await send("Network.clearBrowserCache");
       await send("Page.navigate", { url: BASE + path });
       await sleep(3200);
-      const got = await ev(JS);
+      // Die gesetzte Geraetebreite wird in die Seite gegeben, damit der Ueberlauf gegen SIE
+// gemessen wird und nicht gegen ein moeglicherweise mitgewachsenes window.innerWidth.
+      const js = JS.replace("__SOLLBREITE__", String(W.w));
+      if (js === JS) throw new Error("ABBRUCH: __SOLLBREITE__ nicht im Sondencode ersetzt - F87-4 wuerde gegen einen undefinierten Wert messen");
+      const got = await ev(js);
       const ref = REF.rows.find((x) => x.path === path && x.width === W.tag);
       const row = { path, width: W.tag, got, clauses: {} };
 
@@ -151,10 +163,10 @@ async function main() {
       C["F87-3"] = { pass: sameOrder && refTexts.length === 6, compared: refTexts.length,
         why: refTexts.length !== 6 ? `Ausgangszustand hat ${refTexts.length} Karten, nicht 6 - Vergleich ungueltig`
           : sameOrder ? "alle 6 Volltexte zeichengleich und in derselben Folge" : `Abweichungen: ${diffs.join(" | ")}` };
-      // F87-4 Seitenueberlauf
-      const maxOver = Math.max(...got.overflowProbes.map((p) => p.over));
-      C["F87-4"] = { pass: maxOver === 0, compared: got.overflowProbes.length,
-        why: `groesster Seitenueberlauf ${maxOver} px an ${got.overflowProbes.length} Scrollstaenden` };
+      // F87-4 Seitenueberlauf, gemessen gegen die GESETZTE Geraetebreite (Reparatur 06.12.),
+      // geurteilt von checks/f87_4.mjs - demselben Code, den der Trockenlauf gegen den bekannten
+      // Fehlzustand /es/rundgang@390 (innerWidth 398) prueft.
+      C["F87-4"] = urteilF87_4(got.overflowProbes, W.w);
       // F87-7 Tap-Ziele und Schriftgroessen. Der Ausgangszustand hat keine Schriftgroessen erfasst,
       // deshalb gilt hier die absolute Untergrenze 12 px aus dem Typenraster, nicht ein Vergleich.
       const gotMinFont = Math.min(...Object.keys(got.fontSizes).map(Number));
