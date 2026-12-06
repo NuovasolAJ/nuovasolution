@@ -59,9 +59,23 @@ Nicht übernommen, sondern aus `3446b18..c5b6b2a` selbst bestimmt (Zeichenzahl n
 | `#start` ES (`home-1103.ts`) | Montag (a): „ o de Outlook" raus | 50 → 37 | **−13** | −13 ✓ |
 | `#start` EN | Montag (a): „ or Outlook" raus | 50 → 39 | **−11** | −11 ✓ |
 | FAQ Q-20 ES (`faq.ts:334`) | Montag (a): Antwort nennt Gmail, bietet das Gespräch an | 51 → 107 | **+56** | +56 ✓ |
-| FAQ Q-20 EN | dieselbe | 50 → 115 | **+65** | **+60 ✗** |
+| FAQ Q-20 EN | dieselbe | 55 → 115 | **+60** | +60 ✓ |
 
-**Die EN-Zahl weicht um 5 Zeichen ab.** `faq.ts` ändert in `3446b18..c5b6b2a` nur Q-20 (3 Zeilen), also sollte das Delta des Abschnitts `#other` genau dem Delta der Antwort entsprechen. Vorab registriert gilt deshalb: **`#other` EN erwartet `+65`.** Messe ich Montag `+60`, steckt eine weitere, von niemandem erklärte Änderung von **−5** im selben Abschnitt — das wäre ein Befund zum Nachsehen, nicht etwas zum Durchwinken. Umgekehrt bestätigt `+65` die Zuordnung. Redesign ist heute gefragt, ob er seine Zahl nachrechnen kann.
+### 3.1 Die EN-Zahl: ich lag falsch, und wie es sich geklärt hat
+
+Zuerst hatte ich hier **+65** registriert und Redesigns +60 als Abweichung gemeldet: die alte EN-Antwort ist als Zeichenkette 50 Zeichen lang, die neue 115. Redesign widersprach nicht mit einer Rechnung, sondern mit einer **Messung** — Alias 1254, lokal 1314.
+
+Nachgeprüft, und er hat recht: `textChars` misst `textContent`, und `textContent` enthält das serialisierte Markup der `<noscript>`-Rückfallebene **als Text**. In der ausgelieferten `/en/faq` steht die alte Antwort dort als
+
+```
+Yes, with your agency&#x27;s mailbox, together with us.
+```
+
+Der Apostroph ist eine HTML-Entity und zählt **6 Zeichen statt 1** — die alte Antwort misst also 55, nicht 50. 115 − 55 = **+60**. Registriert ist +60 (Audit 21:2x bestätigt).
+
+**Die Lehre, die über diesen Fall hinausgeht:** eine aus der **Quelle** berechnete Zeichenzahl ist nicht dasselbe wie die gemessene. Wer eine Erwartung aus dem Diff ableitet, muss die Entity-Kodierung mitrechnen. Für den Vergleich selbst ist das harmlos, solange Vorzustand und Messung dieselbe Methode benutzen — genau das erzwingt V-0. Betroffen sind nur vorab aus der Quelle berechnete Werte. Die anderen fünf Einträge enthalten keine zu kodierenden Zeichen, und Redesigns Messung bestätigt sie unabhängig — vier von fünf stimmten auf Anhieb überein, was beide Methoden gegenseitig stützt.
+
+Hier ist eine Messung meiner Rechnung überlegen, und ich sage das deutlich: ich hatte eine Zahl registriert, die aus einer unvollständigen Modellvorstellung meines eigenen Messinstruments kam.
 
 Die übrigen angekündigten Posten sind strukturell und nicht als Zeichenzahl prüfbar: `/es/login` V-7a (F81 nimmt „Crear cuenta", 37 statt 38 Links), `/es/signup` V-7b und V-7d (F81 liefert `/contact`). Ursache in der Quelle bestätigt: `claims.ts` `trialLive` hängt seit `c5b6b2a` am Register statt an der Ansicht, und `trial` wie `publicSignup` stehen auf `"soon"` — die Funktion ist also **tatsächlich falsch**, der Wegfall ist gewollt (F81, mein eigener V-1-Punkt vom 04.12.).
 

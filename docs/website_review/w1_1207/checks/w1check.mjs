@@ -53,16 +53,40 @@
 //     W1BASE=http://127.0.0.1:3179 node w1check.mjs <refJson> <outJson>
 //   Eine Teilmenge zum schnellen Gegenlesen (die Vorab-Bedingung gilt nur fuer den vollen Lauf):
 //     ONLY=home,faq ONLYW=m390 node w1check.mjs <refJson> <outJson>
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { spawn } from "node:child_process";
 
 const ALIAS = "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app";
 const BASE = (process.env.W1BASE || ALIAS).replace(/\/+$/, "");
-const REF = process.argv[2], OUT = process.argv[3];
+const REF = process.argv[2], OUT = process.argv[3], ERW = process.argv[4] || null;
 const PORT = Number(process.env.W1PORT || 9487);
 const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 
-if (!REF || !OUT) { console.error("Aufruf: node w1check.mjs <refJson> <outJson>"); process.exit(1); }
+if (!REF || !OUT) { console.error("Aufruf: node w1check.mjs <refJson> <outJson> [erwartungJson]"); process.exit(1); }
+
+// ---------------- Erwartungsliste (Audit 06.12. 21:0x) ----------------
+// "Jede Abweichung gegen 3446b18 steht in der vorab registrierten Erwartungsliste; alles ausserhalb ist Befund."
+// OHNE die Datei verhaelt sich diese Sonde GENAU wie die von Audit angenommene Fassung (V-0...V-6, jede Abweichung
+// ist ein Befund). Die Liste aendert den Maßstab also nicht nachtraeglich, sie ist der Schalter, den Audit gesetzt hat.
+// Geladen wird: textChars-Erwartungen (sel + tags + von/nach), strukturelle Posten (eine Route liefert eine andere
+// Seite / ein Link weniger) und nullErwartet (lokal erklaerte Deltas, die auf der KENNUNG 0 sein muessen - ein Delta
+// dort ist ein Befund, keine Entschuldigung).
+function ladeErwartung(pfad) {
+  if (!pfad) return null;
+  if (!existsSync(pfad)) throw new Error(`Erwartungsliste ${pfad} nicht gefunden - ohne Datei bitte ohne dieses Argument starten (dann ist jede Abweichung ein Befund)`);
+  const e = JSON.parse(readFileSync(pfad, "utf8"));
+  const norm = (a, pflicht) => (a || []).map((x, i) => {
+    for (const k of pflicht) if (x[k] === undefined) throw new Error(`Erwartungsliste: Eintrag ${x.id || i} ohne Feld \`${k}\``);
+    if (!Array.isArray(x.tags) || !x.tags.length) throw new Error(`Erwartungsliste: Eintrag ${x.id || i} ohne tags`);
+    return { ...x, used: 0 };
+  });
+  return {
+    quelle: pfad, gegen: e.gegen || null, kriterium: e.kriterium || null,
+    textChars: norm(e.textChars, ["sel", "von", "nach"]),
+    strukturell: norm(e.strukturell, ["art"]),
+    nullErwartet: norm(e.nullErwartet, ["sel", "wert"]),
+  };
+}
 
 // Identisch zu mob1204b.mjs. Die Zuordnung haengt an dieser Liste und ihrer Reihenfolge -
 // wird hier etwas geaendert, passt der Vorzustand nicht mehr.
@@ -211,6 +235,18 @@ async function run() {
   let cmpSections = 0, cmpH1 = 0;     // V-6: was wurde wirklich verglichen
   const findings = [];
   const aborts = [];
+  const erwartetGeprueft = [];        // Abweichungen, die in der Erwartungsliste stehen
+  const nullBestaetigt = [];          // nullErwartet-Posten, die sich tatsaechlich nicht bewegt haben
+  const struktErfuellt = [];          // strukturelle Vorhersagen, die eingetreten sind
+  const erw = ladeErwartung(ERW);
+  if (erw) {
+    console.log(`Erwartungsliste: ${erw.quelle}`);
+    console.log(`  ${erw.textChars.length} textChars-Erwartungen, ${erw.strukturell.length} strukturelle, ${erw.nullErwartet.length} Null-Vorhersagen`);
+    if (erw.gegen?.commit && ref.buildStart?.commit && !ref.buildStart.commit.startsWith(erw.gegen.commit))
+      throw new Error(`Erwartungsliste gilt gegen ${erw.gegen.commit}, der Vorzustand ist aber ${ref.buildStart.commit.slice(0, 7)} - ABBRUCH`);
+  } else {
+    console.log("Erwartungsliste: keine → jede Abweichung ist ein Befund (die von Audit angenommene Fassung).");
+  }
 
   for (const W of WIDTHS) {
     if (ONLYW.length && !ONLYW.includes(W.tag)) continue;
@@ -258,24 +294,49 @@ async function run() {
               if (!m || m.missing) { selBad++; row.diffs.push({ idx: i, art: "fehlt", refSel: refSec[i].sel }); continue; }
               measured++;
               if (m.sel !== refSec[i].sel) {
-                selBad++;
-                row.diffs.push({ idx: i, art: "sel", ref: refSec[i].sel, got: m.sel, label: refSec[i].label });
+                // Strukturelle Vorhersage? Dann wird sie GEPRUEFT, nicht entschuldigt: der neue sel und die neue
+                // Zeichenzahl muessen genau den vorhergesagten Werten entsprechen.
+                const st = erw && erw.strukturell.find((x) => x.tags.includes(tag) && x.vorhersage?.abschnitt
+                  && x.vorhersage.abschnitt.selVon === refSec[i].sel);
+                const d = { idx: i, art: "sel", ref: refSec[i].sel, got: m.sel, label: refSec[i].label,
+                  refChars: refSec[i].textChars, gotChars: m.textChars };
+                if (st) {
+                  const a = st.vorhersage.abschnitt;
+                  const selOk = m.sel === a.selNach, charOk = a.textCharsNach === undefined || m.textChars === a.textCharsNach;
+                  d.erwartet = st.id; d.vorhersageErfuellt = selOk && charOk;
+                  d.warum = `${selOk ? "sel wie vorhergesagt" : `sel ${a.selNach} vorhergesagt, gemessen ${m.sel}`}; ${charOk ? "Zeichenzahl wie vorhergesagt" : `Zeichenzahl ${a.textCharsNach} vorhergesagt, gemessen ${m.textChars}`}`;
+                  if (selOk && charOk) { st.used++; struktErfuellt.push({ tag, ...d }); }
+                  else { selBad++; findings.push({ tag, clause: "V-3", schwere: "blockiert", was: `${st.id} vorhergesagt, aber nicht eingetreten: ${d.warum}` }); }
+                } else { selBad++; d.erwartet = false; }
+                row.diffs.push(d);
                 continue;   // Zeichenzahl eines anderen Abschnitts zu vergleichen waere sinnlos
               }
               cmpSections++;
+              const kennung = m.id || m.sel;
               if (m.textChars !== refSec[i].textChars) {
-                charBad++;
-                row.diffs.push({ idx: i, art: "textChars", sel: m.sel, label: refSec[i].label,
+                // Erwartungsliste: genau dieser sel, genau diese Zeile, genau von -> nach. Sonst Befund.
+                const treffer = erw && erw.textChars.find((x) => x.tags.includes(tag) && (x.sel === kennung || x.sel === m.sel || x.sel === refSec[i].sel)
+                  && x.von === refSec[i].textChars && x.nach === m.textChars);
+                const d = { idx: i, art: "textChars", sel: m.sel, id: m.id || null, label: refSec[i].label,
                   ref: refSec[i].textChars, got: m.textChars, diff: m.textChars - refSec[i].textChars,
-                  refHoehe: refSec[i].rect?.h ?? null, gotHoehe: m.rect?.h ?? null });
+                  refHoehe: refSec[i].rect?.h ?? null, gotHoehe: m.rect?.h ?? null };
+                if (treffer) { treffer.used++; d.erwartet = treffer.id; d.ursache = treffer.ursache || null; erwartetGeprueft.push({ tag, ...d }); }
+                else { charBad++; d.erwartet = false; }
+                row.diffs.push(d);
+              } else if (erw) {
+                // nullErwartet: hier DARF sich nichts bewegen. Gleichstand ist hier eine erfuellte Vorhersage.
+                const n = erw.nullErwartet.find((x) => x.tags.includes(tag) && (x.sel === kennung || x.sel === m.sel));
+                if (n) { n.used++; nullBestaetigt.push({ tag, id: n.id, sel: kennung, wert: m.textChars }); }
               }
             }
             row.measured = measured;
+            const erwarteteHier = row.diffs.filter((d) => d.erwartet && d.erwartet !== false).length;
             row.clauses["V-3"] = { pass: selBad === 0, why: selBad === 0 ? `${measured} Abschnitte, je Index derselbe sel` : `${selBad} Abschnitte mit anderem sel oder fehlend` };
-            row.clauses["V-4"] = { pass: selBad === 0 && charBad === 0, why: charBad === 0 ? `${cmpSections ? "" : ""}${measured - selBad} Zeichenzahlen gleich` : `${charBad} Zeichenzahlen weichen ab` };
+            row.clauses["V-4"] = { pass: selBad === 0 && charBad === 0,
+              why: charBad === 0 ? `${measured - selBad} Zeichenzahlen gleich oder vorab erwartet${erwarteteHier ? ` (${erwarteteHier} erwartet)` : ""}` : `${charBad} Zeichenzahlen weichen ab und stehen NICHT in der Erwartungsliste` };
             if (selBad) findings.push({ tag, clause: "V-3", schwere: "blockiert", was: row.clauses["V-3"].why });
             if (charBad) findings.push({ tag, clause: "V-4", schwere: "blockiert",
-              was: row.diffs.filter((d) => d.art === "textChars").map((d) => `${d.label||d.sel}: ${d.ref} -> ${d.got} (${d.diff > 0 ? "+" : ""}${d.diff})`).join(" | ") });
+              was: row.diffs.filter((d) => d.art === "textChars" && d.erwartet === false).map((d) => `${d.label||d.sel}: ${d.ref} -> ${d.got} (${d.diff > 0 ? "+" : ""}${d.diff})`).join(" | ") });
           }
 
           // ---- V-5: h1 ----
@@ -291,8 +352,18 @@ async function run() {
           } else {
             cmpH1++;
             const same = h1.text === rr.h1.text;
-            row.clauses["V-5"] = { pass: same, why: same ? "h1-Text zeichengleich" : `h1 "${rr.h1.text}" -> "${h1.text}"` };
-            if (!same) findings.push({ tag, clause: "V-5", schwere: "blockiert", was: row.clauses["V-5"].why });
+            // Strukturelle Vorhersage fuer den h1? Dann wird der NEUE Text gegen die Vorhersage geprueft.
+            const sh = !same && erw && erw.strukturell.find((x) => x.tags.includes(tag) && x.vorhersage?.h1
+              && typeof x.vorhersage.h1 === "object" && x.vorhersage.h1.von === rr.h1.text);
+            if (sh) {
+              const ok = h1.text === sh.vorhersage.h1.nach;
+              row.clauses["V-5"] = { pass: ok, why: ok ? `h1 wie in ${sh.id} vorhergesagt: "${rr.h1.text}" -> "${h1.text}"` : `${sh.id} sagte "${sh.vorhersage.h1.nach}" vorher, gemessen "${h1.text}"` };
+              if (ok) struktErfuellt.push({ tag, art: "h1", erwartet: sh.id, von: rr.h1.text, nach: h1.text, vorhersageErfuellt: true });
+              else findings.push({ tag, clause: "V-5", schwere: "blockiert", was: row.clauses["V-5"].why });
+            } else {
+              row.clauses["V-5"] = { pass: same, why: same ? "h1-Text zeichengleich" : `h1 "${rr.h1.text}" -> "${h1.text}"` };
+              if (!same) findings.push({ tag, clause: "V-5", schwere: "blockiert", was: row.clauses["V-5"].why });
+            }
             // nur gemeldet, nicht gewertet
             const info = [];
             if (h1.fontSize !== rr.h1.fontSize) info.push(`fontSize ${rr.h1.fontSize} -> ${h1.fontSize}`);
@@ -324,11 +395,25 @@ async function run() {
 
   // ---------- V-1 und V-6 ----------
   const v1 = !partial && rows.length === refRows.size && rows.every((r) => !r.error);
-  const v6 = !partial && cmpSections === refSecTotal && cmpH1 === refH1Total;
+  // V-6 zaehlt einen strukturell veraenderten Abschnitt NUR mit, wenn seine Vorhersage EINGETRETEN ist -
+  // angekuendigt allein genuegt nicht. Ohne Erwartungsliste ist struktAbschnitte 0 und V-6 ist wie zuvor.
+  const struktAbschnitte = struktErfuellt.filter((s) => s.art === "sel").length;
+  const v6 = !partial && cmpSections + struktAbschnitte === refSecTotal && cmpH1 === refH1Total;
   console.log("");
   console.log(`V-1 (alle ${refRows.size} Zeilen ohne Fehler): ${partial ? "entfaellt (Teilmenge)" : v1 ? "JA" : "NEIN"} - ${rows.length} Zeilen gelaufen, ${rows.filter((r) => r.error).length} mit Fehler`);
-  console.log(`V-6 (es wurde etwas verglichen): ${partial ? "entfaellt (Teilmenge)" : v6 ? "JA" : "NEIN"} - ${cmpSections} von ${refSecTotal} Abschnittspaaren, ${cmpH1} von ${refH1Total} h1-Paaren verglichen`);
+  console.log(`V-6 (es wurde etwas verglichen): ${partial ? "entfaellt (Teilmenge)" : v6 ? "JA" : "NEIN"} - ${cmpSections} von ${refSecTotal} Abschnittspaaren verglichen${struktAbschnitte ? ` + ${struktAbschnitte} strukturell veraendert und Vorhersage geprueft` : ""}, ${cmpH1} von ${refH1Total} h1-Paaren`);
   if (!partial && !v6) console.log(`      V-6 NEIN heisst ABBRUCH, nie JA: was nicht verglichen wurde, ist nicht bestanden.`);
+  if (erw) {
+    const offen = [...erw.textChars, ...erw.strukturell, ...erw.nullErwartet].filter((x) => !x.used);
+    console.log("");
+    console.log(`Erwartungsliste: ${erwartetGeprueft.length} Abweichung(en) erwartet und getroffen, ${struktErfuellt.length} strukturelle Vorhersage(n) erfuellt, ${nullBestaetigt.length} Null-Vorhersage(n) bestaetigt`);
+    for (const e of erwartetGeprueft) console.log(`  erwartet ${e.erwartet}  ${e.tag} ${e.label || e.sel}: ${e.ref} -> ${e.got} (${e.diff > 0 ? "+" : ""}${e.diff})`);
+    for (const s of struktErfuellt) console.log(`  erfuellt ${s.erwartet}  ${s.tag} ${s.art}: ${s.warum || `"${s.von}" -> "${s.nach}"`}`);
+    if (offen.length) {
+      console.log(`  Vorab registriert, aber NICHT eingetreten (${offen.length}) - gehoert in die Akte, ist kein Befund:`);
+      for (const o of offen) console.log(`    ${o.id} (${o.sel || o.art}) auf ${o.tags.join(", ")}`);
+    }
+  }
 
   let gesamt;
   if (local) gesamt = findings.length === 0 && v6 ? "VORPRUEFUNG OHNE BEFUND (kein Urteil)" : findings.length ? "VORPRUEFUNG MIT BEFUND" : "VORPRUEFUNG UNVOLLSTAENDIG";
@@ -355,6 +440,10 @@ async function run() {
     erwartet: { zeilen: refRows.size, abschnitte: refSecTotal, h1: refH1Total },
     verglichen: { abschnittspaare: cmpSections, h1Paare: cmpH1 },
     klauseln: { "V-1": v1, "V-6": v6 }, partial,
+    erwartungsliste: erw ? { quelle: erw.quelle, kriterium: erw.kriterium,
+      textChars: erw.textChars.length, strukturell: erw.strukturell.length, nullErwartet: erw.nullErwartet.length,
+      nichtEingetreten: [...erw.textChars, ...erw.strukturell, ...erw.nullErwartet].filter((x) => !x.used).map((x) => ({ id: x.id, sel: x.sel || x.art, tags: x.tags })) } : null,
+    erwartetGeprueft, struktErfuellt, nullBestaetigt,
     gesamturteil: gesamt, findings, aborts, rows,
   }, null, 1));
   console.log(`Ergebnis: ${OUT}`);

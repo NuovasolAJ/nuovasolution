@@ -1,0 +1,120 @@
+{
+ "what": "Vorab registrierte Erwartungsliste fuer den Montags-Push K-22, gegen den Vorzustand 3446b18",
+ "kriterium": "Audit 06.12. 21:0x: jede Abweichung gegen 3446b18 steht in dieser Liste; alles ausserhalb ist ein Befund.",
+ "registriert": "2026-12-06, vor dem Push. Jede Zahl ist aus der Quelle (3446b18..c5b6b2a) selbst berechnet, nicht von Redesign uebernommen; Normalisierung wie in der Sonde: \\s+ -> ein Leerzeichen, getrimmt.",
+ "gegen": { "commit": "3446b18", "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z", "ref": "docs/website_review/mobile_1204/mobile-1204-3446b18.json" },
+ "push": { "commits": ["c5b6b2a (F81 + Montag a + Montag c + F87)", "54e5785 (W1)"], "ownerzeile": "K-22" },
+ "w1Anteil": "0 erwartet. W1s Isolation ist NICHT durch diese Liste belegt (c5b6b2a war nie deployt), sondern durch zwei Belege mit Herkunft: Redesigns Text-Dump c5b6b2a vs 54e5785 = 74/74 byteidentisch (seine Messung, lokale Bauten) und meine Quellenlesung 26e9115 §1.1 (der einzige pub-Rueckfallpfad war nie befahren, weil otherLanguages in keiner keys-Liste steht).",
+
+ "textChars": [
+  {
+   "id": "E-1",
+   "sel": "start",
+   "tags": ["home-es-m390", "rundgang-es-m390", "home-es-d1440", "rundgang-es-d1440"],
+   "von": 970, "nach": 957, "diff": -13,
+   "ursache": "Montag (a), c5b6b2a: home-1103.ts K-6 laesst \" o de Outlook\" weg, solange `outlook` in Produktion nicht live ist",
+   "nachgerechnet": "\"Conectamos contigo tu buzón de Gmail o de Outlook.\" 50 -> \"Conectamos contigo tu buzón de Gmail.\" 37"
+  },
+  {
+   "id": "E-2",
+   "sel": "start",
+   "tags": ["home-en-m390", "home-en-d1440"],
+   "von": 918, "nach": 907, "diff": -11,
+   "ursache": "Montag (a), c5b6b2a: dieselbe Zeile auf EN, \" or Outlook\" weg",
+   "nachgerechnet": "\"We connect your Gmail or Outlook mailbox with you.\" 50 -> \"We connect your Gmail mailbox with you.\" 39"
+  },
+  {
+   "id": "E-3",
+   "sel": "other",
+   "tags": ["faq-es-m390", "faq-es-d1440"],
+   "von": 1229, "nach": 1285, "diff": 56,
+   "ursache": "Montag (a), c5b6b2a: faq.ts Q-20 antwortet nicht mehr \"Sí\", sondern nennt Gmail und bietet das Gespraech an",
+   "nachgerechnet": "51 -> 107"
+  },
+  {
+   "id": "E-4",
+   "sel": "other",
+   "tags": ["faq-en-m390", "faq-en-d1440"],
+   "von": 1254, "nach": 1314, "diff": 60,
+   "ursache": "Montag (a), c5b6b2a: dieselbe Antwort auf EN",
+   "nachgerechnet": "\"Yes, with your agency&#x27;s mailbox, together with us.\" 55 -> \"We connect Gmail mailboxes. If your agency works with Outlook or Microsoft 365, tell us and we look at it with you.\" 115 = +60",
+   "korrigiert": "Ich hatte zuerst +65 registriert (Quellrechnung mit 50 Zeichen fuer die alte Antwort). Redesign widersprach mit einer MESSUNG; nachgeprueft und bestaetigt: die ausgelieferte Seite /en/faq enthaelt die alte Antwort als \"Yes, with your agency&#x27;s mailbox, together with us.\" - der Apostroph steht im serialisierten <noscript>-Rueckfall als Entity und zaehlt 6 Zeichen statt 1, also 55 statt 50. 115 - 55 = +60. Seine Messung sticht meine Rechnung; registriert ist +60.",
+   "instrumentenlehre": "textChars misst textContent, und textContent enthaelt das serialisierte Markup der <noscript>-Rueckfallebene als TEXT. Eine Zeichenzahl aus der QUELLE ist deshalb nicht dasselbe wie die gemessene: HTML-Entities (&#x27; &amp; &lt; &gt;) muessen mitgerechnet werden. Fuer den Vergleich selbst ist das harmlos, solange Vorzustand und Messung dieselbe Methode nutzen - genau das erzwingt V-0. Nur vorab aus der Quelle berechnete Erwartungen sind betroffen. Die anderen fuenf Eintraege dieser Liste enthalten keine zu kodierenden Zeichen und wurden von Redesigns Messung unabhaengig bestaetigt."
+  },
+  {
+   "id": "E-5",
+   "sel": "plans",
+   "tags": ["packages-es-m390", "packages-es-d1440"],
+   "von": 5189, "nach": 5035, "diff": -154,
+   "ursache": "Montag (c), c5b6b2a: plans-table.tsx rendert bei headed={false} (also auf /packages) die zwei Pilotzeilen nicht mehr, weil die Seite sie im eigenen Vorspann schon sagt",
+   "nachgerechnet": "line 112 + linePhone 42 = 154; beide stehen im DOM (m-hide/m-only), textContent zaehlt beide"
+  },
+  {
+   "id": "E-6",
+   "sel": "plans",
+   "tags": ["packages-en-m390", "packages-en-d1440"],
+   "von": 4931, "nach": 4789, "diff": -142,
+   "ursache": "Montag (c), c5b6b2a: dieselben zwei Zeilen auf EN",
+   "nachgerechnet": "line 107 + linePhone 35 = 142"
+  }
+ ],
+
+ "strukturell": [
+  {
+   "id": "E-7",
+   "tags": ["signup-es-m390", "signup-es-d1440"],
+   "art": "Route liefert eine andere Seite",
+   "ursache": "F81, c5b6b2a: signup/page.tsx leitet auf /contact, weil `publicSignup` im Register \"soon\" steht (isIncluded statt trialLive(view)). Das ist mein eigener V-1-Punkt vom 04.12.",
+   "vorhersage": {
+    "h1": { "von": "Crea la cuenta de tu agencia", "nach": "Habla con una persona." },
+    "abschnitt": { "selVon": "section.relative.section-opening.overflow-hidden", "selNach": "section.contact", "textCharsVon": 227, "textCharsNach": 598 }
+   },
+   "hinweis": "Das ist eine Vorhersage, keine Entschuldigung: /es/signup MUSS danach genau die Werte von /es/contact liefern (Zeile contact-es-* im Vorzustand). Etwas anderes ist ein Befund."
+  },
+  {
+   "id": "E-8",
+   "tags": ["login-es-m390", "login-es-d1440"],
+   "art": "ein Link weniger",
+   "ursache": "F81, c5b6b2a: login/page.tsx uebergibt showCreate={isIncluded(\"publicSignup\")} = false, der Link \"Crear cuenta\" entfaellt",
+   "vorhersage": {
+    "v7a": { "linksVon": 38, "linksNach": 37, "weg": "main|/es/signup" },
+    "textChars": "UNVERAENDERT 215 erwartet: das Formular steht in einem div.container-narrow ausserhalb jedes <section>, wird von der Sonde also nicht gezaehlt",
+    "h1": "unveraendert \"Iniciar sesión\""
+   }
+  }
+ ],
+
+ "nullErwartet": [
+  {
+   "id": "N-1",
+   "sel": "behind",
+   "tags": ["home-es-m390", "rundgang-es-m390", "home-es-d1440", "rundgang-es-d1440"],
+   "wert": 589,
+   "grund": "Redesign meldet lokal -76: ohne NUOVA_E14_PHONE fehlen der tel:-Link und die Markenzeile. Auf der Kennung sind sie da.",
+   "scharf": "Erscheint hier auf der Kennung ein Delta, ist das ein BEFUND - die lokale Erklaerung gilt dort nicht."
+  },
+  {
+   "id": "N-2",
+   "sel": "behind",
+   "tags": ["home-en-m390", "home-en-d1440"],
+   "wert": 541,
+   "grund": "wie N-1, lokal -71",
+   "scharf": "Delta auf der Kennung = Befund."
+  },
+  {
+   "id": "N-3",
+   "sel": "section.contact",
+   "tags": ["contact-es-m390", "contact-es-d1440"],
+   "wert": 598,
+   "grund": "Redesign meldet lokal -20 (tel:/Markenzeile)",
+   "scharf": "Delta auf der Kennung = Befund. Gilt auch fuer die signup-Zeilen, die nach E-7 denselben Abschnitt liefern."
+  }
+ ],
+
+ "nichtInDieserListe": [
+  "F87 aendert die Darstellung der Tagesreihe, nicht ihren Text: die 6 Karten behalten ihre Texte, also wird fuer den tragenden Abschnitt KEIN textChars-Delta erwartet. Ein Delta dort ist ein Befund (und F87-3 faengt es eigenstaendig).",
+  "agency-tasks.tsx aendert in c5b6b2a nur einen Kommentar - kein Textdelta. Redesigns Auslassung war richtig.",
+  "globals.css (16 Zeilen in c5b6b2a) aendert keinen Text.",
+  "Die 12 Vorschau-Schalter-Links verlieren view=target (W1). Das ist eine href-Aenderung und gehoert zu V-7, nicht hierher; sie steht in Redesigns Erklaerliste. In der Produktion existieren diese Links gar nicht (PreviewSwitch rendert nur bei !s.live)."
+ ]
+}
