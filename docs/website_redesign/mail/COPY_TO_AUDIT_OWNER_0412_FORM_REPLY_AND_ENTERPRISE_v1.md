@@ -2,6 +2,11 @@
 
 **Status:** editorial and technical check, not a legal approval. Text only: no push, nothing in n8n opened.
 
+**Updated Sun 06.12.2026:**
+- §1 now uses the owner's handover sentence word for word: "Una persona de nuestro equipo se pondrá en contacto contigo." It replaces the three handover sentences of 04.12.
+- §1 also uses the greeting "Hola, {nombre}:" and the name-field rule agreed with Lead. The owner's decisions are in 8aa96d8c, point 6.
+- **§2 is paused** by the owner's correction ae11d96b: "Bitte ausschließlich die Paketentscheidung pausieren … Enterprise bleibt vorerst bestehen. Ob Instagram bei Growth inklusive sein soll, entscheiden wir noch." Nothing in the package table or the package texts changes until a new owner line.
+
 **Basis:**
 - the owner's decision FORMULAR-ANTWORT = JA (561b8187, 04.12. 17:34);
 - the greeting rule and the AI-notice rule of `COPY_TO_AUDIT_0412_TEXTE_v1.md` (`d020f99`) §1–2;
@@ -19,7 +24,7 @@
 | **Recipient** | The address typed into the form, nothing else. |
 | **Language** | **Only Spanish is sent automatically today.** A form in another language gets no automatic mail; the agent gets the task ("languageNoted" in the register, F53b). EN and DE below are ready for the day the owner releases other languages (`otherLanguages`, still hidden). |
 | **Subject** | ES "Tu consulta a {{agency_name}}" · EN "Your enquiry to {{agency_name}}" · DE "Ihre Anfrage an {{agency_name}}". A form has no subject to answer with "Re:". |
-| **Greeting** | "Hola, {nombre}:" / "Hi {name}," / "Hallo {Name},". Without a name: "Hola:" / "Hello," / "Guten Tag,". The name only from the form's name field, never from the mail address. |
+| **Greeting** | "Hola, {nombre}:" / "Hi {name}," / "Hallo {Name},". Without a name: "Hola:" / "Hello," / "Guten Tag,". The name only from the form's name field, never from the mail address, and only if the field passes the name rule (`COPY_TO_AUDIT_0412_TEXTE_v1.md` §2, agreed with Lead 06.12.). No "Estimado/a". |
 | **Restating** | Restate **only the structured fields** (intent, area, budget, bedrooms, ref.), never the free message word for word and never a link. Anyone can type someone else's address into a form; the mail must not become a way to send someone else's text to a third party. Lead also sets a limit of automatic mails per address. Copy names no number for it. |
 | **Handover** | Only when the task really exists (F44 D-2). With the form it does: the agent gets an alert and a task (Audit, Lead P1 246129). No time, no channel. |
 | **Question** | **Exactly one**, and it closes the mail (F44, F13). |
@@ -31,7 +36,7 @@
 ```
 Hola, {nombre}:
 
-Gracias por tu mensaje. {restating}. {handover}
+Gracias por tu consulta. {restating}. Una persona de nuestro equipo se pondrá en contacto contigo.
 
 {the one question}
 
@@ -65,13 +70,16 @@ Gracias por tu mensaje. {restating}. {handover}
 
 ### 1.4 The texts
 
-**Handover sentences**
+**First sentence and handover sentence** (one for every case: buy, rent, sell, ref.)
 
 | | ES | EN | DE |
 |---|---|---|---|
-| Buy or rent | Una persona del equipo te envía lo disponible que encaje. | Someone on the team will send you what is available and fits. | Eine Person aus dem Team schickt Ihnen, was verfügbar ist und passt. |
-| Sell | Una persona del equipo te contacta para preparar la valoración. | Someone on the team will contact you to prepare the valuation. | Eine Person aus dem Team meldet sich bei Ihnen, um die Bewertung vorzubereiten. |
-| Ref. | La disponibilidad de la ref. {ref} te la confirma una persona del equipo. | Someone on the team will confirm whether ref. {ref} is available. | Ob die Ref. {ref} verfügbar ist, bestätigt Ihnen eine Person aus dem Team. |
+| First sentence | Gracias por tu consulta. | Thank you for your enquiry. | vielen Dank für Ihre Anfrage. |
+| Handover (the owner, 06.12., ES word for word) | Una persona de nuestro equipo se pondrá en contacto contigo. | A person from our team will get in touch with you. | Eine Person aus unserem Team wird sich bei Ihnen melden. |
+
+- The handover sentence names no time and no channel (F44 D-2).
+- It stands only because the task exists (alert + task, Lead P1 246129).
+- The three case-specific handover sentences of 04.12. are withdrawn.
 
 **Restating** (only the fields that are filled; an empty field drops out together with its words)
 
@@ -79,6 +87,9 @@ Gracias por tu mensaje. {restating}. {handover}
 |---|---|---|---|
 | Buy or rent | Buscas {comprar / alquilar} {un piso / una casa}{ de {n} dormitorios} en {zona}{, hasta {presupuesto}} | You're looking to {buy / rent} {a flat / a house}{ with {n} bedrooms} in {area}{, up to {budget}} | Sie möchten in {Gegend} {eine Wohnung / ein Haus}{ mit {n} Schlafzimmern} {kaufen / mieten}{, bis {Budget}} |
 | Sell | Quieres vender tu vivienda{ en {zona}} | You want to sell your home{ in {area}} | Sie möchten Ihre Immobilie{ in {Gegend}} verkaufen |
+| Ref. | Preguntas por la ref. {ref} | You're asking about ref. {ref} | Sie fragen nach der Ref. {ref} |
+
+The ref. line says nothing about availability: a person confirms it (W-2).
 
 **The one question**
 
@@ -103,7 +114,7 @@ The date question names no noun ("entrar a vivir", "move in", "einziehen"), so i
 **Complete** (the demonstration's case, with the question moved to the end):
 > Hola, Sofía:
 >
-> Gracias por tu mensaje. Buscas alquilar un piso de 2 dormitorios en Fuengirola, hasta 1.200 € al mes. Una persona del equipo te envía lo disponible que encaje.
+> Gracias por tu consulta. Buscas alquilar un piso de 2 dormitorios en Fuengirola, hasta 1.200 € al mes. Una persona de nuestro equipo se pondrá en contacto contigo.
 >
 > ¿Desde cuándo quieres entrar a vivir?
 
@@ -112,18 +123,28 @@ The demonstration's form already says "a partir de enero". In that case the date
 **Incomplete** (area missing):
 > Hola, Javier:
 >
-> Gracias por tu mensaje. Buscas comprar una casa, hasta 400.000 €. Una persona del equipo te envía lo disponible que encaje.
+> Gracias por tu consulta. Buscas comprar una casa, hasta 400.000 €. Una persona de nuestro equipo se pondrá en contacto contigo.
 >
 > ¿Qué zona te interesa?
 
-**Note on the demonstration** (`home-demo.ts:241`, unchanged by FORMULAR-ANTWORT = JA):
-- It writes "Hola, Sofía." with a full stop and puts the question before the handover.
-- If the owner confirms the greeting rule of `d020f99` §2, the demonstration follows it: "Hola, Sofía:" and the question last.
-- That is a text delta for Redesign, only with the owner's line.
+**The demonstration** (`home-demo.ts:241`): the text delta, now that the owner has decided the greeting and the handover sentence (06.12.).
+- Today it writes "Hola, Sofía." with a full stop and asks about furniture, a question that is not in §1.3. It puts the question before the handover.
+- The demo form has no phone field, and its message already names the date. So the call question without a phone closes it:
+
+| | `reply` |
+|---|---|
+| **ES** | Hola, Sofía: Gracias por tu consulta. Buscas alquilar un piso de 2 dormitorios en Fuengirola, hasta 1.200 € al mes. Una persona de nuestro equipo se pondrá en contacto contigo. ¿Nos dejas un teléfono y la hora a la que te viene bien que te llamemos? |
+| **EN** | Hi Sofía, Thank you for your enquiry. You're looking to rent a flat with 2 bedrooms in Fuengirola, up to €1,200 a month. A person from our team will get in touch with you. Could you send us a phone number and a time that suits you for a call? |
+
+- If the bubble can render line breaks, put one after the greeting and one before the question (as in §1.2). If not, the text stays on one line as above.
+- `replyHead`, `record` and `next` stay.
+- **Timing:** Redesign builds this only after its W1 package, not in Monday's push, and with the owner's line.
 
 ---
 
 ## 2. Enterprise vs Growth
+
+> **PAUSED (the owner, 06.12., ae11d96b).** Enterprise stays for now. Whether Instagram is included in Growth is still open. The owner's own leaning: Instagram posting in Growth, and Enterprise set apart later by real extra services for larger agencies. Nothing below is decided; the package table and the package texts stay as they are.
 
 **Today (source):**
 - In the matrix, Enterprise differs from Growth only in **Instagram** (`claims.ts:139`).
@@ -177,5 +198,5 @@ The demonstration's form already says "a partir de enero". In that case the date
 
 ## Open
 - §1: Lead builds it on Monday, staging first. Prod comes with its own line, and counsel releases the notice text (F12).
-- §1.5: the owner confirms the greeting rule (`d020f99` §2). The demonstration's delta follows only with the owner's line to Redesign.
-- §2: the owner chooses A or B, and for B, where Instagram goes.
+- §1.5: the greeting is decided (06.12.). Redesign builds the demonstration's delta after W1, with the owner's line.
+- §2: paused by the owner (ae11d96b). The owner decides on Enterprise and on Instagram in Growth later.
