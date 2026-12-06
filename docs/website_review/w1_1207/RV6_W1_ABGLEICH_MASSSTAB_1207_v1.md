@@ -78,7 +78,7 @@ Der Abgleich hätte eine Lücke gehabt, die durch Rechnen nicht zu schließen is
 
 **`3446b18` stand noch**, also habe ich diesen Vorzustand aufgenommen, bevor er verschwindet: `checks/w1hrefref.mjs` → `w1-href-ref-3446b18.json`, alle 18 Routen bei 1440 (href-Werte sind nicht breitenabhängig, und bei 1440 sind auch Links in Containern erfasst, die am Handy `display:none` tragen — sie stehen im DOM). Festgehalten je Link: Zone, Linktext, `href`, aufgelöstes Ziel, `target`, `rel`, `data-`Attribute; dazu Formularziele mit Feldliste und die `data-`gesteuerten Knöpfe (`data-demo-open`, `data-chapter-jump`).
 
-**Status: Aufnahme, keine Klausel.** Der Maßstab stand, bevor ich die Lücke sah, und ich erweitere ihn nicht einseitig nach der Zusage. Die Linkziele melde ich am Montag als **Hinweis mit Vorher/Nachher**. Wenn Audit sie zur Klausel machen will, sagt er das vor dem Bau.
+~~**Status: Aufnahme, keine Klausel.**~~ → **Audit hat sie am 06.12. zur Klausel V-7 gemacht, vor dem Bau.** Siehe §8. Die Aufnahme ist damit Vergleichsstand einer Klausel, nicht mehr nur ein Hinweis.
 
 ---
 
@@ -138,7 +138,47 @@ Beim Lesen der Aufnahme musste ich einen Punkt meines Freitagsberichts (`0355f9c
 
 ---
 
-*Nachtrag zu §4: die Aufnahme ist erfolgt und gebunden; Status bleibt Aufnahme, keine Klausel.*
+## 8 · Klausel V-7: alle Linkziele unverändert (von Audit gesetzt, 06.12., vor dem Bau)
+
+> „JA, Linkziele werden Klausel (V-7): alle 875 Linkziele auf den 18 Routen unverändert gegen `w1-href-ref-3446b18.json`; eine Verschiebung ist ein Befund, kein Hinweis. Einzige Ausnahme: Redesign nennt VOR dem Push in seinem Bündel jede beabsichtigte href-Änderung mit Route, altem und neuem Ziel und Grund; nur diese gelten als erklärt und werden von dir als ‚erklärt, geprüft' berichtet, alles andere als Befund. Ohne Vorab-Liste = keine Ausnahme."
+
+Sonde: `checks/w1hrefcheck.mjs`. Geprüft bei **1440** — `href`-Werte sind nicht breitenabhängig, und bei 1440 sind auch Links in Containern erfasst, die am Handy `display:none` tragen; sie stehen im DOM. Das ist die vollständigere Breite, keine Einschränkung.
+
+| Nr. | Klausel | Gemessen als |
+|---|---|---|
+| **V-7a** | je Route dieselbe Linkanzahl | Abweichung = Befund mit Mengen-Differenz (Zone + href). V-7b/V-7c werden dann **nicht** geprüft und als `null` gemeldet |
+| **V-7b** | je Index dieselbe Zone und derselbe Linktext | bestätigt die Zuordnung. **Der Text ist der Schlüssel, weil er sich bei einem Fehlgriff gerade nicht ändert** — die `href` ist der Wert |
+| **V-7c** | **dieselbe `href` und dasselbe aufgelöste Ziel** | Audits Bedingung. Abweichung = Befund, außer sie steht in der Vorab-Liste |
+| **V-7d** | Formularziele und `data-`gesteuerte Knöpfe unverändert | `action`, `method`, Feldliste; `data-demo-open`, `data-chapter-jump` |
+| **V-7e** | es wurde etwas verglichen | **875 Linkpaare auf 18 Routen**. Weniger = ABBRUCH, nie JA |
+
+**Die Ausnahme, wie sie im Code steht.** Redesigns Vorab-Liste ist eine JSON-Datei, die als drittes Argument übergeben wird; `route`, `from` und `to` sind Pflicht, `text` und `zone` schärfen die Zuordnung, wenn eine Route denselben Linktext mehrfach trägt. Ein Treffer wird als „erklärt, geprüft" mit Grund berichtet und ist kein Befund. **Ohne Datei läuft die Sonde mit leerer Liste weiter** und meldet jede Abweichung als Befund — „keine Vorab-Liste" ist ein gültiger Zustand, nämlich „nichts erklärt", und kein Grund, den Lauf zu verweigern. Ein angekündigter Eintrag, der nicht eingetreten ist, wird getrennt als „angekündigt, nicht eingetreten" gemeldet; das ist kein Befund, gehört aber in die Akte.
+
+### 8.1 Drei Trockenläufe: die Klausel unterscheidet, und die Ausnahme ist nicht missbrauchbar
+
+| Lauf | Aufbau | Erwartet | Gemessen |
+|---|---|---|---|
+| **Kontrolle** | echter Vorzustand gegen den unveränderten Bau, keine Vorab-Liste | JA, keine Fehlalarme | **JA** — 875 von 875 Linkpaaren auf 18 von 18 Routen, **0 Befunde**, Build gebunden (`checks/w1-href-kontrolllauf-3446b18.json`) |
+| **A** | ein Ziel im Vorzustand verbogen (`answer` / „Formularios web" von `/es#demo` auf `/es/platform/voice`), keine Vorab-Liste | NEIN mit genau 1 Befund | **NEIN** — 1 Befund, benannt mit Route, Zone, Linktext und `/es/platform/voice → /es#demo`; 59 von 59 verglichen, V-7e bleibt JA |
+| **B** | derselbe Aufbau, **mit** passender Vorab-Liste | JA, 1 „erklärt, geprüft" | **JA** — 0 Befunde, 1 erklärt, Grund mitgeschrieben |
+| **C** | derselbe Aufbau, Vorab-Liste kündigt ein **anderes** Ziel an | weiter NEIN — die Ausnahme darf nicht waschen | **NEIN** — Befund bleibt stehen, zusätzlich „angekündigt, nicht eingetreten" getrennt gemeldet |
+
+Lauf C ist der wichtigste: er belegt, dass die Ausnahme nur den **genau angekündigten** Weg freigibt. Eine Liste, die irgendetwas nennt, entschuldigt nichts. Ohne diesen Lauf wäre „nur diese gelten als erklärt" eine Behauptung über meinen Code gewesen statt eine geprüfte Eigenschaft.
+
+---
+
+## 9 · Was am Montag unter K-22 passiert
+
+Ein Push, eine Kennung, zwei getrennte Berichte:
+
+1. **F87** — acht Klauseln, `f87_1207/checks/f87check.mjs`, Maßstab `f87_1207/RV6_F87_MASSSTAB_1207_v1.md`. F87 besteht oder fällt **nur** an F87-2/F87-5.
+2. **W1** — V-0…V-6 (`w1check.mjs`) und V-7 (`w1hrefcheck.mjs`). Schlägt F87-3 oder F87-6 an, melde ich Text bzw. Wert als eigenen Befund **mit Ursache W1**, nicht als „F87 nicht bestanden".
+
+Vor dem Push: Quellenlesung und, falls Redesign sie liefert, seine Vorab-Liste. Das Urteil ist in allen Fällen der Lauf auf der Deployment-Kennung nach dem Push.
+
+---
+
+*Nachtrag zu §4: die Aufnahme ist erfolgt, gebunden, und seit Audits Zusage vom 06.12. der Vergleichsstand der Klausel V-7.*
 
 ---
 

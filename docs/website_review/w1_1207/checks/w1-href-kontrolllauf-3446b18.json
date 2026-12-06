@@ -1,0 +1,548 @@
+{
+ "what": "W1 Klausel V-7: alle Linkziele unveraendert",
+ "probe": "w1hrefcheck.mjs",
+ "when": "2026-12-06T10:32:03.632Z",
+ "modus": "Messung auf der Deployment-Kennung",
+ "local": false,
+ "base": "https://nuovasolution-design-preview-git-we-eeb43f-nuovasolajs-projects.vercel.app",
+ "ref": "w1-href-ref-3446b18.json",
+ "vorabListe": null,
+ "vorabAnzahl": 0,
+ "refBuild": {
+  "start": {
+   "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+   "ref": "website_enterprise_redesign",
+   "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+   "env": "preview",
+   "mode": "stub"
+  },
+  "end": {
+   "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+   "ref": "website_enterprise_redesign",
+   "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+   "env": "preview",
+   "mode": "stub"
+  },
+  "pinned": true
+ },
+ "buildStart": {
+  "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+  "ref": "website_enterprise_redesign",
+  "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+  "env": "preview",
+  "mode": "stub"
+ },
+ "buildEnd": {
+  "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+  "ref": "website_enterprise_redesign",
+  "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+  "env": "preview",
+  "mode": "stub"
+ },
+ "pinned": true,
+ "breite": 1440,
+ "erwartet": {
+  "routen": 18,
+  "linkziele": 875
+ },
+ "verglichen": {
+  "linkpaare": 875,
+  "routen": 18
+ },
+ "klauseln": {
+  "V-7e": true
+ },
+ "gesamturteil": "JA",
+ "findings": [],
+ "erklaert": [],
+ "angekuendigtNichtEingetreten": [],
+ "aborts": [],
+ "rows": [
+  {
+   "path": "/es",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "67 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 2 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 67,
+    "ref": 67
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/en",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "67 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 2 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 67,
+    "ref": 67
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/en",
+    "ref": "https://nuovasolution-design-preview.vercel.app/en"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "59 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 59,
+    "ref": 59
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/platform",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/en/platform",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "59 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 59,
+    "ref": 59
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/en/platform",
+    "ref": "https://nuovasolution-design-preview.vercel.app/en/platform"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform/ai-sales-agent",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "42 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 42,
+    "ref": 42
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/platform/ai-sales-agent",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform/ai-sales-agent"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform/lead-intelligence",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "43 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 43,
+    "ref": 43
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/platform/lead-intelligence",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform/lead-intelligence"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform/crm",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "42 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 42,
+    "ref": 42
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/platform/crm",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform/crm"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform/daily-assistant",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "42 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 42,
+    "ref": 42
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/platform/daily-assistant",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform/daily-assistant"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/packages",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "51 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 51,
+    "ref": 51
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/packages",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/packages"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/en/packages",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "51 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 51,
+    "ref": 51
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/en/packages",
+    "ref": "https://nuovasolution-design-preview.vercel.app/en/packages"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/faq",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "44 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 44,
+    "ref": 44
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/faq",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/faq"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/en/faq",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "44 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 44,
+    "ref": 44
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/en/faq",
+    "ref": "https://nuovasolution-design-preview.vercel.app/en/faq"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/contact",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "40 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "1 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 40,
+    "ref": 40
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/contact",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/contact"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/example-report",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "41 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 41,
+    "ref": 41
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/example-report",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/example-report"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/legal/privacy",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "39 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 39,
+    "ref": 39
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es/legal/privacy",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/legal/privacy"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/login",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "38 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "1 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 38,
+    "ref": 38
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/signup",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "39 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "1 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 39,
+    "ref": 39
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es"
+   },
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/rundgang",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "67 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 2 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 67,
+    "ref": 67
+   },
+   "canonical": {
+    "got": "https://nuovasolution-design-preview.vercel.app/es",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es"
+   },
+   "urteil": "JA"
+  }
+ ]
+}
