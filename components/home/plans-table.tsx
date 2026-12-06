@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
 import { brief1120, DIFFERENCES_CONFIRMED_BY_API } from "@/lib/content/brief-1120";
-import { claimWords, entryAction, live, planCell, planCellWords, planRowShown, plansTableShown, REPLY_CHANNELS, type ClaimView, type PlanCode } from "@/lib/claims";
+import { claimWords, entryAction, live, planCell, planCellWords, planRowShown, plansTableShown, REPLY_CHANNELS, type PlanCode } from "@/lib/claims";
 import { Rise } from "@/components/ui/motion";
 import { PlanCardFold } from "@/components/home/plan-card-fold";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  * (the owner's M6: three wide elements looked like three main actions). The desktop keeps the comparison matrix (a ✓ where the plan
  * includes the function, "—" where not, "Opcional" for the separately booked 3D service); its foot carries the same one action per
  * plan. Every card's main action carries `data-pilot-cta`, so the phone's fixed bar hides while a card's own button is on screen
- * (brief p. 4). The rows stay the register's (lib/claims.ts planRows); the internal gate view still marks a switched-off row.
+ * (brief p. 4). The rows stay the register's (lib/claims.ts planRows; a row hidden in every view, HIDDEN_BOTH, is left out).
  * What stays from before: the register rows with their icons, the fold on the phone, the legend, the price line, no "Recomendado".
  */
 const ICONS: Record<string, LucideIcon> = {
@@ -50,29 +50,29 @@ function PlanAction({ code, name, locale, where }: { code: PlanCode; name: strin
   );
 }
 
-export function PlansTable({ locale, view, headed = true }: { locale: Locale; view: ClaimView; headed?: boolean }) {
+export function PlansTable({ locale, headed = true }: { locale: Locale; headed?: boolean }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = home1103.plans;
   const b = brief1120.plans;
   const names = w.names;
   const codes = w.codes as unknown as PlanCode[];
   const groups = l(w.groups);
-  const entry = entryAction(locale, view);
+  const entry = entryAction(locale);
   // 16.11. (the owner's point 11): no lifted column, no wash, no "Recomendado" until the owner names for whom Growth is recommended
   const hi = (_code: PlanCode) => false;
-  const rows = w.rows.filter((r) => planRowShown(r.key, view));
+  const rows = w.rows.filter((r) => planRowShown(r.key));
   const groupRows = (gi: number) => rows.filter((r) => r.g === gi);
   // RV6 04ea648 (C-4): the replies row's name and its cell both read the reply channels only (REPLY_CHANNELS)
-  const name = (r: (typeof w.rows)[number]) => (r.key === "replyWhatsapp" && view === "public" && !live("whatsappOwnNumber", view) ? l(w.repliesRowPublic) : w.rowName(r.name, locale, view, r.key === "replyWhatsapp" ? REPLY_CHANNELS : undefined));
-  const table = plansTableShown(view);
+  const name = (r: (typeof w.rows)[number]) => w.rowName(r.name, locale, r.key === "replyWhatsapp" ? REPLY_CHANNELS : undefined);
+  const table = plansTableShown();
   // Copy stage 1 §1: the differences come from API; until then Copy's draft (batch 1 §3.1), marked internally as pending
-  const diffs = (code: PlanCode) => b.differences[code].filter((d) => d.keys.every((k) => live(k, view)));
+  const diffs = (code: PlanCode) => b.differences[code].filter((d) => d.keys.every((k) => live(k)));
   const diffState = DIFFERENCES_CONFIRMED_BY_API ? "api-confirmed" : "api-pending";
 
   if (!table) {
-    // P-5 (the internal gate view with `plans` off): no plan names, no table — one block "Qué incluye"
+    // P-5 (`plans` hidden in every view): no plan names, no table — one block "Qué incluye"
     return (
-      <section id="plans" aria-labelledby="plans-h" className="plans" data-plans data-plans-view={view} data-plans-table-shown="false">
+      <section id="plans" aria-labelledby="plans-h" className="plans" data-plans data-plans-table-shown="false">
         <div className="container-default">
           <Rise className="plans-head">
             <h2 id="plans-h" className="t-display-m text-text-primary">{l(w.included.h2)}</h2>
@@ -95,7 +95,7 @@ export function PlansTable({ locale, view, headed = true }: { locale: Locale; vi
   }
 
   return (
-    <section id="plans" aria-labelledby="plans-h" className="plans plans-1120" data-plans data-plans-brief="1120" data-plans-view={view} data-plans-table-shown="true" data-plan-diffs={diffState}>
+    <section id="plans" aria-labelledby="plans-h" className="plans plans-1120" data-plans data-plans-brief="1120" data-plans-table-shown="true" data-plan-diffs={diffState}>
       <div className="container-default">
         {headed && (
           <Rise className="plans-head">
@@ -129,7 +129,7 @@ export function PlansTable({ locale, view, headed = true }: { locale: Locale; vi
                     <div key={r.key} className="plans-row" role="row" data-plan-row={r.key}>
                       <div className="plans-cell plans-cell-name" role="rowheader"><span className="plans-icon" aria-hidden="true"><Icon size={18} strokeWidth={1.9} /></span><span>{name(r)}</span></div>
                       {codes.map((code) => (
-                        <div key={code} className={cn("plans-cell plans-cell-status", hi(code) && "is-highlight")} role="cell" data-plan-col={code}><Cell status={planCell(r.key, code, view)} locale={locale} /></div>
+                        <div key={code} className={cn("plans-cell plans-cell-status", hi(code) && "is-highlight")} role="cell" data-plan-col={code}><Cell status={planCell(r.key, code)} locale={locale} /></div>
                       ))}
                     </div>
                   );
@@ -172,7 +172,7 @@ export function PlansTable({ locale, view, headed = true }: { locale: Locale; vi
                         <ul>
                           {groupRows(gi).map((r) => {
                             const Icon = ICONS[r.icon] ?? Box;
-                            const s = planCell(r.key, code, view);
+                            const s = planCell(r.key, code);
                             return (
                               <li key={r.key} className="plans-card-row" data-plan-row={r.key} data-state={s}>
                                 <span className="plans-icon" aria-hidden="true"><Icon size={16} strokeWidth={1.9} /></span>

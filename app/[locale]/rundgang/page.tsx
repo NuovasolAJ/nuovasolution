@@ -22,7 +22,7 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   if (!isLocale(params.locale)) return {};
   const d = getDictionary(params.locale);
   // a local prototype route: never indexed, not in the sitemap, same title as the home
-  return { title: { absolute: d.meta.title }, description: withChannels(d.meta.description, params.locale as Locale, resolveSwitches().view), robots: { index: false, follow: false } };
+  return { title: { absolute: d.meta.title }, description: withChannels(d.meta.description, params.locale as Locale), robots: { index: false, follow: false } };
 }
 
 /**
@@ -35,19 +35,19 @@ export default function RundgangPage({ params }: { params: { locale: string } })
   const locale = params.locale as Locale;
   const s = resolveSwitches();
   return (
-    <div data-style="v3" data-working-text={HOME_V3_WORKING_TEXT ? "true" : undefined} data-home="1103" data-tour="1127" data-view={s.view} data-display={s.display}>
+    <div data-style="v3" data-working-text={HOME_V3_WORKING_TEXT ? "true" : undefined} data-home="1103" data-tour="1127" data-display={s.display}>
       {!s.live && <PreviewSwitch locale={locale} switches={s} />}
       <TourStage />
       <div className="tour-page">
         <Motion>
-          <Hero locale={locale} view={s.view} stage />
-          <FlowStory locale={locale} view={s.view} />
-          <Chapters locale={locale} view={s.view} />
-          <AgencyTasks locale={locale} view={s.view} />
-          <ReportStage locale={locale} view={s.view} />
+          <Hero locale={locale} stage />
+          <FlowStory locale={locale} />
+          <Chapters locale={locale} />
+          <AgencyTasks locale={locale} />
+          <ReportStage locale={locale} />
           <Stage3d locale={locale} />
-          <PlansTable locale={locale} view={s.view} />
-          <TrustFaqClose locale={locale} view={s.view} />
+          <PlansTable locale={locale} />
+          <TrustFaqClose locale={locale} />
         </Motion>
       </div>
       <MobileCta href={localePath(locale, ESSENTIAL_HREF)} label={home1103.hero.ctaDemo[locale]} />

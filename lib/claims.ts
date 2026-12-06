@@ -8,15 +8,13 @@ import type { Locale } from "@/lib/i18n/config";
  * governance/API_CLAIMS_LINES_1102_v1.md (API, 02.11.): "Disponible" only where production allows it; no prices; no public
  * sign-up promise; WhatsApp only as our own agency's channel.
  *
- * The owner's verdict of 06.11.2026 and Copy's addendum §14: no status word stands on the page any more. Two views, one switch
- * (`ClaimView`, resolved per request in lib/view.ts; a live build is always "public"):
- *   "target"  the preview's target state: every sentence as if the function were live;
- *   "public"  the public build: strictly this file — what is not "included" is not shown at all (scene, row, chip, sentence,
- *             channel, block, section), with the public wording Copy gives for the keys that are off.
+ * The owner's verdict of 06.11.2026 and Copy's addendum §14: no status word stands on the page any more. The two views of 06.11.
+ * ("target" / "public", switched per request) are GONE since the owner's line of 23.11. (clarification 20.11. 16:18): every build shows
+ * the finished product; what is not proven in production is a line in Audit's register, not a text on the page. The dead public
+ * branches were deleted on 06.12. (W1, the owner's line of 04.12. via Audit, Copy's consent 5509702); the texts stay in the git history.
  * `claimWords` stay for the audit and for aria labels; none of them is rendered as visible text.
  */
 export type ClaimState = "included" | "soon" | "excluded" | "order";
-export type ClaimView = "target" | "public";
 type L = Record<Locale, string>;
 
 export const claimWords: Record<ClaimState, L> = {
@@ -77,7 +75,6 @@ export type ClaimKey = keyof typeof claims;
  * main functions, no gate as a launch mechanism; what is not proven in production is an open launch point in Audit's register
  * (governance/WEBSITE_VERSPRECHEN_REGISTER_1120_v1.md), not a line on the page. The `claims` register above stays API's record.
  */
-export const publicShowsAll = (): boolean => true;
 
 export const claim = (key: ClaimKey): ClaimState => claims[key];
 export const claimWord = (key: ClaimKey, locale: Locale): string => claimWords[claims[key]][locale];
@@ -85,16 +82,15 @@ export const isIncluded = (key: ClaimKey): boolean => claims[key] === "included"
 /** Copy §15: `replySpanish` means either of the two reply channels. */
 export const replySpanish = (): boolean => isIncluded("replyWhatsapp") || isIncluded("replyEmail");
 
-/** Whether the keys read as live in a view: everything in the target view, only what is included in the public one. */
-/** The owner, 20.11. 09:05 (4): `otherLanguages` stays hidden in BOTH views (the register's note of §14: ES + EN + DE each with its evidence first). */
+/** The owner, 20.11. 09:05 (4): `otherLanguages` stays hidden on every page (the register's note of §14: ES + EN + DE each with its evidence first). */
 export const HIDDEN_BOTH: ClaimKey[] = ["otherLanguages"];
-export const live = (keys: ClaimKey | ClaimKey[], _view: ClaimView = "target"): boolean => { const ks = Array.isArray(keys) ? keys : [keys]; return !ks.some((k) => HIDDEN_BOTH.includes(k)); }; // 23.11.: no gate — every function is shown as the finished product; only HIDDEN_BOTH stays out
-/** Whether a surface bound to its keys is shown in a view. */
+/** Whether a surface bound to its keys is shown: 23.11. — no gate, every function is shown as the finished product; only HIDDEN_BOTH stays out. */
+export const live = (keys: ClaimKey | ClaimKey[]): boolean => { const ks = Array.isArray(keys) ? keys : [keys]; return !ks.some((k) => HIDDEN_BOTH.includes(k)); };
 export const shows = live;
 
 /**
  * The channel list ⟦canales⟧ of Copy §15: every sentence that names channels builds them from the keys, in this order, with "y" / "and"
- * before the last. In the target view every channel; in the public view the channels that are included.
+ * before the last — the channels the register includes.
  */
 const CHANNELS: { key: ClaimKey; es: string; en: string }[] = [
   { key: "replyWhatsapp", es: "WhatsApp", en: "WhatsApp" },
@@ -104,25 +100,23 @@ const CHANNELS: { key: ClaimKey; es: string; en: string }[] = [
   { key: "adsLeads", es: "portales y anuncios", en: "portals and ads" },
 ];
 /** Kept for callers: the same as `live` (E2's held-back list of 07.11. is empty since 17.11.; the gate is gone since 23.11.). */
-export const offered = (keys: ClaimKey | ClaimKey[], view: ClaimView): boolean => live(keys, view);
+export const offered = (keys: ClaimKey | ClaimKey[]): boolean => live(keys);
 /**
- * Copy 1116 (RV6 F22 b): the channel list ⟦canales⟧ names only the channels that are included today ("por WhatsApp y email" in the target
- * view). Copy 1116 §10 W-1 (the owner's point 6): WhatsApp replies run on NuovaSolution's own number until the agency's number is
- * registered with Meta (topic 20), so the PUBLIC view names email only while `whatsappOwnNumber` is off.
+ * Copy 1116 (RV6 F22 b): the channel list ⟦canales⟧ names only the channels that are included today ("por WhatsApp y email").
+ * 23.11.: the finished product names every channel the register includes (no gate).
  */
-// 23.11.: the finished product names every channel the register includes (no gate)
-const channelOn = (key: ClaimKey, _view: ClaimView): boolean => isIncluded(key);
+const channelOn = (key: ClaimKey): boolean => isIncluded(key);
 /** RV6 04ea648 (C-4): the channels a reply leaves on — a sentence about REPLIES lists only these, never an arrival channel (web form, phone, portals). */
 export const REPLY_CHANNELS: ClaimKey[] = ["replyWhatsapp", "replyEmail"];
-/** The channels named in a view, optionally restricted to `only` (the replies row passes REPLY_CHANNELS). */
-export const channelKeys = (view: ClaimView, only?: ClaimKey[]): ClaimKey[] => CHANNELS.filter((c) => (!only || only.includes(c.key)) && channelOn(c.key, view)).map((c) => c.key);
-export const channelList = (locale: Locale, view: ClaimView, only?: ClaimKey[]): string => {
-  const names = CHANNELS.filter((c) => (!only || only.includes(c.key)) && channelOn(c.key, view)).map((c) => c[locale]);
+/** The channels named, optionally restricted to `only` (the replies row passes REPLY_CHANNELS). */
+export const channelKeys = (only?: ClaimKey[]): ClaimKey[] => CHANNELS.filter((c) => (!only || only.includes(c.key)) && channelOn(c.key)).map((c) => c.key);
+export const channelList = (locale: Locale, only?: ClaimKey[]): string => {
+  const names = CHANNELS.filter((c) => (!only || only.includes(c.key)) && channelOn(c.key)).map((c) => c[locale]);
   if (names.length <= 1) return names[0] ?? "";
   return `${names.slice(0, -1).join(", ")} ${locale === "es" ? "y" : "and"} ${names[names.length - 1]}`;
 };
 /** Fills ⟦canales⟧ in a Copy sentence. */
-export const withChannels = (text: string, locale: Locale, view: ClaimView, only?: ClaimKey[]): string => text.replace(/⟦canales⟧/g, channelList(locale, view, only));
+export const withChannels = (text: string, locale: Locale, only?: ClaimKey[]): string => text.replace(/⟦canales⟧/g, channelList(locale, only));
 
 /** The plans (Copy 1105 v3 §9): which plan carries which row. A row a plan does not carry is "excluded"; the others show the row's own state. */
 export type PlanCode = "essential" | "growth" | "enterprise";
@@ -153,27 +147,24 @@ export const planRows: { key: ClaimKey; plans: PlanCode[] }[] = [
   { key: "model3d", plans: ALL },
 ];
 
-/** One cell of the plans table in a view: "included" where the plan carries the row (the target view treats every row as live), "excluded" where it does not. */
-export const planCell = (key: ClaimKey, plan: PlanCode, view: ClaimView = "target"): ClaimState => {
+/** One cell of the plans table: "included" where the plan carries the row (23.11.: every row is shown as live), "excluded" where it does not. */
+export const planCell = (key: ClaimKey, plan: PlanCode): ClaimState => {
   // the owner's decision of 16.11.: 3D is a separately bookable service — "Opcional" in all three columns, never a tick
   if (key === "model3d") return "order";
   const carried = planRows.find((r) => r.key === key)?.plans.includes(plan) ?? false;
   if (!carried) return "excluded";
-  // RV6 880d7bb + 04ea648 C-4 (the owner, 20.11.): the replies row is named from the view's REPLY channels (⟦canales⟧ restricted to
-  // REPLY_CHANNELS), so its cell reads the same list — a tick while at least one reply channel is named, "soon" once none is — instead
-  // of the register key `replyWhatsapp` alone (a tick next to a name that lists no channel would contradict itself); the target view
-  // keeps its contract: every row included
-  if (key === "replyWhatsapp") return view === "target" || channelKeys(view, REPLY_CHANNELS).length > 0 ? "included" : "soon";
-  return live(key, view) ? "included" : claims[key];
+  // RV6 880d7bb + 04ea648 C-4 (the owner, 20.11.): the replies row is named from the REPLY channels (⟦canales⟧ restricted to REPLY_CHANNELS);
+  // since 23.11. every carried row is included (the finished product)
+  return live(key) ? "included" : claims[key];
 };
 /** Every row of the register stands (23.11.: the finished product; only HIDDEN_BOTH stays out). */
-export const planRowShown = (key: ClaimKey, _view: ClaimView): boolean => !HIDDEN_BOTH.includes(key);
+export const planRowShown = (key: ClaimKey): boolean => !HIDDEN_BOTH.includes(key);
 /** Copy §20 P-5: the comparison table stands only with `plans` on; otherwise one block "Qué incluye" with the rows that are on. */
-export const plansTableShown = (view: ClaimView): boolean => live("plans", view);
+export const plansTableShown = (): boolean => live("plans");
 
 /**
  * The entry action of the whole site. The owner's decision of 13.11.2026 (Copy's COPY_TO_REDESIGN_1113_TEXTS_10V10 §0 and §6): ONE offer
- * everywhere, in both views — the free pilot, agreed with a person. One black main button (B-1), its short form where a line is narrow
+ * everywhere — the free pilot, agreed with a person. One black main button (B-1), its short form where a line is narrow
  * (B-1s), the pilot line under it (B-2). "Solicitar una demo", "Reservar una demo" and "14 días" leave the site; /signup and /trial lead
  * to /contact. The keys `trial` and `publicSignup` stay in the register (the app's own account state follows them), but no public
  * surface hangs an offer on them any more. WORKING: Copy's working title until Copy confirms the final wording (Mon 16.11. 12:00).
@@ -192,8 +183,8 @@ export const ESSENTIAL_HREF = "/contact?interes=trial&plan=essential";
 /** Kept for the pages that still read it (the app's words); no offer hangs on it any more. */
 export const trialCta: { label: L; line: L } = { label: pilotCta.label, line: pilotCta.line };
 export const accessWords: { label: L; line: L; nav: L } = { label: pilotCta.label, line: pilotCta.line, nav: pilotCta.nav };
-/** F81 (RV6 08940bd, the owner 04.12.): the sign-up follows the REGISTER, not the view — `/signup` and the "create account" link stand only once `trial` and `publicSignup` are included. */
-export const trialLive = (_view: ClaimView = "target"): boolean => isIncluded("trial") && isIncluded("publicSignup");
+/** F81 (RV6 08940bd, the owner 04.12.): the sign-up follows the REGISTER — `/signup` and the "create account" link stand only once `trial` and `publicSignup` are included. */
+export const trialLive = (): boolean => isIncluded("trial") && isIncluded("publicSignup");
 export type EntryKind = "pilot";
-export const entryAction = (locale: Locale, _view: ClaimView = "public"): { label: string; short: string; href: string; line: string; nav: string; kind: EntryKind } =>
+export const entryAction = (locale: Locale): { label: string; short: string; href: string; line: string; nav: string; kind: EntryKind } =>
   ({ label: pilotCta.label[locale], short: pilotCta.short[locale], href: ESSENTIAL_HREF, line: pilotCta.line[locale], nav: pilotCta.nav[locale], kind: "pilot" });

@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 import { strengths, type StrengthCard } from "@/lib/content/strengths";
-import { live, type ClaimView } from "@/lib/claims";
+import { live } from "@/lib/claims";
 import { Rise } from "@/components/ui/motion";
 
 /**
@@ -24,12 +24,12 @@ function Card({ c, locale }: { c: StrengthCard; locale: Locale }) {
   );
 }
 
-export function Strengths({ locale, view }: { locale: Locale; view: ClaimView }) {
+export function Strengths({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = strengths;
-  const growth = w.growth.filter((c) => live(c.keys, view));
-  const cards = w.cards.filter((c) => live(c.keys, view));
-  const stations = w.day.stations.filter((s) => live(s.keys, view));
+  const growth = w.growth.filter((c) => live(c.keys));
+  const cards = w.cards.filter((c) => live(c.keys));
+  const stations = w.day.stations.filter((s) => live(s.keys));
   return (
     <section id="strengths" aria-labelledby="st-h" className="st" data-strengths>
       <div className="container-default">

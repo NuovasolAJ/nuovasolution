@@ -7,7 +7,7 @@ import { localePath } from "@/lib/i18n/config";
 import { cn } from "@/lib/utils";
 import { demoChannels, demoWords, endPhase, recordStart, type DemoChannel, type DemoChannelKey } from "@/lib/content/home-demo";
 import { brief1120 } from "@/lib/content/brief-1120";
-import { type ClaimView, live } from "@/lib/claims";
+import { live } from "@/lib/claims";
 import { Mark } from "@/components/ui/mark";
 import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
 import { returnFocusOnBack } from "@/lib/return-focus";
@@ -27,8 +27,8 @@ import { returnFocusOnBack } from "@/lib/return-focus";
  * Entered mid-section (the surface's top already above the window) or through "Ver cómo queda la tarea" (`[data-demo-end]`), the
  * demonstration shows its END STATE at once instead of starting its run; the full run and the replay stay optional. The channel
  * picker is one flat, compact bar (2 × 2 on the phone, CSS). The rotation of 13.11. (a finished run moves to the next channel until
- * the first click) stays. The internal gate view (`?view=public`) still hides WhatsApp while the agency's own number is not registered
- * and marks a switched-off channel; the customer pages show the finished product.
+ * the first click) stays. The internal gate view (`?view=public`) left on 23.11. and its dead branches on 06.12. (W1); the customer
+ * pages show the finished product.
  */
 // H3 (09.11.): the real WhatsApp mark on its tab; the other channels keep their line icons
 const ICON: Record<DemoChannelKey, ElementType> = { whatsapp: WhatsAppMark, email: Mail, webform: PanelsTopLeft, phone: Phone };
@@ -47,12 +47,12 @@ function Item({ n, phase, className, children, as: Tag = "div", ...rest }: { n: 
 }
 
 
-export function HeroDemo({ locale, view = "target" }: { locale: Locale; view?: ClaimView }) {
+export function HeroDemo({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const W = demoWords;
   const B = brief1120.demo;
   // the owner's brief of 20.11. (23.11.): the finished product — all four channels, WhatsApp first, no marks (the gate is gone)
-  const channels = demoChannels.filter((c) => live(c.claim, view));
+  const channels = demoChannels.filter((c) => live(c.claim));
   const [channel, setChannel] = useState<DemoChannelKey>(channels[0]?.key ?? "whatsapp");
   const [phase, setPhase] = useState(0);
   // the auto-run (13.11.): on until the first click or key, never while out of view, never with reduced motion
@@ -187,7 +187,6 @@ export function HeroDemo({ locale, view = "target" }: { locale: Locale; view?: C
       data-demo-done={done ? "true" : "false"}
       data-demo-auto={auto ? "true" : "false"}
       data-demo-run={runNo}
-      data-demo-view={view}
       data-demo-entered={entered ?? "not-yet"}
       style={{ ["--phase" as string]: phase, ["--end" as string]: end }}
       aria-label={l(W.surfaceLabel)}

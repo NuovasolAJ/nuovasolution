@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { entryAction } from "@/lib/claims";
-import { resolveSwitches } from "@/lib/view";
 import { faqFrame, faqGroupsFor } from "@/lib/content/faq";
 import { Display, Eyebrow, Lead, Heading } from "@/components/ui/type";
 import { ButtonLink, CtaRow } from "@/components/ui/button";
@@ -26,9 +25,8 @@ export default function FaqPage({ params }: { params: { locale: string } }) {
   const locale = params.locale as Locale;
   const d = getDictionary(locale);
   const p = (path: string) => localePath(locale, path);
-  const view = resolveSwitches().view;
-  const entry = entryAction(locale, view);
-  const faqGroups = faqGroupsFor(locale, view);
+  const entry = entryAction(locale);
+  const faqGroups = faqGroupsFor(locale);
 
   return (
     <>

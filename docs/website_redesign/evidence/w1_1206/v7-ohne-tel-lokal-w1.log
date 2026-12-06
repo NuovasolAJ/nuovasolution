@@ -1,0 +1,13 @@
+/es              JA (without tel:)          links 66/66 (ref 67 incl. tel:)  diffs 2 (2 erklaert)
+      href ERKLAERT #26 [main] Inter: /es?view=target&display=inter -> /es?display=inter
+      href ERKLAERT #27 [main] Fraunces: /es?view=target&display=fraunces -> /es?display=fraunces
+/en              JA (without tel:)          links 66/66 (ref 67 incl. tel:)  diffs 2 (2 erklaert)
+      href ERKLAERT #26 [main] Inter: /en?view=target&display=inter -> /en?display=inter
+      href ERKLAERT #27 [main] Fraunces: /en?view=target&display=fraunces -> /en?display=fraunces
+/es/rundgang     JA (without tel:)          links 66/66 (ref 67 incl. tel:)  diffs 2 (2 erklaert)
+      href ERKLAERT #26 [main] Inter: /es/rundgang?view=target&display=inter -> /es/rundgang?display=inter
+      href ERKLAERT #27 [main] Fraunces: /es/rundgang?view=target&display=fraunces -> /es/rundgang?display=fraunces
+/es/contact      JA (without tel:)          links 39/39 (ref 40 incl. tel:)  diffs 0
+
+pairs compared 237 | tel: dropped from ref 4 | explained 6 | unexplained 0
+RESULT: JA (local pre-check, no verdict)

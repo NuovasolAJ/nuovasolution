@@ -1,0 +1,70 @@
+Vorzustand: docs/website_review/w1_1207/w1-href-ref-3446b18.json
+  18 Routen, 875 Linkziele | Build 3446b18 dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z | pinned true
+Vorab-Liste: keine → keine Ausnahme, jede Abweichung ist ein Befund
+Neuer Lauf gegen: http://127.0.0.1:3179
+  Modus: lokale Vorpruefung (kein Urteil) | /api/build Anfang: unknown unknown
+/es                                NEIN    Links 66/67  V-7a=NEIN V-7b=? V-7c=? V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es -> https://nuovasolution.com/es
+/en                                NEIN    Links 66/67  V-7a=NEIN V-7b=? V-7c=? V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/en -> https://nuovasolution.com/en
+/es/platform                       JA      Links 59/59  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/platform -> https://nuovasolution.com/es/platform
+/en/platform                       JA      Links 59/59  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/en/platform -> https://nuovasolution.com/en/platform
+/es/platform/ai-sales-agent        JA      Links 42/42  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/platform/ai-sales-agent -> https://nuovasolution.com/es/platform/ai-sales-agent
+/es/platform/lead-intelligence     JA      Links 43/43  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/platform/lead-intelligence -> https://nuovasolution.com/es/platform/lead-intelligence
+/es/platform/crm                   JA      Links 42/42  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/platform/crm -> https://nuovasolution.com/es/platform/crm
+/es/platform/daily-assistant       JA      Links 42/42  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/platform/daily-assistant -> https://nuovasolution.com/es/platform/daily-assistant
+/es/packages                       NEIN    Links 51/51  V-7b=JA V-7c=NEIN V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/packages -> https://nuovasolution.com/es/packages
+      href #26 [main] Inter: /es/packages?view=target&display=inter -> /es/packages?display=inter
+      href #27 [main] Fraunces: /es/packages?view=target&display=fraunces -> /es/packages?display=fraunces
+/en/packages                       NEIN    Links 51/51  V-7b=JA V-7c=NEIN V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/en/packages -> https://nuovasolution.com/en/packages
+      href #26 [main] Inter: /en/packages?view=target&display=inter -> /en/packages?display=inter
+      href #27 [main] Fraunces: /en/packages?view=target&display=fraunces -> /en/packages?display=fraunces
+/es/faq                            JA      Links 44/44  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/faq -> https://nuovasolution.com/es/faq
+/en/faq                            JA      Links 44/44  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/en/faq -> https://nuovasolution.com/en/faq
+/es/contact                        NEIN    Links 39/40  V-7a=NEIN V-7b=? V-7c=? V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/contact -> https://nuovasolution.com/es/contact
+/es/example-report                 NEIN    Links 41/41  V-7b=JA V-7c=NEIN V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/example-report -> https://nuovasolution.com/es/example-report
+      href #26 [main] Inter: /es/example-report?view=target&display=inter -> /es/example-report?display=inter
+      href #27 [main] Fraunces: /es/example-report?view=target&display=fraunces -> /es/example-report?display=fraunces
+/es/legal/privacy                  JA      Links 39/39  V-7b=JA V-7c=JA V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es/legal/privacy -> https://nuovasolution.com/es/legal/privacy
+/es/login                          NEIN    Links 37/38  V-7a=NEIN V-7b=? V-7c=? V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es -> https://nuovasolution.com/es
+/es/signup                         NEIN    Links 39/39  V-7b=NEIN V-7c=NEIN V-7d=NEIN  | canonical https://nuovasolution-design-preview.vercel.app/es -> https://nuovasolution.com/es/contact
+      href #0 [main] Ir al contenido: #main -> #main
+      href #10 [header] ENEnglish: /en/signup -> /en/contact
+      href #11 [header] ESEspañol: /es/signup -> /es/contact
+      href #24 [main] ENEnglish: /en/signup -> /en/contact
+      href #25 [main] ESEspañol: /es/signup -> /es/contact
+      zuordnung #26 [?] : Aviso de privacidad -> antonio@nuovasolution.com
+/es/rundgang                       NEIN    Links 66/67  V-7a=NEIN V-7b=? V-7c=? V-7d=JA  | canonical https://nuovasolution-design-preview.vercel.app/es -> https://nuovasolution.com/es
+/api/build Ende: unknown unknown (lokal, Bindung nicht anwendbar)
+
+V-7e (es wurde etwas verglichen): NEIN - 594 von 875 Linkpaaren auf 13 von 18 Routen verglichen
+      V-7e NEIN heisst ABBRUCH, nie JA: was nicht verglichen wurde, ist nicht bestanden.
+
+Befunde: 18
+  [blockiert] /es V-7a: 66 Links statt 67; neu: main|/es?display=inter x1, main|/es?display=fraunces x1; verschwunden: main|/es?view=target&display=inter x1, main|/es?view=target&display=fraunces x1, behind|tel:+34603423161 x1
+  [blockiert] /en V-7a: 66 Links statt 67; neu: main|/en?display=inter x1, main|/en?display=fraunces x1; verschwunden: main|/en?view=target&display=inter x1, main|/en?view=target&display=fraunces x1, behind|tel:+34603423161 x1
+  [blockiert] /es/packages V-7c: [main] "Inter": /es/packages?view=target&display=inter -> /es/packages?display=inter
+  [blockiert] /es/packages V-7c: [main] "Fraunces": /es/packages?view=target&display=fraunces -> /es/packages?display=fraunces
+  [blockiert] /en/packages V-7c: [main] "Inter": /en/packages?view=target&display=inter -> /en/packages?display=inter
+  [blockiert] /en/packages V-7c: [main] "Fraunces": /en/packages?view=target&display=fraunces -> /en/packages?display=fraunces
+  [blockiert] /es/contact V-7a: 39 Links statt 40; neu: -; verschwunden: contact|tel:+34603423161 x1
+  [blockiert] /es/example-report V-7c: [main] "Inter": /es/example-report?view=target&display=inter -> /es/example-report?display=inter
+  [blockiert] /es/example-report V-7c: [main] "Fraunces": /es/example-report?view=target&display=fraunces -> /es/example-report?display=fraunces
+  [blockiert] /es/login V-7a: 37 Links statt 38; neu: -; verschwunden: main|/es/signup x1
+  [blockiert] /es/signup V-7c: [main] "Ir al contenido": #main -> #main
+  [blockiert] /es/signup V-7c: [header] "ENEnglish": /en/signup -> /en/contact
+  [blockiert] /es/signup V-7c: [header] "ESEspañol": /es/signup -> /es/contact
+  [blockiert] /es/signup V-7c: [main] "ENEnglish": /en/signup -> /en/contact
+  [blockiert] /es/signup V-7c: [main] "ESEspañol": /es/signup -> /es/contact
+  [blockiert] /es/signup V-7b: 2 Links mit anderer Zone oder anderem Text
+  [blockiert] /es/signup V-7d: Formularziel: "null|null|name:text,agency_name:text,email:email,password:password,language:select" -> "null|null|agency:input,name:input,email:email,phone:tel,interest:select,message:textarea,web:input"
+  [blockiert] /es/rundgang V-7a: 66 Links statt 67; neu: main|/es/rundgang?display=inter x1, main|/es/rundgang?display=fraunces x1; verschwunden: main|/es/rundgang?view=target&display=inter x1, main|/es/rundgang?view=target&display=fraunces x1, behind|tel:+34603423161 x1
+Erklaert und geprueft: 0
+Nicht verglichen (5):
+  /es: Linkziele nicht verglichen (Anzahl weicht ab)
+  /en: Linkziele nicht verglichen (Anzahl weicht ab)
+  /es/contact: Linkziele nicht verglichen (Anzahl weicht ab)
+  /es/login: Linkziele nicht verglichen (Anzahl weicht ab)
+  /es/rundgang: Linkziele nicht verglichen (Anzahl weicht ab)
+
+GESAMTURTEIL V-7 (Linkziele): VORPRUEFUNG MIT BEFUND   [lokale Vorpruefung (kein Urteil)]
+Hinweis: ein lokaler Lauf ist eine Vorpruefung. Das Urteil ist ein Lauf auf der Deployment-Kennung nach dem Push.
+Ergebnis: docs/website_redesign/evidence/w1_1206/w1hrefcheck-lokal-w1.json

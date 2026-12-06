@@ -1,7 +1,7 @@
 import { Bell, Link2 } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
-import { live, type ClaimView } from "@/lib/claims";
+import { live } from "@/lib/claims";
 import { Rise } from "@/components/ui/motion";
 
 /**
@@ -10,10 +10,10 @@ import { Rise } from "@/components/ui/motion";
  * the owner: both since 13.11.). The owner's brief of 20.11. (23.11.): the finished product, no marks — the 2-hour handover of K-2 stands
  * as written; its observed run in production is Daily's open proof for Audit's register, not a line on the page.
  */
-export function ExtraCards({ locale, view }: { locale: Locale; view: ClaimView }) {
+export function ExtraCards({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = home1103.extraCards;
-  const items = w.items.filter((it) => live(it.keys, view));
+  const items = w.items.filter((it) => live(it.keys));
   if (items.length === 0) return null;
   return (
     <Rise className="ch-extra" data-chapter-extra={items.length} delay={0.08}>

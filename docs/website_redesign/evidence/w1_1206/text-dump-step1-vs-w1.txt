@@ -1,0 +1,155 @@
+Text dump c5b6b2a (local-step1, built 06.12. before W1) vs W1 working tree (local-w1), both from http://127.0.0.1:3179 production builds, text-dump.mjs with routes.txt (36 routes x es/en).
+diff -rq local-step1 local-w1 ->
+(empty: no file differs)
+
+files: 74 / 74
+
+sha256 per file (step1 | w1 | same?)
+_index.txt                                   c8aa4e0f048ee39b c8aa4e0f048ee39b same
+_routes.txt                                  215f20a25fb267dd 215f20a25fb267dd same
+en__app-brief.txt                            b39f950b3a31a7fd b39f950b3a31a7fd same
+en__app-reports-email.txt                    579e90d1b8b590ea 579e90d1b8b590ea same
+en__app-reports.txt                          87c797f3770f60bc 87c797f3770f60bc same
+en__app.txt                                  b0afede5d2196b82 b0afede5d2196b82 same
+en__contact.txt                              ef9dddd96028b04e ef9dddd96028b04e same
+en__example-report.txt                       9510482f0a0fa81c 9510482f0a0fa81c same
+en__faq.txt                                  bf8159ac4e269a13 bf8159ac4e269a13 same
+en__home.txt                                 532f2f4baa91c3f3 532f2f4baa91c3f3 same
+en__legal-data-deletion.txt                  b2a2b0dd15d8f718 b2a2b0dd15d8f718 same
+en__legal-notice.txt                         b415515ef5de76fc b415515ef5de76fc same
+en__legal-privacy.txt                        9beeccf511fd6c26 9beeccf511fd6c26 same
+en__legal-terms.txt                          4b331459af440699 4b331459af440699 same
+en__login.txt                                90cddae2294d58a2 90cddae2294d58a2 same
+en__onboarding.txt                           c937687a891e4265 c937687a891e4265 same
+en__packages.txt                             81479929e278c220 81479929e278c220 same
+en__platform-ai-sales-agent.txt              730b69a5c695a0e5 730b69a5c695a0e5 same
+en__platform-crm.txt                         a7ec766d5a2832c0 a7ec766d5a2832c0 same
+en__platform-daily-assistant.txt             79c513c71c3c4595 79c513c71c3c4595 same
+en__platform-lead-acquisition.txt            8d08ce7e48cf0a87 8d08ce7e48cf0a87 same
+en__platform-lead-intelligence.txt           c315279bbbf873ba c315279bbbf873ba same
+en__platform-property-experience.txt         6ec037c1c5795b60 6ec037c1c5795b60 same
+en__platform-property-matching.txt           a3950be32c5e9a6f a3950be32c5e9a6f same
+en__platform-social-growth.txt               eb36444764fc3f7f eb36444764fc3f7f same
+en__platform-voice.txt                       574d5c5a69404b19 574d5c5a69404b19 same
+en__platform.txt                             6ab7fd4e16c55505 6ab7fd4e16c55505 same
+en__preview-brief.txt                        32fd71fd3ae4ae08 32fd71fd3ae4ae08 same
+en__preview-weekly.txt                       4ca71f1e2cd8b111 4ca71f1e2cd8b111 same
+en__prueba-objeto.txt                        406afcf7255cb919 406afcf7255cb919 same
+en__rundgang.txt                             a4ebcb0255fd07a5 a4ebcb0255fd07a5 same
+en__signup.txt                               3e8b8f282192716c 3e8b8f282192716c same
+en__social-inbox.txt                         70bc7a8141b00f0e 70bc7a8141b00f0e same
+en__social-post.txt                          4eae8b5fcada9c7d 4eae8b5fcada9c7d same
+en__social-settings.txt                      afbe8669f0173203 afbe8669f0173203 same
+en__social.txt                               9d5fb58bbf62ec8c 9d5fb58bbf62ec8c same
+en__trial.txt                                d868a7719069468b d868a7719069468b same
+en__welcome.txt                              121c149aa4db4990 121c149aa4db4990 same
+es__app-brief.txt                            7534a170f6e1055d 7534a170f6e1055d same
+es__app-reports-email.txt                    63ace0e249189cd0 63ace0e249189cd0 same
+es__app-reports.txt                          4eb697999d8829f9 4eb697999d8829f9 same
+es__app.txt                                  d61fb9d85fc3c9c2 d61fb9d85fc3c9c2 same
+es__contact.txt                              f0adbfcdbc561a87 f0adbfcdbc561a87 same
+es__example-report.txt                       25e27aaeedb731c7 25e27aaeedb731c7 same
+es__faq.txt                                  e6592b9850ce5fe9 e6592b9850ce5fe9 same
+es__home.txt                                 c9096f4f49797ef5 c9096f4f49797ef5 same
+es__legal-data-deletion.txt                  c92fa81cf39983d7 c92fa81cf39983d7 same
+es__legal-notice.txt                         2b03ef47ca616810 2b03ef47ca616810 same
+es__legal-privacy.txt                        6d703ab5f903ed17 6d703ab5f903ed17 same
+es__legal-terms.txt                          e27861ed1219e71b e27861ed1219e71b same
+es__login.txt                                4777114daac83db4 4777114daac83db4 same
+es__onboarding.txt                           9f1147082a37b235 9f1147082a37b235 same
+es__packages.txt                             a2d14400c9f1ba8a a2d14400c9f1ba8a same
+es__platform-ai-sales-agent.txt              7a74e7e9abfa70cb 7a74e7e9abfa70cb same
+es__platform-crm.txt                         5a4fd6f106f6a1ec 5a4fd6f106f6a1ec same
+es__platform-daily-assistant.txt             d9ef865e19079009 d9ef865e19079009 same
+es__platform-lead-acquisition.txt            9b8a5baac3edd829 9b8a5baac3edd829 same
+es__platform-lead-intelligence.txt           570146d0f78d42f8 570146d0f78d42f8 same
+es__platform-property-experience.txt         da5493c8bcb8b246 da5493c8bcb8b246 same
+es__platform-property-matching.txt           0aa4745b85369a87 0aa4745b85369a87 same
+es__platform-social-growth.txt               c17744f22eab6c14 c17744f22eab6c14 same
+es__platform-voice.txt                       111cb4bf728f63fc 111cb4bf728f63fc same
+es__platform.txt                             393601809d4c6cde 393601809d4c6cde same
+es__preview-brief.txt                        2fc0dff30c0c36aa 2fc0dff30c0c36aa same
+es__preview-weekly.txt                       11c6dd4ba5b07c78 11c6dd4ba5b07c78 same
+es__prueba-objeto.txt                        8c66e8cd598cd857 8c66e8cd598cd857 same
+es__rundgang.txt                             724e468e3a8f6e16 724e468e3a8f6e16 same
+es__signup.txt                               518033ddf149b15c 518033ddf149b15c same
+es__social-inbox.txt                         bd713e457cbfe92e bd713e457cbfe92e same
+es__social-post.txt                          ac04d3b5e43f422b ac04d3b5e43f422b same
+es__social-settings.txt                      853c8e5db84f302f 853c8e5db84f302f same
+es__social.txt                               f6c568a3a5870e43 f6c568a3a5870e43 same
+es__trial.txt                                9f909d686d951e8c 9f909d686d951e8c same
+es__welcome.txt                              da954c81cb7a16c6 da954c81cb7a16c6 same
+
+index (chars per route, W1):
+es / -> 200 /es (20172 chars)
+es /platform -> 200 /es/platform (3762 chars)
+es /packages -> 200 /es/packages (7008 chars)
+es /contact -> 200 /es/contact (1265 chars)
+es /faq -> 200 /es/faq (9356 chars)
+es /legal/privacy -> 200 /es/legal/privacy (2469 chars)
+es /legal/terms -> 200 /es/legal/terms (1629 chars)
+es /legal/data-deletion -> 200 /es/legal/data-deletion (3095 chars)
+es /legal/notice -> 200 /es/legal/notice (1735 chars)
+es /signup -> 200 /es/contact (1265 chars)
+es /login -> 200 /es/login (953 chars)
+es /trial -> 200 /es/contact?interes=trial&plan=essential (1702 chars)
+es /rundgang -> 200 /es/rundgang (20172 chars)
+es /example-report -> 200 /es/example-report (4894 chars)
+es /prueba-objeto -> 200 /es/prueba-objeto (1001 chars)
+es /welcome -> 200 /es/welcome (766 chars)
+es /onboarding -> 200 /es/login?next=%2Fes%2Fonboarding (953 chars)
+es /app -> 200 /es/login?next=%2Fes%2Fapp (953 chars)
+es /app/brief -> 200 /es/login?next=%2Fes%2Fapp%2Fbrief (953 chars)
+es /app/reports -> 200 /es/login?next=%2Fes%2Fapp%2Freports (953 chars)
+es /app/reports/email -> 200 /es/login?next=%2Fes%2Fapp%2Freports%2Femail (953 chars)
+es /social -> 200 /es/login?next=%2Fes%2Fsocial (953 chars)
+es /social/post -> 200 /es/login?next=%2Fes%2Fsocial%2Fpost (953 chars)
+es /social/inbox -> 200 /es/login?next=%2Fes%2Fsocial%2Finbox (953 chars)
+es /social/settings -> 200 /es/login?next=%2Fes%2Fsocial%2Fsettings (953 chars)
+es /preview/weekly -> 200 /es/preview/weekly (2063 chars)
+es /preview/brief -> 200 /es/preview/brief (2302 chars)
+es /platform/ai-sales-agent -> 200 /es/platform/ai-sales-agent (2567 chars)
+es /platform/crm -> 200 /es/platform/crm (2848 chars)
+es /platform/daily-assistant -> 200 /es/platform/daily-assistant (2867 chars)
+es /platform/lead-acquisition -> 404 /es/platform/lead-acquisition (790 chars)
+es /platform/lead-intelligence -> 200 /es/platform/lead-intelligence (2623 chars)
+es /platform/property-experience -> 404 /es/platform/property-experience (790 chars)
+es /platform/property-matching -> 404 /es/platform/property-matching (790 chars)
+es /platform/social-growth -> 404 /es/platform/social-growth (790 chars)
+es /platform/voice -> 404 /es/platform/voice (790 chars)
+en / -> 200 /en (20243 chars)
+en /platform -> 200 /en/platform (3522 chars)
+en /packages -> 200 /en/packages (6666 chars)
+en /contact -> 200 /en/contact (1135 chars)
+en /faq -> 200 /en/faq (9219 chars)
+en /legal/privacy -> 200 /en/legal/privacy (2311 chars)
+en /legal/terms -> 200 /en/legal/terms (1491 chars)
+en /legal/data-deletion -> 200 /en/legal/data-deletion (2850 chars)
+en /legal/notice -> 200 /en/legal/notice (1564 chars)
+en /signup -> 200 /en/contact (1135 chars)
+en /login -> 200 /en/login (807 chars)
+en /trial -> 200 /en/contact?interes=trial&plan=essential (1554 chars)
+en /rundgang -> 200 /en/rundgang (20243 chars)
+en /example-report -> 200 /en/example-report (4627 chars)
+en /prueba-objeto -> 404 /en/prueba-objeto (721 chars)
+en /welcome -> 200 /en/welcome (688 chars)
+en /onboarding -> 200 /en/login?next=%2Fen%2Fonboarding (807 chars)
+en /app -> 200 /en/login?next=%2Fen%2Fapp (807 chars)
+en /app/brief -> 200 /en/login?next=%2Fen%2Fapp%2Fbrief (807 chars)
+en /app/reports -> 200 /en/login?next=%2Fen%2Fapp%2Freports (807 chars)
+en /app/reports/email -> 200 /en/login?next=%2Fen%2Fapp%2Freports%2Femail (807 chars)
+en /social -> 200 /en/login?next=%2Fen%2Fsocial (807 chars)
+en /social/post -> 200 /en/login?next=%2Fen%2Fsocial%2Fpost (807 chars)
+en /social/inbox -> 200 /en/login?next=%2Fen%2Fsocial%2Finbox (807 chars)
+en /social/settings -> 200 /en/login?next=%2Fen%2Fsocial%2Fsettings (807 chars)
+en /preview/weekly -> 200 /en/preview/weekly (1951 chars)
+en /preview/brief -> 200 /en/preview/brief (2208 chars)
+en /platform/ai-sales-agent -> 200 /en/platform/ai-sales-agent (2332 chars)
+en /platform/crm -> 200 /en/platform/crm (2711 chars)
+en /platform/daily-assistant -> 200 /en/platform/daily-assistant (2682 chars)
+en /platform/lead-acquisition -> 404 /en/platform/lead-acquisition (721 chars)
+en /platform/lead-intelligence -> 200 /en/platform/lead-intelligence (2448 chars)
+en /platform/property-experience -> 404 /en/platform/property-experience (721 chars)
+en /platform/property-matching -> 404 /en/platform/property-matching (721 chars)
+en /platform/social-growth -> 404 /en/platform/social-growth (721 chars)
+en /platform/voice -> 404 /en/platform/voice (721 chars)

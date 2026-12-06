@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import type { Locale } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
-import { live, type ClaimView } from "@/lib/claims";
+import { live } from "@/lib/claims";
 import { CompareToggle, type CompareMode } from "@/components/report/compare-toggle";
 import { cn } from "@/lib/utils";
 
@@ -14,17 +14,17 @@ import { cn } from "@/lib/utils";
  * of the state crossfades. No €, no %, no revenue line, no change to the 6 viewings. With reduced motion the values simply
  * change. The block hangs on the keys of §19 (replySpanish, crm, replyOutOfHours): if any of them is off it is not rendered.
  */
-export function CompareBlock({ locale, view, id = "cmp" }: { locale: Locale; view: ClaimView; id?: string }) {
+export function CompareBlock({ locale, id = "cmp" }: { locale: Locale; id?: string }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = home1103.compare;
   const reduce = useReducedMotion();
   const [mode, setMode] = useState<CompareMode>("with");
   // 17.11. (the owner's point 8): every row stands from the start, the rows that differ first
-  if (!live(w.keys, view) || !(live("replyWhatsapp", view) || live("replyEmail", view))) return null;
-  const allRows = w.rows(locale, view);
+  if (!live(w.keys) || !(live("replyWhatsapp") || live("replyEmail"))) return null;
+  const allRows = w.rows(locale);
   const ordered = [...allRows.filter((r) => r.without !== r.with), ...allRows.filter((r) => r.without === r.with)];
   const rows = ordered;
-  const close = mode === "with" ? l(w.closeWith(view)) : l(w.closeWithout);
+  const close = mode === "with" ? l(w.closeWith()) : l(w.closeWithout);
 
   return (
     <section className="cmpb" aria-label={`${l(w.without)} · ${l(w.with)}`} data-compare-block data-compare-mode={mode}>
@@ -53,7 +53,7 @@ export function CompareBlock({ locale, view, id = "cmp" }: { locale: Locale; vie
           <m.p key={mode} className="cmpb-close-text" initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.16 } }} transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }} data-compare-close={mode}>{close}</m.p>
         </AnimatePresence>
         {/* the other state's close stands in the delivered HTML too (Copy 1107 §4: a reader without JavaScript sees both sides), hidden while the switch works */}
-        <p hidden className="cmpb-close-text" data-compare-close-other={mode === "with" ? "without" : "with"}>{mode === "with" ? l(w.closeWithout) : l(w.closeWith(view))}</p>
+        <p hidden className="cmpb-close-text" data-compare-close-other={mode === "with" ? "without" : "with"}>{mode === "with" ? l(w.closeWithout) : l(w.closeWith())}</p>
       </div>
       <p className="cmpb-assumption">{l(w.assumption)}</p>
     </section>

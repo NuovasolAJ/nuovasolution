@@ -94,7 +94,7 @@ export const es: Dictionary = {
     env: {
       stub: { label: "Solo demostración", line: "Nada de lo que introduzcas crea una cuenta ni llega a nadie." },
       staging: { label: "Entorno de pruebas", line: "Las cuentas y los datos de aquí son de prueba y pueden borrarse." },
-      preview: { label: "Vista previa, no pública", line: "Muestra el producto completo, incluidas funciones que no están activas. Datos de ejemplo: nada de lo que introduzcas crea una cuenta ni llega a nadie.", linePublic: "Datos de ejemplo: nada de lo que introduzcas crea una cuenta ni llega a nadie." }, // Copy 1105 v3 §14; 1107 D-22 (the public view of the preview: the ribbon prefixes the label, so the sentence reads "Vista previa, no pública. Datos de ejemplo: …")
+      preview: { label: "Vista previa, no pública", line: "Muestra el producto completo, incluidas funciones que no están activas. Datos de ejemplo: nada de lo que introduzcas crea una cuenta ni llega a nadie." }, // Copy 1105 v3 §14; 1107 D-22 (the ribbon prefixes the label)
     },
     errors: {
       no_session: "Tu sesión ha terminado. Inicia sesión otra vez para continuar.",
@@ -189,7 +189,6 @@ export const es: Dictionary = {
       stepsDetail: "Lo escribe el asistente, y lo dice. No acuerda precio, ni fecha, ni condición.", // D-77
       cards: {
         answer: { step: "Respondida", title: "WhatsApp y email", line: "Las consultas de texto se responden y se registran con el nombre de tu agencia." },
-        answerPublic: { step: "Respondida", title: "Por email", line: "Las consultas por email se responden en español y quedan registradas en su ficha." }, // Copy 1116 §10 W-7 (public, before topic 20)
         understand: { step: "Registrada", title: "Una ficha por consulta", line: "La conversación y lo que ha pedido el cliente se quedan en una sola ficha, así que quien la abra después lo ve todo sin preguntar." },
         handover: { step: "Asignada", title: "Una tarea clara, no un recordatorio", line: "Una petición de visita pasa a ser una tarea con nombre, motivo y responsable. Tu equipo la toma y la completa." },
         done: { step: "Hecha", title: "NuovaSolution prepara; tu equipo asesora y cierra", line: "Un toque la toma, un toque la completa. La tarjeta muestra quién la ha tomado, y nadie puede tomar la misma tarea dos veces. La visita, la negociación y la relación siguen siendo de tu gente." }, // orden final 2026-10-12 §6
@@ -200,7 +199,6 @@ export const es: Dictionary = {
       conversation: {
         agency: "Tu agencia",
         channel: "WhatsApp",
-        channelPublic: "Email", // 16.11. 14:00 (the owner's point 8): the public label before topic 20 — WORKING (Copy)
         synthetic: "Ejemplo ilustrativo",
         assistant: "Asistente automático de la agencia", // D-76; Copy 1107 D-8
         caption: "La respuesta que sale, con el aviso que debe llevar.",
@@ -342,7 +340,6 @@ export const es: Dictionary = {
     eyebrow: "Plataforma",
     h1: "Todo lo que necesita una consulta, en un solo lugar", // D-47
     lead: "Cada parte de NuovaSolution hace bien una cosa, y comparten una misma ficha, así que la respuesta, el contexto y la tarea nunca están en tres sitios distintos.", // D-47
-    leadPublic: "Cada parte de NuovaSolution hace bien una cosa, y comparten una misma ficha, así que la respuesta y el contexto nunca están en sitios distintos.", // Copy 1107 D-14 (taskList off)
     indexEyebrow: "Capacidades",
     indexH2: "Qué hace NuovaSolution por tu agencia.",
     exampleEyebrow: "Una consulta, de principio a fin",
@@ -489,7 +486,6 @@ export const es: Dictionary = {
     eyebrow: "Contacto",
     h1: "Habla con una persona.",
     lead: "Contacto humano directo, en español o en inglés. La demo es opcional y nunca es condición para empezar la prueba.",
-    leadPublic: "Contacto humano directo, en español o en inglés. La demo es opcional.", // Copy 1107 D-18 (trial off)
     emailLabel: "Email",
     demoEyebrow: "Opcional",
     demoH2: "Solicitar una demo",
@@ -1071,7 +1067,6 @@ export const es: Dictionary = {
   },
 
   footer: {
-    brandLine: "NuovaSolution responde a las consultas de tu agencia y guarda lo importante en su ficha. Hecho para agencias en España.", // Copy 1105 v3 §10.4 (public while no reply leaves the agency's own channel)
     brandLineTarget: "NuovaSolution responde en nombre de tu agencia y guarda lo importante en la ficha de cada cliente. Hecho para agencias en España.", // Copy 1108 V-3
     platform: "Plataforma",
     getStarted: "Empezar",

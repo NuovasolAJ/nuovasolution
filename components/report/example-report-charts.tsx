@@ -6,7 +6,7 @@ import { Clock, Eye, Trophy } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Locale } from "@/lib/i18n/config";
 import { exampleChannels, exampleInsights, exampleReport, sofiaChannel } from "@/lib/content/example-report";
-import { live, type ClaimView } from "@/lib/claims";
+import { live } from "@/lib/claims";
 import { CountUp } from "@/components/ui/count-up";
 import { useSeen } from "@/components/ui/motion";
 import { CompareBlock } from "@/components/report/compare-block";
@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
  * The charts of the public example report (the owner's order of 05.11.2026, F3; the verdict of 06.11.; Copy 1105 v3 §19), drawn with
  * Recharts: the weekly trend as two lines, the channels as a donut of the 25 received, the funnel from enquiry to agreed viewing
  * as four steps with every rate on the 25 received, the hour of arrival as columns with the example agency's hours, then the
- * table of open cases. The trend, the channels, the insights, the hours and the rates belong to the extended report (`reportTrend`):
- * on the public view they are not drawn. Every chart animates once when it comes into view; with reduced motion it stands drawn.
+ * table of open cases. The trend, the channels, the insights, the hours and the rates belong to the extended report (`reportTrend`).
+ * Every chart animates once when it comes into view; with reduced motion it stands drawn.
  * The colours are read from the page's tokens at mount (SVG attributes take no CSS variables), so the three palettes carry into
  * the charts. The block "Sin / Con NuovaSolution" follows the figures.
  */
@@ -43,7 +43,7 @@ function Panel({ title, note, children, className, data }: { title: string; note
   );
 }
 
-export function ExampleReportCharts({ locale, view }: { locale: Locale; view: ClaimView }) {
+export function ExampleReportCharts({ locale }: { locale: Locale }) {
   const w = exampleReport[locale];
   const C = usePalette();
   const CH_COLORS = [C.whatsapp, C.brand, C.brandLine, C.ink300, C.ink500];
@@ -56,17 +56,17 @@ export function ExampleReportCharts({ locale, view }: { locale: Locale; view: Cl
   const funnel = useSeen(0.12);
   const hours = useSeen(0.12);
   const anim = (seen: boolean) => Boolean(mounted && seen && !reduce);
-  const extended = live("reportTrend", view);
+  const extended = live("reportTrend");
   const insightIcons = [Trophy, Clock, Eye];
-  const channels = exampleChannels(locale, view);
-  const insights = exampleInsights(locale, view);
+  const channels = exampleChannels(locale);
+  const insights = exampleInsights(locale);
   const chTotal = channels.reduce((a, r) => a + r.v, 0);
   const fmax = w.funnel.steps[0].v;
   const rise = (i: number) => (reduce ? {} : { initial: { opacity: 0, y: 12 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { delay: i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } });
 
   return (
-    <div className="xr" data-example-charts data-example-view={view} data-example-trend={extended ? "true" : "false"}>
-      {/* the figures of the week (every view) */}
+    <div className="xr" data-example-charts data-example-trend={extended ? "true" : "false"}>
+      {/* the figures of the week */}
       <dl className="xr-figures" data-example-figures>
         {w.figures.map((f, i) => (
           <m.div key={f.title} className="xr-figure" {...rise(i)} data-example-figure-value={f.value}>
@@ -199,7 +199,7 @@ export function ExampleReportCharts({ locale, view }: { locale: Locale; view: Cl
       </div>
 
       {/* the same week with and without NuovaSolution (§19) */}
-      <CompareBlock locale={locale} view={view} id="xr-cmp" />
+      <CompareBlock locale={locale} id="xr-cmp" />
 
       {/* the open cases */}
       <Panel title={w.openTitle} className="xr-panel-wide" data="open">
@@ -211,7 +211,7 @@ export function ExampleReportCharts({ locale, view }: { locale: Locale; view: Cl
                 <tr key={o.who}>
                   <td className="xr-td-who">{o.who}</td>
                   <td>{o.what}</td>
-                  <td>{o.channel.replace("⟦sofia⟧", sofiaChannel(locale, view))}</td>
+                  <td>{o.channel.replace("⟦sofia⟧", sofiaChannel(locale))}</td>
                   <td><span className="demo-priority" data-prio={o.prio}>{o.prio}</span></td>
                   <td>{o.next}</td>
                   <td><span className="xr-state">{o.state}</span></td>

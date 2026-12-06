@@ -28,18 +28,18 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
  * "Ver el informe completo" never leads a prospect to a login. One complete example week, free to see on every build: the switch
  * with and without NuovaSolution, the figures, the trend as lines, the channels as a donut, the funnel from enquiry to agreed
  * viewing, the hour of arrival, the table of open cases, the next steps; all labelled as an example
- * (components/report/example-report-charts.tsx). The way on follows the view (lib/claims.ts): the trial in the target state, access by
- * invitation on the public view. The real reports of an agency stay behind the login (/app/reports); this page reads nothing.
+ * (components/report/example-report-charts.tsx). The way on is the entry action (lib/claims.ts). The real reports of an agency stay
+ * behind the login (/app/reports); this page reads nothing.
  */
 export default function ExampleReportPage({ params }: { params: { locale: string } }) {
   const locale = params.locale as Locale;
   const s = resolveSwitches();
   const w = exampleReport[locale];
   const p = (path: string) => localePath(locale, path);
-  const entry = entryAction(locale, s.view);
+  const entry = entryAction(locale);
 
   return (
-    <div data-style="v3" data-view={s.view} data-display={s.display}>
+    <div data-style="v3" data-display={s.display}>
       {!s.live && <PreviewSwitch locale={locale} switches={s} />}
       <main className="container-default pb-[var(--section-feature)] pt-[var(--section-compact)]" data-example-report>
         <div className="max-w-[760px]">
@@ -48,7 +48,7 @@ export default function ExampleReportPage({ params }: { params: { locale: string
           <p className="mt-4 t-body-l text-text-secondary">{w.lead}</p>
         </div>
 
-        <Motion><ExampleReportCharts locale={locale} view={s.view} /></Motion>
+        <Motion><ExampleReportCharts locale={locale} /></Motion>
 
         {/* the next steps */}
         <section className="xr-panel mt-6" data-example-next>
@@ -62,7 +62,7 @@ export default function ExampleReportPage({ params }: { params: { locale: string
 
         <p className="mt-6 t-caption text-text-muted">{w.basis}</p>
 
-        {/* the way on: the entry action of the view; the real report lives in the agency login */}
+        {/* the way on: the entry action; the real report lives in the agency login */}
         <div className="mt-10 flex flex-col gap-4 rounded-lg border border-line-contour bg-surface-sunken p-6 md:flex-row md:items-center md:justify-between" data-example-cta>
           <div>
             <p className="t-heading-s text-text-primary">{w.ctaTitle}</p>

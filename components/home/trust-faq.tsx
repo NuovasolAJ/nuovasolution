@@ -3,36 +3,35 @@ import { CreditCard, Database, FileText, Handshake } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
-import { entryAction, live, type ClaimView } from "@/lib/claims";
+import { entryAction } from "@/lib/claims";
 import { Accordion } from "@/components/ui/accordion";
 import { Rise } from "@/components/ui/motion";
 import { Behind } from "./behind";
 
 /**
- * The way in, trust, the short FAQ and the close (Copy 1105 v3 §20 and §13 N-1; the owner's point 14 of 06.11.): in the target
- * state "14 días gratis, en 3 pasos" with its line, the small line and the trial as the action; in public, while the trial is off,
- * "Cómo empezar" with the request in two steps (three with `mailboxConnection`) and "Acceso por invitación.". The three trust lines
- * (line 1 per N-1's keys), the questions of §20 (one left out when its key is off), the close whose line follows
- * `mailboxConnection`. No testimonials, no logos, no figures (CLAUDE.md: only real proof). No status word.
+ * The way in, trust, the short FAQ and the close (Copy 1105 v3 §20 and §13 N-1; the owner's point 14 of 06.11.): "14 días gratis,
+ * en 3 pasos" with its line, the small line and the entry action; the trust points, the questions of §20, the close. The public
+ * variants of 06.11. ("Cómo empezar" in two steps, "Acceso por invitación.") left on 06.12. (W1). No testimonials, no logos, no
+ * figures (CLAUDE.md: only real proof). No status word.
  */
-export function TrustFaqClose({ locale, view }: { locale: Locale; view: ClaimView }) {
+export function TrustFaqClose({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const e = home1103.entry;
   const t = home1103.trust;
   const f = home1103.faq;
   const c = home1103.close;
   const p = (path: string) => localePath(locale, path);
-  const entry = entryAction(locale, view);
-  // 13.11. (Copy 1113 §6): the free pilot in 3 steps in both views; step 3 follows `mailboxConnection`
+  const entry = entryAction(locale);
+  // 13.11. (Copy 1113 §6): the free pilot in 3 steps
   const icons = [Handshake, CreditCard, Database, FileText];
-  const steps = e.steps(locale, view);
+  const steps = e.steps(locale);
   const points = t.points; // Copy 441ba1c §8: four points, no quotes
   const core = home1103.phoneCore; // Copy 441ba1c §10: the phone's core and proof lines
-  const faqItems = f.items(locale, view).slice(0, 4); // 16.11. evening (the owner's point 4): four questions on the home page, "Más preguntas" leads to /faq
+  const faqItems = f.items(locale).slice(0, 4); // 16.11. evening (the owner's point 4): four questions on the home page, "Más preguntas" leads to /faq
 
   return (
     <>
-      <section id="start" aria-labelledby="trust-h" className="trust" data-trust data-trust-view={view}>
+      <section id="start" aria-labelledby="trust-h" className="trust" data-trust>
         <div className="container-default">
           <div className="trust-grid">
             <Rise className="trust-words">
@@ -96,7 +95,7 @@ export function TrustFaqClose({ locale, view }: { locale: Locale; view: ClaimVie
         <div className="container-default">
           <Rise className="closing-panel" y={24}>
             <h2 id="close-h" className="closing-h2">{l(c.h2)}</h2>
-            <p className="closing-line m-hide">{l(c.line(view))}</p>
+            <p className="closing-line m-hide">{l(c.line())}</p>
             <p className="m-only closing-line" data-phone-core="close">{l(core.close.proof)}</p>
             <div className="closing-ctas">
               {/* Copy 1108 H-1: the close's main action is the demo request */}

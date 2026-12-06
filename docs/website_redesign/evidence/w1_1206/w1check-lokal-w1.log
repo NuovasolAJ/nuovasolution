@@ -1,0 +1,97 @@
+Vorzustand: docs/website_review/mobile_1204/mobile-1204-3446b18.json
+  36 Zeilen, 226 Abschnitte, 36 h1 | Build 3446b18 dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z | pinned true
+  V-0 erfuellt: Vergleich im Blick gegen im Blick (sections[].textChars), nie gegen inventory[].textChars.
+  Bekannt und deshalb kein Befund: 6 von 226 Abschnitten (section.flow.fs) weichen im Vorzustand zwischen Inventar und im-Blick um genau -1 ab.
+Neuer Lauf gegen: http://127.0.0.1:3179
+  Modus: lokale Vorpruefung (kein Urteil) | /api/build Anfang: unknown unknown
+home-es-m390                 NEIN    Abschnitte 12/12  V-3=JA V-4=NEIN V-5=JA
+      textChars idx8: {"idx":8,"art":"textChars","sel":"section#start.trust","label":"Cómo empezar y qué pasa con los datos","ref":970,"got":957,"diff":-13,"refHoehe":901,"gotHoehe":882}
+      textChars idx9: {"idx":9,"art":"textChars","sel":"section#behind.behind","label":"Detrás hay una persona a la que puedes escribir.","ref":589,"got":513,"diff":-76,"refHoehe":680,"gotHoehe":579}
+home-en-m390                 NEIN    Abschnitte 12/12  V-3=JA V-4=NEIN V-5=JA
+      textChars idx8: {"idx":8,"art":"textChars","sel":"section#start.trust","label":"How to start and what happens with the data","ref":918,"got":907,"diff":-11,"refHoehe":834,"gotHoehe":815}
+      textChars idx9: {"idx":9,"art":"textChars","sel":"section#behind.behind","label":"Behind it is a person you can write to.","ref":541,"got":470,"diff":-71,"refHoehe":657,"gotHoehe":528}
+platform-es-m390             JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+platform-en-m390             JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+cap-ai-sales-agent-es-m390   JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-lead-intelligence-es-m390 JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-crm-es-m390              JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-daily-assistant-es-m390  JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+packages-es-m390             NEIN    Abschnitte 5/5  V-3=JA V-4=NEIN V-5=JA
+      textChars idx1: {"idx":1,"art":"textChars","sel":"section#plans.plans.plans-1120","label":"plans","ref":5189,"got":5035,"diff":-154,"refHoehe":1620,"gotHoehe":1579}
+packages-en-m390             NEIN    Abschnitte 5/5  V-3=JA V-4=NEIN V-5=JA
+      textChars idx1: {"idx":1,"art":"textChars","sel":"section#plans.plans.plans-1120","label":"plans","ref":4931,"got":4789,"diff":-142,"refHoehe":1581,"gotHoehe":1540}
+faq-es-m390                  NEIN    Abschnitte 7/7  V-3=JA V-4=NEIN V-5=JA
+      textChars idx5: {"idx":5,"art":"textChars","sel":"section#other.stage.scroll-mt-[calc(var(--header-h)+24px)].overflow-hidden","label":"Otras preguntas","ref":1229,"got":1285,"diff":56,"refHoehe":4
+faq-en-m390                  NEIN    Abschnitte 7/7  V-3=JA V-4=NEIN V-5=JA
+      textChars idx5: {"idx":5,"art":"textChars","sel":"section#other.stage.scroll-mt-[calc(var(--header-h)+24px)].overflow-hidden","label":"Other questions","ref":1254,"got":1314,"diff":60,"refHoehe":4
+contact-es-m390              NEIN    Abschnitte 1/1  V-3=JA V-4=NEIN V-5=JA
+      textChars idx0: {"idx":0,"art":"textChars","sel":"section.contact","label":"Habla con una persona.","ref":598,"got":578,"diff":-20,"refHoehe":1508,"gotHoehe":1426}
+example-report-es-m390       JA      Abschnitte 7/7  V-3=JA V-4=JA V-5=JA
+legal-privacy-es-m390        JA      Abschnitte 9/9  V-3=JA V-4=JA V-5=JA
+login-es-m390                JA      Abschnitte 1/1  V-3=JA V-4=JA V-5=JA
+signup-es-m390               NEIN    Abschnitte 1/1  V-3=NEIN V-4=NEIN V-5=NEIN  | Hinweis h1: fontSize 32.19px -> 38.44px; y 257 -> 233; Hoehe 69.5 -> 79.9
+      sel idx0: {"idx":0,"art":"sel","ref":"section.relative.section-opening.overflow-hidden","got":"section.contact","label":"Crea la cuenta de tu agencia"}
+rundgang-es-m390             NEIN    Abschnitte 12/12  V-3=JA V-4=NEIN V-5=JA
+      textChars idx8: {"idx":8,"art":"textChars","sel":"section#start.trust","label":"Cómo empezar y qué pasa con los datos","ref":970,"got":957,"diff":-13,"refHoehe":967,"gotHoehe":970}
+      textChars idx9: {"idx":9,"art":"textChars","sel":"section#behind.behind","label":"Detrás hay una persona a la que puedes escribir.","ref":589,"got":513,"diff":-76,"refHoehe":746,"gotHoehe":645}
+home-es-d1440                NEIN    Abschnitte 12/12  V-3=JA V-4=NEIN V-5=JA
+      textChars idx8: {"idx":8,"art":"textChars","sel":"section#start.trust","label":"Cómo empezar y qué pasa con los datos","ref":970,"got":957,"diff":-13,"refHoehe":723,"gotHoehe":723}
+      textChars idx9: {"idx":9,"art":"textChars","sel":"section#behind.behind","label":"Detrás hay una persona a la que puedes escribir.","ref":589,"got":513,"diff":-76,"refHoehe":561,"gotHoehe":487}
+home-en-d1440                NEIN    Abschnitte 12/12  V-3=JA V-4=NEIN V-5=JA
+      textChars idx8: {"idx":8,"art":"textChars","sel":"section#start.trust","label":"How to start and what happens with the data","ref":918,"got":907,"diff":-11,"refHoehe":723,"gotHoehe":723}
+      textChars idx9: {"idx":9,"art":"textChars","sel":"section#behind.behind","label":"Behind it is a person you can write to.","ref":541,"got":470,"diff":-71,"refHoehe":561,"gotHoehe":487}
+platform-es-d1440            JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+platform-en-d1440            JA      Abschnitte 5/5  V-3=JA V-4=JA V-5=JA
+cap-ai-sales-agent-es-d1440  JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-lead-intelligence-es-d1440 JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-crm-es-d1440             JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+cap-daily-assistant-es-d1440 JA      Abschnitte 6/6  V-3=JA V-4=JA V-5=JA
+packages-es-d1440            NEIN    Abschnitte 5/5  V-3=JA V-4=NEIN V-5=JA
+      textChars idx1: {"idx":1,"art":"textChars","sel":"section#plans.plans.plans-1120","label":"plans","ref":5189,"got":5035,"diff":-154,"refHoehe":2091,"gotHoehe":2050}
+packages-en-d1440            NEIN    Abschnitte 5/5  V-3=JA V-4=NEIN V-5=JA
+      textChars idx1: {"idx":1,"art":"textChars","sel":"section#plans.plans.plans-1120","label":"plans","ref":4931,"got":4789,"diff":-142,"refHoehe":2091,"gotHoehe":2050}
+faq-es-d1440                 NEIN    Abschnitte 7/7  V-3=JA V-4=NEIN V-5=JA
+      textChars idx5: {"idx":5,"art":"textChars","sel":"section#other.stage.scroll-mt-[calc(var(--header-h)+24px)].overflow-hidden","label":"Otras preguntas","ref":1229,"got":1285,"diff":56,"refHoehe":4
+faq-en-d1440                 NEIN    Abschnitte 7/7  V-3=JA V-4=NEIN V-5=JA
+      textChars idx5: {"idx":5,"art":"textChars","sel":"section#other.stage.scroll-mt-[calc(var(--header-h)+24px)].overflow-hidden","label":"Other questions","ref":1254,"got":1314,"diff":60,"refHoehe":4
+contact-es-d1440             NEIN    Abschnitte 1/1  V-3=JA V-4=NEIN V-5=JA
+      textChars idx0: {"idx":0,"art":"textChars","sel":"section.contact","label":"Habla con una persona.","ref":598,"got":578,"diff":-20,"refHoehe":946,"gotHoehe":946}
+example-report-es-d1440      JA      Abschnitte 7/7  V-3=JA V-4=JA V-5=JA
+legal-privacy-es-d1440       JA      Abschnitte 9/9  V-3=JA V-4=JA V-5=JA
+login-es-d1440               JA      Abschnitte 1/1  V-3=JA V-4=JA V-5=JA
+signup-es-d1440              NEIN    Abschnitte 1/1  V-3=NEIN V-4=NEIN V-5=NEIN  | Hinweis h1: fontSize 54.24px -> 67.84px; Hoehe 117.1 -> 141.1
+      sel idx0: {"idx":0,"art":"sel","ref":"section.relative.section-opening.overflow-hidden","got":"section.contact","label":"Crea la cuenta de tu agencia"}
+rundgang-es-d1440            NEIN    Abschnitte 12/12  V-3=JA V-4=NEIN V-5=JA
+      textChars idx8: {"idx":8,"art":"textChars","sel":"section#start.trust","label":"Cómo empezar y qué pasa con los datos","ref":970,"got":957,"diff":-13,"refHoehe":749,"gotHoehe":749}
+      textChars idx9: {"idx":9,"art":"textChars","sel":"section#behind.behind","label":"Detrás hay una persona a la que puedes escribir.","ref":589,"got":513,"diff":-76,"refHoehe":515,"gotHoehe":441}
+/api/build Ende: unknown unknown (lokal, Bindung nicht anwendbar)
+
+V-1 (alle 36 Zeilen ohne Fehler): JA - 36 Zeilen gelaufen, 0 mit Fehler
+V-6 (es wurde etwas verglichen): NEIN - 224 von 226 Abschnittspaaren, 36 von 36 h1-Paaren verglichen
+      V-6 NEIN heisst ABBRUCH, nie JA: was nicht verglichen wurde, ist nicht bestanden.
+
+Befunde: 20
+  [blockiert] home-es-m390 V-4: Cómo empezar y qué pasa con los datos: 970 -> 957 (-13) | Detrás hay una persona a la que puedes escribir.: 589 -> 513 (-76)
+  [blockiert] home-en-m390 V-4: How to start and what happens with the data: 918 -> 907 (-11) | Behind it is a person you can write to.: 541 -> 470 (-71)
+  [blockiert] packages-es-m390 V-4: plans: 5189 -> 5035 (-154)
+  [blockiert] packages-en-m390 V-4: plans: 4931 -> 4789 (-142)
+  [blockiert] faq-es-m390 V-4: Otras preguntas: 1229 -> 1285 (+56)
+  [blockiert] faq-en-m390 V-4: Other questions: 1254 -> 1314 (+60)
+  [blockiert] contact-es-m390 V-4: Habla con una persona.: 598 -> 578 (-20)
+  [blockiert] signup-es-m390 V-3: 1 Abschnitte mit anderem sel oder fehlend
+  [blockiert] signup-es-m390 V-5: h1 "Crea la cuenta de tu agencia" -> "Habla con una persona."
+  [blockiert] rundgang-es-m390 V-4: Cómo empezar y qué pasa con los datos: 970 -> 957 (-13) | Detrás hay una persona a la que puedes escribir.: 589 -> 513 (-76)
+  [blockiert] home-es-d1440 V-4: Cómo empezar y qué pasa con los datos: 970 -> 957 (-13) | Detrás hay una persona a la que puedes escribir.: 589 -> 513 (-76)
+  [blockiert] home-en-d1440 V-4: How to start and what happens with the data: 918 -> 907 (-11) | Behind it is a person you can write to.: 541 -> 470 (-71)
+  [blockiert] packages-es-d1440 V-4: plans: 5189 -> 5035 (-154)
+  [blockiert] packages-en-d1440 V-4: plans: 4931 -> 4789 (-142)
+  [blockiert] faq-es-d1440 V-4: Otras preguntas: 1229 -> 1285 (+56)
+  [blockiert] faq-en-d1440 V-4: Other questions: 1254 -> 1314 (+60)
+  [blockiert] contact-es-d1440 V-4: Habla con una persona.: 598 -> 578 (-20)
+  [blockiert] signup-es-d1440 V-3: 1 Abschnitte mit anderem sel oder fehlend
+  [blockiert] signup-es-d1440 V-5: h1 "Crea la cuenta de tu agencia" -> "Habla con una persona."
+  [blockiert] rundgang-es-d1440 V-4: Cómo empezar y qué pasa con los datos: 970 -> 957 (-13) | Detrás hay una persona a la que puedes escribir.: 589 -> 513 (-76)
+
+GESAMTURTEIL W1-Abgleich: VORPRUEFUNG MIT BEFUND   [lokale Vorpruefung (kein Urteil)]
+Hinweis: ein lokaler Lauf ist eine Vorpruefung. Das W1 schliessende Urteil ist ein Lauf auf der Deployment-Kennung nach dem Push.
+Ergebnis: docs/website_redesign/evidence/w1_1206/w1check-lokal-w1.json

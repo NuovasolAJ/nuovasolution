@@ -1,0 +1,986 @@
+{
+ "what": "W1 Klausel V-7: alle Linkziele unveraendert",
+ "probe": "w1hrefcheck.mjs",
+ "when": "2026-12-06T15:03:38.470Z",
+ "modus": "lokale Vorpruefung (kein Urteil)",
+ "local": true,
+ "base": "http://127.0.0.1:3179",
+ "ref": "docs/website_review/w1_1207/w1-href-ref-3446b18.json",
+ "vorabListe": "docs/website_redesign/evidence/w1_1206/v7-erklaerliste-w1.json",
+ "vorabAnzahl": 15,
+ "refBuild": {
+  "start": {
+   "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+   "ref": "website_enterprise_redesign",
+   "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+   "env": "preview",
+   "mode": "stub"
+  },
+  "end": {
+   "commit": "3446b1804c44b23a84c73779ededb220043a709a",
+   "ref": "website_enterprise_redesign",
+   "deployment": "dpl_CDv6A5Myx1LtMM38RZRKrf8Fgn6z",
+   "env": "preview",
+   "mode": "stub"
+  },
+  "pinned": true
+ },
+ "buildStart": {
+  "commit": "unknown",
+  "ref": "unknown",
+  "deployment": "unknown",
+  "env": "local",
+  "mode": "stub"
+ },
+ "buildEnd": {
+  "commit": "unknown",
+  "ref": "unknown",
+  "deployment": "unknown",
+  "env": "local",
+  "mode": "stub"
+ },
+ "pinned": true,
+ "breite": 1440,
+ "erwartet": {
+  "routen": 18,
+  "linkziele": 875
+ },
+ "verglichen": {
+  "linkpaare": 594,
+  "routen": 13
+ },
+ "klauseln": {
+  "V-7e": false
+ },
+ "gesamturteil": "VORPRUEFUNG MIT BEFUND",
+ "findings": [
+  {
+   "route": "/es",
+   "clause": "V-7a",
+   "schwere": "blockiert",
+   "was": "66 Links statt 67; neu: main|/es?display=inter x1, main|/es?display=fraunces x1; verschwunden: main|/es?view=target&display=inter x1, main|/es?view=target&display=fraunces x1, behind|tel:+34603423161 x1"
+  },
+  {
+   "route": "/en",
+   "clause": "V-7a",
+   "schwere": "blockiert",
+   "was": "66 Links statt 67; neu: main|/en?display=inter x1, main|/en?display=fraunces x1; verschwunden: main|/en?view=target&display=inter x1, main|/en?view=target&display=fraunces x1, behind|tel:+34603423161 x1"
+  },
+  {
+   "route": "/es/contact",
+   "clause": "V-7a",
+   "schwere": "blockiert",
+   "was": "39 Links statt 40; neu: -; verschwunden: contact|tel:+34603423161 x1"
+  },
+  {
+   "route": "/es/login",
+   "clause": "V-7a",
+   "schwere": "blockiert",
+   "was": "37 Links statt 38; neu: -; verschwunden: main|/es/signup x1"
+  },
+  {
+   "route": "/es/signup",
+   "clause": "V-7b",
+   "schwere": "blockiert",
+   "was": "2 Links mit anderer Zone oder anderem Text"
+  },
+  {
+   "route": "/es/signup",
+   "clause": "V-7d",
+   "schwere": "blockiert",
+   "was": "Formularziel: \"null|null|name:text,agency_name:text,email:email,password:password,language:select\" -> \"null|null|agency:input,name:input,email:email,phone:tel,interest:select,message:textarea,web:input\""
+  },
+  {
+   "route": "/es/rundgang",
+   "clause": "V-7a",
+   "schwere": "blockiert",
+   "was": "66 Links statt 67; neu: main|/es/rundgang?display=inter x1, main|/es/rundgang?display=fraunces x1; verschwunden: main|/es/rundgang?view=target&display=inter x1, main|/es/rundgang?view=target&display=fraunces x1, behind|tel:+34603423161 x1"
+  }
+ ],
+ "erklaert": [
+  {
+   "route": "/es/packages",
+   "i": 26,
+   "art": "href",
+   "zone": "main",
+   "text": "Inter",
+   "von": "/es/packages?view=target&display=inter",
+   "nach": "/es/packages?display=inter",
+   "vonAufgeloest": "/es/packages?view=target&display=inter",
+   "nachAufgeloest": "/es/packages?display=inter",
+   "erklaert": true,
+   "grund": "W1: wie oben"
+  },
+  {
+   "route": "/es/packages",
+   "i": 27,
+   "art": "href",
+   "zone": "main",
+   "text": "Fraunces",
+   "von": "/es/packages?view=target&display=fraunces",
+   "nach": "/es/packages?display=fraunces",
+   "vonAufgeloest": "/es/packages?view=target&display=fraunces",
+   "nachAufgeloest": "/es/packages?display=fraunces",
+   "erklaert": true,
+   "grund": "W1: wie oben"
+  },
+  {
+   "route": "/en/packages",
+   "i": 26,
+   "art": "href",
+   "zone": "main",
+   "text": "Inter",
+   "von": "/en/packages?view=target&display=inter",
+   "nach": "/en/packages?display=inter",
+   "vonAufgeloest": "/en/packages?view=target&display=inter",
+   "nachAufgeloest": "/en/packages?display=inter",
+   "erklaert": true,
+   "grund": "W1: wie oben"
+  },
+  {
+   "route": "/en/packages",
+   "i": 27,
+   "art": "href",
+   "zone": "main",
+   "text": "Fraunces",
+   "von": "/en/packages?view=target&display=fraunces",
+   "nach": "/en/packages?display=fraunces",
+   "vonAufgeloest": "/en/packages?view=target&display=fraunces",
+   "nachAufgeloest": "/en/packages?display=fraunces",
+   "erklaert": true,
+   "grund": "W1: wie oben"
+  },
+  {
+   "route": "/es/example-report",
+   "i": 26,
+   "art": "href",
+   "zone": "main",
+   "text": "Inter",
+   "von": "/es/example-report?view=target&display=inter",
+   "nach": "/es/example-report?display=inter",
+   "vonAufgeloest": "/es/example-report?view=target&display=inter",
+   "nachAufgeloest": "/es/example-report?display=inter",
+   "erklaert": true,
+   "grund": "W1: wie oben"
+  },
+  {
+   "route": "/es/example-report",
+   "i": 27,
+   "art": "href",
+   "zone": "main",
+   "text": "Fraunces",
+   "von": "/es/example-report?view=target&display=fraunces",
+   "nach": "/es/example-report?display=fraunces",
+   "vonAufgeloest": "/es/example-report?view=target&display=fraunces",
+   "nachAufgeloest": "/es/example-report?display=fraunces",
+   "erklaert": true,
+   "grund": "W1: wie oben"
+  },
+  {
+   "route": "/es/signup",
+   "i": 0,
+   "art": "href",
+   "zone": "main",
+   "text": "Ir al contenido",
+   "von": "#main",
+   "nach": "#main",
+   "vonAufgeloest": "/es/signup#main",
+   "nachAufgeloest": "/es/contact#main",
+   "erklaert": true,
+   "grund": "F81 (c5b6b2a, Owner-Abendzeile 04.12.): /signup leitet auf /contact um, solange `publicSignup` nicht enthalten ist; die href ist gleich, das aufgeloeste Ziel ist /es/contact#main statt /es/signup#main"
+  },
+  {
+   "route": "/es/signup",
+   "i": 10,
+   "art": "href",
+   "zone": "header",
+   "text": "ENEnglish",
+   "von": "/en/signup",
+   "nach": "/en/contact",
+   "vonAufgeloest": "/en/signup",
+   "nachAufgeloest": "/en/contact",
+   "erklaert": true,
+   "grund": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)"
+  },
+  {
+   "route": "/es/signup",
+   "i": 11,
+   "art": "href",
+   "zone": "header",
+   "text": "ESEspañol",
+   "von": "/es/signup",
+   "nach": "/es/contact",
+   "vonAufgeloest": "/es/signup",
+   "nachAufgeloest": "/es/contact",
+   "erklaert": true,
+   "grund": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)"
+  },
+  {
+   "route": "/es/signup",
+   "i": 24,
+   "art": "href",
+   "zone": "main",
+   "text": "ENEnglish",
+   "von": "/en/signup",
+   "nach": "/en/contact",
+   "vonAufgeloest": "/en/signup",
+   "nachAufgeloest": "/en/contact",
+   "erklaert": true,
+   "grund": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)"
+  },
+  {
+   "route": "/es/signup",
+   "i": 25,
+   "art": "href",
+   "zone": "main",
+   "text": "ESEspañol",
+   "von": "/es/signup",
+   "nach": "/es/contact",
+   "vonAufgeloest": "/es/signup",
+   "nachAufgeloest": "/es/contact",
+   "erklaert": true,
+   "grund": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)"
+  }
+ ],
+ "angekuendigtNichtEingetreten": [
+  {
+   "route": "/es",
+   "zone": "main",
+   "text": "Inter",
+   "from": "/es?view=target&display=inter",
+   "to": "/es?display=inter",
+   "reason": "W1: der Vorschau-Schalter traegt nur noch den Schrift-Parameter; `view` wird von middleware.ts nicht mehr gelesen (toter pub-Zweig entfernt)",
+   "used": 0
+  },
+  {
+   "route": "/es",
+   "zone": "main",
+   "text": "Fraunces",
+   "from": "/es?view=target&display=fraunces",
+   "to": "/es?display=fraunces",
+   "reason": "W1: wie oben",
+   "used": 0
+  },
+  {
+   "route": "/en",
+   "zone": "main",
+   "text": "Inter",
+   "from": "/en?view=target&display=inter",
+   "to": "/en?display=inter",
+   "reason": "W1: wie oben",
+   "used": 0
+  },
+  {
+   "route": "/en",
+   "zone": "main",
+   "text": "Fraunces",
+   "from": "/en?view=target&display=fraunces",
+   "to": "/en?display=fraunces",
+   "reason": "W1: wie oben",
+   "used": 0
+  },
+  {
+   "route": "/es/rundgang",
+   "zone": "main",
+   "text": "Inter",
+   "from": "/es/rundgang?view=target&display=inter",
+   "to": "/es/rundgang?display=inter",
+   "reason": "W1: wie oben",
+   "used": 0
+  },
+  {
+   "route": "/es/rundgang",
+   "zone": "main",
+   "text": "Fraunces",
+   "from": "/es/rundgang?view=target&display=fraunces",
+   "to": "/es/rundgang?display=fraunces",
+   "reason": "W1: wie oben",
+   "used": 0
+  }
+ ],
+ "aborts": [
+  "/es: Linkziele nicht verglichen (Anzahl weicht ab)",
+  "/en: Linkziele nicht verglichen (Anzahl weicht ab)",
+  "/es/contact: Linkziele nicht verglichen (Anzahl weicht ab)",
+  "/es/login: Linkziele nicht verglichen (Anzahl weicht ab)",
+  "/es/rundgang: Linkziele nicht verglichen (Anzahl weicht ab)"
+ ],
+ "rows": [
+  {
+   "path": "/es",
+   "clauses": {
+    "V-7a": {
+     "pass": false,
+     "why": "66 Links statt 67; neu: main|/es?display=inter x1, main|/es?display=fraunces x1; verschwunden: main|/es?view=target&display=inter x1, main|/es?view=target&display=fraunces x1, behind|tel:+34603423161 x1"
+    },
+    "V-7b": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7c": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 2 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 66,
+    "ref": 67
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es -> https://nuovasolution.com/es",
+   "urteil": "NEIN"
+  },
+  {
+   "path": "/en",
+   "clauses": {
+    "V-7a": {
+     "pass": false,
+     "why": "66 Links statt 67; neu: main|/en?display=inter x1, main|/en?display=fraunces x1; verschwunden: main|/en?view=target&display=inter x1, main|/en?view=target&display=fraunces x1, behind|tel:+34603423161 x1"
+    },
+    "V-7b": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7c": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 2 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 66,
+    "ref": 67
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/en",
+    "ref": "https://nuovasolution-design-preview.vercel.app/en"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/en -> https://nuovasolution.com/en",
+   "urteil": "NEIN"
+  },
+  {
+   "path": "/es/platform",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "59 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 59,
+    "ref": 59
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/platform",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/platform -> https://nuovasolution.com/es/platform",
+   "urteil": "JA"
+  },
+  {
+   "path": "/en/platform",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "59 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 59,
+    "ref": 59
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/en/platform",
+    "ref": "https://nuovasolution-design-preview.vercel.app/en/platform"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/en/platform -> https://nuovasolution.com/en/platform",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform/ai-sales-agent",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "42 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 42,
+    "ref": 42
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/platform/ai-sales-agent",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform/ai-sales-agent"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/platform/ai-sales-agent -> https://nuovasolution.com/es/platform/ai-sales-agent",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform/lead-intelligence",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "43 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 43,
+    "ref": 43
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/platform/lead-intelligence",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform/lead-intelligence"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/platform/lead-intelligence -> https://nuovasolution.com/es/platform/lead-intelligence",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform/crm",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "42 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 42,
+    "ref": 42
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/platform/crm",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform/crm"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/platform/crm -> https://nuovasolution.com/es/platform/crm",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/platform/daily-assistant",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "42 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 42,
+    "ref": 42
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/platform/daily-assistant",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/platform/daily-assistant"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/platform/daily-assistant -> https://nuovasolution.com/es/platform/daily-assistant",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/packages",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "51 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [
+    {
+     "i": 26,
+     "art": "href",
+     "zone": "main",
+     "text": "Inter",
+     "von": "/es/packages?view=target&display=inter",
+     "nach": "/es/packages?display=inter",
+     "vonAufgeloest": "/es/packages?view=target&display=inter",
+     "nachAufgeloest": "/es/packages?display=inter",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    },
+    {
+     "i": 27,
+     "art": "href",
+     "zone": "main",
+     "text": "Fraunces",
+     "von": "/es/packages?view=target&display=fraunces",
+     "nach": "/es/packages?display=fraunces",
+     "vonAufgeloest": "/es/packages?view=target&display=fraunces",
+     "nachAufgeloest": "/es/packages?display=fraunces",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    }
+   ],
+   "count": {
+    "got": 51,
+    "ref": 51
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/packages",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/packages"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/packages -> https://nuovasolution.com/es/packages",
+   "urteil": "JA"
+  },
+  {
+   "path": "/en/packages",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "51 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [
+    {
+     "i": 26,
+     "art": "href",
+     "zone": "main",
+     "text": "Inter",
+     "von": "/en/packages?view=target&display=inter",
+     "nach": "/en/packages?display=inter",
+     "vonAufgeloest": "/en/packages?view=target&display=inter",
+     "nachAufgeloest": "/en/packages?display=inter",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    },
+    {
+     "i": 27,
+     "art": "href",
+     "zone": "main",
+     "text": "Fraunces",
+     "von": "/en/packages?view=target&display=fraunces",
+     "nach": "/en/packages?display=fraunces",
+     "vonAufgeloest": "/en/packages?view=target&display=fraunces",
+     "nachAufgeloest": "/en/packages?display=fraunces",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    }
+   ],
+   "count": {
+    "got": 51,
+    "ref": 51
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/en/packages",
+    "ref": "https://nuovasolution-design-preview.vercel.app/en/packages"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/en/packages -> https://nuovasolution.com/en/packages",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/faq",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "44 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 44,
+    "ref": 44
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/faq",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/faq"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/faq -> https://nuovasolution.com/es/faq",
+   "urteil": "JA"
+  },
+  {
+   "path": "/en/faq",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "44 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 44,
+    "ref": 44
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/en/faq",
+    "ref": "https://nuovasolution-design-preview.vercel.app/en/faq"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/en/faq -> https://nuovasolution.com/en/faq",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/contact",
+   "clauses": {
+    "V-7a": {
+     "pass": false,
+     "why": "39 Links statt 40; neu: -; verschwunden: contact|tel:+34603423161 x1"
+    },
+    "V-7b": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7c": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "1 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 39,
+    "ref": 40
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/contact",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/contact"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/contact -> https://nuovasolution.com/es/contact",
+   "urteil": "NEIN"
+  },
+  {
+   "path": "/es/example-report",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "41 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [
+    {
+     "i": 26,
+     "art": "href",
+     "zone": "main",
+     "text": "Inter",
+     "von": "/es/example-report?view=target&display=inter",
+     "nach": "/es/example-report?display=inter",
+     "vonAufgeloest": "/es/example-report?view=target&display=inter",
+     "nachAufgeloest": "/es/example-report?display=inter",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    },
+    {
+     "i": 27,
+     "art": "href",
+     "zone": "main",
+     "text": "Fraunces",
+     "von": "/es/example-report?view=target&display=fraunces",
+     "nach": "/es/example-report?display=fraunces",
+     "vonAufgeloest": "/es/example-report?view=target&display=fraunces",
+     "nachAufgeloest": "/es/example-report?display=fraunces",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    }
+   ],
+   "count": {
+    "got": 41,
+    "ref": 41
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/example-report",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/example-report"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/example-report -> https://nuovasolution.com/es/example-report",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/legal/privacy",
+   "clauses": {
+    "V-7b": {
+     "pass": true,
+     "why": "39 Links, je Index dieselbe Zone und derselbe Text"
+    },
+    "V-7c": {
+     "pass": true,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 39,
+    "ref": 39
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/legal/privacy",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es/legal/privacy"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es/legal/privacy -> https://nuovasolution.com/es/legal/privacy",
+   "urteil": "JA"
+  },
+  {
+   "path": "/es/login",
+   "clauses": {
+    "V-7a": {
+     "pass": false,
+     "why": "37 Links statt 38; neu: -; verschwunden: main|/es/signup x1"
+    },
+    "V-7b": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7c": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "1 Formular(e), 0 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 37,
+    "ref": 38
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es -> https://nuovasolution.com/es",
+   "urteil": "NEIN"
+  },
+  {
+   "path": "/es/signup",
+   "clauses": {
+    "V-7b": {
+     "pass": false,
+     "why": "2 Links mit anderer Zone oder anderem Text"
+    },
+    "V-7c": {
+     "pass": false,
+     "why": "alle Ziele unveraendert oder erklaert"
+    },
+    "V-7d": {
+     "pass": false,
+     "why": "Formulare ABWEICHEND, data-Knoepfe gleich"
+    }
+   },
+   "diffs": [
+    {
+     "i": 0,
+     "art": "href",
+     "zone": "main",
+     "text": "Ir al contenido",
+     "von": "#main",
+     "nach": "#main",
+     "vonAufgeloest": "/es/signup#main",
+     "nachAufgeloest": "/es/contact#main",
+     "erklaert": true,
+     "grund": "F81 (c5b6b2a, Owner-Abendzeile 04.12.): /signup leitet auf /contact um, solange `publicSignup` nicht enthalten ist; die href ist gleich, das aufgeloeste Ziel ist /es/contact#main statt /es/signup#main"
+    },
+    {
+     "i": 10,
+     "art": "href",
+     "zone": "header",
+     "text": "ENEnglish",
+     "von": "/en/signup",
+     "nach": "/en/contact",
+     "vonAufgeloest": "/en/signup",
+     "nachAufgeloest": "/en/contact",
+     "erklaert": true,
+     "grund": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)"
+    },
+    {
+     "i": 11,
+     "art": "href",
+     "zone": "header",
+     "text": "ESEspañol",
+     "von": "/es/signup",
+     "nach": "/es/contact",
+     "vonAufgeloest": "/es/signup",
+     "nachAufgeloest": "/es/contact",
+     "erklaert": true,
+     "grund": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)"
+    },
+    {
+     "i": 24,
+     "art": "href",
+     "zone": "main",
+     "text": "ENEnglish",
+     "von": "/en/signup",
+     "nach": "/en/contact",
+     "vonAufgeloest": "/en/signup",
+     "nachAufgeloest": "/en/contact",
+     "erklaert": true,
+     "grund": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)"
+    },
+    {
+     "i": 25,
+     "art": "href",
+     "zone": "main",
+     "text": "ESEspañol",
+     "von": "/es/signup",
+     "nach": "/es/contact",
+     "vonAufgeloest": "/es/signup",
+     "nachAufgeloest": "/es/contact",
+     "erklaert": true,
+     "grund": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)"
+    },
+    {
+     "i": 26,
+     "art": "zuordnung",
+     "refZone": "main",
+     "gotZone": "contact",
+     "refText": "Aviso de privacidad",
+     "gotText": "antonio@nuovasolution.com"
+    },
+    {
+     "i": 27,
+     "art": "zuordnung",
+     "refZone": "main",
+     "gotZone": "contact",
+     "refText": "Iniciar sesión",
+     "gotText": "política de privacidad"
+    }
+   ],
+   "count": {
+    "got": 39,
+    "ref": 39
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es/contact",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es -> https://nuovasolution.com/es/contact",
+   "urteil": "NEIN"
+  },
+  {
+   "path": "/es/rundgang",
+   "clauses": {
+    "V-7a": {
+     "pass": false,
+     "why": "66 Links statt 67; neu: main|/es/rundgang?display=inter x1, main|/es/rundgang?display=fraunces x1; verschwunden: main|/es/rundgang?view=target&display=inter x1, main|/es/rundgang?view=target&display=fraunces x1, behind|tel:+34603423161 x1"
+    },
+    "V-7b": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7c": {
+     "pass": null,
+     "why": "nicht geprueft - Anzahl weicht ab"
+    },
+    "V-7d": {
+     "pass": true,
+     "why": "0 Formular(e), 2 data-Knopf/Knoepfe unveraendert"
+    }
+   },
+   "diffs": [],
+   "count": {
+    "got": 66,
+    "ref": 67
+   },
+   "canonical": {
+    "got": "https://nuovasolution.com/es",
+    "ref": "https://nuovasolution-design-preview.vercel.app/es"
+   },
+   "canonicalHinweis": "canonical https://nuovasolution-design-preview.vercel.app/es -> https://nuovasolution.com/es",
+   "urteil": "NEIN"
+  }
+ ]
+}

@@ -3,8 +3,7 @@ import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { redirect } from "next/navigation";
 import { trialPlanAligned } from "@/lib/content/plans";
-import { entryAction, ESSENTIAL_HREF, live } from "@/lib/claims";
-import { resolveSwitches } from "@/lib/view";
+import { entryAction, ESSENTIAL_HREF } from "@/lib/claims";
 import { SectionHead, Display, Eyebrow, Lead, Caption, Heading } from "@/components/ui/type";
 import { ButtonLink, CtaRow } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
@@ -28,16 +27,11 @@ export default function TrialPage({ params }: { params: { locale: string } }) {
   const p = (path: string) => localePath(locale, path);
   const t = d.trial;
   const aligned = trialPlanAligned();
-  const view = resolveSwitches().view;
-  const entry = entryAction(locale, view);
+  const entry = entryAction(locale);
   // RV6 R-2 (23.11.): one destination for one offer — /trial opens Essential's request (the owner's brief: the trial is activated on request)
   if (entry.kind === "pilot") redirect(p(ESSENTIAL_HREF));
-  // §21: the steps "Fuentes de leads" and "CRM" name the connection only while their keys are live
-  const stepLine = (title: string, line: string) => {
-    if (title === d.trial.steps[5].title && !live("adsLeads", view)) return locale === "es" ? "Dinos de dónde te llegan los leads." : "Tell us where your leads come from.";
-    if (title === d.trial.steps[6].title && !live("integrations", view)) return line.split(". ")[0] + ".";
-    return line;
-  };
+  // §21: the steps name the connection as written (the public cuts of 06.11. left on 06.12., W1)
+  const stepLine = (_title: string, line: string) => line;
 
   return (
     <>

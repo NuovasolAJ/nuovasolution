@@ -30,7 +30,7 @@ export default function ContactPage({ params, searchParams }: { params: { locale
   const c = d.contact;
   const w = pilotRequest;
   const l = <T,>(x: Record<Locale, T>) => x[locale];
-  const s = resolveSwitches();
+  const s = resolveSwitches(); // `live` only: the form sends on a live build (lib/view.ts)
   // RV6 fd23fc8: the plan comes from the plans content (essential | growth | enterprise, as the table links it); the old catalogue code "scale" maps to Enterprise
   const planCodes = home1103.plans.codes as readonly string[];
   const rawPlan = searchParams?.plan === "scale" ? "enterprise" : searchParams?.plan;
@@ -44,7 +44,7 @@ export default function ContactPage({ params, searchParams }: { params: { locale
   const phone = process.env.NUOVA_E14_PHONE?.trim() || null;
   // the owner's feedback on bea7d19 (24.11., point 2): the 14-day steps belong to the trial way only; demo, conversation and contract show
   // their own steps BEFORE sending — the same steps the confirmation names after sending (Copy's lines); "other"/3D show none
-  const steps: { b: string; t: string }[] = interest === "trial" ? home1103.entry.steps(locale, s.view) : w.done.confirmation(interest, locale, plan?.display_name).steps.map((b) => ({ b, t: "" }));
+  const steps: { b: string; t: string }[] = interest === "trial" ? home1103.entry.steps(locale) : w.done.confirmation(interest, locale, plan?.display_name).steps.map((b) => ({ b, t: "" }));
 
   return (
     <section aria-labelledby="ct-h1" className="contact" data-contact data-contact-phone={phone ? "set" : "unset"}>

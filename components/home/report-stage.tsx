@@ -1,7 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
-import type { ClaimView } from "@/lib/claims";
 import { Rise } from "@/components/ui/motion";
 import { CompareBlock } from "@/components/report/compare-block";
 
@@ -11,12 +10,12 @@ import { CompareBlock } from "@/components/report/compare-block";
  * live on the report page (/example-report), where the one action leads. Nothing animates by itself; the cards rise once into view.
  * "Datos de ejemplo" stands on the sheet; the figures are the example agency's (fictional).
  */
-export function ReportStage({ locale, view }: { locale: Locale; view: ClaimView }) {
+export function ReportStage({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = home1103.report;
-  const cards = w.cards(locale, view);
+  const cards = w.cards(locale);
   return (
-    <section id="report" aria-labelledby="rep-h" className="rep rep-e2" data-report data-report-view={view} data-report-cards={cards.length}>
+    <section id="report" aria-labelledby="rep-h" className="rep rep-e2" data-report data-report-cards={cards.length}>
       <div className="container-default">
         <Rise className="rep-head">
           <p className="t-eyebrow t-eyebrow-l text-text-accent">{l(w.eyebrow)}</p>
@@ -41,7 +40,7 @@ export function ReportStage({ locale, view }: { locale: Locale; view: ClaimView 
             </ul>
             {/* the owner, 27.11. ("where did that statistic go?"): the same week told twice — without and with NuovaSolution — stands on the
                 home sheet again under the three cards (the figures of the example report, Copy §19; no €, no %; gated by its own claims) */}
-            <CompareBlock locale={locale} view={view} id="rep-cmp" />
+            <CompareBlock locale={locale} id="rep-cmp" />
           </div>
           <div className="rep-foot">
             <p className="rep-foot-note">{l(w.example)}</p>

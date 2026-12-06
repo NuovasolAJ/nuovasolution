@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { agencyTasks, type AgencyTask, type TaskProof } from "@/lib/content/agency-tasks";
-import { live, type ClaimView } from "@/lib/claims";
+import { live } from "@/lib/claims";
 import { Rise } from "@/components/ui/motion";
 import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
 
@@ -69,11 +69,11 @@ function Card({ t, i, locale, mark }: { t: AgencyTask; i: number; locale: Locale
   );
 }
 
-export function AgencyTasks({ locale, view }: { locale: Locale; view: ClaimView }) {
+export function AgencyTasks({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = agencyTasks;
-  const tasks = w.tasks.filter((t) => live(t.keys, view));
-  const moments = w.day.moments.filter((m) => live(m.keys, view));
+  const tasks = w.tasks.filter((t) => live(t.keys));
+  const moments = w.day.moments.filter((m) => live(m.keys));
   const mark = l(w.mark);
   return (
     <section id="strengths" aria-labelledby="at-h" className="at" data-agency-tasks data-tasks={tasks.length}>
@@ -85,7 +85,7 @@ export function AgencyTasks({ locale, view }: { locale: Locale; view: ClaimView 
         <ul className="at-stack">
           {tasks.map((t, i) => <Card key={t.key} t={t} i={i} locale={locale} mark={mark} />)}
         </ul>
-        {live(["model3d"], view) && (
+        {live(["model3d"]) && (
           <p className="at-3d" data-task-3d>{l(w.model3d.line)} <a href={w.model3d.href} className="at-3d-link">{l(w.model3d.label)}</a></p>
         )}
         {/* K-15: the example day as six cards, each with its time, what the agent gains, one sentence and one picture from a product

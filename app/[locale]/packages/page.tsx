@@ -27,9 +27,9 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
 export default function PackagesPage({ params }: { params: { locale: string } }) {
   const locale = params.locale as Locale;
   const s = resolveSwitches();
-  const entry = entryAction(locale, s.view);
+  const entry = entryAction(locale);
   const trial = false; // 13.11. (Copy 1113 §6): no trial offer on any page; the pilot is the one offer
-  const table = plansTableShown(s.view);
+  const table = plansTableShown();
   const d = getDictionary(locale);
   const pk = d.packages;
   const p = (path: string) => localePath(locale, path);
@@ -37,7 +37,7 @@ export default function PackagesPage({ params }: { params: { locale: string } })
   const c = home1103.close;
 
   return (
-    <div data-style="v3" data-view={s.view} data-display={s.display}>
+    <div data-style="v3" data-display={s.display}>
       {!s.live && <PreviewSwitch locale={locale} switches={s} />}
       <section aria-labelledby="pk-h1" className="pb-[var(--section-compact)] pt-[var(--section-compact)] xl:pt-[var(--section-default)]">
         <div className="container-default">
@@ -45,17 +45,17 @@ export default function PackagesPage({ params }: { params: { locale: string } })
             <Eyebrow className="mb-4">{pk.eyebrow}</Eyebrow>
             <Display size="xl" id="pk-h1">{trial ? pk.h1Neutral : pk.h1}</Display>
             <Lead className="mt-6">{trial ? pk.leadNeutral : pk.lead}</Lead>
-            {table && live("taskList", s.view) && <p className="mt-4 t-body-m text-text-secondary" data-packages-baseline>{pk.baselineLine}</p>}
+            {table && live("taskList") && <p className="mt-4 t-body-m text-text-secondary" data-packages-baseline>{pk.baselineLine}</p>}
           </Reveal>
         </div>
       </section>
 
       <Motion>
-        <PlansTable locale={locale} view={s.view} headed={false} />
+        <PlansTable locale={locale} headed={false} />
       </Motion>
 
       {/* Copy 1107 D-19: the paying block only while the plans are on (production has no billing part) */}
-      {live("plans", s.view) && <section aria-labelledby="pk-pay" className="py-[var(--section-default)]">
+      {live("plans") && <section aria-labelledby="pk-pay" className="py-[var(--section-default)]">
         <div className="container-default">
           <Reveal className="xl:max-w-[62%]"><SectionHead eyebrow={pk.payEyebrow} title={pk.payH2} id="pk-pay" size="m" /></Reveal>
           <ol className="relative mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -83,7 +83,7 @@ export default function PackagesPage({ params }: { params: { locale: string } })
                 {pk.faq.map((f, i) => {
                   // Copy §21: the card and the 14-day answers hang on the trial; the C-14 answer has its public wording; 1107 D-19: the paying question on the plans
                   if (!trial && (i === 0 || i === 3)) return null;
-                  if (i === 1 && !live("plans", s.view)) return null;
+                  if (i === 1 && !live("plans")) return null;
                   const a = i === 2 && !trial ? pk.faqPublicAnswer : f.a;
                   return (
                     <div key={f.q} className="stage p-6">
@@ -103,7 +103,7 @@ export default function PackagesPage({ params }: { params: { locale: string } })
         <div className="container-wide">
           <div className="band band-sand band-panel px-6 py-14 text-center md:px-12 md:py-20">
             <Display size="l" id="pk-close" className="mx-auto max-w-[20ch]">{l(c.h2)}</Display>
-            <p className="mx-auto mt-5 max-w-[44ch] t-body-l text-text-secondary">{l(c.line(s.view))}</p>
+            <p className="mx-auto mt-5 max-w-[44ch] t-body-l text-text-secondary">{l(c.line())}</p>
             {/* 16.11. 14:00 (ChatGPT via the owner): one button, one target — the pilot request */}
             <CtaRow align="center" className="mt-10">
               <ButtonLink href={p(entry.href)} size="lg" data-pilot-cta="packages-close">{entry.label}</ButtonLink>

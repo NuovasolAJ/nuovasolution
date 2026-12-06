@@ -1,6 +1,5 @@
 import type { Locale } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
-import { live, type ClaimView } from "@/lib/claims";
 
 /**
  * The public example report (closing order 27.10. §7; the owner's order of 05.11. F3 and the verdict of 06.11.; Copy's handover
@@ -8,7 +7,7 @@ import { live, type ClaimView } from "@/lib/claims";
  * example and says so; nothing here is any agency's data and nothing reads the backend. Week 4 = 25 received · 25 answered on
  * arrival (all in Spanish, Copy 88143c1) · 0 waiting for a person · 6 viewings asked for, 4 agreed. The channels, the trend, the
  * insights, the hours and the funnel's rates belong to the extended report (`reportTrend`); the figures, the funnel's steps, the
- * open cases and the next steps stand on every view. The channel figures and the insights are the home page's (lib/content/home-1103.ts),
+ * open cases and the next steps always stand. The channel figures and the insights are the home page's (lib/content/home-1103.ts),
  * so both add up to the same 25. No status word.
  */
 export const exampleReport: Record<Locale, {
@@ -113,9 +112,9 @@ export const exampleReport: Record<Locale, {
   },
 };
 
-/** The channel rows of the view (the home page's figures: 10 · 6 · 3 · 2 · 4 in the target state, the channels that run in public; always 25). */
-export const exampleChannels = (locale: Locale, view: ClaimView) => home1103.report.channels(locale, view);
-/** The three insights of the view (the home page's). */
-export const exampleInsights = (locale: Locale, view: ClaimView) => home1103.report.insights(locale, view);
-/** Sofía's channel in the open cases follows `webform` (Copy §22). */
-export const sofiaChannel = (locale: Locale, view: ClaimView): string => (live("webform", view) ? (locale === "es" ? "Formulario web" : "Web form") : locale === "es" ? "Email" : "E-mail");
+/** The channel rows (the home page's figures: 10 · 6 · 3 · 2 · 4; always 25). */
+export const exampleChannels = (locale: Locale) => home1103.report.channels(locale);
+/** The three insights (the home page's). */
+export const exampleInsights = (locale: Locale) => home1103.report.insights(locale);
+/** Sofía's channel in the open cases (Copy §22: the web form). */
+export const sofiaChannel = (locale: Locale): string => (locale === "es" ? "Formulario web" : "Web form");

@@ -103,7 +103,7 @@ export const en = {
       stub: { label: "Demonstration only", line: "Nothing you enter creates an account or reaches anyone." },
       staging: { label: "Test environment", line: "Accounts and data here are for testing and may be reset." },
       // Review preview (audit R24): visible on every page of a deployment that is not the released production site.
-      preview: { label: "Preview, not public", line: "It shows the complete product, including functions that are not active. Example data: nothing you enter creates an account or reaches anyone.", linePublic: "Example data: nothing you enter creates an account or reaches anyone." }, // Copy 1105 v3 §14; 1107 D-22 (the ribbon prefixes the label)
+      preview: { label: "Preview, not public", line: "It shows the complete product, including functions that are not active. Example data: nothing you enter creates an account or reaches anyone." }, // Copy 1105 v3 §14; 1107 D-22 (the ribbon prefixes the label)
     },
     errors: {
       no_session: "Your session has ended. Log in again to continue.",
@@ -211,7 +211,6 @@ export const en = {
       stepsDetail: "Written by the assistant, and it says so. It agrees no price, no date and no condition.", // D-77
       cards: {
         answer: { step: "Answered", title: "WhatsApp and e-mail", line: "Text enquiries are answered and recorded under your agency's name." },
-        answerPublic: { step: "Answered", title: "By email", line: "Email enquiries are answered in Spanish and recorded on their record." }, // Copy 1116 §10 W-7
         understand: { step: "Recorded", title: "One record per enquiry", line: "The conversation and what the customer asked for stay on one record, so the next person to open it sees everything without asking." },
         handover: { step: "Handed over", title: "One clear task, not a reminder", line: "A viewing request becomes a task with a name, a reason and an owner. Your team claims it and completes it." },
         done: { step: "Done", title: "NuovaSolution prepares, your team advises and closes", line: "One tap takes the task, one tap completes it. The card shows who took it, and nobody can take the same task twice. The viewing, the negotiation and the relationship stay with your people." }, // final order 2026-10-12 §6
@@ -222,7 +221,6 @@ export const en = {
       conversation: {
         agency: "Your agency",
         channel: "WhatsApp",
-        channelPublic: "E-mail", // 16.11. 14:00 (the owner's point 8): the public label before topic 20 — WORKING (Copy)
         synthetic: "Illustrative example",
         assistant: "The agency's automated assistant", // D-76; Copy 1107 D-8
         caption: "The reply that goes out, with the notice it must carry.",
@@ -374,7 +372,6 @@ export const en = {
     eyebrow: "Platform",
     h1: "Everything one enquiry needs, in one place", // D-47
     lead: "Each part of NuovaSolution does one job properly, and they share one record, so the answer, the context and the task are never in three different places.",
-    leadPublic: "Each part of NuovaSolution does one job properly, and they share one record, so the answer and the context are never in different places.", // Copy 1107 D-14
     indexEyebrow: "Capabilities",
     indexH2: "What NuovaSolution does for your agency.",
     exampleEyebrow: "One enquiry, end to end",
@@ -526,7 +523,6 @@ export const en = {
     eyebrow: "Contact",
     h1: "Talk to a person.",
     lead: "Direct human reach, in English or in Spanish. A demo is optional and never a condition for starting the trial.",
-    leadPublic: "Direct human reach, in English or in Spanish. A demo is optional.", // Copy 1107 D-18
     emailLabel: "Email",
     demoEyebrow: "Optional",
     demoH2: "Request a demo", // D-31
@@ -1130,7 +1126,6 @@ export const en = {
   },
 
   footer: {
-    brandLine: "NuovaSolution answers your agency's enquiries and keeps what matters on its record. Built for agencies in Spain.", // Copy 1105 v3 §10.4
     brandLineTarget: "NuovaSolution replies on behalf of your agency and keeps what matters on each client's record. Made for agencies in Spain.", // Copy 1108 V-3
     platform: "Platform",
     getStarted: "Get started",

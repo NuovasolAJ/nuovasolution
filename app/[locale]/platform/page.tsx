@@ -5,7 +5,6 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { capabilityText, visibleCapabilities } from "@/lib/content/capabilities";
 import { live } from "@/lib/claims";
 import { platformTasksFor } from "@/lib/content/platform-map";
-import { resolveSwitches } from "@/lib/view";
 import { Display, Eyebrow, Lead } from "@/components/ui/type";
 import { Reveal } from "@/components/ui/reveal";
 import { ClosingBand } from "@/components/site/closing-band";
@@ -27,10 +26,9 @@ export default function PlatformPage({ params }: { params: { locale: string } })
   const locale = params.locale as Locale;
   const d = getDictionary(locale);
   const p = (path: string) => localePath(locale, path);
-  const view = resolveSwitches().view;
-  const caps = visibleCapabilities(view); // Copy 1107 D-11
-  const tasks = platformTasksFor(locale, view);
-  const lead = !live("taskList", view) && d.platform.leadPublic ? d.platform.leadPublic : d.platform.lead; // Copy 1107 D-14
+  const caps = visibleCapabilities(); // Copy 1107 D-11
+  const tasks = platformTasksFor(locale);
+  const lead = d.platform.lead;
   const hrefOf = (href: string) => (href.startsWith("/") && !href.startsWith("/#") ? p(href) : `${localePath(locale)}${href.slice(1)}`);
 
   return (
@@ -87,7 +85,7 @@ export default function PlatformPage({ params }: { params: { locale: string } })
                   <span className="tnum t-caption text-text-accent">{String(i + 1).padStart(2, "0")}</span>
                   <span className="min-w-0">
                     <span className="block t-heading-m text-text-primary">{c.name[locale]}</span>
-                    <span className="block t-body-s text-text-secondary">{capabilityText(c, "navLine", locale, view)}</span>
+                    <span className="block t-body-s text-text-secondary">{capabilityText(c, "navLine", locale)}</span>
                   </span>
                   <span className="inline-flex items-center gap-2 t-body-s font-medium text-text-primary">
                     {d.common.readModule}
@@ -101,7 +99,7 @@ export default function PlatformPage({ params }: { params: { locale: string } })
       </section>
 
       {/* Per order: said once, plainly (the "being built" block is gone, Copy 1105 v3 V-56). */}
-      {live("model3d", view) && <section aria-label={d.nav.onRequest} className="pb-[var(--section-compact)]">
+      {live("model3d") && <section aria-label={d.nav.onRequest} className="pb-[var(--section-compact)]">
         <div className="container-default">
           <div className="grid gap-8 border-t border-line-hairline pt-8 lg:grid-cols-2 lg:gap-12">
             <div data-on-request>

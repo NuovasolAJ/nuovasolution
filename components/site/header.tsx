@@ -8,7 +8,6 @@ import { LanguageSwitcher } from "./language-switcher";
 import { HeaderShell } from "./header-shell";
 import { StatusGlyph } from "@/components/ui/status";
 import { entryAction } from "@/lib/claims";
-import { resolveSwitches } from "@/lib/view";
 
 /**
  * Identical on every page. Left: logo. Centre: Platform (menu), Packages, Trial, Contact. Right: language, Log in,
@@ -20,11 +19,10 @@ import { resolveSwitches } from "@/lib/view";
 export function Header({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   const p = (path: string) => localePath(locale, path);
-  // Copy 1105 v3 §16 H-7: "Prueba" in the target state, "Acceso" while the trial is off
-  const view = resolveSwitches().view;
-  const entry = entryAction(locale, view);
-  // Copy 1107 D-12: the menu names only the tasks that have an entry in this view (no empty "Captar" in public)
-  const tasks = platformTasksFor(locale, view);
+  // Copy 1105 v3 §16 H-7: the entry action's menu word (lib/claims.ts)
+  const entry = entryAction(locale);
+  // Copy 1107 D-12: the menu names only the tasks that have an entry
+  const tasks = platformTasksFor(locale);
 
   const nav = [
     { href: p("/packages"), label: d.nav.packages },

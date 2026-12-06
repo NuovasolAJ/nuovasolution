@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { DISPLAY_DEFAULT, VIEW_DEFAULT } from "@/lib/view-query";
+import { DISPLAY_DEFAULT } from "@/lib/view-query";
 
 /**
  * Two things for the preview deployments, nothing on a live build (the build mode is inlined by next.config.js):
@@ -17,16 +17,15 @@ import { DISPLAY_DEFAULT, VIEW_DEFAULT } from "@/lib/view-query";
  *   secrets never stand in the browser or the repository (they live in C:\Users\Usuario\.nuova-secrets\ and in Vercel's env).
  *   `noindex` stays on top (the layout's robots meta and X-Robots-Tag; the gate page carries it too).
  *
- * 2 The preview switches (lib/view.ts): `?view=` and `?display=` are remembered in cookies and handed to the request
- *   as headers, so a choice holds across the site's links and the layout (the header's "Prueba" / "Acceso") follows it too. Both
- *   views stay separately reachable behind the protection.
+ * 2 The preview switch (lib/view.ts): `?display=` is remembered in a cookie and handed to the request as a header, so a choice
+ *   holds across the site's links. The view switch (`?view=`) left on 23.11. (the owner's brief: only the finished product); its
+ *   cookie and header are no longer read or written (W1, 06.12.).
  */
 const LIVE = process.env.NUOVA_BUILD_MODE === "live";
 const GATE_COOKIE = "nuova-acceso";
 const BYPASS_HEADER = "x-vercel-protection-bypass";
 const SET_COOKIE_HEADER = "x-vercel-set-bypass-cookie";
 const SWITCHES = [
-  { param: "view", cookie: "nuova-view", header: "x-nuova-view", allowed: ["target", "public"] },
   { param: "display", cookie: "nuova-display", header: "x-nuova-display", allowed: ["fraunces", "inter"] },
 ] as const;
 
@@ -83,7 +82,7 @@ export async function middleware(req: NextRequest) {
   for (const s of SWITCHES) {
     const fromParam = url.searchParams.get(s.param);
     const fromCookie = req.cookies.get(s.cookie)?.value;
-    const fallback = s.param === "display" ? DISPLAY_DEFAULT : VIEW_DEFAULT; // both defaults are one line each in lib/view-query.ts
+    const fallback = DISPLAY_DEFAULT; // the default is one line in lib/view-query.ts
     const value = fromParam && (s.allowed as readonly string[]).includes(fromParam) ? fromParam : fromCookie && (s.allowed as readonly string[]).includes(fromCookie) ? fromCookie : fallback;
     reqHeaders.set(s.header, value);
     if (fromParam !== null) cookiesToSet.push({ name: s.cookie, value });

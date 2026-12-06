@@ -1,0 +1,28 @@
+{
+  "what": "V-7 Vorab-Liste (Audit 06.12., RV6 3035055): jede beabsichtigte href-Aenderung des Montags-Pushes (c5b6b2a F81/F87 + W1) gegen den Vorzustand w1-href-ref-3446b18.json. from/to sind aus dem lokalen Lauf w1hrefcheck-lokal-w1.json abgeschrieben, nicht aus dem Kopf.",
+  "written": "2026-12-06, vor dem Push (kein Push ohne Owner-Zeile K-22)",
+  "changes": [
+    { "route": "/es", "zone": "main", "text": "Inter", "from": "/es?view=target&display=inter", "to": "/es?display=inter", "reason": "W1: der Vorschau-Schalter traegt nur noch den Schrift-Parameter; `view` wird von middleware.ts nicht mehr gelesen (toter pub-Zweig entfernt)" },
+    { "route": "/es", "zone": "main", "text": "Fraunces", "from": "/es?view=target&display=fraunces", "to": "/es?display=fraunces", "reason": "W1: wie oben" },
+    { "route": "/en", "zone": "main", "text": "Inter", "from": "/en?view=target&display=inter", "to": "/en?display=inter", "reason": "W1: wie oben" },
+    { "route": "/en", "zone": "main", "text": "Fraunces", "from": "/en?view=target&display=fraunces", "to": "/en?display=fraunces", "reason": "W1: wie oben" },
+    { "route": "/es/packages", "zone": "main", "text": "Inter", "from": "/es/packages?view=target&display=inter", "to": "/es/packages?display=inter", "reason": "W1: wie oben" },
+    { "route": "/es/packages", "zone": "main", "text": "Fraunces", "from": "/es/packages?view=target&display=fraunces", "to": "/es/packages?display=fraunces", "reason": "W1: wie oben" },
+    { "route": "/en/packages", "zone": "main", "text": "Inter", "from": "/en/packages?view=target&display=inter", "to": "/en/packages?display=inter", "reason": "W1: wie oben" },
+    { "route": "/en/packages", "zone": "main", "text": "Fraunces", "from": "/en/packages?view=target&display=fraunces", "to": "/en/packages?display=fraunces", "reason": "W1: wie oben" },
+    { "route": "/es/example-report", "zone": "main", "text": "Inter", "from": "/es/example-report?view=target&display=inter", "to": "/es/example-report?display=inter", "reason": "W1: wie oben" },
+    { "route": "/es/example-report", "zone": "main", "text": "Fraunces", "from": "/es/example-report?view=target&display=fraunces", "to": "/es/example-report?display=fraunces", "reason": "W1: wie oben" },
+    { "route": "/es/rundgang", "zone": "main", "text": "Inter", "from": "/es/rundgang?view=target&display=inter", "to": "/es/rundgang?display=inter", "reason": "W1: wie oben" },
+    { "route": "/es/rundgang", "zone": "main", "text": "Fraunces", "from": "/es/rundgang?view=target&display=fraunces", "to": "/es/rundgang?display=fraunces", "reason": "W1: wie oben" },
+    { "route": "/es/signup", "text": "Ir al contenido", "from": "#main", "to": "#main", "reason": "F81 (c5b6b2a, Owner-Abendzeile 04.12.): /signup leitet auf /contact um, solange `publicSignup` nicht enthalten ist; die href ist gleich, das aufgeloeste Ziel ist /es/contact#main statt /es/signup#main" },
+    { "route": "/es/signup", "text": "ENEnglish", "from": "/en/signup", "to": "/en/contact", "reason": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)" },
+    { "route": "/es/signup", "text": "ESEspañol", "from": "/es/signup", "to": "/es/contact", "reason": "F81 (c5b6b2a): Sprachumschalter der Zielseite /contact (Kopfzeile und Hauptbereich)" }
+  ],
+  "countChangesNotCoveredByList": [
+    { "route": "/es/login", "clause": "V-7a", "removed": "main|/es/signup x1", "reason": "F81 (c5b6b2a): /login zeigt den Link 'Crear cuenta' nicht, solange `publicSignup` nicht enthalten ist. Eine Anzahl-Aenderung kann die Liste nicht erklaeren; sie bleibt als F81-Befund gegen 3446b18 stehen, nicht als W1." },
+    { "route": "/es/signup", "clause": "V-7b/V-7d", "what": "Link #26 Text 'Aviso de privacidad' -> E-Mail-Adresse; Formular name/agency_name/email/password/language -> das Anfrageformular von /contact", "reason": "F81 (c5b6b2a): die Route liefert die Seite /contact (Weiterleitung), also deren Formular und Fusszeile. Nicht W1." }
+  ],
+  "localOnlyDeviations": [
+    { "routes": ["/es", "/en", "/es/rundgang", "/es/contact"], "what": "tel:+34… fehlt lokal (behind bzw. contact)", "reason": "NUOVA_E14_PHONE ist nur in der Vercel-Umgebung gesetzt (Owner-Regel: Umgebungswerte nur ueber Vercel); lokal gibt es keine .env. Auf der Kennung ist der Link vorhanden; der Vorzustand 3446b18 enthaelt ihn. Nicht in `changes`, weil er auf der Kennung nicht eintritt." }
+  ]
+}

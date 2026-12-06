@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/config";
 import type { CapabilityStatus } from "./statuses";
-import { live, type ClaimKey, type ClaimView } from "@/lib/claims";
+import { live, type ClaimKey } from "@/lib/claims";
 
 /**
  * The capability registry. Every product page renders from one entry here.
@@ -15,8 +15,8 @@ import { live, type ClaimKey, type ClaimView } from "@/lib/claims";
  */
 
 type L = { en: string; es: string };
-/** 16.11. 14:00 (the owner's point 8): a "fits" item may hang on keys (hidden in public while one is off) or carry its public wording. */
-type FitItem = L & { keys?: ClaimKey[]; pub?: L };
+/** 16.11. 14:00 (the owner's point 8): a "fits" item may hang on keys (left out while one is hidden in every view). */
+type FitItem = L & { keys?: ClaimKey[] };
 type Stage = "attract" | "answer" | "understand" | "advance" | "handover";
 
 /**
@@ -32,7 +32,7 @@ export type PublishState = "live" | "on_request" | "hidden";
 export interface CapabilityPoint {
   text: L;
   status: CapabilityStatus;
-  /** Copy 1105 v3 §21 / 1107 D-23: the claim keys the point hangs on; with one off the point is left out (public view). */
+  /** Copy 1105 v3 §21 / 1107 D-23: the claim keys the point hangs on; with one hidden in every view the point is left out. */
   keys?: ClaimKey[];
 }
 
@@ -47,19 +47,11 @@ export interface Capability {
   navLine: L;
   h1: L;
   lead: L;
-  /** 16.11. 14:00 (the owner's point 8): the public lead while the keys named in `pubKeys.lead` are off. */
-  leadPublic?: L;
   points: CapabilityPoint[];
   /** Illustrative scenario. Always labelled. */
   scenario: L;
-  /** Copy 1107 D-10/D-11: the keys the whole page hangs on; with one off the page, its card and its links are left out in public. */
+  /** Copy 1107 D-10/D-11: the keys the whole page hangs on; with one hidden in every view the page, its card and its links are left out. */
   keys?: ClaimKey[];
-  /** Copy 1107 D-9, D-13, D-15: the public wording while a key named in the text is off. */
-  h1Public?: L;
-  navLinePublic?: L;
-  scenarioPublic?: L;
-  /** The keys each public variant hangs on; the defaults of `capabilityText` (h1: mailboxConnection, navLine/scenario: taskList) stay where none is named. */
-  pubKeys?: Partial<Record<"h1" | "navLine" | "scenario" | "lead", ClaimKey[]>>;
   /** Channels and systems it works with. Text only, never logos. */
   fits: FitItem[];
   /** Both halves, where a capability is certified internally and gated externally. */
@@ -70,7 +62,7 @@ export interface Capability {
   honesty?: L;
   /** A material limit the buyer needs for the decision, said on the page (COPY_DELTAS_0929 D-39). */
   note?: L;
-  /** The keys the note needs; with one off the note is left out in public (it would name a channel the view does not offer). */
+  /** The keys the note needs; with one hidden in every view the note is left out. */
   noteKeys?: ClaimKey[];
   /** R24 (owner 24.10.: an understandable benefit on every page): for whom, and what it saves, in the proven present tense only. */
   why?: L[];
@@ -95,17 +87,11 @@ export const capabilities: Capability[] = [
       en: "While your team is with a client or out of the office, enquiries on WhatsApp and e-mail get a reply in Spanish and land on their record. Your team starts with what matters, not with the inbox.",
       es: "Mientras tu equipo está con un cliente o fuera de la oficina, las consultas por WhatsApp y email reciben respuesta en español y quedan en su ficha. Tu equipo empieza por lo que importa, no por la bandeja de entrada.",
     },
-    // 16.11. 14:00 (the owner's point 8 + ChatGPT 1): the public view names no WhatsApp before the agency's number is registered (topic 20) — WORKING (Copy)
-    leadPublic: {
-      en: "While your team is with a client or out of the office, enquiries by e-mail get a reply in Spanish and land on their record. Your team starts with what matters, not with the inbox.",
-      es: "Mientras tu equipo está con un cliente o fuera de la oficina, las consultas por email reciben respuesta en español y quedan en su ficha. Tu equipo empieza por lo que importa, no por la bandeja de entrada.",
-    },
-    pubKeys: { lead: ["whatsappOwnNumber"], scenario: ["whatsappOwnNumber"] },
     points: [
-      { text: { en: "A reply on WhatsApp, in Spanish.", es: "Respuesta por WhatsApp, en español." }, status: "live", keys: ["whatsappOwnNumber"] }, // 16.11. 14:00 (the owner's point 8): hidden in public before topic 20
+      { text: { en: "A reply on WhatsApp, in Spanish.", es: "Respuesta por WhatsApp, en español." }, status: "live", keys: ["whatsappOwnNumber"] }, // 16.11. 14:00 (the owner's point 8)
       { text: { en: "A reply by e-mail, in your agency's mailbox.", es: "Respuesta por email, en el buzón de tu agencia." }, status: "live", keys: ["replyEmail"] }, // Copy 1107 D-1 (§13 N-5, V-28)
       { text: { en: "Every conversation stays on the customer's record.", es: "Cada conversación queda en la ficha del cliente." }, status: "live" }, // WCR-053
-      { text: { en: "An e-mail alert to the right person when an enquiry matters.", es: "Un aviso por email a la persona adecuada cuando una consulta importa." }, status: "live", keys: ["alert"] }, // Copy 1105 v3 §21, 1107 D-23: shown in the target view, hidden while `alert` is off
+      { text: { en: "An e-mail alert to the right person when an enquiry matters.", es: "Un aviso por email a la persona adecuada cuando una consulta importa." }, status: "live", keys: ["alert"] }, // Copy 1105 v3 §21, 1107 D-23
       { text: { en: "Email attachments.", es: "Adjuntos de email." }, status: "in_implementation" },
       { text: { en: "WhatsApp media understanding.", es: "Comprensión de archivos de WhatsApp." }, status: "in_implementation" },
       // Outlook and Microsoft 365: no line (TEXTS_1013 §6b M-3: no credential, no entry point). Copy's FAQ answers the question.
@@ -114,13 +100,9 @@ export const capabilities: Capability[] = [
       en: "A buyer writes on WhatsApp on a Tuesday morning, while the agent is at a viewing, asking whether the flat in Estepona can be viewed. The message is answered on WhatsApp in Spanish, and the conversation is recorded against the buyer for the agent after the viewing.", // WORKING (master order 2026-10-10); was WCR-055
       es: "Una compradora escribe por WhatsApp un martes por la mañana, mientras el agente está en una visita, para preguntar si se puede ver el piso de Estepona. El mensaje se responde por WhatsApp en español, y la conversación queda registrada en la ficha de la compradora para el agente al terminar la visita.",
     },
-    scenarioPublic: { // 16.11. 14:00 (the owner's point 8): the same scene by e-mail — WORKING (Copy)
-      en: "A buyer writes by e-mail on a Tuesday morning, while the agent is at a viewing, asking whether the flat in Estepona can be viewed. The message is answered by e-mail in Spanish, and the conversation is recorded against the buyer for the agent after the viewing.",
-      es: "Una compradora escribe por email un martes por la mañana, mientras el agente está en una visita, para preguntar si se puede ver el piso de Estepona. El mensaje se responde por email en español, y la conversación queda registrada en la ficha de la compradora para el agente al terminar la visita.",
-    },
     fits: [
       { en: "Gmail", es: "Gmail" },
-      { en: "WhatsApp", es: "WhatsApp", keys: ["whatsappOwnNumber"] }, // 16.11. 14:00 (the owner's point 8): hidden in public before topic 20
+      { en: "WhatsApp", es: "WhatsApp", keys: ["whatsappOwnNumber"] }, // 16.11. 14:00 (the owner's point 8)
       // WCR-041/056 (branded replies) is not listed until BRANDING_CHAIN_MATRIX_v1 proves it (audit Z08).
     ],
     notAvailable: [],
@@ -157,13 +139,8 @@ export const capabilities: Capability[] = [
       en: "The buyer from Sunday writes again on WhatsApp on Tuesday. Her message lands on the same record, next to what she asked for before.",
       es: "La compradora del domingo vuelve a escribir por WhatsApp el martes. Su mensaje llega a la misma ficha, junto a lo que había pedido antes.",
     },
-    scenarioPublic: { // 16.11. 14:00 (the owner's point 8): by e-mail in public — WORKING (Copy)
-      en: "The buyer from Sunday writes again by e-mail on Tuesday. Her message lands on the same record, next to what she asked for before.",
-      es: "La compradora del domingo vuelve a escribir por email el martes. Su mensaje llega a la misma ficha, junto a lo que había pedido antes.",
-    },
-    pubKeys: { scenario: ["whatsappOwnNumber"] },
     fits: [
-      { en: "Gmail and WhatsApp conversations", es: "Conversaciones de Gmail y WhatsApp", pub: { en: "Gmail conversations", es: "Conversaciones de Gmail" }, keys: ["whatsappOwnNumber"] }, // 16.11. 14:00 (the owner's point 8) — WORKING (Copy)
+      { en: "Gmail and WhatsApp conversations", es: "Conversaciones de Gmail y WhatsApp", keys: ["whatsappOwnNumber"] }, // 16.11. 14:00 (the owner's point 8)
       { en: "The native CRM", es: "El CRM propio" },
     ],
     related: ["ai-sales-agent", "crm", "daily-assistant"],
@@ -175,13 +152,11 @@ export const capabilities: Capability[] = [
     status: "live",
     name: { en: "CRM", es: "CRM" }, // "Universal" dropped: unproven universality (LAUNCH_COPY_v1 S-14)
     navLine: { en: "Leads, conversations and tasks in one place", es: "Leads, conversaciones y tareas en un solo lugar" }, // COPY_DELTAS_0929 D-38
-    navLinePublic: { en: "Leads and conversations in one place", es: "Leads y conversaciones en un solo lugar" }, // Copy 1107 D-13 (taskList off)
     // K-5 (Copy 29f08a9, owner K-BAU 30.11.): the two-records note is deleted — the finished product keeps one record per person (FAQ, plans row)
     // Public H1 and lead limited to what is proven (audit Z07, R27, LAUNCH_COPY_v1 §6.1): the connected channels on one record, included
     // from the start. Cross-channel identity, the team's CRM view, Google Sheets and external CRMs are
     // tracked in the launch blocker register, not stated on the page.
     h1: { en: "Your connected channels, one record per enquiry.", es: "Tus canales conectados, una ficha por consulta." }, // COPY_DELTAS_1001 D-84; COPY_1019 R-11
-    h1Public: { en: "One record per enquiry.", es: "Una ficha por consulta." }, // Copy 1107 D-9 (mailboxConnection off: no statement on connecting in public)
     lead: {
       // WCR-070, first sentence; final wording COPY_DELTAS_1001 D-85 (no qualification claim, LEAD_TRUTH_INPUT_v1 §1).
       en: "A CRM is included from the start. Each enquiry becomes a lead with what the customer asked for and the conversation so far.",
@@ -202,10 +177,6 @@ export const capabilities: Capability[] = [
       // WCR-075
       en: "The office manager opens one record and sees the email from last week, what the customer asked for and the viewing request that became a task. Nothing has to be reconstructed.",
       es: "La responsable de oficina abre una ficha y ve el email de la semana pasada, lo que pidió el cliente y la petición de visita que pasó a ser una tarea. No hay que reconstruir nada.",
-    },
-    scenarioPublic: { // Copy 1107 D-15 (taskList off)
-      en: "The office manager opens one record and sees the email from last week, what the customer asked for and the viewing request. Nothing has to be reconstructed.",
-      es: "La responsable de oficina abre una ficha y ve el email de la semana pasada, lo que pidió el cliente y la petición de visita. No hay que reconstruir nada.",
     },
     fits: [
       { en: "Native CRM", es: "CRM propio" },
@@ -445,36 +416,33 @@ export function publishedCapability(slug: string): Capability | undefined {
 }
 
 /**
- * The points of a published capability that may be described in the present tense. The owner, 20.11. 09:05 (1): a point whose keys
- * are off is no longer left out — it shows Copy's PX-s (lib/content/proximamente.ts) with status "soon".
+ * The points of a published capability that may be described in the present tense (a point whose key is hidden in every view is left out).
  */
-export function publicPoints(c: Capability, view: ClaimView = "public"): CapabilityPoint[] {
+export function publicPoints(c: Capability): CapabilityPoint[] {
   return c.points
     .filter((p) => p.status === "live" || p.status === "premium_on_request")
-    .filter((p) => !p.keys || live(p.keys, view));
+    .filter((p) => !p.keys || live(p.keys));
 }
 
-/** The published capabilities a view shows (Copy 1107 D-10/D-11: a page whose keys are off is not listed and not linked in public). */
-export function visibleCapabilities(view: ClaimView): Capability[] {
-  return publishedCapabilities().filter((c) => !c.keys || live(c.keys, view));
+/** The published capabilities shown (Copy 1107 D-10/D-11: a page whose key is hidden in every view is not listed and not linked). */
+export function visibleCapabilities(): Capability[] {
+  return publishedCapabilities().filter((c) => !c.keys || live(c.keys));
 }
-export function capabilityVisible(c: Capability, view: ClaimView): boolean {
-  return !c.keys || live(c.keys, view);
+export function capabilityVisible(c: Capability): boolean {
+  return !c.keys || live(c.keys);
 }
-/** The wording of a view: the public variant where Copy gives one and the text's key is off. */
-export function capabilityText(c: Capability, field: "h1" | "navLine" | "scenario" | "lead", locale: Locale, view: ClaimView): string {
-  const pub = field === "h1" ? c.h1Public : field === "navLine" ? c.navLinePublic : field === "scenario" ? c.scenarioPublic : c.leadPublic;
-  const keys: ClaimKey[] = c.pubKeys?.[field] ?? [field === "h1" ? "mailboxConnection" : "taskList"];
-  return pub && !live(keys, view) ? pub[locale] : c[field][locale];
+/** The wording of a field (the public variants of 06.11. were deleted on 06.12., W1). */
+export function capabilityText(c: Capability, field: "h1" | "navLine" | "scenario" | "lead", locale: Locale): string {
+  return c[field][locale];
 }
-/** 16.11. 14:00 (the owner's point 8): the "fits" items of a view — an item whose keys are off shows its public wording, else (20.11.) its PX-s. */
-export function capabilityFits(c: Capability, locale: Locale, view: ClaimView): string[] {
-  return c.fits.map((f) => (!f.keys || live(f.keys, view) ? f[locale] : f.pub ? f.pub[locale] : null)).filter((x): x is string => x !== null);
+/** 16.11. 14:00 (the owner's point 8): the "fits" items — an item whose key is hidden in every view is left out. */
+export function capabilityFits(c: Capability, locale: Locale): string[] {
+  return c.fits.map((f) => (!f.keys || live(f.keys) ? f[locale] : null)).filter((x): x is string => x !== null);
 }
-/** The note of a view: its PX-s while its keys are off (20.11.; before: left out). */
-export function capabilityNote(c: Capability, locale: Locale, view: ClaimView): string | null {
+/** The note, unless its key is hidden in every view. */
+export function capabilityNote(c: Capability, locale: Locale): string | null {
   if (!c.note) return null;
-  return !c.noteKeys || live(c.noteKeys, view) ? c.note[locale] : null;
+  return !c.noteKeys || live(c.noteKeys) ? c.note[locale] : null;
 }
 
 export function t(l: L, locale: Locale): string {

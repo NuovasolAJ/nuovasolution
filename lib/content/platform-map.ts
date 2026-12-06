@@ -1,24 +1,24 @@
 import type { Locale } from "@/lib/i18n/config";
 import { publishedCapability } from "@/lib/content/capabilities";
-import { live, withChannels, type ClaimKey, type ClaimView } from "@/lib/claims";
+import { live, withChannels, type ClaimKey } from "@/lib/claims";
 
 /**
  * The platform in four tasks (owner follow-up order 2026-10-06 §4; master order 2026-10-10 §10; Copy 1105 v3 §21 of 06.11.): what
- * an agency does with NuovaSolution, each entry with one benefit line written for the target state and bound to its keys in
- * lib/claims.ts. No state chip in either view (§21): a row whose key is off is hidden in public, and so is a group with no row
- * left; where Copy gives a public wording, it stands instead. Every entry is clickable (master order: a menu must show plainly what
- * can be clicked): to its own page where one exists, otherwise to the chapter of the home page story or the section that shows it.
+ * an agency does with NuovaSolution, each entry with one benefit line written for the finished product and bound to its keys in
+ * lib/claims.ts. No state chip (§21): a row whose key is hidden in every view (HIDDEN_BOTH) is left out, and so is a group with no row
+ * left. The public wordings of 06.11. were deleted on 06.12. (W1; they stay in the git history). Every entry is clickable (master
+ * order: a menu must show plainly what can be clicked): to its own page where one exists, otherwise to the chapter of the home page
+ * story or the section that shows it.
  */
 type L = Record<Locale, string>;
 
 export interface PlatformEntry {
   key: string;
   name: L;
-  /** The target line. */
+  /** The line. */
   line: L;
-  /** The keys the line needs; with one off the entry is hidden in public, unless `pub` gives the public line. */
+  /** The keys the line needs (Audit's register; a key in HIDDEN_BOTH leaves the entry out). */
   keys?: ClaimKey[];
-  pub?: L;
   /** Where the entry is explained today, if a public page exists. */
   slug?: string;
   /** Where the entry is shown otherwise: a chapter or section of the home page. */
@@ -33,8 +33,6 @@ export interface PlatformTask {
   /** The section of the platform page that explains the task. */
   href: string;
   line: L;
-  /** Copy 1116 §12: the public wording of the task line where it differs. */
-  linePublic?: L;
   entries: PlatformEntry[];
 }
 
@@ -45,13 +43,12 @@ export const platformTasks: PlatformTask[] = [
     short: { es: "Atender", en: "Answer" },
     href: "/platform#answer",
     line: { es: "Las consultas por ⟦canales⟧ se responden en español. Una consulta en otro idioma no recibe respuesta automática.", en: "Enquiries on ⟦canales⟧ are answered in Spanish. An enquiry in another language gets no automatic reply." },
-    linePublic: { es: "Las consultas por ⟦canales⟧ se responden en español. Reconoce el idioma de cada consulta y, si no es español, la pasa a tu equipo.", en: "Enquiries on ⟦canales⟧ are answered in Spanish. It recognises the language of every enquiry and, if it is not Spanish, passes it to your team." }, // Copy 441ba1c: L-1 in public too // Copy 1116 §12
     entries: [
       { key: "whatsapp", name: { es: "WhatsApp", en: "WhatsApp" }, line: { es: "Respuesta por WhatsApp, con el número de tu agencia.", en: "Replies on WhatsApp, on your agency's own number." }, keys: ["replyWhatsapp", "whatsappOwnNumber"], slug: "ai-sales-agent", anchor: "#functions" },
-      { key: "email", name: { es: "Email", en: "Email" }, line: { es: "La misma respuesta para lo que llega al buzón de tu agencia.", en: "The same reply for what arrives in your agency's mailbox." }, keys: ["replyEmail", "mailboxConnection"], pub: { es: "Respuesta en español a las consultas que llegan por email.", en: "Replies in Spanish to enquiries that arrive by email." }, slug: "ai-sales-agent", anchor: "#functions" },
+      { key: "email", name: { es: "Email", en: "Email" }, line: { es: "La misma respuesta para lo que llega al buzón de tu agencia.", en: "The same reply for what arrives in your agency's mailbox." }, keys: ["replyEmail", "mailboxConnection"], slug: "ai-sales-agent", anchor: "#functions" },
       { key: "webform", name: { es: "Formularios web", en: "Web forms" }, line: { es: "Lo que entra por tu web se trata como una consulta más.", en: "What comes in through your website is treated as an enquiry." }, keys: ["webform"], anchor: "#demo" },
       { key: "phone", name: { es: "Asistente telefónico", en: "Phone assistant" }, line: { es: "Una llamada que no se pierde: lo que pide, anotado, y una tarea.", en: "A call that is not lost: what they want, noted, and a task." }, keys: ["phoneAssistant"], anchor: "#demo" },
-      { key: "handover", name: { es: "Paso a una persona", en: "Handover to a person" }, line: { es: "Cuando alguien pide hablar con una persona, queda registrada como petición de llamada para tu equipo. La petición queda registrada, aparece en la lista de tareas y avisa en cada traspaso.", en: "When someone asks to speak to a person, it is recorded as a callback request for your team. The request is recorded, appears in the task list and alerts at each handover." }, keys: ["crm", "taskList", "alert"], pub: { es: "Cuando alguien pide hablar con una persona, queda registrado como petición de llamada para tu equipo.", en: "When someone asks to speak to a person, it is recorded as a callback request for your team." }, slug: "ai-sales-agent", anchor: "#functions" },
+      { key: "handover", name: { es: "Paso a una persona", en: "Handover to a person" }, line: { es: "Cuando alguien pide hablar con una persona, queda registrada como petición de llamada para tu equipo. La petición queda registrada, aparece en la lista de tareas y avisa en cada traspaso.", en: "When someone asks to speak to a person, it is recorded as a callback request for your team. The request is recorded, appears in the task list and alerts at each handover." }, keys: ["crm", "taskList", "alert"], slug: "ai-sales-agent", anchor: "#functions" },
     ],
   },
   {
@@ -77,8 +74,8 @@ export const platformTasks: PlatformTask[] = [
     entries: [
       { key: "daily", name: { es: "El asistente de la mañana", en: "The morning assistant" }, line: { es: "Cada mañana te explica qué va primero, por qué, y el siguiente paso.", en: "Every morning it explains what comes first, why, and the next step." }, keys: ["dailyVoice"], slug: "daily-assistant", anchor: "#functions" },
       { key: "tasks", name: { es: "Tareas", en: "Tasks" }, line: { es: "Una tarea con dueño por cada visita o llamada pendiente.", en: "One task with an owner for each viewing or callback." }, keys: ["taskList"], slug: "daily-assistant", anchor: "#functions" },
-      // the calendar row: not shown in either view (§14; KALENDER undecided)
-      { key: "reports", name: { es: "Informes", en: "Reports" }, line: { es: "El informe completo en tu acceso de agencia y un resumen semanal por email. Lo que llega al cliente no se mide.", en: "The full report in your agency login and a weekly e-mail summary. What reaches the customer is not measured." }, keys: ["reportInLogin", "weeklyEmail"], pub: { es: "El informe completo en tu acceso de agencia. Lo que llega al cliente no se mide.", en: "The full report in your agency login. What reaches the customer is not measured." }, anchor: "#report" },
+      // the calendar row: not shown (§14; KALENDER undecided)
+      { key: "reports", name: { es: "Informes", en: "Reports" }, line: { es: "El informe completo en tu acceso de agencia y un resumen semanal por email. Lo que llega al cliente no se mide.", en: "The full report in your agency login and a weekly e-mail summary. What reaches the customer is not measured." }, keys: ["reportInLogin", "weeklyEmail"], anchor: "#report" },
     ],
   },
   {
@@ -96,20 +93,19 @@ export const platformTasks: PlatformTask[] = [
   },
 ];
 
-/** The tasks of a view: every entry resolved to its line (the public line where Copy gives one, else hidden when a key is off); tasks with no entry left are hidden. */
-export function platformTasksFor(locale: Locale, view: ClaimView): { key: PlatformTask["key"]; title: string; short: string; href: string; line: string; entries: { key: string; name: string; line: string; href: string }[] }[] {
+/** The tasks: every entry resolved to its line (an entry whose key is hidden in every view is left out); tasks with no entry left are hidden. */
+export function platformTasksFor(locale: Locale): { key: PlatformTask["key"]; title: string; short: string; href: string; line: string; entries: { key: string; name: string; line: string; href: string }[] }[] {
   return platformTasks
     .map((t) => ({
       key: t.key,
       title: t.title[locale],
       short: t.short[locale],
       href: t.href,
-      line: withChannels(t.line[locale], locale, view),
+      line: withChannels(t.line[locale], locale),
       entries: t.entries
         .map((e) => {
-          const on = !e.keys || live(e.keys, view);
-          const line = on ? e.line[locale] : e.pub ? e.pub[locale] : null;
-          return line ? { key: e.key, name: e.name[locale], line: withChannels(line, locale, view), href: entryHref(e) } : null;
+          const on = !e.keys || live(e.keys);
+          return on ? { key: e.key, name: e.name[locale], line: withChannels(e.line[locale], locale), href: entryHref(e) } : null;
         })
         .filter((e): e is { key: string; name: string; line: string; href: string } => e !== null),
     }))

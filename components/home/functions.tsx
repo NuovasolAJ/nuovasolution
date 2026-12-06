@@ -6,7 +6,7 @@ import { Bell, Check, ChevronRight, Clock, Instagram, Mail, MessageCircle, Mic, 
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
-import { live, withChannels, type ClaimView } from "@/lib/claims";
+import { live, withChannels } from "@/lib/claims";
 import { cn } from "@/lib/utils";
 
 /**
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  * name or on the stage jumps (an instant scroll inside the pinned block: on screen only the stage and the words change). The
  * scenes stand in three chapters, Atiende · Organiza · Crece; the progress is one connected rail of segments grouped by chapter.
  * On a narrow window every chapter is a heading and every scene stands with its own surface in a linear stack. Every scene hangs
- * on its keys (lib/claims.ts): the public view shows only what is included; a chapter with no scene left is hidden. No status word.
+ * on its keys (lib/claims.ts; a key hidden in every view leaves it out); a chapter with no scene left is hidden. No status word.
  */
 type Item = (typeof home1103.functions.items)[number];
 type Key = Item["key"];
@@ -27,10 +27,10 @@ const FIRST_FIVE: Key[] = ["reply", "record", "priority", "origin", "report"];
 
 const headerHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72;
 
-export function Functions({ locale, view }: { locale: Locale; view: ClaimView }) {
+export function Functions({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = home1103.functions;
-  const all = w.items.filter((it) => live(it.keys, view));
+  const all = w.items.filter((it) => live(it.keys));
   // C3 (07.11.): at most five scenes stand open — one of Atiende, two of Organiza, two of Crece — the rest unfold on one click
   const [expanded, setExpanded] = useState(false);
   const items = expanded ? all : all.filter((it) => FIRST_FIVE.includes(it.key));
@@ -44,7 +44,7 @@ export function Functions({ locale, view }: { locale: Locale; view: ClaimView })
   const active = items[idx];
   const chapter = chapters.find((c) => c.key === active.chapter) ?? chapters[0];
   const no = (i: number) => String(i + 1).padStart(2, "0");
-  const line = (it: Item) => withChannels(l(it.line(view)), locale, view);
+  const line = (it: Item) => withChannels(l(it.line()), locale);
 
   // the scene from the scroll position: the pin holds from the track's top, each scene owns one segment
   useEffect(() => {
@@ -78,7 +78,7 @@ export function Functions({ locale, view }: { locale: Locale; view: ClaimView })
   const next = () => go((idx + 1) % n);
 
   return (
-    <section id="functions" aria-labelledby="fn-h" className="fn" data-functions data-fn-active={active.key} data-fn-index={idx + 1} data-fn-count={n} data-fn-chapter={chapter.key} data-fn-view={view}>
+    <section id="functions" aria-labelledby="fn-h" className="fn" data-functions data-fn-active={active.key} data-fn-index={idx + 1} data-fn-count={n} data-fn-chapter={chapter.key}>
       <div ref={track} className="fn-track" style={{ ["--n" as string]: n }} data-fn-track>
         <div className="fn-pin" data-fn-pin>
           <div className="container-default fn-pin-grid">
@@ -109,7 +109,7 @@ export function Functions({ locale, view }: { locale: Locale; view: ClaimView })
               <div className="fn-copy" data-fn-copy>
                 <AnimatePresence mode="sync" initial={false}>
                   <m.div key={active.key} className="fn-copy-pane" initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.18 } }} transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }} data-fn-copy-pane={active.key}>
-                    <p className="fn-chapter-line">{l(chapter.line(view))}</p>
+                    <p className="fn-chapter-line">{l(chapter.line())}</p>
                     <h3 className="fn-title">{l(active.title)}</h3>
                     <p className="fn-line">{line(active)}</p>
                   </m.div>
@@ -137,7 +137,7 @@ export function Functions({ locale, view }: { locale: Locale; view: ClaimView })
               <div className="fn-stage-inner" onClick={next} data-fn-stage-button>
                 <AnimatePresence mode="sync" initial={false}>
                   <m.div key={active.key} className="fn-stage-surface" initial={reduce ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.22 } }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} data-fn-surface={active.key}>
-                    <Surface k={active.key} locale={locale} view={view} />
+                    <Surface k={active.key} locale={locale} />
                   </m.div>
                 </AnimatePresence>
                 <button type="button" className="fn-stage-next" onClick={(e) => { e.stopPropagation(); next(); }} data-fn-stage-next>{l(w.next)}<ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" /></button>
@@ -154,7 +154,7 @@ export function Functions({ locale, view }: { locale: Locale; view: ClaimView })
         {w.chapters.filter((c) => all.some((it) => it.chapter === c.key)).map((ch) => (
           <div key={ch.key} className="fn-chapter" data-fn-chapter-block={ch.key}>
             <p className="fn-chapter-name">{l(ch.name)}</p>
-            <p className="fn-chapter-line">{l(ch.line(view))}</p>
+            <p className="fn-chapter-line">{l(ch.line())}</p>
             <ol className="fn-list">
               {/* every scene is in the document (a reader without JavaScript sees all of them); the folded ones hide until the fold opens */}
               {all.filter((it) => it.chapter === ch.key).map((it) => {
@@ -167,7 +167,7 @@ export function Functions({ locale, view }: { locale: Locale; view: ClaimView })
                       <h3 className="fn-item-title">{l(it.title)}</h3>
                       <p className="fn-item-line">{line(it)}</p>
                     </div>
-                    <div className="fn-item-surface" data-fn-surface-inline={it.key}><Surface k={it.key} locale={locale} view={view} /></div>
+                    <div className="fn-item-surface" data-fn-surface-inline={it.key}><Surface k={it.key} locale={locale} /></div>
                   </li>
                 );
               })}
@@ -199,7 +199,7 @@ function useStagger() {
   return (i: number) => (reduce ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.08 + i * 0.09, duration: 0.4, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } });
 }
 
-export function Surface({ k, locale, view }: { k: Key; locale: Locale; view: ClaimView }) {
+export function Surface({ k, locale }: { k: Key; locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const u = home1103.functions.ui;
   const stagger = useStagger();
@@ -213,7 +213,7 @@ export function Surface({ k, locale, view }: { k: Key; locale: Locale; view: Cla
           {l(p.rows).map((r, i) => (
             <m.li key={r.who} className="ps-row" {...stagger(i)}>
               <span className="ps-avatar" aria-hidden="true">{r.who.charAt(0)}</span>
-              <span className="ps-row-main"><span className="ps-row-who">{r.who}</span><span className="ps-row-sub">{r.channel.replace("⟦sofia⟧", p.sofia(locale, view))}</span></span>
+              <span className="ps-row-main"><span className="ps-row-who">{r.who}</span><span className="ps-row-sub">{r.channel.replace("⟦sofia⟧", p.sofia(locale))}</span></span>
               <span className="ps-row-prio"><span className="demo-priority" data-prio={r.p}>{r.p}</span><span className="ps-row-why">{r.why}</span></span>
             </m.li>
           ))}
@@ -260,7 +260,7 @@ export function Surface({ k, locale, view }: { k: Key; locale: Locale; view: Cla
   }
   if (k === "origin") {
     const p = u.origin;
-    const rows = [...l(p.rows), ...(live("adsLeads", view) ? l(p.adsRows) : [])];
+    const rows = [...l(p.rows), ...(live("adsLeads") ? l(p.adsRows) : [])];
     return (
       <div className="ps" data-ps="origin">
         <div className="ps-head"><span className="ps-title">{l(p.title)}</span><span className="ps-meta">CRM</span></div>
@@ -380,18 +380,18 @@ export function Surface({ k, locale, view }: { k: Key; locale: Locale; view: Cla
       </div>
     );
   }
-  return <TeamSurface locale={locale} view={view} />;
+  return <TeamSurface locale={locale} />;
 }
 
 /** The team's day with the small Daily view (after staff-v13): "Tomar" (marked "Demo") opens the list; the voice bar only while `dailyVoice` is live (§18 S-6). */
-function TeamSurface({ locale, view }: { locale: Locale; view: ClaimView }) {
+function TeamSurface({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const p = home1103.functions.ui.team;
   const stagger = useStagger();
   const [open, setOpen] = useState(false);
   const [taken, setTaken] = useState<number | null>(null);
   const rows = l(p.rows);
-  const voice = live("dailyVoice", view);
+  const voice = live("dailyVoice");
   const isTaken = (s: string) => s.startsWith("Tomada") || s.startsWith("Taken");
   return (
     <div className="ps" data-ps="team" data-daily={open ? "open" : "closed"}>

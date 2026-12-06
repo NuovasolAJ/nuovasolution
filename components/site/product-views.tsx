@@ -3,7 +3,6 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { cn } from "@/lib/utils";
 import { LabelChip, StatusGlyph } from "@/components/ui/status";
 import { REFERENCE as SITE_REFERENCE, enquiries, people, storyWords } from "@/lib/content/home-story";
-import { live, type ClaimView } from "@/lib/claims";
 
 /**
  * Product views for the marketing pages (LAUNCH_COPY_v1 §4 and COPY_DELTAS_0929: one person, Laura Serrano, one property,
@@ -19,15 +18,13 @@ import { live, type ClaimView } from "@/lib/claims";
  * - TasksView (Daily Tasks): the team's task list, Laura's task taken by Elena.
  * - BoardView, RecordView, DailyShot, ReadinessView: the earlier views, still used by other surfaces.
  * No qualification score and no cross-channel merge is shown: neither exists in production (LEAD_TRUTH_INPUT_v1 §1, §3).
+ * The public (e-mail) variants of 16.11. were deleted on 06.12. (W1; they stay in the git history).
  */
 
 const T = {
   noted: { es: "Anotado en la ficha", en: "Noted on the record" },
   firstMessage: { es: "Domingo · WhatsApp · el primer mensaje", en: "Sunday · WhatsApp · the first message" },
   secondMessage: { es: "Martes · WhatsApp · el segundo mensaje, en la misma ficha", en: "Tuesday · WhatsApp · the second message, on the same record" },
-  // 16.11. 14:00 (the owner's point 8): in public, before the agency's number is registered (topic 20), the same scene by e-mail — WORKING (Copy)
-  firstMessagePublic: { es: "Domingo · email · el primer mensaje", en: "Sunday · e-mail · the first message" },
-  secondMessagePublic: { es: "Martes · email · el segundo mensaje, en la misma ficha", en: "Tuesday · e-mail · the second message, on the same record" },
   added: { es: "añadido el martes", en: "added on Tuesday" },
   growFoot: { es: "Quien abre la ficha el martes ve las dos cosas sin preguntar a nadie: lo que pidió el domingo y lo que añadió hoy.", en: "Whoever opens the record on Tuesday sees both without asking anyone: what she asked for on Sunday and what she added today." },
   history: { es: "Historial", en: "History" },
@@ -47,41 +44,20 @@ const T = {
       { at: "Tuesday 11:24", what: "NuovaSolution's reply: it keeps this and asks whether she prefers morning or afternoon" }, // Copy 1107 D-7
     ],
   },
-  // 16.11. 14:00 (the owner's point 8): the public history names e-mail, not WhatsApp — WORKING (Copy)
-  historyRowsPublic: {
-    es: [
-      { at: "martes 11:20", what: "Email de Laura: pregunta por el piso con terraza de Estepona, presupuesto hasta 320.000 €" },
-      { at: "martes 11:21", what: "Respuesta de NuovaSolution, en español; la ficha se actualiza: busca, presupuesto, idioma" },
-      { at: "martes 11:21", what: "Aviso por email a Elena: consulta importante (inmueble, zona y presupuesto)" },
-      { at: "martes 11:23", what: "Email de Laura: vivienda habitual; quiere verlo la semana que viene" },
-      { at: "martes 11:24", what: "Respuesta de NuovaSolution: lo guarda y pregunta si prefiere mañana o tarde" },
-    ],
-    en: [
-      { at: "Tuesday 11:20", what: "E-mail from Laura: asks about the flat with a terrace in Estepona, budget up to €320,000" },
-      { at: "Tuesday 11:21", what: "Reply from NuovaSolution, in Spanish; the record is updated: looking for, budget, language" },
-      { at: "Tuesday 11:21", what: "E-mail alert to Elena: important enquiry (property, area and budget named)" },
-      { at: "Tuesday 11:23", what: "E-mail from Laura: a main home; she wants to see it next week" },
-      { at: "Tuesday 11:24", what: "NuovaSolution's reply: it keeps this and asks whether she prefers morning or afternoon" },
-    ],
-  },
   historyFoot: { es: "Ejemplo ilustrativo. Cada mensaje, cada respuesta y cada aviso quedan en la ficha, en orden; no hay que reconstruir nada.", en: "Illustrative example. Every message, every reply and every alert stays on the record, in order; nothing has to be reconstructed." },
-  // Copy 1107 D-5: while the alert is off, no alert in the foot
-  historyFootPublic: { es: "Ejemplo ilustrativo. Cada mensaje y cada respuesta quedan en la ficha, en orden; no hay que reconstruir nada.", en: "Illustrative example. Every message and every reply stays on the record, in order; nothing has to be reconstructed." },
   recordLabel: { es: "Ficha de cliente", en: "Customer record" },
   priority: { es: "Prioridad", en: "Priority" },
   priorityValue: { es: "Consulta importante · aviso por email a tu equipo", en: "Important enquiry · e-mail alert to your team" },
-  priorityValuePublic: { es: "Consulta importante", en: "Important enquiry" }, // Copy 1107 D-3 (A-23: no alert claim while the key is off)
   priorityWhy: { es: "Motivo: nombró inmueble, zona y presupuesto.", en: "Reason: she named a property, an area and a budget." }, // Copy 1116: the score sentence was false and leaves
   nextStep: { es: "Siguiente paso", en: "Next step" },
   nextValue: { es: "Una persona de tu equipo le propone la visita; NuovaSolution ya tiene la zona, el presupuesto, el uso y el plazo en la ficha.", en: "A person on your team proposes the viewing; NuovaSolution already has the area, the budget, the use and the timing on the record." },
   who: { es: "Laura Serrano · compradora · escribe en español", en: "Laura Serrano · buyer · writes in Spanish" },
 };
 
-export function ConversationView({ locale, className, view = "public" }: { locale: Locale; className?: string; view?: ClaimView }) {
+export function ConversationView({ locale, className }: { locale: Locale; className?: string }) {
   const d = getDictionary(locale);
   const v = d.home.views.conversation;
-  // 16.11. 14:00 (the owner's point 8): the public surface is labelled as the e-mail channel while the agency's WhatsApp number is off (topic 20)
-  const channel = live("whatsappOwnNumber", view) ? v.channel : v.channelPublic;
+  const channel = v.channel;
   // The same conversation as the home page story (lib/content/home-story.ts): Laura's second message and the reply that notes it.
   const laura = enquiries[0];
   const time = laura.time[locale];
@@ -212,11 +188,9 @@ function RecordHead({ locale, label }: { locale: Locale; label: string }) {
  * (Sunday) left what she looks for and her budget; the second (Tuesday) adds the use and the timing, marked as added. The same
  * record as the home page's hero and story B (lib/content/home-story.ts, Laura's `recorded` rows).
  */
-export function RecordGrowView({ locale, className, view = "public" }: { locale: Locale; className?: string; view?: ClaimView }) {
+export function RecordGrowView({ locale, className }: { locale: Locale; className?: string }) {
   const d = getDictionary(locale);
   const rows = enquiries[0].recorded;
-  const alert = live("alert", view);
-  const wa = live("whatsappOwnNumber", view); // 16.11. 14:00 (the owner's point 8)
   const first = rows.slice(0, 2);
   const second = rows.slice(2);
   const Rows = ({ list, added }: { list: typeof rows; added?: boolean }) => (
@@ -234,17 +208,17 @@ export function RecordGrowView({ locale, className, view = "public" }: { locale:
       <div className="overflow-hidden rounded-xl border border-line-hairline bg-surface-raised shadow-card">
         <RecordHead locale={locale} label={d.home.views.conversation.synthetic} />
         <div className="px-4 pb-1 pt-3">
-          <p className="t-caption font-medium text-text-muted">{(wa ? T.firstMessage : T.firstMessagePublic)[locale]}</p>
+          <p className="t-caption font-medium text-text-muted">{T.firstMessage[locale]}</p>
           <Rows list={first} />
         </div>
         <div className="border-t border-line-hairline bg-[color:rgba(246,239,226,0.45)] px-4 pb-1 pt-3" data-record-second>
-          <p className="t-caption font-medium text-text-muted">{(wa ? T.secondMessage : T.secondMessagePublic)[locale]}</p>
+          <p className="t-caption font-medium text-text-muted">{T.secondMessage[locale]}</p>
           <Rows list={second} added />
         </div>
         {/* closing order 27.10. §10: the priority with its reason (the proven alert) and the next step, said on the record */}
         <div className="border-t border-line-hairline bg-[color:var(--accent-wash)] px-4 py-3" data-record-priority>
           <p className="t-caption font-medium uppercase tracking-[0.06em] text-text-muted">{T.priority[locale]}</p>
-          <p className="mt-0.5 t-body-s font-medium text-text-primary">{(alert ? T.priorityValue : T.priorityValuePublic)[locale]}</p>
+          <p className="mt-0.5 t-body-s font-medium text-text-primary">{T.priorityValue[locale]}</p>
           <p className="t-caption text-text-secondary">{T.priorityWhy[locale]}</p>
         </div>
         <div className="border-t border-line-hairline px-4 py-3" data-record-next>
@@ -258,13 +232,10 @@ export function RecordGrowView({ locale, className, view = "public" }: { locale:
 }
 
 /** CRM (closing order 26.10. §6): one record with what is saved and the history behind it, in order. */
-export function RecordHistoryView({ locale, className, view = "public" }: { locale: Locale; className?: string; view?: ClaimView }) {
+export function RecordHistoryView({ locale, className }: { locale: Locale; className?: string }) {
   const d = getDictionary(locale);
   const rows = enquiries[0].recorded;
-  const alert = live("alert", view);
-  // Copy 1107 D-4: the alert row of the history only while the key is on
-  // 16.11. 14:00 (the owner's point 8): the public history names e-mail while the agency's WhatsApp number is off
-  const history = (live("whatsappOwnNumber", view) ? T.historyRows : T.historyRowsPublic)[locale].filter((_, i) => alert || i !== 2);
+  const history = T.historyRows[locale];
   return (
     <div className={cn("mx-auto w-full max-w-[480px]", className)} data-view="record-history">
       <div className="overflow-hidden rounded-xl border border-line-hairline bg-surface-raised shadow-card">
@@ -288,7 +259,7 @@ export function RecordHistoryView({ locale, className, view = "public" }: { loca
             ))}
           </ol>
         </div>
-        <p className="border-t border-line-hairline px-4 py-3 t-caption text-text-muted">{(alert ? T.historyFoot : T.historyFootPublic)[locale]}</p>
+        <p className="border-t border-line-hairline px-4 py-3 t-caption text-text-muted">{T.historyFoot[locale]}</p>
       </div>
     </div>
   );
@@ -428,14 +399,14 @@ export function ReadinessView({ locale, className }: { locale: Locale; className
 }
 
 /** The view for one published capability page, chosen by slug. Never an empty frame. */
-export function ProductView({ slug, locale, view = "public" }: { slug: string; locale: Locale; view?: ClaimView }) {
+export function ProductView({ slug, locale }: { slug: string; locale: Locale }) {
   switch (slug) {
     case "ai-sales-agent":
-      return <ConversationView locale={locale} view={view} />;
+      return <ConversationView locale={locale} />;
     case "lead-intelligence":
-      return <RecordGrowView locale={locale} view={view} />;
+      return <RecordGrowView locale={locale} />;
     case "crm":
-      return <RecordHistoryView locale={locale} view={view} />;
+      return <RecordHistoryView locale={locale} />;
     case "daily-assistant":
       return <TasksView locale={locale} />;
     default:

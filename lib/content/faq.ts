@@ -1,32 +1,25 @@
 import type { Locale } from "@/lib/i18n/config";
-import { live, withChannels, type ClaimKey, type ClaimView } from "@/lib/claims";
+import { live, withChannels, type ClaimKey } from "@/lib/claims";
 
 /**
- * The static FAQ (COPY_DELTAS_0930 §3, FAQ_PAGE_COPY; Copy 1105 v3 §21 of 06.11.: every answer written for the target state,
- * bound to its keys in lib/claims.ts, with the public wording where Copy gives one; a question whose key is off is left out in
- * public, and a group with no question left is hidden; no status word, no "hoy"/"todavía" that promises something later). Every
- * answer is Copy's text, traced to its row in PRODUCT_FAQ_KB_v1.md by `kb`. ⟦canales⟧ is filled from the keys at render.
- * Nothing here promises a reply: the contact line offers an address and no more.
+ * The static FAQ (COPY_DELTAS_0930 §3, FAQ_PAGE_COPY; Copy 1105 v3 §21 of 06.11.: every answer written for the finished product,
+ * bound to its keys in lib/claims.ts; a question whose key is hidden in every view (HIDDEN_BOTH) is left out, and a group with no
+ * question left is hidden; no status word, no "hoy"/"todavía" that promises something later). The public wordings of 06.11. were
+ * deleted on 06.12. (W1; they stay in the git history). Every answer is Copy's text, traced to its row in PRODUCT_FAQ_KB_v1.md by
+ * `kb`. ⟦canales⟧ is filled from the keys at render. Nothing here promises a reply: the contact line offers an address and no more.
  */
 type L = Record<Locale, string>;
 export interface FaqItem {
   kb: string;
   q: L;
-  /** The target answer. */
+  /** The answer. */
   a: L;
-  /** The keys the target answer needs; with one off, `pub` stands in public, or the question is left out when there is no `pub`. */
+  /** The keys the answer needs (Audit's register; a key in HIDDEN_BOTH leaves the question out). */
   keys?: ClaimKey[];
-  pub?: L;
-  /** Copy 1107 D-21: the question's public wording while `qKeys` are off (the answer stays). */
-  qPub?: L;
-  qKeys?: ClaimKey[];
 }
 export interface FaqGroup {
   id: string;
   title: L;
-  /** Copy 1107 D-20: the group's public title while `titleKeys` are off. */
-  titlePub?: L;
-  titleKeys?: ClaimKey[];
   items: FaqItem[];
 }
 
@@ -48,13 +41,12 @@ export const faqGroups: FaqGroup[] = [
       {
         kb: "Q-01",
         q: { en: "What does NuovaSolution actually do?", es: "¿Qué hace NuovaSolution exactamente?" },
-        // Copy 1108 V-4 (the voice "en nombre de tu agencia" once a reply leaves the agency's own channel); the public answer stays
+        // Copy 1108 V-4 (the voice "en nombre de tu agencia" once a reply leaves the agency's own channel)
         a: {
           en: "It replies on behalf of your agency, in Spanish, to the enquiries that arrive on ⟦canales⟧, and keeps what matters from each one on its record, with its priority and reason.",
           es: "Responde en nombre de tu agencia, en español, a las consultas que llegan por ⟦canales⟧, y guarda lo importante de cada una en su ficha, con su prioridad y su motivo.",
         },
         keys: ["mailboxConnection", "priorityWithReason"],
-        pub: { en: "It answers the enquiries your agency receives and records each one with what the customer asked for.", es: "Responde a las consultas que recibe tu agencia y registra cada una con lo que ha pedido el cliente." },
       },
       {
         kb: "Q-02",
@@ -106,7 +98,6 @@ export const faqGroups: FaqGroup[] = [
           es: "No. Responde primero y organiza la consulta. La visita, la negociación y la relación siguen siendo de tu gente, y la tarea les dice por dónde empezar.",
         },
         keys: ["taskList"],
-        pub: { en: "No. It answers first and organises the enquiry. The viewing, the negotiation and the relationship stay with your people.", es: "No. Responde primero y organiza la consulta. La visita, la negociación y la relación siguen siendo de tu gente." },
       },
       {
         kb: "Q-08",
@@ -116,7 +107,6 @@ export const faqGroups: FaqGroup[] = [
           es: "No. Lo que responde sale de lo que escribió el cliente y de lo que tu agencia ha confirmado. Solo propone inmuebles de tu cartera.",
         },
         keys: ["matching"],
-        pub: { en: "No. What it answers comes from what the customer wrote and what your agency has confirmed.", es: "No. Lo que responde sale de lo que escribió el cliente y de lo que tu agencia ha confirmado." },
       },
     ],
   },
@@ -140,8 +130,6 @@ export const faqGroups: FaqGroup[] = [
           es: "Una. Si la misma persona escribe por los dos canales, todo queda en una sola ficha.",
         },
         keys: ["oneRecordAcrossChannels"],
-        // the limit stays (API's register requires it, §14)
-        pub: { en: "Two, until something ties them together. We would rather tell you now than let you find it in your second week.", es: "Dos, hasta que algo las una. Preferimos decírtelo ahora y no que lo descubras en tu segunda semana." },
       },
       {
         kb: "Q-31",
@@ -187,8 +175,6 @@ export const faqGroups: FaqGroup[] = [
     // the owner's brief of 20.11. + Copy batch 1 §3.7 (c0975ad): ONLY Essential has the free trial; "¿Qué es el piloto?", "Todavía no…" and
     // "¿Qué pasa cuando termina?" leave (the last one waits for API, topic 23 O-6, and is left out rather than answered with a placeholder)
     title: { en: "Trial, plans and price", es: "Prueba, planes y precio" },
-    titlePub: { en: "Price and how to start", es: "Precio y cómo empezar" }, // Copy 1107 D-20
-    titleKeys: ["plans"],
     items: [
       {
         kb: "Q-T1",
@@ -214,7 +200,6 @@ export const faqGroups: FaqGroup[] = [
         // K-9 (Copy 29f08a9): the plans row's "with your agency's number or ours"
         a: { en: "Yes. We register your agency's number with you and test it with a real message. Until then, you can start on NuovaSolution's number.", es: "Sí. Damos de alta contigo el número de tu agencia y lo probamos con un mensaje real. Mientras tanto, puedes empezar con el número de NuovaSolution." },
         keys: ["whatsappOwnNumber"],
-        // 16.11. 14:00 (the owner's point 8): no public mention of the agency's WhatsApp before topic 20 — Copy's W-3 public answer is withdrawn, the question leaves the public view
       },
       {
         kb: "Q-T3",
@@ -242,7 +227,6 @@ export const faqGroups: FaqGroup[] = [
         // K-2 (Copy 29f08a9): activation on request (Q-1), as Q-11b says
         a: { en: "You don't need a sales call: you request the Essential trial and we write to you to set it up with you.", es: "No hace falta una llamada comercial: pides la prueba de Essential y te escribimos para activarla contigo." },
         keys: ["trial", "publicSignup"],
-        pub: { en: "No sales call is needed: write to us and we will show you the system.", es: "No hace falta una llamada comercial: escríbenos y te enseñamos el sistema." },
       },
       {
         kb: "Q-21",
@@ -252,7 +236,6 @@ export const faqGroups: FaqGroup[] = [
           es: "Tú preparas los datos de tu agencia, tu logo y tu equipo. Conectamos contigo el buzón y el WhatsApp y probamos cada canal con un mensaje real antes de darlo por conectado.",
         },
         keys: ["mailboxConnection", "whatsappOwnNumber"],
-        pub: { en: "We show you the system with example data.", es: "Te enseñamos el sistema con datos de ejemplo." },
       },
     ],
   },
@@ -310,7 +293,6 @@ export const faqGroups: FaqGroup[] = [
           es: "La respuesta a un mensaje sale cuando llega, a cualquier hora. Tu horario cuenta para los recordatorios a tu equipo y, en el teléfono, dirige el asistente.",
         },
         keys: ["phoneAssistant"],
-        pub: { en: "No: a text enquiry is answered whenever it arrives, at any hour.", es: "No: una consulta de texto se responde cuando llega, a cualquier hora." },
       },
     ],
   },
@@ -367,29 +349,26 @@ export const faqGroups: FaqGroup[] = [
         q: { en: "Do you bring me leads from advertising?", es: "¿Me traéis leads de publicidad?" },
         a: { en: "We do not run campaigns or buy leads. We take in the leads from the ads you already run.", es: "No hacemos campañas ni compramos leads. Recogemos los leads de los anuncios que ya tienes." },
         keys: ["adsLeads"],
-        pub: { en: "No. We do not run campaigns or buy leads.", es: "No. No hacemos campañas ni compramos leads." },
       },
     ],
   },
 ];
 
-/** The groups of a view, with every answer resolved to its text: the target answer while its keys are live, the public wording otherwise, or the question left out; groups with no question left are hidden. */
-export function faqGroupsFor(locale: Locale, view: ClaimView): { id: string; title: string; items: { kb: string; q: string; a: string }[] }[] {
+/** The groups, with every answer resolved to its text (a question whose key is hidden in every view is left out); groups with no question left are hidden. */
+export function faqGroupsFor(locale: Locale): { id: string; title: string; items: { kb: string; q: string; a: string }[] }[] {
   return faqGroups
     .map((g) => ({
       id: g.id,
-      title: (g.titlePub && g.titleKeys && !live(g.titleKeys, view) ? g.titlePub : g.title)[locale],
+      title: g.title[locale],
       items: g.items
         .map((it) => {
-          const on = !it.keys || live(it.keys, view);
-          const a = on ? it.a : it.pub ?? null;
-          const q = it.qPub && it.qKeys && !live(it.qKeys, view) ? it.qPub : it.q;
-          return a ? { kb: it.kb, q: q[locale], a: withChannels(a[locale], locale, view) } : null;
+          const on = !it.keys || live(it.keys);
+          return on ? { kb: it.kb, q: it.q[locale], a: withChannels(it.a[locale], locale) } : null;
         })
         .filter((it): it is { kb: string; q: string; a: string } => it !== null),
     }))
     .filter((g) => g.items.length > 0);
 }
 
-/** All questions, counted (the target state: twenty-six in five groups). */
+/** All questions, counted (twenty-six in five groups). */
 export const faqCount = faqGroups.reduce((n, g) => n + g.items.length, 0);

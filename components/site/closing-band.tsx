@@ -2,7 +2,6 @@ import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { entryAction } from "@/lib/claims";
-import { resolveSwitches } from "@/lib/view";
 import { cn } from "@/lib/utils";
 import { Display } from "@/components/ui/type";
 import { ButtonLink, CtaRow } from "@/components/ui/button";
@@ -27,7 +26,7 @@ export function ClosingBand({
 }) {
   const d = getDictionary(locale);
   const p = (path: string) => localePath(locale, path);
-  const entry = entryAction(locale, resolveSwitches().view);
+  const entry = entryAction(locale);
   return (
     <section aria-labelledby={id} className="pb-[var(--section-default)] pt-[var(--section-compact)]">
       <div className="container-wide">

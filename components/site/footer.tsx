@@ -3,8 +3,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { visibleCapabilities } from "@/lib/content/capabilities";
-import { entryAction, live } from "@/lib/claims";
-import { resolveSwitches } from "@/lib/view";
+import { entryAction } from "@/lib/claims";
 import { Logo } from "@/components/ui/logo";
 
 /**
@@ -14,14 +13,13 @@ import { Logo } from "@/components/ui/logo";
 export function Footer({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   const p = (path: string) => localePath(locale, path);
-  const view = resolveSwitches().view;
-  const entry = entryAction(locale, view);
+  const entry = entryAction(locale);
 
   const cols: { heading: string; items: { href: string; label: string; note?: string }[] }[] = [
     {
       heading: d.footer.platform,
-      // Copy 1107 D-11: only the module pages the view shows
-      items: [{ href: p("/platform"), label: d.nav.overview }, ...visibleCapabilities(view).map((c) => ({ href: p(`/platform/${c.slug}`), label: c.name[locale] }))],
+      // Copy 1107 D-11: only the module pages shown
+      items: [{ href: p("/platform"), label: d.nav.overview }, ...visibleCapabilities().map((c) => ({ href: p(`/platform/${c.slug}`), label: c.name[locale] }))],
     },
     {
       heading: d.footer.getStarted,
@@ -63,7 +61,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <div>
             <Logo />
             {/* Copy 1108 V-3: the voice "en nombre de tu agencia" once a reply leaves the agency's own channel */}
-            <p className="mt-6 t-body-s text-text-secondary max-w-[36ch]">{live("mailboxConnection", view) || live("whatsappOwnNumber", view) ? d.footer.brandLineTarget : d.footer.brandLine}</p>
+            <p className="mt-6 t-body-s text-text-secondary max-w-[36ch]">{d.footer.brandLineTarget}</p>
           </div>
           {cols.map((col) => (
             <nav key={col.heading} aria-label={col.heading}>

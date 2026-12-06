@@ -5,7 +5,6 @@ import { isLocale, localePath, locales, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { entryAction, withChannels } from "@/lib/claims";
 import { brief1120 } from "@/lib/content/brief-1120";
-import { resolveSwitches } from "@/lib/view";
 import { capabilityFits, capabilityNote, capabilityText, capabilityVisible, publishedCapabilities, publishedCapability, publicPoints } from "@/lib/content/capabilities";
 import { SectionHead, Display, Eyebrow, Lead, Caption, Heading } from "@/components/ui/type";
 import { ButtonLink, CtaRow } from "@/components/ui/button";
@@ -29,7 +28,7 @@ export function generateMetadata({ params }: { params: { locale: string; slug: s
   if (!c) return {};
   return {
     title: c.name[params.locale],
-    description: capabilityText(c, "lead", params.locale, resolveSwitches().view), // 16.11. (the owner's point 8): the public description names no WhatsApp either
+    description: capabilityText(c, "lead", params.locale),
     alternates: { canonical: `/${params.locale}/platform/${c.slug}`, languages: { en: `/en/platform/${c.slug}`, es: `/es/platform/${c.slug}` } },
   };
 }
@@ -46,17 +45,14 @@ export default function ProductPage({ params }: { params: { locale: string; slug
   if (!c) notFound();
   const d = getDictionary(locale);
   const p = (path: string) => localePath(locale, path);
-  const view = resolveSwitches().view;
-  // Copy 1107 D-10: a page whose function is off leads to the overview in the public view
-  // the view travels with the redirect (RV6 F22 P-1: a fetch without the cookie landed on the overview in the default view)
-  if (!capabilityVisible(c, view)) redirect(p("/platform") + (view === "public" ? "?view=public" : ""));
-  const entry = entryAction(locale, view);
-  const points = publicPoints(c, view);
-  // Copy 1107 D-11: "Relacionado" names only the pages the view shows
-  const related = c.related.map(publishedCapability).filter((r): r is NonNullable<typeof r> => Boolean(r) && capabilityVisible(r!, view));
-  // 16.11. 14:00 (the owner's point 8): the public view names no WhatsApp before topic 20 — the lead, the note and the "fits" list follow the view
-  const note = capabilityNote(c, locale, view);
-  const fits = capabilityFits(c, locale, view);
+  // Copy 1107 D-10: a page whose function is hidden in every view (HIDDEN_BOTH) leads to the overview
+  if (!capabilityVisible(c)) redirect(p("/platform"));
+  const entry = entryAction(locale);
+  const points = publicPoints(c);
+  // Copy 1107 D-11: "Relacionado" names only the pages shown
+  const related = c.related.map(publishedCapability).filter((r): r is NonNullable<typeof r> => Boolean(r) && capabilityVisible(r!));
+  const note = capabilityNote(c, locale);
+  const fits = capabilityFits(c, locale);
 
   return (
     <>
@@ -67,8 +63,8 @@ export default function ProductPage({ params }: { params: { locale: string; slug
             <Reveal className="xl:col-span-6">
               <Eyebrow className="mb-4">{d.product.eyebrowPrefix} · {c.name[locale]}</Eyebrow>
               {/* R24 picture 09 (1): the module headline one step smaller than the home page's; the lead, then for whom and what it saves (3) */}
-              <Display size="l" as="h1" id="pd-h1" className="max-w-[22ch]">{capabilityText(c, "h1", locale, view)}</Display>
-              <Lead className="mt-5">{capabilityText(c, "lead", locale, view)}</Lead>
+              <Display size="l" as="h1" id="pd-h1" className="max-w-[22ch]">{capabilityText(c, "h1", locale)}</Display>
+              <Lead className="mt-5">{capabilityText(c, "lead", locale)}</Lead>
               {c.why && (
                 <ul className="mt-5 space-y-2 measure-lead" data-product-why>
                   {c.why.map((w, i) => (
@@ -98,7 +94,7 @@ export default function ProductPage({ params }: { params: { locale: string; slug
               ) : (
                 <div className="stage overflow-hidden p-2 md:p-3">
                   <div className="field-sand rounded-[20px] p-4 md:p-8">
-                    <ProductView slug={c.slug} locale={locale} view={view} />
+                    <ProductView slug={c.slug} locale={locale} />
                   </div>
                 </div>
               )}
@@ -136,7 +132,7 @@ export default function ProductPage({ params }: { params: { locale: string; slug
               </Reveal>
               <Reveal delay={120} className="stage p-6 md:p-8 xl:col-span-7">
                 <LabelChip>{d.common.example}</LabelChip>
-                <p className="mt-4 t-body-l text-text-primary">{capabilityText(c, "scenario", locale, view)}</p>
+                <p className="mt-4 t-body-l text-text-primary">{capabilityText(c, "scenario", locale)}</p>
               </Reveal>
             </div>
           </div>
@@ -152,7 +148,7 @@ export default function ProductPage({ params }: { params: { locale: string; slug
               <li key={i} className="py-4 t-body-m text-text-secondary">{f}</li>
             ))}
           </ul>
-          <Caption className="mt-4">{withChannels(d.common.qualifiers.q5, locale, view)}</Caption>
+          <Caption className="mt-4">{withChannels(d.common.qualifiers.q5, locale)}</Caption>
         </div>
       </section>
 
@@ -167,7 +163,7 @@ export default function ProductPage({ params }: { params: { locale: string; slug
                   <Link href={p(`/platform/${r.slug}`)} className="group flex min-h-[44px] items-center justify-between gap-4 py-4">
                     <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       <span className="t-heading-m text-text-primary">{r.name[locale]}</span>
-                      <span className="t-body-s text-text-secondary">{capabilityText(r, "navLine", locale, view)}</span>
+                      <span className="t-body-s text-text-secondary">{capabilityText(r, "navLine", locale)}</span>
                     </span>
                     <span className="text-text-muted transition-transform duration-micro group-hover:translate-x-1"><StatusGlyph glyph="arrow-right" /></span>
                   </Link>

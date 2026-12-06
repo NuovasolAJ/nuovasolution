@@ -1,0 +1,238 @@
+{
+ "what": "Redesign supplementary V-7 comparison without tel: links (local pre-check, no verdict)",
+ "when": "2026-12-06T15:05:07.818Z",
+ "base": "http://127.0.0.1:3179",
+ "ref": "C:/Users/Usuario/Desktop/Nuovasolution/docs/website_review/w1_1207/w1-href-ref-3446b18.json",
+ "expl": "C:/Users/Usuario/Desktop/Nuovasolution/docs/website_redesign/evidence/w1_1206/v7-erklaerliste-w1.json",
+ "routes": [
+  "/es",
+  "/en",
+  "/es/rundgang",
+  "/es/contact"
+ ],
+ "telLinksDroppedFromRef": 4,
+ "pairsCompared": 237,
+ "explained": 6,
+ "unexplainedFindings": 0,
+ "rows": [
+  {
+   "path": "/es",
+   "refCount": 67,
+   "refCountWithoutTel": 66,
+   "gotCount": 66,
+   "diffs": [
+    {
+     "i": 26,
+     "art": "href",
+     "zone": "main",
+     "text": "Inter",
+     "von": "/es?view=target&display=inter",
+     "nach": "/es?display=inter",
+     "erklaert": true,
+     "grund": "W1: der Vorschau-Schalter traegt nur noch den Schrift-Parameter; `view` wird von middleware.ts nicht mehr gelesen (toter pub-Zweig entfernt)"
+    },
+    {
+     "i": 27,
+     "art": "href",
+     "zone": "main",
+     "text": "Fraunces",
+     "von": "/es?view=target&display=fraunces",
+     "nach": "/es?display=fraunces",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    }
+   ],
+   "forms": {
+    "ref": [],
+    "got": []
+   },
+   "actions": {
+    "ref": [
+     {
+      "i": 0,
+      "tag": "a",
+      "text": "Ver cómo llega un cliente nuevo",
+      "attrs": "data-task-action=captar data-demo-open=webform"
+     },
+     {
+      "i": 1,
+      "tag": "a",
+      "text": "Ver cómo propone inmuebles",
+      "attrs": "data-task-action=reactivar data-chapter-jump=grow"
+     }
+    ],
+    "got": [
+     {
+      "i": 0,
+      "tag": "a",
+      "text": "Ver cómo llega un cliente nuevo",
+      "attrs": "data-task-action=captar data-demo-open=webform"
+     },
+     {
+      "i": 1,
+      "tag": "a",
+      "text": "Ver cómo propone inmuebles",
+      "attrs": "data-task-action=reactivar data-chapter-jump=grow"
+     }
+    ]
+   },
+   "verdict": "JA (without tel:)"
+  },
+  {
+   "path": "/en",
+   "refCount": 67,
+   "refCountWithoutTel": 66,
+   "gotCount": 66,
+   "diffs": [
+    {
+     "i": 26,
+     "art": "href",
+     "zone": "main",
+     "text": "Inter",
+     "von": "/en?view=target&display=inter",
+     "nach": "/en?display=inter",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    },
+    {
+     "i": 27,
+     "art": "href",
+     "zone": "main",
+     "text": "Fraunces",
+     "von": "/en?view=target&display=fraunces",
+     "nach": "/en?display=fraunces",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    }
+   ],
+   "forms": {
+    "ref": [],
+    "got": []
+   },
+   "actions": {
+    "ref": [
+     {
+      "i": 0,
+      "tag": "a",
+      "text": "See how a new client comes in",
+      "attrs": "data-task-action=captar data-demo-open=webform"
+     },
+     {
+      "i": 1,
+      "tag": "a",
+      "text": "See how it suggests properties",
+      "attrs": "data-task-action=reactivar data-chapter-jump=grow"
+     }
+    ],
+    "got": [
+     {
+      "i": 0,
+      "tag": "a",
+      "text": "See how a new client comes in",
+      "attrs": "data-task-action=captar data-demo-open=webform"
+     },
+     {
+      "i": 1,
+      "tag": "a",
+      "text": "See how it suggests properties",
+      "attrs": "data-task-action=reactivar data-chapter-jump=grow"
+     }
+    ]
+   },
+   "verdict": "JA (without tel:)"
+  },
+  {
+   "path": "/es/rundgang",
+   "refCount": 67,
+   "refCountWithoutTel": 66,
+   "gotCount": 66,
+   "diffs": [
+    {
+     "i": 26,
+     "art": "href",
+     "zone": "main",
+     "text": "Inter",
+     "von": "/es/rundgang?view=target&display=inter",
+     "nach": "/es/rundgang?display=inter",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    },
+    {
+     "i": 27,
+     "art": "href",
+     "zone": "main",
+     "text": "Fraunces",
+     "von": "/es/rundgang?view=target&display=fraunces",
+     "nach": "/es/rundgang?display=fraunces",
+     "erklaert": true,
+     "grund": "W1: wie oben"
+    }
+   ],
+   "forms": {
+    "ref": [],
+    "got": []
+   },
+   "actions": {
+    "ref": [
+     {
+      "i": 0,
+      "tag": "a",
+      "text": "Ver cómo llega un cliente nuevo",
+      "attrs": "data-task-action=captar data-demo-open=webform"
+     },
+     {
+      "i": 1,
+      "tag": "a",
+      "text": "Ver cómo propone inmuebles",
+      "attrs": "data-task-action=reactivar data-chapter-jump=grow"
+     }
+    ],
+    "got": [
+     {
+      "i": 0,
+      "tag": "a",
+      "text": "Ver cómo llega un cliente nuevo",
+      "attrs": "data-task-action=captar data-demo-open=webform"
+     },
+     {
+      "i": 1,
+      "tag": "a",
+      "text": "Ver cómo propone inmuebles",
+      "attrs": "data-task-action=reactivar data-chapter-jump=grow"
+     }
+    ]
+   },
+   "verdict": "JA (without tel:)"
+  },
+  {
+   "path": "/es/contact",
+   "refCount": 40,
+   "refCountWithoutTel": 39,
+   "gotCount": 39,
+   "diffs": [],
+   "forms": {
+    "ref": [
+     {
+      "i": 0,
+      "action": null,
+      "method": null,
+      "fields": "agency:input,name:input,email:email,phone:tel,interest:select,message:textarea,web:input"
+     }
+    ],
+    "got": [
+     {
+      "i": 0,
+      "action": null,
+      "method": null,
+      "fields": "agency:input,name:input,email:email,phone:tel,interest:select,message:textarea,web:input"
+     }
+    ]
+   },
+   "actions": {
+    "ref": [],
+    "got": []
+   },
+   "verdict": "JA (without tel:)"
+  }
+ ]
+}

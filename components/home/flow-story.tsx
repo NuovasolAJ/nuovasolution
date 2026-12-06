@@ -6,7 +6,6 @@ import { Check } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
 import { demoChannels, demoWords } from "@/lib/content/home-demo";
-import type { ClaimView } from "@/lib/claims";
 import { Rise } from "@/components/ui/motion";
 import { cn } from "@/lib/utils";
 
@@ -18,10 +17,10 @@ import { cn } from "@/lib/utils";
  * disagree. On a narrow window every step carries its piece under it (no sticky frame). With reduced motion and without JavaScript
  * everything stands at once, and no step is ever so pale that it looks switched off.
  */
-export function FlowStory({ locale, view }: { locale: Locale; view: ClaimView }) {
+export function FlowStory({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = home1103.flow;
-  const nodes = w.nodes(locale, view);
+  const nodes = w.nodes(locale);
   const c = demoChannels.find((x) => x.key === "whatsapp")!;
   const chat = c.chat!;
   const reduce = useReducedMotion();
