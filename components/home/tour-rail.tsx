@@ -15,6 +15,10 @@ import { VILLA_RAIL, VILLA_STOPS, stopIndex } from "@/lib/content/villa-ride";
  * `--vr-side` names (left by default; 3D's table says the left third is not quiet at every card stop — the owner decides on the real
  * frames). Phone: the open card above the fixed bar, the four heads as one slim row of short labels under it.
  *
+ * 07.12., the owner's note on the ride ("the window is open the whole time and covers a lot"): `VILLA_RAIL.mode` names the variant —
+ * "a" 280 px and folded to the heads between stops, "b" shown only while the ride holds at a stop, "ab" both (built default), "c" as
+ * before. The CSS reads `data-rail-mode` and `data-rail-held`; the stage's `villa-held` event says whether the ride holds.
+ *
  * The rail is a duplicate over the picture for the ride only: aria-hidden, its links unfocusable (`noFocus`), the agency-tasks section
  * on the page stays the real, focusable content. It appears at the first card stop and leaves after the last (the pan); it reads the
  * stage's `villa-stop` event and nothing else.
@@ -24,10 +28,14 @@ export function TourRail({ locale }: { locale: Locale }) {
   const cardStops = VILLA_STOPS.filter((s) => s.card);
   const tasks = cardStops.map((s) => agencyTasks.tasks.find((t) => t.key === s.card)!).filter(Boolean);
   const [stop, setStop] = useState<number>(-1);
+  // 07.12. (variants A/B): whether the ride holds at a stop right now — the stage's `villa-held` event; true until the first move
+  const [held, setHeld] = useState<boolean>(true);
   useEffect(() => {
     const on = (e: Event) => setStop((e as CustomEvent<{ index: number }>).detail.index);
+    const onHeld = (e: Event) => setHeld((e as CustomEvent<{ held: boolean }>).detail.held);
     window.addEventListener("villa-stop", on);
-    return () => window.removeEventListener("villa-stop", on);
+    window.addEventListener("villa-held", onHeld);
+    return () => { window.removeEventListener("villa-stop", on); window.removeEventListener("villa-held", onHeld); };
   }, []);
   const from = stopIndex(VILLA_RAIL.from), to = stopIndex(VILLA_RAIL.to);
   const shown = stop >= from && stop <= to;
@@ -36,7 +44,7 @@ export function TourRail({ locale }: { locale: Locale }) {
   cardStops.forEach((s, i) => { if (stopIndex(s.key) <= stop) open = i; });
   const mark = l(agencyTasks.mark);
   return (
-    <aside className="vr" data-villa-rail data-rail={shown ? "shown" : "hidden"} data-rail-open={open >= 0 ? cardStops[open].key : "none"} aria-hidden="true">
+    <aside className="vr" data-villa-rail data-rail={shown ? "shown" : "hidden"} data-rail-open={open >= 0 ? cardStops[open].key : "none"} data-rail-mode={VILLA_RAIL.mode} data-rail-held={held ? "yes" : "no"} aria-hidden="true">
       <ol className="vr-heads">
         {tasks.map((t, i) => (
           <li key={t.key} className="vr-head" data-state={i < open ? "done" : i === open ? "open" : "next"}>

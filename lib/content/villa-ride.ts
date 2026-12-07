@@ -81,7 +81,13 @@ export const VILLA_MAP: [string, string][] = [
 ];
 
 /** The rail shows from the first card stop to the last one and leaves in the pan (the owner's C: appears at the hall, leaves in the pan). */
-export const VILLA_RAIL = { from: "hall", to: "pool" } as const;
+/**
+ * The rail's span (first and last card stop) and its variant, 07.12. — the owner saw the ride: "this window is open the whole time
+ * and covers a lot". `mode`: "c" = as built on 389d929 (400 px, the last card stays open between stops); "a" = 280 px wide and, between
+ * two stops, folded to the four heads; "b" = shown only while the ride holds at a stop, hidden between; "ab" = both (Audit's
+ * recommendation to the owner; the owner decides on the before/after pictures). Phones keep the sheet in every mode.
+ */
+export const VILLA_RAIL = { from: "hall", to: "pool", mode: "ab" } as const satisfies { from: string; to: string; mode: "c" | "a" | "b" | "ab" };
 
 /** The engine's budget (draft §2): decoded bitmaps kept around the current frame, files prefetched to each side of it, parallel loads. */
 export const VILLA_BUDGET = { decodeWindow: 32, prefetch: 48, inFlight: 6, maxDpr: 2 } as const;

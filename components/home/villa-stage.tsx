@@ -186,7 +186,7 @@ export function VillaStage() {
       ctx.drawImage(bm, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
       ctx.globalAlpha = 1;
     };
-    let lastStop = -1, lastDrawn = "";
+    let lastStop = -1, lastDrawn = "", lastHeld: boolean | null = null;
     const paint = () => {
       if (!spans.length) return;
       fit();
@@ -210,6 +210,14 @@ export function VillaStage() {
       }
       el.setAttribute("data-villa-frame", String(frame));
       el.setAttribute("data-villa-t", t.toFixed(2));
+      // 07.12. (rail variants A/B): "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached);
+      // between the two the ride moves. The rail folds or hides on this signal.
+      const held = t <= 0 || t >= 1;
+      if (held !== lastHeld) {
+        lastHeld = held;
+        el.setAttribute("data-villa-held", held ? "yes" : "no");
+        window.dispatchEvent(new CustomEvent("villa-held", { detail: { held } }));
+      }
       // a new stop, or a scrub that moved a third of the prefetch window: plan the loads around the new frame and trim the decoded set
       if (stopIdx !== lastStop || Math.abs(frame - planned) > VILLA_BUDGET.prefetch / 3) {
         if (stopIdx !== lastStop) {

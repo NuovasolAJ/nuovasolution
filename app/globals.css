@@ -2476,8 +2476,19 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 @media (max-width: 1023px) { .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(180deg, rgba(12, 12, 14, 0.62) 0%, rgba(12, 12, 14, 0.66) 50%, rgba(12, 12, 14, 0.74) 100%); } }
 /* The rail (variant C): a light limestone panel, the owner's note — closed heads small (13 px, 36 px), the rail no wider than the open card,
    padding 8 px, nothing else on it. Anchored on --vr-side (left by default; the owner decides on the real frames). It never takes a pointer event. */
-.vr { --vr-side: left; position: fixed; z-index: 2; top: calc(var(--header-h) + 24px); width: min(400px, 30vw); display: grid; gap: 8px; padding: 8px; border-radius: 20px; background: rgba(250, 249, 246, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 30px 70px -44px rgba(26, 25, 23, 0.45); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms; }
+.vr { --vr-side: left; --vr-w: 400px; position: fixed; z-index: 2; top: calc(var(--header-h) + 24px); width: min(var(--vr-w), 30vw); display: grid; gap: 8px; padding: 8px; border-radius: 20px; background: rgba(250, 249, 246, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 30px 70px -44px rgba(26, 25, 23, 0.45); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms; }
 .vr[data-rail="shown"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+/* 07.12. (the owner saw the ride: "the window is open the whole time and covers a lot"): variant A = the rail 280 px wide and, between two
+   stops, folded to the four heads; variant B = the rail only while the ride holds at a stop, hidden between stops; A+B = both (Audit's
+   recommendation to the owner). `data-rail-mode` names the variant (lib/content/villa-ride.ts VILLA_RAIL.mode), `data-rail-held` says
+   whether the ride holds at a stop right now (the stage's `villa-stop` detail). Phones keep the sheet as it is. */
+.vr[data-rail-mode="a"], .vr[data-rail-mode="ab"] { --vr-w: 280px; }
+/* at 280 px the card carries its words and its button only — the WhatsApp example (the proof) stays on the page's own section, as on the
+   phone sheet; with the proof inside, the card grew to 736 px and left the 768 px viewport (measured 07.12.) */
+.vr[data-rail-mode="a"] .at-proof, .vr[data-rail-mode="ab"] .at-proof { display: none; }
+.vr[data-rail-mode="a"] .at-card, .vr[data-rail-mode="ab"] .at-card { grid-template-columns: minmax(0, 1fr); } /* one column: the words take the whole 280 px */
+.vr[data-rail-mode="a"][data-rail-held="no"] .vr-cards { display: none; }
+.vr[data-rail-mode="b"][data-rail-held="no"], .vr[data-rail-mode="ab"][data-rail-held="no"] { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms; }
 .vr:not([style*="--vr-side: right"]) { left: max(var(--gutter), calc((100vw - 1200px) / 2)); }
 .vr-heads { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .vr-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 10px; font-size: 0.8125rem; line-height: 1; color: var(--text-secondary); }
