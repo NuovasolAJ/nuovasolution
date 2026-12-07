@@ -29,10 +29,14 @@ export function fmtDate(locale: Locale, iso: string | null, withTime = false, ti
 /**
  * F94 (2), Audit 49ea40af: the week's last day. The contract names `period.to` as Sunday 23:59:59 in the tenant's timezone
  * (REPORTS_CONTRACT_REQUEST_1010 §2); a backend that sends the instant in UTC (Sunday 23:59:59Z = Monday 00:59 in Madrid) or as an
- * exclusive end (Monday 00:00) made the page print the Monday. An end instant that falls in the first hours of a day names the
- * day before it — a week never ends at breakfast. WORKING until API names its encoding of `to`.
+ * exclusive end (Monday 00:00) made the page print the Monday.
+ * API's answer (07.12., via Audit): the backend sends `period.last_day` = the Sunday as `YYYY-MM-DD` next to `to`
+ * (`…T23:59:59+01:00`, summer +02:00) — so the day is shown as the backend names it, with no instant conversion. The guard below
+ * stays for a report without `last_day` (API has not read the login report's own payload; `to_is_exclusive` is sent as true
+ * although 23:59:59 is sent — contradictory): an end instant that falls in the first hours of a day names the day before it.
  */
-export function fmtPeriodEnd(locale: Locale, iso: string | null, timeZone = "Europe/Madrid"): string {
+export function fmtPeriodEnd(locale: Locale, iso: string | null, timeZone = "Europe/Madrid", lastDay: string | null = null): string {
+  if (lastDay && /^\d{4}-\d{2}-\d{2}$/.test(lastDay)) return fmtDate(locale, `${lastDay}T12:00:00Z`, false, "UTC");
   if (!iso) return "";
   const t = new Date(iso);
   if (Number.isNaN(t.getTime())) return "";
@@ -114,7 +118,7 @@ export function WeeklyReportView({ locale, report }: { locale: Locale; report: W
 
       <h2 className="t-heading-m text-text-primary">{l(w.detailsTitle)}</h2>
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="stage p-5"><p className="t-caption text-text-muted">{l(w.period)}</p><p className="mt-1 t-body-m font-medium text-text-primary" data-report-period>{fmtDate(locale, report.period.from, false, tz)} – {fmtPeriodEnd(locale, report.period.to, tz)}</p><p className="t-caption text-text-muted">{report.period.timezone}</p></div>
+        <div className="stage p-5"><p className="t-caption text-text-muted">{l(w.period)}</p><p className="mt-1 t-body-m font-medium text-text-primary" data-report-period>{fmtDate(locale, report.period.from, false, tz)} – {fmtPeriodEnd(locale, report.period.to, tz, report.period.last_day)}</p><p className="t-caption text-text-muted">{report.period.timezone}</p></div>
         <div className="stage p-5"><p className="t-caption text-text-muted">{l(w.generated)}</p><p className="mt-1 t-body-m font-medium text-text-primary">{fmtDate(locale, report.generated_at, true, tz) || l(w.notMeasured)}</p></div>
         <div className="stage p-5"><p className="t-caption text-text-muted">{l(w.basis)}</p><p className="mt-1 t-body-s text-text-primary" data-report-basis={channels.length ? "channels" : "none"}>{basisText}</p></div>
       </div>

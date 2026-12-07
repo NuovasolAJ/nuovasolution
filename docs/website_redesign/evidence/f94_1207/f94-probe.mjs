@@ -12,7 +12,8 @@ const root = base.replace(/\/$/, "");
 const out = [];
 const log = (s) => { out.push(s); console.log(s); };
 // growth-utc / growth-excl: the week's end as "2026-10-11T23:59:59Z" / "2026-10-12T00:00:00+02:00" — the fault state of F94 (2); the page must still print the Sunday
-const VARIANTS = ["growth", "essential", "trial", "growth-empty", "essential-empty", "trial-empty", "growth-utc", "growth-excl"];
+// growth-ld: last_day "2026-10-11" next to a `to` of Monday 15:00 — the named day must win over the guard (precedence check)
+const VARIANTS = ["growth", "essential", "trial", "growth-empty", "essential-empty", "trial-empty", "growth-utc", "growth-excl", "growth-ld"];
 let findings = 0;
 
 const run = async () => {

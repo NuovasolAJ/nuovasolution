@@ -20,7 +20,8 @@ import { BackendRefusal, tenantApi, type Json } from "./supabase";
 export type ReportChannel = "whatsapp" | "email" | "webform" | "phone";
 
 export interface WeeklyReport {
-  period: { from: string; to: string; timezone: string; label: string | null };
+  /** `last_day`: the week's last calendar day as `YYYY-MM-DD` (API, 07.12. via Audit: sent next to `to`; shown as is, no instant conversion). */
+  period: { from: string; to: string; last_day: string | null; timezone: string; label: string | null };
   generated_at: string | null;
   basis: { channels: ReportChannel[]; source: string };
   counts: {
@@ -47,6 +48,8 @@ export type WeeklyReportResult = { kind: "report"; report: WeeklyReport } | { ki
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const iso = (v: unknown): string | null => (typeof v === "string" && !Number.isNaN(Date.parse(v)) ? v : null);
 const str = (v: unknown, max = 200): string | null => (typeof v === "string" && v.trim() ? v.slice(0, max) : null);
+/** a calendar day `YYYY-MM-DD` and nothing else (no instant, no offset) */
+const day = (v: unknown): string | null => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) ? v : null);
 const CHANNELS: ReportChannel[] = ["whatsapp", "email", "webform", "phone"];
 
 function reduce(raw: Json, stub: boolean): WeeklyReport {
@@ -58,7 +61,7 @@ function reduce(raw: Json, stub: boolean): WeeklyReport {
   const prev = raw.previous && typeof raw.previous === "object" ? (raw.previous as Json) : null;
   const plan = (raw.plan ?? {}) as Json;
   return {
-    period: { from: iso(p.from) ?? "", to: iso(p.to) ?? "", timezone: str(p.timezone, 40) ?? "Europe/Madrid", label: str(p.label, 60) },
+    period: { from: iso(p.from) ?? "", to: iso(p.to) ?? "", last_day: day(p.last_day), timezone: str(p.timezone, 40) ?? "Europe/Madrid", label: str(p.label, 60) },
     generated_at: iso(raw.generated_at),
     basis: { channels: (Array.isArray((raw.basis as Json)?.channels) ? ((raw.basis as Json).channels as unknown[]) : []).filter((x): x is ReportChannel => CHANNELS.includes(x as ReportChannel)), source: str((raw.basis as Json)?.source, 80) ?? "nuova_records" },
     counts: {
@@ -91,11 +94,14 @@ function stubReport(variant = ""): WeeklyReport {
   const [planWord, modeWord] = variant.split("-");
   const empty = modeWord === "empty";
   const plan = planWord === "trial" ? { code: "essential", trial: true } : planWord === "essential" ? { code: "essential", trial: false } : { code: "growth", trial: false };
-  // `-utc` and `-excl`: the two encodings of the week's end that made the page print the Monday (the fault state, for the probe)
-  const to = modeWord === "utc" ? "2026-10-11T23:59:59Z" : modeWord === "excl" ? "2026-10-12T00:00:00+02:00" : "2026-10-11T23:59:59+02:00";
+  // `-utc` and `-excl`: the two encodings of the week's end that made the page print the Monday (the fault state, for the probe) —
+  // both WITHOUT `last_day`, so the guard path is what the probe sees. `-ld`: `last_day` next to a `to` the guard would read as the
+  // Monday (precedence check: the day the backend names wins). Default and `-empty`: `to` + `last_day` as API sends them (07.12.).
+  const to = modeWord === "utc" ? "2026-10-11T23:59:59Z" : modeWord === "excl" ? "2026-10-12T00:00:00+02:00" : modeWord === "ld" ? "2026-10-12T15:00:00+02:00" : "2026-10-11T23:59:59+02:00";
+  const last_day = modeWord === "utc" || modeWord === "excl" ? undefined : "2026-10-11";
   const period = empty
-    ? { from: "2026-11-30T00:00:00+01:00", to: "2026-12-06T23:59:59+01:00", timezone: "Europe/Madrid", label: null }
-    : { from: "2026-10-05T00:00:00+02:00", to, timezone: "Europe/Madrid", label: null };
+    ? { from: "2026-11-30T00:00:00+01:00", to: "2026-12-06T23:59:59+01:00", last_day: "2026-12-06", timezone: "Europe/Madrid", label: null }
+    : { from: "2026-10-05T00:00:00+02:00", to, last_day, timezone: "Europe/Madrid", label: null };
   return reduce(
     empty
       ? { period, generated_at: "2026-12-07T06:00:00+01:00", basis: { channels: [], source: "nuova_records" }, counts: {}, previous: null, open_actions: [], plan }

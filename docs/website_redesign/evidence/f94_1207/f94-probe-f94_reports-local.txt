@@ -14,6 +14,8 @@ es growth-utc      plan=growth period="5 oct 2026 – 11 oct 2026" handled="23 /
    email subject="Tu semana en NuovaSolution: 23 consultas atendidas" -> JA
 es growth-excl     plan=growth period="5 oct 2026 – 11 oct 2026" handled="23 / 23 consultas respondidas y registradas de 23 recibidas" chances="6 visitas pedidas · 4 acordadas por el equipo · 2 valoraciones pedidas" basis=channels trend=full missing="-" -> JA
    email subject="Tu semana en NuovaSolution: 23 consultas atendidas" -> JA
+es growth-ld       plan=growth period="5 oct 2026 – 11 oct 2026" handled="23 / 23 consultas respondidas y registradas de 23 recibidas" chances="6 visitas pedidas · 4 acordadas por el equipo · 2 valoraciones pedidas" basis=channels trend=full missing="-" -> JA
+   email subject="Tu semana en NuovaSolution: 23 consultas atendidas" -> JA
 en growth          plan=growth period="5 Oct 2026 – 11 Oct 2026" handled="23 / 23 enquiries answered and recorded out of 23 received" chances="6 viewings asked for · 4 agreed by the team · 2 valuations asked for" basis=channels trend=full missing="-" -> JA
    email subject="Your week in NuovaSolution: 23 enquiries answered" -> JA
 en essential       plan=essential period="5 Oct 2026 – 11 Oct 2026" handled="23 / 23 enquiries answered and recorded out of 23 received" chances="6 viewings asked for · 4 agreed by the team · 2 valuations asked for" basis=channels trend=full missing="-" -> JA
@@ -29,6 +31,8 @@ en trial-empty     plan=essential period="30 Nov 2026 – 6 Dec 2026" handled="N
 en growth-utc      plan=growth period="5 Oct 2026 – 11 Oct 2026" handled="23 / 23 enquiries answered and recorded out of 23 received" chances="6 viewings asked for · 4 agreed by the team · 2 valuations asked for" basis=channels trend=full missing="-" -> JA
    email subject="Your week in NuovaSolution: 23 enquiries answered" -> JA
 en growth-excl     plan=growth period="5 Oct 2026 – 11 Oct 2026" handled="23 / 23 enquiries answered and recorded out of 23 received" chances="6 viewings asked for · 4 agreed by the team · 2 valuations asked for" basis=channels trend=full missing="-" -> JA
+   email subject="Your week in NuovaSolution: 23 enquiries answered" -> JA
+en growth-ld       plan=growth period="5 Oct 2026 – 11 Oct 2026" handled="23 / 23 enquiries answered and recorded out of 23 received" chances="6 viewings asked for · 4 agreed by the team · 2 valuations asked for" basis=channels trend=full missing="-" -> JA
    email subject="Your week in NuovaSolution: 23 enquiries answered" -> JA
 
 findings: 0

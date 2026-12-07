@@ -68,7 +68,7 @@ export function WeeklyEmail({ locale, report, reportUrl, agencyName, logoUrl, pe
         eyebrow={`${l(w.eyebrowMail)} · ${agency}`}
         subject={subject}
         greeting={fill(l(w.greeting), { name }).replace(" ,", ",")}
-        summary={zero ? <p style={{ margin: 0 }}>{zeroLine}</p> : <><p style={{ margin: 0 }}>{fill(l(w.opening), { agency, from: fmtDate(locale, report.period.from, false, tz), to: fmtPeriodEnd(locale, report.period.to, tz) })}</p>{basisLine && <p style={{ margin: "6px 0 0", color: "#635f58", fontSize: 14 }}>{basisLine}</p>}</>}
+        summary={zero ? <p style={{ margin: 0 }}>{zeroLine}</p> : <><p style={{ margin: 0 }}>{fill(l(w.opening), { agency, from: fmtDate(locale, report.period.from, false, tz), to: fmtPeriodEnd(locale, report.period.to, tz, report.period.last_day) })}</p>{basisLine && <p style={{ margin: "6px 0 0", color: "#635f58", fontSize: 14 }}>{basisLine}</p>}</>}
         tiles={tiles}
         figures={figures}
         openActions={openActions}
