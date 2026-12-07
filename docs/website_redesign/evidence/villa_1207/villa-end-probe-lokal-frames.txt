@@ -1,0 +1,6 @@
+villa-end-probe.mjs — is the closing picture (bird, frame 240) reached at the end of the page? local build with the real frames, /es/villa, 07.12.
+(the frame-loading probe's first two runs ended up to 119 px short of the bottom / on a stale document height — probe artefact, corrected in run 3)
+
+1366 {"scrollHeight":13806,"h":768,"yMax":13038,"faq":[11215,12195],"closing":[12195,13175],"footer":[13207,13806],"yMax-600":"bird f240 t0.00","yMax-400":"bird f240 t0.00","yMax-240":"bird f240 t0.00","yMax-120":"bird f240 t0.00","yMax-60":"bird f240 t0.00","yMax-0":"bird f240 t0.00"}
+1920 {"scrollHeight":14123,"h":1080,"yMax":13043,"faq":[11532,12512],"closing":[12512,13492],"footer":[13524,14123],"yMax-600":"bird f240 t0.00","yMax-400":"bird f240 t0.00","yMax-240":"bird f240 t0.00","yMax-120":"bird f240 t0.00","yMax-60":"bird f240 t0.00","yMax-0":"bird f240 t0.00"}
+390 {"scrollHeight":18134,"h":844,"yMax":17290,"faq":[15047,16027],"closing":[16027,17007],"footer":[17039,18134],"yMax-600":"bird f240 t0.00","yMax-400":"bird f240 t0.00","yMax-240":"bird f240 t0.00","yMax-120":"bird f240 t0.00","yMax-60":"bird f240 t0.00","yMax-0":"bird f240 t0.00"}

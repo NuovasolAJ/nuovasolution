@@ -1,0 +1,1 @@
+sha256sum -c: 240 OK, 0 FAILED (07.12. 09:1x, against C:/src/nuova-3d/deliverables/villa/renders/desktop_1920x1080)

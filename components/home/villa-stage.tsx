@@ -10,8 +10,9 @@ import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_SOURCE, VILLA_STOPS, stopI
  * requestAnimationFrame, no React state per frame (as tour-stage.tsx does today). Both directions, exact, still the moment the scroll stops.
  *
  * Loading (draft §2): the current stop's held frame first, then every stop's held frame (they are the stills fallback), then the moving
- * frames in order of distance from the current frame, `inFlight` at a time; decoded `ImageBitmap`s are kept only in a window of
- * `decodeWindow` frames around the current one (240 decoded 1080p frames would be ~2 GB), the compressed files stay in the browser cache.
+ * frames inside a prefetch window (`prefetch` to each side) in order of distance, `inFlight` at a time; the plan is renewed at every stop
+ * and whenever a scrub has moved a third of the window. The compressed files are kept for the visit (one request per frame), decoded
+ * `ImageBitmap`s only in a window of `decodeWindow` frames around the current one (240 decoded 1080p frames would be ~2 GB).
  *
  * Stills mode (reduced motion, Save-Data, 2g/3g, or a frame that fails to load): only the held frames are drawn and they switch at the
  * middle of the move — every section and every action stays usable without the film (the owner's rule of 27.11.).
@@ -57,49 +58,84 @@ export function VillaStage() {
       if (VILLA_SOURCE.placeholder) return VILLA_SOURCE.placeholderSrc(VILLA_STOPS[stopOf(frame)].placeholder, pickWidth(VILLA_SOURCE.placeholderWidths, needW()));
       return VILLA_SOURCE.src(pickWidth(VILLA_SOURCE.widths, needW()), frame);
     };
-    // in placeholder mode every frame of a stop is the same file: key the cache by URL, not by frame
+    // Two caches, keyed by URL (in placeholder mode every frame of a stop is the same file): the compressed files (`blobs`, fetched
+    // once per visit, ~25–60 kB each — the whole set is 4–11 MB depending on the width) and the decoded bitmaps (`bitmaps`, only a window
+    // around the current frame plus the stops' held frames; a decoded 1080p frame is ~8 MB). 07.12.: the first measured build fetched
+    // all 240 frames at the first paint and fetched a frame again every time it left the decode window — now the plan is a prefetch
+    // window and a dropped bitmap is decoded again from its blob, never fetched again.
+    const blobs = new Map<string, Blob>();
     const bitmaps = new Map<string, ImageBitmap>();
-    const loading = new Map<string, Promise<ImageBitmap | null>>();
+    const loading = new Map<string, Promise<void>>();
+    const decoding = new Map<string, Promise<ImageBitmap | null>>();
     const failed = new Set<string>();
     let inFlight = 0;
+    let curFrame = VILLA_STOPS[0].held[0];
     const queue: number[] = [];
-    const fetchBitmap = (url: string): Promise<ImageBitmap | null> => {
+    const isStopFrame = (f: number) => VILLA_STOPS.some((s) => s.held[0] === f);
+    const inWindow = (f: number) => Math.abs(f - curFrame) <= VILLA_BUDGET.decodeWindow / 2;
+    const decode = (url: string): Promise<ImageBitmap | null> => {
       if (bitmaps.has(url)) return Promise.resolve(bitmaps.get(url)!);
+      if (decoding.has(url)) return decoding.get(url)!;
+      const b = blobs.get(url);
+      if (!b) return Promise.resolve(null);
+      const p = createImageBitmap(b)
+        .then((bm) => { bitmaps.set(url, bm); return bm; })
+        .catch(() => { failed.add(url); el.setAttribute("data-villa-failed", String(failed.size)); return null; })
+        .finally(() => decoding.delete(url));
+      decoding.set(url, p);
+      return p;
+    };
+    /** fetch a frame's file once; decode it at once when it is a stop frame or inside the decode window */
+    const load = (f: number): Promise<void> => {
+      const url = urlFor(f);
+      if (blobs.has(url) || failed.has(url)) return Promise.resolve();
       if (loading.has(url)) return loading.get(url)!;
-      if (failed.has(url)) return Promise.resolve(null);
       inFlight++;
       const p = fetch(url, { cache: "force-cache" })
         .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-        .then((b) => createImageBitmap(b))
-        .then((bm) => { bitmaps.set(url, bm); return bm; })
-        .catch(() => { failed.add(url); el.setAttribute("data-villa-failed", String(failed.size)); return null; })
+        .then((b) => { blobs.set(url, b); if (isStopFrame(f) || inWindow(f)) return decode(url).then(() => undefined); })
+        .catch(() => { failed.add(url); el.setAttribute("data-villa-failed", String(failed.size)); })
         .finally(() => { inFlight--; loading.delete(url); pump(); });
       loading.set(url, p);
       return p;
+    };
+    /** the bitmap for a frame: decoded, or decoded now from its blob, or fetched — `null` while it is not there yet */
+    const ensure = (f: number): ImageBitmap | null => {
+      const url = urlFor(f);
+      const bm = bitmaps.get(url);
+      if (bm) return bm;
+      if (blobs.has(url)) decode(url).then(() => schedule());
+      else if (!loading.has(url) && !failed.has(url)) load(f).then(() => schedule());
+      return null;
     };
     const pump = () => {
       while (inFlight < VILLA_BUDGET.inFlight && queue.length) {
         const f = queue.shift()!;
         const url = urlFor(f);
-        if (!bitmaps.has(url) && !loading.has(url) && !failed.has(url)) fetchBitmap(url).then(() => schedule());
+        if (!blobs.has(url) && !loading.has(url) && !failed.has(url)) load(f).then(() => schedule());
       }
     };
-    // the loading order around a frame: the held frames of every stop first (stills fallback), then by distance from `frame`
+    // the loading order around a frame: the held frames of every stop first (stills fallback), then the prefetch window by distance
+    let planned = -1e9;
     const plan = (frame: number) => {
+      planned = frame;
       queue.length = 0;
       const seen = new Set<number>();
       const push = (f: number) => { if (f >= 1 && f <= VILLA_FRAMES.total && !seen.has(f)) { seen.add(f); queue.push(f); } };
       push(frame);
       for (const s of VILLA_STOPS) push(s.held[0]);
-      if (!stills) for (let d = 1; d <= VILLA_FRAMES.total; d++) { push(frame + d); push(frame - d); if (seen.size >= VILLA_FRAMES.total) break; }
+      if (!stills) for (let d = 1; d <= VILLA_BUDGET.prefetch; d++) { push(frame + d); push(frame - d); }
       pump();
     };
-    // the decode window: drop bitmaps whose frames are farther than the window (held frames of the stops stay — they are the fallback)
+    // the decode window: drop bitmaps whose frames are farther than the window (held frames of the stops stay — they are the fallback);
+    // their blobs stay, so coming back decodes again without a request
     const trim = (frame: number) => {
       if (VILLA_SOURCE.placeholder) return; // nine files in total
       const keep = new Set<string>(VILLA_STOPS.map((s) => urlFor(s.held[0])));
       for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f));
       bitmaps.forEach((bm, url) => { if (!keep.has(url)) { bm.close(); bitmaps.delete(url); } });
+      // and decode what is in the window already fetched, so a scrub finds its frames ready
+      for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) { const u = f >= 1 && f <= VILLA_FRAMES.total ? urlFor(f) : ""; if (u && blobs.has(u) && !bitmaps.has(u)) decode(u).then(() => schedule()); }
     };
 
     // ---------- scroll -> frame ----------
@@ -155,11 +191,12 @@ export function VillaStage() {
       if (!spans.length) return;
       fit();
       const { frame, stop, stopIdx, next, t } = frameAt();
+      curFrame = frame;
       const url = urlFor(frame);
-      const bm = bitmaps.get(url);
+      const bm = ensure(frame);
       // placeholder mode: a move between two stops is a crossfade of their two stills; film mode: the frame itself
       if (VILLA_SOURCE.placeholder && next && t > 0 && t < 1) {
-        const a = bitmaps.get(urlFor(stop.held[1])), b = bitmaps.get(urlFor(next.held[0]));
+        const a = ensure(stop.held[1]), b = ensure(next.held[0]);
         if (a) cover(a);
         if (b) cover(b, easeOut(t));
         else if (!a && bm) cover(bm);
@@ -170,14 +207,16 @@ export function VillaStage() {
         // not decoded yet: hold the nearest held frame that is (the stills fallback), never a blank
         const fb = bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0]));
         if (fb && lastDrawn !== "fb" + url) { cover(fb); lastDrawn = "fb" + url; }
-        if (!loading.has(url) && !failed.has(url)) fetchBitmap(url).then(() => schedule());
       }
       el.setAttribute("data-villa-frame", String(frame));
       el.setAttribute("data-villa-t", t.toFixed(2));
-      if (stopIdx !== lastStop) {
-        lastStop = stopIdx;
-        el.setAttribute("data-villa-stop", stop.key);
-        window.dispatchEvent(new CustomEvent("villa-stop", { detail: { stop: stop.key, index: stopIdx, frame } }));
+      // a new stop, or a scrub that moved a third of the prefetch window: plan the loads around the new frame and trim the decoded set
+      if (stopIdx !== lastStop || Math.abs(frame - planned) > VILLA_BUDGET.prefetch / 3) {
+        if (stopIdx !== lastStop) {
+          lastStop = stopIdx;
+          el.setAttribute("data-villa-stop", stop.key);
+          window.dispatchEvent(new CustomEvent("villa-stop", { detail: { stop: stop.key, index: stopIdx, frame } }));
+        }
         plan(frame);
         trim(frame);
       }
@@ -187,7 +226,7 @@ export function VillaStage() {
     const onResize = () => { measure(); schedule(); };
 
     // first paint: the first stop's held frame at the viewport width, then the plan
-    fetchBitmap(urlFor(VILLA_STOPS[0].held[0])).then(() => { measure(); paint(); plan(frameAt().frame); });
+    load(VILLA_STOPS[0].held[0]).then(() => { measure(); paint(); plan(frameAt().frame); });
     measure(); schedule();
     const t1 = setTimeout(onResize, 600), t2 = setTimeout(onResize, 2000);
     const ro = new ResizeObserver(onResize); ro.observe(document.body);

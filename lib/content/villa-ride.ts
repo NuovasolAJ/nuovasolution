@@ -7,10 +7,10 @@
  * of its range moves to the next stop; the three "durchgang" rows of the CSV are the moving ranges between two stops and need no row
  * here — the engine passes through them on the way from one held frame to the next.
  *
- * SCAFFOLD STATE (06.12.): `VILLA_SOURCE.placeholder = true` — no villa frame is in the repo yet. Every stop draws one of the licensed
- * Rundgang stills (public/media/tour, Pexels License, FOTOS_LIZENZ_1124_v1.md) as its stand-in, and the engine crossfades between
- * stand-ins where it would scrub frames. Monday's asset pipeline writes `/media/villa/<width>/f-NNN.webp` from 3D's PNGs and flips the
- * flag; nothing else changes. No new binary enters the repo with the scaffold.
+ * FRAMES (07.12.): `public/media/villa/{960,1366,1920}/f-NNN.webp`, written by `scripts/villa-frames.mjs` from 3D's desktop set
+ * (1920 x 1080 PNG, 16 bit -> 8 bit sRGB, the site's black-and-white treatment, WebP q78). The pipeline works per frame number and is
+ * idempotent, so a re-render replaces only its own frames. `placeholder: true` switches the licensed Rundgang stills back in as stand-ins
+ * (the scaffold state of 06.12.); the engine then crossfades between stills where it would scrub frames.
  */
 export type VillaStop = {
   key: string;
@@ -32,7 +32,7 @@ export const VILLA_FRAMES = { total: 240, width: 1920, height: 1080 } as const;
 
 /** Where the frames come from. `widths` are the derived web sizes (Monday's pipeline); `placeholder` switches the stand-ins on. */
 export const VILLA_SOURCE = {
-  placeholder: true,
+  placeholder: false, // 07.12.: the 240 frames are in public/media/villa (scripts/villa-frames.mjs, 3D's desktop set of 06.12., SHA256 checked)
   widths: [960, 1366, 1920] as const,
   src: (width: number, frame: number) => `/media/villa/${width}/f-${String(frame).padStart(3, "0")}.webp`,
   placeholderWidths: [960, 1280, 1920] as const,
@@ -83,7 +83,7 @@ export const VILLA_MAP: [string, string][] = [
 /** The rail shows from the first card stop to the last one and leaves in the pan (the owner's C: appears at the hall, leaves in the pan). */
 export const VILLA_RAIL = { from: "hall", to: "pool" } as const;
 
-/** The engine's budget (draft §2): decoded bitmaps kept around the current frame, parallel loads. */
-export const VILLA_BUDGET = { decodeWindow: 32, inFlight: 6, maxDpr: 2 } as const;
+/** The engine's budget (draft §2): decoded bitmaps kept around the current frame, files prefetched to each side of it, parallel loads. */
+export const VILLA_BUDGET = { decodeWindow: 32, prefetch: 48, inFlight: 6, maxDpr: 2 } as const;
 
 export const stopIndex = (key: string) => VILLA_STOPS.findIndex((s) => s.key === key);
