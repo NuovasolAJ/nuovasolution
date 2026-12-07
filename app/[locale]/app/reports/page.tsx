@@ -28,8 +28,9 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
  * registration step) → package (the entitlement `reporting.basic`; a denied flag shows the one sentence) →
  * the report itself, which the backend scopes to the tenant of the session. A hidden button is never the guard.
  */
-export default async function ReportsPage({ params }: { params: { locale: string } }) {
+export default async function ReportsPage({ params, searchParams }: { params: { locale: string }; searchParams?: { stub?: string } }) {
   const locale = params.locale as Locale;
+  const stubVariant = typeof searchParams?.stub === "string" ? searchParams.stub : undefined; // stub mode only (F94 contexts); ignored by the real read
   requireSession(locale, "/app/reports");
   const d = getDictionary(locale);
   const l = <T,>(x: Record<Locale, T>) => x[locale];
@@ -43,7 +44,7 @@ export default async function ReportsPage({ params }: { params: { locale: string
     if (bundle.kind === "register") redirect(p("/onboarding"));
     const ent = await getEntitlements().catch(() => null);
     if (ent && ent.data.features["reporting.basic"] === "denied") result = { kind: "not_entitled" };
-    else result = await getWeeklyReport();
+    else result = await getWeeklyReport(stubVariant);
   } catch (e) {
     const code = e instanceof BackendRefusal ? e.code : "generic";
     if (code === "no_session") redirect(loginHref(locale, "/app/reports", { state: "expired" }));
@@ -62,7 +63,7 @@ export default async function ReportsPage({ params }: { params: { locale: string
           </div>
           <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 t-body-s">
             <Link href={p("/app")} className="font-medium text-text-primary underline decoration-line-strong underline-offset-4 hover:decoration-ink-950">{l(w.back)}</Link>
-            {result?.kind === "report" && <Link href={p("/app/reports/email")} className="font-medium text-text-primary underline decoration-line-strong underline-offset-4 hover:decoration-ink-950" data-report-email-link>{l(w.emailPreview)}</Link>}
+            {result?.kind === "report" && <Link href={p("/app/reports/email") + (stubVariant ? `?stub=${encodeURIComponent(stubVariant)}` : "")} className="font-medium text-text-primary underline decoration-line-strong underline-offset-4 hover:decoration-ink-950" data-report-email-link>{l(w.emailPreview)}</Link>}
           </p>
         </div>
       </Section>

@@ -21,8 +21,9 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
 }
 
 /** The Monday email, previewed inside the login with the agency's own report (same guards as the report). */
-export default async function ReportEmailPage({ params }: { params: { locale: string } }) {
+export default async function ReportEmailPage({ params, searchParams }: { params: { locale: string }; searchParams?: { stub?: string } }) {
   const locale = params.locale as Locale;
+  const stubVariant = typeof searchParams?.stub === "string" ? searchParams.stub : undefined; // stub mode only (F94 contexts)
   requireSession(locale, "/app/reports/email");
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = appWords.email;
@@ -33,7 +34,7 @@ export default async function ReportEmailPage({ params }: { params: { locale: st
     const bundle = await getOnboardingBundle();
     if (bundle.kind === "register") redirect(p("/onboarding"));
     agencyName = bundle.profile.business.name ?? null;
-    const r = await getWeeklyReport();
+    const r = await getWeeklyReport(stubVariant);
     if (r.kind !== "report") redirect(p("/app/reports"));
     report = r.report;
   } catch (e) {
