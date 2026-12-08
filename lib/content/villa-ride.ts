@@ -13,16 +13,12 @@
  * idempotent, so a re-render replaces only its own frames. `placeholder: true` switches the licensed Rundgang stills back in as stand-ins
  * (the scaffold state of 06.12.); the engine then crossfades between stills where it would scrub frames.
  */
-import type { Locale } from "@/lib/i18n/config";
-
 export type VillaStop = {
   key: string;
   /** the first and last held (still) frame, 1-based, from 3D's table */
   held: [number, number];
   /** the last frame that still belongs to this stop (the move to the next stop ends here) */
   last: number;
-  /** a card of the rail stands here (variant C): the agency task's key (lib/content/agency-tasks.ts) */
-  card?: string;
   /** the portrait crop's centre until the portrait set lands (x %, y % of the desktop frame; 3D's table, null = not delivered yet) */
   focal: [number, number] | null;
   /** 3D: is the left third of the frame quiet during the hold (the rail stands there) — "ja" / "nein" from the table, null = open */
@@ -43,22 +39,19 @@ export const VILLA_SOURCE = {
 };
 
 /**
- * The nine held stops in ride order. The rail's four cards (the owner: C) stand at hall, room, balcony, pool — the draft's §1 table.
- * Which agency task stands at which stop is this table's business: the hall gets "Atiende por ti" (the enquiry arrives), the bedroom
- * "Cada mañana, el día claro", the pool "Reactiva tus contactos"; the balcony's card is the team-roles card the draft names, which has
- * no card on the site yet (Copy chooses its text and product view) — until then "Gana nuevos clientes" stands there as the WORKING
- * stand-in, marked. 3D's table says the left third is quiet only at stairs, gallery, room and pool — NOT at front, door, hall, balcony
- * and bird; the rail's side is one CSS variable (`--vr-side`), the owner decides on the real frames.
+ * The nine held stops in ride order (3D's table). 08.12., the owner (OWNER_REDESIGN_ENTSCHEIDUNG_0812_v1 §1): NO card over the ride any
+ * more — the rail (C), its small variants (A, B) and the flow chips (D) are gone with their `card` keys; the four themes stand once, in
+ * the agency-tasks section. `leftQuiet` stays as 3D's reading of the frames (it says where a panel could stand, should one ever return).
  */
 export const VILLA_STOPS: VillaStop[] = [
   { key: "front", held: [1, 8], last: 21, focal: [55, 60], leftQuiet: false, placeholder: "/media/tour/s1-entrance" },
   { key: "door", held: [22, 28], last: 41, focal: [48, 45], leftQuiet: false, placeholder: "/media/tour/s2-door" },
-  { key: "hall", held: [62, 68], last: 81, card: "atender", focal: [82, 65], leftQuiet: false, placeholder: "/media/tour/s3-hall" },
+  { key: "hall", held: [62, 68], last: 81, focal: [82, 65], leftQuiet: false, placeholder: "/media/tour/s3-hall" },
   { key: "stairs", held: [82, 88], last: 101, focal: [70, 60], leftQuiet: true, placeholder: "/media/tour/s5-stairs" },
   { key: "gallery", held: [102, 108], last: 121, focal: [65, 45], leftQuiet: true, placeholder: "/media/tour/s6-upper" },
-  { key: "room", held: [122, 128], last: 141, card: "dia", focal: [52, 45], leftQuiet: true, placeholder: "/media/tour/s4-rooms" },
-  { key: "balcony", held: [162, 168], last: 181, card: "captar", focal: [42, 68], leftQuiet: false, placeholder: "/media/tour/s7-balcony" },
-  { key: "pool", held: [182, 188], last: 201, card: "reactivar", focal: [48, 60], leftQuiet: true, placeholder: "/media/tour/s8-pool" },
+  { key: "room", held: [122, 128], last: 141, focal: [52, 45], leftQuiet: true, placeholder: "/media/tour/s4-rooms" },
+  { key: "balcony", held: [162, 168], last: 181, focal: [42, 68], leftQuiet: false, placeholder: "/media/tour/s7-balcony" },
+  { key: "pool", held: [182, 188], last: 201, focal: [48, 60], leftQuiet: true, placeholder: "/media/tour/s8-pool" },
   // bird: 3D 6f6b41c — the logo lies at 36–65 % x / 45–55 % y, the left third is busy (loungers, lawn, palm): closing words below or right
   { key: "bird", held: [220, 240], last: 240, focal: [50, 50], leftQuiet: false, placeholder: "/media/tour/s8-pool" },
 ];
@@ -84,28 +77,12 @@ export const VILLA_MAP: [string, string, string?][] = [
   ["#plans", "pool"],
   ["#start", "pool"],
   ["#faq", "pool"],
+  // 08.12. (the owner's §5): on phones an empty spacer before the closing block carries the pan to the bird's-eye view, so the final
+  // picture stands free (the logo whole, in a full-width 4:5 picture) before the words and the button arrive under it; the spacer is
+  // display: none on the desktop (the stage skips an element without a box) and the closing block itself carries the stop as before
+  [".closing-view", "bird"],
   [".closing", "bird"],
 ];
-
-/** The rail shows from the first card stop to the last one and leaves in the pan (the owner's C: appears at the hall, leaves in the pan). */
-/**
- * The rail's span (first and last card stop) and its variant, 07.12. — the owner saw the ride: "this window is open the whole time
- * and covers a lot". `mode`: "c" = as built on 389d929 (400 px, the last card stays open between stops); "a" = 280 px wide and, between
- * two stops, folded to the four heads; "b" = shown only while the ride holds at a stop, hidden between; "ab" = both (Audit's
- * recommendation to the owner; the owner decides on the before/after pictures). Phones keep the sheet in every mode.
- *
- * 08.12. (the owner, after the A+B pictures: "the card still covers headings, demonstrations and even the plans table"): "d" = NO fixed
- * panel at all — a compact chip IN the page flow at the end of the air gap before its stop's first section (components/home/villa-chip.tsx),
- * visible only while the ride holds, the card opens on request in the flow; "none" = no card and no chip, the sections alone tell it. The
- * villa page writes the mode on its root (`data-rail-mode`), the CSS shows the rail or the chips from that one attribute.
- */
-export const VILLA_RAIL = { from: "hall", to: "pool", mode: "d" } as const satisfies { from: string; to: string; mode: "c" | "a" | "b" | "ab" | "d" | "none" };
-
-/** The chip's toggle (variant D). WORKING TEXTS for Copy — "Ver menos"/"See less" is Copy's control wording from home-1103.ts, "Ver más"/"See more" its first state. */
-export const VILLA_CHIP_WORDS: { more: Record<Locale, string>; less: Record<Locale, string> } = {
-  more: { es: "Ver más", en: "See more" }, // WORKING
-  less: { es: "Ver menos", en: "See less" }, // home-1103.ts compare.less (WORKING, Copy)
-};
 
 /**
  * The closing block on the final picture (the owner, 07.12.: "the dark offer card must disappear completely"). Two proposals, the owner

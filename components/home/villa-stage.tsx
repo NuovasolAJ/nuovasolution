@@ -20,9 +20,9 @@ import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_SOURCE, VILLA_STOPS, stopI
  * SCAFFOLD (06.12.): with `VILLA_SOURCE.placeholder` the frame of a stop is one Rundgang still; where the ride would scrub between two
  * stops the stage crossfades the two stills on the canvas. The real frames replace this by the flag alone.
  *
- * The stage takes no pointer event and is aria-hidden; it writes `data-villa-frame`, `data-villa-stop`, `data-villa-t` and
- * `data-villa-mode` for the probes and dispatches `villa-stop` (detail: { stop, index, frame }) on the window when the stop changes —
- * the rail (tour-rail.tsx) listens to that, nothing else couples them.
+ * The stage takes no pointer event and is aria-hidden; it writes `data-villa-frame`, `data-villa-stop`, `data-villa-t`, `data-villa-held`,
+ * `data-villa-draw`/`data-villa-band` and `data-villa-mode` for the probes and dispatches `villa-stop` / `villa-held` on the window.
+ * 08.12. (the owner): nothing stands over the ride any more — no rail, no chip; the sections alone tell the story.
  */
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
@@ -150,15 +150,10 @@ export function VillaStage() {
         if (!s || idx < 0) continue;
         const rideTo = rideKey ? stopIndex(rideKey) : -1;
         const r = s.getBoundingClientRect();
-        // 08.12. (variant D, villa-chip.tsx): a chip standing before the section is the arrival point of its stop — the span starts at the
-        // chip's top (after its air), not at the section's. The chip's top does not move when its card opens below it; measured from the
-        // section, the open card pushed the section down, the ride fell back below "arrived", the chip closed itself and the camera jumped.
-        const prev = s.previousElementSibling;
-        const chip = prev && prev.classList.contains("vch") && getComputedStyle(prev).display !== "none" ? prev.getBoundingClientRect().top + y : null;
-        const top = chip ?? r.top + y;
+        if (r.width === 0 && r.height === 0) continue; // an element without a box (display: none on this layout, e.g. .closing-view on the desktop)
         const last = raw[raw.length - 1];
         if (last && last.stop === idx && last.rideTo === undefined && rideTo < 0) last.bottom = r.bottom + y;
-        else raw.push({ stop: idx, top, bottom: r.bottom + y, rideTo: rideTo >= 0 ? rideTo : undefined });
+        else raw.push({ stop: idx, top: r.top + y, bottom: r.bottom + y, rideTo: rideTo >= 0 ? rideTo : undefined });
       }
       // 08.12. ("air" between the sections): a span reaches to the next section's top, so a scroll gap between two sections belongs to
       // the ride from the first stop to the second — the move happens in the gap, where nothing stands over the picture
@@ -201,13 +196,34 @@ export function VillaStage() {
       const w = Math.ceil(window.innerWidth * dpr), h = Math.ceil(window.innerHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     };
-    const cover = (bm: ImageBitmap, alpha = 1) => {
+    // 08.12., the owner's §5 (phones): at the end of the ride the picture settles into a full-width 4:5 picture under the header — the whole
+    // pool logo inside (3D: 36–65 % x of the frame; a 4:5 crop of the 16:9 frame shows ~45 % of its width on a 390 px phone) — and the
+    // page's ground fills the rest of the window; the closing block stands under the picture in the flow and pushes it up when it reaches
+    // it. `band` runs 0 (cover, as everywhere) → 1 (the 4:5 picture) over the pan into the bird's-eye view.
+    const GROUND = "#f8f8f9"; // --ivory, the closing section's ground on phones
+    const headerPx = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 60) * dpr;
+    let lastBand = "";
+    const cover = (bm: ImageBitmap, alpha = 1, band = 0, closingTop = Infinity) => {
       const cw = canvas.width, ch = canvas.height;
-      const s = Math.max(cw / bm.width, ch / bm.height);
-      const dw = bm.width * s, dh = bm.height * s;
+      const s0 = Math.max(cw / bm.width, ch / bm.height);
+      let s = s0, x = (cw - bm.width * s0) / 2, y = (ch - bm.height * s0) / 2, clip: [number, number] | null = null;
+      if (band > 0) {
+        const bh = Math.round(cw * 1.25), s1 = Math.max(cw / bm.width, bh / bm.height);
+        const top = Math.min(headerPx(), closingTop * dpr - bh - 16 * dpr);
+        const x1 = (cw - bm.width * s1) / 2, y1 = top + (bh - bm.height * s1) / 2;
+        const e = easeOut(band);
+        s = s0 + (s1 - s0) * e; x += (x1 - x) * e; y += (y1 - y) * e;
+        ctx.fillStyle = GROUND; ctx.fillRect(0, 0, cw, ch);
+        if (band >= 1) clip = [top, bh];
+      }
+      if (clip) { ctx.save(); ctx.beginPath(); ctx.rect(0, clip[0], cw, clip[1]); ctx.clip(); }
       ctx.globalAlpha = alpha;
-      ctx.drawImage(bm, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      ctx.drawImage(bm, x, y, bm.width * s, bm.height * s);
       ctx.globalAlpha = 1;
+      if (clip) ctx.restore();
+      // for the probes: where the frame is drawn, in CSS px (x, y, w, h), while the band is on
+      const b = band > 0 ? `${Math.round(x / dpr)},${Math.round(y / dpr)},${Math.round((bm.width * s) / dpr)},${Math.round((bm.height * s) / dpr)}` : "";
+      if (b !== lastBand) { lastBand = b; if (b) el.setAttribute("data-villa-band", b); else el.removeAttribute("data-villa-band"); el.setAttribute("data-villa-draw", b ? "band" : "cover"); }
     };
     let lastStop = -1, lastDrawn = "", lastHeld: boolean | null = null, lastRide = "";
     const paint = () => {
@@ -217,6 +233,11 @@ export function VillaStage() {
       curFrame = frame;
       const url = urlFor(frame);
       const bm = ensure(frame);
+      // the phone's final picture (see `cover`): 0 everywhere, the pan's progress into the bird's-eye view, 1 while it holds there
+      const phone = window.innerWidth < 1024;
+      const band = !phone ? 0 : stop.key === "bird" ? 1 : next?.key === "bird" ? t : 0;
+      const closingTop = band > 0 ? (document.querySelector(".closing")?.getBoundingClientRect().top ?? Infinity) : Infinity;
+      const drawKey = band > 0 ? `${url}|b${band.toFixed(3)}|${Math.round(closingTop)}` : url;
       // placeholder mode: a move between two stops is a crossfade of their two stills; film mode: the frame itself
       if (VILLA_SOURCE.placeholder && next && t > 0 && t < 1) {
         const a = ensure(stop.held[1]), b = ensure(next.held[0]);
@@ -225,7 +246,7 @@ export function VillaStage() {
         else if (!a && bm) cover(bm);
         lastDrawn = `${url}|${t.toFixed(2)}`;
       } else if (bm) {
-        if (lastDrawn !== url) { cover(bm); lastDrawn = url; }
+        if (lastDrawn !== drawKey) { cover(bm, 1, band, closingTop); lastDrawn = drawKey; }
       } else {
         // not decoded yet: hold the nearest held frame that is (the stills fallback), never a blank
         const fb = bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0]));
@@ -236,8 +257,8 @@ export function VillaStage() {
       // 07.12.: the hero's ride progress (0 at rest, 1 arrived at the hall) as a CSS variable — the hero's words and buttons fade on it
       const rideStr = ride.toFixed(3);
       if (rideStr !== lastRide) { lastRide = rideStr; el.setAttribute("data-villa-ride", ride.toFixed(2)); document.documentElement.style.setProperty("--villa-ride", rideStr); }
-      // 07.12. (rail variants A/B): "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached);
-      // between the two the ride moves. The rail folds or hides on this signal.
+      // 07.12.: "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached); between the two the
+      // ride moves. Written for the probes (the rail that read it is gone since 08.12.).
       const held = t <= 0 || t >= 1;
       if (held !== lastHeld) {
         lastHeld = held;

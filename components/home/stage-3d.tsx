@@ -187,6 +187,8 @@ export function Stage3d({ locale }: { locale: Locale }) {
           </ol>
           <p className="m3d-path-line" data-model3d-path-line>{l(w.pathLine)}</p>
           <p className="m3d-path-mark" data-model3d-path-mark>{l(w.pathMark)}</p>
+          {/* 08.12. (the owner's point 6): the villa of the ride is our own 3D work — one quiet line directly above the button, phone and desktop */}
+          <p className="m3d-made" data-model3d-made>{l(w.madeBy)}</p>
           {/* the 3D interest is preselected on the request (the owner's point 10) */}
           <a href={localePath(locale, "/contact?interes=3d")} className="m3d-cta" data-model3d-cta>{l(w.cta)}</a>
         </Rise>

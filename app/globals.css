@@ -1215,6 +1215,8 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
   .m3d-path-words { max-width: 22ch; }
 }
 .m3d-cta { justify-self: start; margin-top: 6px; }
+/* 08.12. (the owner's point 6): the villa is our own 3D work — a quiet line above the button, nothing over the picture */
+.m3d-made { max-width: 60ch; margin-top: 4px; font-size: 0.9375rem; line-height: 1.5; color: var(--text-muted); }
 .m3d-play { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start; gap: 14px; width: 100%; padding: 24px; background: linear-gradient(180deg, rgba(12, 12, 14, 0) 40%, rgba(12, 12, 14, 0.7) 100%); color: #fff; text-align: left; cursor: pointer; }
 .m3d-play:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
 .m3d-play-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 64px; height: 64px; border-radius: 999px; background: #fff; color: var(--ink-950); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); transition: transform var(--motion-control) var(--ease-out); }
@@ -2466,7 +2468,7 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
   .at-day-k15 .at-moment-text { font-size: 1rem; }
 }
 
-/* ===== The villa scroll ride — scaffold 06.12. (the owner: Way 1 + variant C; components/home/villa-stage.tsx, tour-rail.tsx) =====
+/* ===== The villa scroll ride — 06.12. (the owner: Way 1; components/home/villa-stage.tsx; since 08.12. without any card over it) =====
    The stage: one fixed canvas behind the page (same place and ground as .tour). The veil keeps the text readable; at the entrance
    (stop "front") it is the hero's dark shade, as .tour-scene[data-scene="s1"]. Tokens only; no new colour. */
 .villa { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #e9e7e2; pointer-events: none; }
@@ -2487,80 +2489,20 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 /* the hero's words and buttons leave while the camera goes in (0 = at rest, 1 = arrived at the hall) */
 [data-villa] .hf-content { opacity: clamp(0, 1 - var(--villa-ride, 0) * 1.8, 1); transform: translateY(calc(var(--villa-ride, 0) * -28px)); will-change: opacity, transform; }
 [data-villa] .hf-edge { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }
-/* The rail (variant C): a light limestone panel, the owner's note — closed heads small (13 px, 36 px), the rail no wider than the open card,
-   padding 8 px, nothing else on it. Anchored on --vr-side (left by default; the owner decides on the real frames). It never takes a pointer event. */
-.vr { --vr-side: left; --vr-w: 400px; position: fixed; z-index: 2; top: calc(var(--header-h) + 24px); width: min(var(--vr-w), 30vw); display: grid; gap: 8px; padding: 8px; border-radius: 20px; background: rgba(250, 249, 246, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 30px 70px -44px rgba(26, 25, 23, 0.45); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms; }
-.vr[data-rail="shown"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-/* 07.12. (the owner saw the ride: "the window is open the whole time and covers a lot"): variant A = the rail 280 px wide and, between two
-   stops, folded to the four heads; variant B = the rail only while the ride holds at a stop, hidden between stops; A+B = both (Audit's
-   recommendation to the owner). `data-rail-mode` names the variant (lib/content/villa-ride.ts VILLA_RAIL.mode), `data-rail-held` says
-   whether the ride holds at a stop right now (the stage's `villa-stop` detail). Phones keep the sheet as it is. */
-.vr[data-rail-mode="a"], .vr[data-rail-mode="ab"] { --vr-w: 280px; }
-/* at 280 px the card carries its words and its button only — the WhatsApp example (the proof) stays on the page's own section, as on the
-   phone sheet; with the proof inside, the card grew to 736 px and left the 768 px viewport (measured 07.12.) */
-.vr[data-rail-mode="a"] .at-proof, .vr[data-rail-mode="ab"] .at-proof { display: none; }
-.vr[data-rail-mode="a"] .at-card, .vr[data-rail-mode="ab"] .at-card { grid-template-columns: minmax(0, 1fr); } /* one column: the words take the whole 280 px */
-.vr[data-rail-mode="a"][data-rail-held="no"] .vr-cards { display: none; }
-.vr[data-rail-mode="b"][data-rail-held="no"], .vr[data-rail-mode="ab"][data-rail-held="no"] { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms; }
-.vr:not([style*="--vr-side: right"]) { left: max(var(--gutter), calc((100vw - 1200px) / 2)); }
-.vr-heads { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.vr-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: 10px; font-size: 0.8125rem; line-height: 1; color: var(--text-secondary); }
-.vr-head[data-state="open"] { background: var(--paper); color: var(--text-primary); font-weight: 600; box-shadow: inset 0 0 0 1px var(--border-hairline); }
-.vr-head[data-state="done"] { color: var(--text-muted); }
-.vr-no { font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
-.vr-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.vr-tick { position: relative; width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink-300); }
-.vr-head[data-state="open"] .vr-tick { box-shadow: inset 0 0 0 4px var(--ink-950); }
-.vr-head[data-state="done"] .vr-tick { background: var(--ink-950); box-shadow: none; }
-.vr-head[data-state="done"] .vr-tick::after { content: ""; position: absolute; left: 4px; top: 3px; width: 6px; height: 3px; border-left: 1.5px solid #fff; border-bottom: 1.5px solid #fff; transform: rotate(-45deg); }
-/* the four cards share one cell; only opacity changes, so nothing reflows */
-.vr-cards { display: grid; margin: 0; padding: 0; list-style: none; }
-.vr-card { grid-area: 1 / 1; opacity: 0; transition: opacity 320ms ease; }
-.vr-card[data-state="open"] { opacity: 1; }
-.vr-card-inner { margin: 0; padding: 0; list-style: none; }
-.vr .at-card { position: static; top: auto; padding: 14px 12px 12px; }
-/* phone: a sheet above the fixed bar; the open card without its proof (the page's section carries it), the four heads as one slim row under it */
-@media (max-width: 1023px) {
-  .vr, .vr:not([style*="--vr-side: right"]) { left: var(--gutter); right: var(--gutter); top: auto; bottom: calc(72px + env(safe-area-inset-bottom, 0px)); width: auto; }
-  .vr-cards { order: 1; }
-  .vr-heads { order: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-  .vr-head { grid-template-columns: auto minmax(0, 1fr); height: 28px; padding: 0 6px; font-size: 0.75rem; }
-  .vr-head .vr-tick { display: none; }
-  .vr .at-proof { display: none; }
-  .vr .at-card { padding: 12px 12px 10px; }
-}
-@media (prefers-reduced-motion: reduce) { .vr, .vr-card, .villa-veil { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .villa-veil { transition: none; } }
+/* 08.12., the owner's §1: no card over the ride any more (the rail of variant C, A/B, the chips of D and their CSS are gone). */
 
-/* Variant D (08.12., the owner: free view during the ride, only a compact note at a stop, the detail on request, nothing covered, no card
-   that stays open; components/home/villa-chip.tsx). The chip stands IN the flow at the end of the air gap before its section: it takes the
-   gap (the section's own gap shrinks to 14 px), so the section begins under it and nothing is overlaid — the only way a note can never
-   lie over a heading, a button or the plans table. Invisible while the camera moves (data-state="off"; visibility hidden keeps its place),
-   it fades in with the held frame. The open card sits in the flow too. The villa root's data-rail-mode shows the chips ("d") or the fixed
-   rail (c/a/b/ab); "d" and "none" hide the rail. Tokens only; the pill is the rail's limestone glass. */
-[data-villa][data-rail-mode="d"] .vr, [data-villa][data-rail-mode="none"] .vr { display: none; }
-[data-villa] .vch { display: none; }
-[data-villa][data-rail-mode="d"] .vch { display: block; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 360ms ease, transform 360ms ease, visibility 0s linear 360ms; }
-[data-villa][data-rail-mode="d"] .vch[data-state="on"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-[data-villa][data-rail-mode="d"][data-air="on"] .vch { margin-top: 42vh; }
-[data-villa][data-rail-mode="d"][data-air="on"] .vch + section:not(.hf):not(.closing) { margin-top: 14px; }
-@media (max-width: 1023px) { [data-villa][data-rail-mode="d"][data-air="on"] .vch { margin-top: 36vh; } }
-.vch-row { display: grid; justify-items: start; gap: 10px; }
-.vch-pill { display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; max-width: 100%; min-height: 40px; padding: 0 14px 0 12px; border: 0; border-radius: 999px; background: rgba(250, 249, 246, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 40px -28px rgba(26, 25, 23, 0.45); font: inherit; font-size: 0.8125rem; line-height: 1; color: var(--text-primary); text-align: left; cursor: pointer; transition: background-color 160ms ease; }
-.vch-pill:hover { background: rgba(250, 249, 246, 0.94); }
-.vch-pill:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.vch-no { font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
-.vch-title { font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.vch-more { color: var(--text-muted); white-space: nowrap; }
-.vch-panel { max-width: 360px; }
-.vch-panel[hidden] { display: none; }
-.vch-panel:not([hidden]) { animation: vch-in 320ms ease both; }
-@keyframes vch-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.vch-card { margin: 0; padding: 0; list-style: none; }
-.vch-card .at-card { position: static; top: auto; grid-template-columns: minmax(0, 1fr); padding: 14px 14px 12px; background: rgba(250, 249, 246, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-.vch-card .at-proof { display: none; } /* the proof (the WhatsApp example) stays on the page's own section */
-.vch-card .at-no { display: none; } /* the pill already carries the number */
-@media (max-width: 1023px) { .vch-pill { display: grid; width: 100%; min-height: 44px; } .vch-panel { width: 100%; max-width: none; } }
-@media (prefers-reduced-motion: reduce) { .vch { transition: none; } .vch-panel:not([hidden]) { animation: none; } }
+/* 08.12., the owner's §5, phones: the final picture becomes a full-width 4:5 picture — the stage draws it under the header with the whole
+   logo inside and fills the rest of the window with the page's ground (villa-stage.tsx, `band`) — and the words and the button stand UNDER
+   it in the flow, on the same ground. The spacer `.closing-view` (trust-faq.tsx, villa page only) carries the pan: while it passes the
+   focal line the picture stands free; then the block rises under the picture and, when it reaches it, pushes it up. */
+.closing-view { display: none; }
+@media (max-width: 1023px) {
+  [data-villa] .closing-view { display: block; height: 70vh; }
+  [data-villa][data-air="on"] .closing { margin-top: 0; }
+  [data-villa] .closing { background: var(--ivory); padding-top: 20px; padding-bottom: 36px; }
+  [data-villa] .closing-panel, [data-villa][data-closing="glass-right"] .closing-panel { background: var(--paper); box-shadow: inset 0 0 0 1px var(--border-hairline); backdrop-filter: none; -webkit-backdrop-filter: none; padding: 28px 22px; }
+}
 
 /* The closing block on the final picture (the owner, 07.12.: the dark offer card must disappear). Two proposals as pictures, chosen by
    VILLA_CLOSING (lib/content/villa-ride.ts) -> data-closing on the villa page root: "glass" = light translucent panel, "none" = words and
@@ -2576,7 +2518,7 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 [data-villa][data-closing="glass-right"] .closing-panel { background: rgba(255, 255, 255, 0.74); color: var(--ink-950); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85), 0 30px 70px -44px rgba(26, 25, 23, 0.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); text-align: left; padding: 40px 32px; }
 [data-villa][data-closing="glass-right"] .closing-h2, [data-villa][data-closing="glass-right"] .closing-line, [data-villa][data-closing="glass-right"] .closing-small { margin-left: 0; }
 [data-villa][data-closing="glass-right"] .closing-ctas { align-items: flex-start; }
-@media (min-width: 1024px) { [data-villa][data-closing="glass-right"] .closing-panel { margin-left: auto; max-width: 380px; padding: 36px 28px; } } /* 380: the logo's wordmark ends at ~65 % x (888 px at 1366), the panel starts at 903 */
+@media (min-width: 1024px) { [data-villa][data-closing="glass-right"] .closing-panel { margin-left: auto; max-width: 350px; padding: 32px 26px; } } /* 350 (08.12., the owner's §5: enough room for the logo): the wordmark ends at ~65 % x (888 px at 1366), the panel starts at 933 */
 [data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-line { color: var(--ink-700); }
 [data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-small { color: var(--text-muted); }
 [data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-cta-main { background: var(--ink-950); color: #fff; }

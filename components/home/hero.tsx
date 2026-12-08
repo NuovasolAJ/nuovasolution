@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
@@ -23,8 +22,7 @@ import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
 /* RV6 b9b3984: the room is measured against a 100svh probe element, the same unit the CSS decides with — innerHeight grows when a phone's
    browser bar collapses mid-scroll and would flip the mode under the visitor; svh does not move */
 const HERO_FIT_SCRIPT = `(function(){var s=document.querySelector('section[data-hero="film"]');if(!s)return;var c=s.querySelector('.hf-content');var p=s.querySelector('.hf-svh');function f(){if(!c||window.innerWidth>=1024){s.removeAttribute('data-hero-fit');return;}var svh=p?p.getBoundingClientRect().height:window.innerHeight;var room=svh-c.getBoundingClientRect().height;s.setAttribute('data-hero-fit',room>=150?'peek':'edge');}f();window.addEventListener('resize',f);window.addEventListener('load',f);if(document.fonts&&document.fonts.ready){document.fonts.ready.then(f);}})();`;
-/** `slot` (08.12., the villa ride's variant D): an element placed between the first screen and the pain band — the hall's chip, in the flow */
-export function Hero({ locale, stage = false, slot }: { locale: Locale; stage?: boolean; slot?: ReactNode }) {
+export function Hero({ locale, stage = false }: { locale: Locale; stage?: boolean }) {
   const w = home1103.hero;
   const b = brief1120.hero;
   const l = <T,>(x: Record<Locale, T>) => x[locale];
@@ -78,7 +76,6 @@ export function Hero({ locale, stage = false, slot }: { locale: Locale; stage?: 
             still (no loop), a chevron, not a drawn arrow; sits on the dissolve edge where the hero runs to the fold (anchored to the section) */}
         <a href="#pain" className="hf-edge" data-hero-cta="scroll" aria-label={l(w.scrollPain)}><ChevronDown size={20} strokeWidth={2} aria-hidden="true" /></a>
       </section>
-      {slot}
       {/* Copy 1113 §1: the pain line as its own band under the picture (the owner keeps it; Copy stage 2 moves it to directly after the first screen); the demonstration rises into the band */}
       <PainBand locale={locale} />
       {/* RV6 N-5 (39176ea): on the phone the foot of the first screen is a 28 px edge of the next section's ground (CSS default, never a cut
