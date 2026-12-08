@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { agencyTasks } from "@/lib/content/agency-tasks";
+import { live } from "@/lib/claims";
 import { TaskCard } from "@/components/home/agency-tasks";
 import { VILLA_RAIL, VILLA_STOPS, stopIndex } from "@/lib/content/villa-ride";
 
@@ -25,8 +26,10 @@ import { VILLA_RAIL, VILLA_STOPS, stopIndex } from "@/lib/content/villa-ride";
  */
 export function TourRail({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
-  const cardStops = VILLA_STOPS.filter((s) => s.card);
-  const tasks = cardStops.map((s) => agencyTasks.tasks.find((t) => t.key === s.card)!).filter(Boolean);
+  // the owner, 08.12. (174e062c): the rail asks the register like the home page (Copy's finding: it took its cards without asking) — a card
+  // whose keys are hidden is not in the rail, and its stop carries no card
+  const cardStops = VILLA_STOPS.filter((s) => s.card && agencyTasks.tasks.some((t) => t.key === s.card && live(t.keys)));
+  const tasks = cardStops.map((s) => agencyTasks.tasks.find((t) => t.key === s.card)!);
   const [stop, setStop] = useState<number>(-1);
   // 07.12. (variants A/B): whether the ride holds at a stop right now — the stage's `villa-held` event; true until the first move
   const [held, setHeld] = useState<boolean>(true);

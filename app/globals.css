@@ -2480,8 +2480,10 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 /* "air" between the sections (VILLA_AIR, 08.12.): a scroll gap before every section after the hero, in which the villa stands free and
    the camera moves to the next stop; the panels arrive with the held frame */
 [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 42vh; }
-[data-villa][data-air="on"] .closing { margin-top: 30vh; }
-@media (max-width: 1023px) { [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 36vh; } [data-villa][data-air="on"] .closing { margin-top: 24vh; } }
+/* 08.12. (the owner: the pool's final picture with the logo must come fully into its own): the free run over the bird's-eye pool before the
+   closing block is longer than the other gaps — 56vh (was 30), phone 40vh (was 24) */
+[data-villa][data-air="on"] .closing { margin-top: 56vh; }
+@media (max-width: 1023px) { [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 36vh; } [data-villa][data-air="on"] .closing { margin-top: 40vh; } }
 /* the hero's words and buttons leave while the camera goes in (0 = at rest, 1 = arrived at the hall) */
 [data-villa] .hf-content { opacity: clamp(0, 1 - var(--villa-ride, 0) * 1.8, 1); transform: translateY(calc(var(--villa-ride, 0) * -28px)); will-change: opacity, transform; }
 [data-villa] .hf-edge { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }
@@ -2528,6 +2530,37 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
   .vr .at-card { padding: 12px 12px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .vr, .vr-card, .villa-veil { transition: none; } }
+
+/* Variant D (08.12., the owner: free view during the ride, only a compact note at a stop, the detail on request, nothing covered, no card
+   that stays open; components/home/villa-chip.tsx). The chip stands IN the flow at the end of the air gap before its section: it takes the
+   gap (the section's own gap shrinks to 14 px), so the section begins under it and nothing is overlaid — the only way a note can never
+   lie over a heading, a button or the plans table. Invisible while the camera moves (data-state="off"; visibility hidden keeps its place),
+   it fades in with the held frame. The open card sits in the flow too. The villa root's data-rail-mode shows the chips ("d") or the fixed
+   rail (c/a/b/ab); "d" and "none" hide the rail. Tokens only; the pill is the rail's limestone glass. */
+[data-villa][data-rail-mode="d"] .vr, [data-villa][data-rail-mode="none"] .vr { display: none; }
+[data-villa] .vch { display: none; }
+[data-villa][data-rail-mode="d"] .vch { display: block; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity 360ms ease, transform 360ms ease, visibility 0s linear 360ms; }
+[data-villa][data-rail-mode="d"] .vch[data-state="on"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+[data-villa][data-rail-mode="d"][data-air="on"] .vch { margin-top: 42vh; }
+[data-villa][data-rail-mode="d"][data-air="on"] .vch + section:not(.hf):not(.closing) { margin-top: 14px; }
+@media (max-width: 1023px) { [data-villa][data-rail-mode="d"][data-air="on"] .vch { margin-top: 36vh; } }
+.vch-row { display: grid; justify-items: start; gap: 10px; }
+.vch-pill { display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; max-width: 100%; min-height: 40px; padding: 0 14px 0 12px; border: 0; border-radius: 999px; background: rgba(250, 249, 246, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 18px 40px -28px rgba(26, 25, 23, 0.45); font: inherit; font-size: 0.8125rem; line-height: 1; color: var(--text-primary); text-align: left; cursor: pointer; transition: background-color 160ms ease; }
+.vch-pill:hover { background: rgba(250, 249, 246, 0.94); }
+.vch-pill:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.vch-no { font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
+.vch-title { font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vch-more { color: var(--text-muted); white-space: nowrap; }
+.vch-panel { max-width: 360px; }
+.vch-panel[hidden] { display: none; }
+.vch-panel:not([hidden]) { animation: vch-in 320ms ease both; }
+@keyframes vch-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.vch-card { margin: 0; padding: 0; list-style: none; }
+.vch-card .at-card { position: static; top: auto; grid-template-columns: minmax(0, 1fr); padding: 14px 14px 12px; background: rgba(250, 249, 246, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.vch-card .at-proof { display: none; } /* the proof (the WhatsApp example) stays on the page's own section */
+.vch-card .at-no { display: none; } /* the pill already carries the number */
+@media (max-width: 1023px) { .vch-pill { display: grid; width: 100%; min-height: 44px; } .vch-panel { width: 100%; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .vch { transition: none; } .vch-panel:not([hidden]) { animation: none; } }
 
 /* The closing block on the final picture (the owner, 07.12.: the dark offer card must disappear). Two proposals as pictures, chosen by
    VILLA_CLOSING (lib/content/villa-ride.ts) -> data-closing on the villa page root: "glass" = light translucent panel, "none" = words and

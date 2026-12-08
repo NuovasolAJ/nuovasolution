@@ -150,9 +150,15 @@ export function VillaStage() {
         if (!s || idx < 0) continue;
         const rideTo = rideKey ? stopIndex(rideKey) : -1;
         const r = s.getBoundingClientRect();
+        // 08.12. (variant D, villa-chip.tsx): a chip standing before the section is the arrival point of its stop — the span starts at the
+        // chip's top (after its air), not at the section's. The chip's top does not move when its card opens below it; measured from the
+        // section, the open card pushed the section down, the ride fell back below "arrived", the chip closed itself and the camera jumped.
+        const prev = s.previousElementSibling;
+        const chip = prev && prev.classList.contains("vch") && getComputedStyle(prev).display !== "none" ? prev.getBoundingClientRect().top + y : null;
+        const top = chip ?? r.top + y;
         const last = raw[raw.length - 1];
         if (last && last.stop === idx && last.rideTo === undefined && rideTo < 0) last.bottom = r.bottom + y;
-        else raw.push({ stop: idx, top: r.top + y, bottom: r.bottom + y, rideTo: rideTo >= 0 ? rideTo : undefined });
+        else raw.push({ stop: idx, top, bottom: r.bottom + y, rideTo: rideTo >= 0 ? rideTo : undefined });
       }
       // 08.12. ("air" between the sections): a span reaches to the next section's top, so a scroll gap between two sections belongs to
       // the ride from the first stop to the second — the move happens in the gap, where nothing stands over the picture

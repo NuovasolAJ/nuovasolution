@@ -58,7 +58,9 @@ function Proof({ p, locale, mark }: { p: TaskProof; locale: Locale; mark: string
  * must not take focus, and the card is a plain `li` there: the rail crossfades it itself, and `Rise`'s in-view reveal never fires
  * inside the fixed panel on the desktop (the scaffold's first probe: inline opacity 0 at 1366, the card invisible).
  */
-export function TaskCard({ t, i, locale, mark, noFocus = false }: { t: AgencyTask; i: number; locale: Locale; mark: string; noFocus?: boolean }) {
+export function TaskCard({ t, i, locale, mark, noFocus = false, plain = false }: { t: AgencyTask; i: number; locale: Locale; mark: string; noFocus?: boolean; plain?: boolean }) {
+  // `plain` (08.12., villa variant D, villa-chip.tsx): a plain `li` without the in-view reveal, but focusable — the card opens inside a
+  // disclosure that is already in view, where `Rise` would leave it at opacity 0
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const href = t.action.href.startsWith("#") ? t.action.href : localePath(locale, t.action.href);
   const inner = (
@@ -73,7 +75,7 @@ export function TaskCard({ t, i, locale, mark, noFocus = false }: { t: AgencyTas
     </>
   );
   const style = { ["--i" as string]: i };
-  if (noFocus) return <li className="at-card" style={style} data-task={t.key}>{inner}</li>;
+  if (noFocus || plain) return <li className="at-card" style={style} data-task={t.key}>{inner}</li>;
   return <Rise as="li" className="at-card" style={style} data-task={t.key} delay={0}>{inner}</Rise>;
 }
 const Card = TaskCard;

@@ -13,6 +13,8 @@
  * idempotent, so a re-render replaces only its own frames. `placeholder: true` switches the licensed Rundgang stills back in as stand-ins
  * (the scaffold state of 06.12.); the engine then crossfades between stills where it would scrub frames.
  */
+import type { Locale } from "@/lib/i18n/config";
+
 export type VillaStop = {
   key: string;
   /** the first and last held (still) frame, 1-based, from 3D's table */
@@ -91,8 +93,19 @@ export const VILLA_MAP: [string, string, string?][] = [
  * and covers a lot". `mode`: "c" = as built on 389d929 (400 px, the last card stays open between stops); "a" = 280 px wide and, between
  * two stops, folded to the four heads; "b" = shown only while the ride holds at a stop, hidden between; "ab" = both (Audit's
  * recommendation to the owner; the owner decides on the before/after pictures). Phones keep the sheet in every mode.
+ *
+ * 08.12. (the owner, after the A+B pictures: "the card still covers headings, demonstrations and even the plans table"): "d" = NO fixed
+ * panel at all — a compact chip IN the page flow at the end of the air gap before its stop's first section (components/home/villa-chip.tsx),
+ * visible only while the ride holds, the card opens on request in the flow; "none" = no card and no chip, the sections alone tell it. The
+ * villa page writes the mode on its root (`data-rail-mode`), the CSS shows the rail or the chips from that one attribute.
  */
-export const VILLA_RAIL = { from: "hall", to: "pool", mode: "ab" } as const satisfies { from: string; to: string; mode: "c" | "a" | "b" | "ab" };
+export const VILLA_RAIL = { from: "hall", to: "pool", mode: "d" } as const satisfies { from: string; to: string; mode: "c" | "a" | "b" | "ab" | "d" | "none" };
+
+/** The chip's toggle (variant D). WORKING TEXTS for Copy — "Ver menos"/"See less" is Copy's control wording from home-1103.ts, "Ver más"/"See more" its first state. */
+export const VILLA_CHIP_WORDS: { more: Record<Locale, string>; less: Record<Locale, string> } = {
+  more: { es: "Ver más", en: "See more" }, // WORKING
+  less: { es: "Ver menos", en: "See less" }, // home-1103.ts compare.less (WORKING, Copy)
+};
 
 /**
  * The closing block on the final picture (the owner, 07.12.: "the dark offer card must disappear completely"). Two proposals, the owner

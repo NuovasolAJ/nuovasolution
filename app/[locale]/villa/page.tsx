@@ -17,8 +17,9 @@ import { TrustFaqClose } from "@/components/home/trust-faq";
 import { MobileCta } from "@/components/site/mobile-cta";
 import { VillaStage } from "@/components/home/villa-stage";
 import { TourRail } from "@/components/home/tour-rail";
+import { VillaChip } from "@/components/home/villa-chip";
 import { home1103 } from "@/lib/content/home-1103";
-import { VILLA_AIR, VILLA_CLOSING } from "@/lib/content/villa-ride";
+import { VILLA_AIR, VILLA_CLOSING, VILLA_RAIL } from "@/lib/content/villa-ride";
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   if (!isLocale(params.locale)) return {};
@@ -37,18 +38,23 @@ export default function VillaPage({ params }: { params: { locale: string } }) {
   const locale = params.locale as Locale;
   const s = resolveSwitches();
   return (
-    <div data-style="v3" data-working-text={HOME_V3_WORKING_TEXT ? "true" : undefined} data-home="1103" data-tour="1127" data-villa="1206" data-closing={VILLA_CLOSING} data-air={VILLA_AIR} data-display={s.display}>
+    <div data-style="v3" data-working-text={HOME_V3_WORKING_TEXT ? "true" : undefined} data-home="1103" data-tour="1127" data-villa="1206" data-closing={VILLA_CLOSING} data-air={VILLA_AIR} data-rail-mode={VILLA_RAIL.mode} data-display={s.display}>
       {!s.live && <PreviewSwitch locale={locale} switches={s} />}
       <VillaStage />
       <TourRail locale={locale} />
       <div className="tour-page">
         <Motion>
-          <Hero locale={locale} stage />
+          {/* variant D (08.12.): the four chips stand IN the flow before the first section of their stop — hall (before the pain band, inside the
+              hero's fragment), room, balcony, pool; CSS shows them only with data-rail-mode="d" */}
+          <Hero locale={locale} stage slot={<VillaChip stop="hall" locale={locale} />} />
           <FlowStory locale={locale} />
           <Chapters locale={locale} />
           <AgencyTasks locale={locale} />
+          <VillaChip stop="room" locale={locale} />
           <ReportStage locale={locale} />
+          <VillaChip stop="balcony" locale={locale} />
           <Stage3d locale={locale} />
+          <VillaChip stop="pool" locale={locale} />
           <PlansTable locale={locale} />
           <TrustFaqClose locale={locale} />
         </Motion>
