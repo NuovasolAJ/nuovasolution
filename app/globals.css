@@ -2471,9 +2471,20 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
    (stop "front") it is the hero's dark shade, as .tour-scene[data-scene="s1"]. Tokens only; no new colour. */
 .villa { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #e9e7e2; pointer-events: none; }
 .villa-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.villa-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246, 246, 248, 0.18) 0%, rgba(246, 246, 248, 0.3) 100%); transition: background 400ms ease; }
-.villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(90deg, rgba(12, 12, 14, 0.8) 0%, rgba(12, 12, 14, 0.72) 40%, rgba(12, 12, 14, 0.5) 58%, rgba(12, 12, 14, 0.18) 76%, rgba(12, 12, 14, 0) 92%); }
-@media (max-width: 1023px) { .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(180deg, rgba(12, 12, 14, 0.62) 0%, rgba(12, 12, 14, 0.66) 50%, rgba(12, 12, 14, 0.74) 100%); } }
+/* 07.12. evening (the owner: "colours almost black and white"): the veil over the frames is 0–8 % now (was 18–30 % white); the frames
+   themselves come in colour from the pipeline. At the front stop the dark gradient for the white hero words covers the left ~55 % only
+   (was ~90 %) and fades with the ride (--villa-ride, villa-stage.tsx) as the words fade — the entrance is free once the camera moves. */
+.villa-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246, 246, 248, 0) 0%, rgba(246, 246, 248, 0.08) 100%); transition: background 400ms ease; }
+.villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(90deg, rgba(12, 12, 14, 0.74) 0%, rgba(12, 12, 14, 0.62) 24%, rgba(12, 12, 14, 0.34) 40%, rgba(12, 12, 14, 0.08) 50%, rgba(12, 12, 14, 0) 56%); opacity: clamp(0, 1 - var(--villa-ride, 0) * 1.6, 1); }
+@media (max-width: 1023px) { .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(180deg, rgba(12, 12, 14, 0.5) 0%, rgba(12, 12, 14, 0.58) 50%, rgba(12, 12, 14, 0.7) 100%); } }
+/* "air" between the sections (VILLA_AIR, 08.12.): a scroll gap before every section after the hero, in which the villa stands free and
+   the camera moves to the next stop; the panels arrive with the held frame */
+[data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 42vh; }
+[data-villa][data-air="on"] .closing { margin-top: 30vh; }
+@media (max-width: 1023px) { [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 36vh; } [data-villa][data-air="on"] .closing { margin-top: 24vh; } }
+/* the hero's words and buttons leave while the camera goes in (0 = at rest, 1 = arrived at the hall) */
+[data-villa] .hf-content { opacity: clamp(0, 1 - var(--villa-ride, 0) * 1.8, 1); transform: translateY(calc(var(--villa-ride, 0) * -28px)); will-change: opacity, transform; }
+[data-villa] .hf-edge { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }
 /* The rail (variant C): a light limestone panel, the owner's note — closed heads small (13 px, 36 px), the rail no wider than the open card,
    padding 8 px, nothing else on it. Anchored on --vr-side (left by default; the owner decides on the real frames). It never takes a pointer event. */
 .vr { --vr-side: left; --vr-w: 400px; position: fixed; z-index: 2; top: calc(var(--header-h) + 24px); width: min(var(--vr-w), 30vw); display: grid; gap: 8px; padding: 8px; border-radius: 20px; background: rgba(250, 249, 246, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 30px 70px -44px rgba(26, 25, 23, 0.45); pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 320ms ease, transform 320ms ease, visibility 0s linear 320ms; }
@@ -2517,3 +2528,26 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
   .vr .at-card { padding: 12px 12px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .vr, .vr-card, .villa-veil { transition: none; } }
+
+/* The closing block on the final picture (the owner, 07.12.: the dark offer card must disappear). Two proposals as pictures, chosen by
+   VILLA_CLOSING (lib/content/villa-ride.ts) -> data-closing on the villa page root: "glass" = light translucent panel, "none" = words and
+   buttons directly on the picture, right of the pool logo (3D: logo at 36–65 % x). Texts unchanged; the main button turns black on light. */
+[data-villa][data-closing="glass"] .closing-panel { background: rgba(255, 255, 255, 0.78); color: var(--ink-950); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85), 0 30px 70px -44px rgba(26, 25, 23, 0.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+[data-villa][data-closing="none"] .closing-panel { background: transparent; color: var(--ink-950); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding-left: 0; padding-right: 0; text-align: left; }
+[data-villa][data-closing="none"] .closing-h2, [data-villa][data-closing="none"] .closing-line, [data-villa][data-closing="none"] .closing-small { margin-left: 0; }
+[data-villa][data-closing="none"] .closing-ctas { align-items: flex-start; }
+/* on the picture the words get a soft white halo, so they read over the blue water and the sofa without a box */
+[data-villa][data-closing="none"] .closing-h2, [data-villa][data-closing="none"] .closing-line, [data-villa][data-closing="none"] .closing-small { text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 22px rgba(255, 255, 255, 0.85); }
+@media (min-width: 1024px) { [data-villa][data-closing="none"] .closing-panel { margin-left: auto; max-width: 420px; } }
+/* "glass-right" (08.12., Redesign's recommendation): the light glass, but narrow and on the right, so the pool logo (36–65 % x) stays free */
+[data-villa][data-closing="glass-right"] .closing-panel { background: rgba(255, 255, 255, 0.74); color: var(--ink-950); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85), 0 30px 70px -44px rgba(26, 25, 23, 0.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); text-align: left; padding: 40px 32px; }
+[data-villa][data-closing="glass-right"] .closing-h2, [data-villa][data-closing="glass-right"] .closing-line, [data-villa][data-closing="glass-right"] .closing-small { margin-left: 0; }
+[data-villa][data-closing="glass-right"] .closing-ctas { align-items: flex-start; }
+@media (min-width: 1024px) { [data-villa][data-closing="glass-right"] .closing-panel { margin-left: auto; max-width: 380px; padding: 36px 28px; } } /* 380: the logo's wordmark ends at ~65 % x (888 px at 1366), the panel starts at 903 */
+[data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-line { color: var(--ink-700); }
+[data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-small { color: var(--text-muted); }
+[data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-cta-main { background: var(--ink-950); color: #fff; }
+[data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-cta-main:hover { background: var(--ink-800); }
+[data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-cta-second { border-color: var(--ink-350); color: var(--ink-950); }
+[data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-cta-second:hover { background: rgba(14, 14, 15, 0.06); }
+[data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-cta-main:focus-visible, [data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-cta-second:focus-visible { outline-color: var(--ink-950); }

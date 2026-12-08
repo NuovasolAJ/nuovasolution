@@ -27,7 +27,8 @@ import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_SOURCE, VILLA_STOPS, stopI
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
 
-type Span = { stop: number; top: number; bottom: number };
+/** a page span over one stop; `rideTo` (07.12.) = the span scrubs from this stop's first held frame to that stop's over its own height */
+type Span = { stop: number; top: number; bottom: number; rideTo?: number };
 
 export function VillaStage() {
   const root = useRef<HTMLDivElement>(null);
@@ -143,25 +144,41 @@ export function VillaStage() {
     const measure = () => {
       const y = window.scrollY;
       const raw: Span[] = [];
-      for (const [sel, key] of VILLA_MAP) {
+      for (const [sel, key, rideKey] of VILLA_MAP) {
         const s = document.querySelector(sel);
         const idx = stopIndex(key);
         if (!s || idx < 0) continue;
+        const rideTo = rideKey ? stopIndex(rideKey) : -1;
         const r = s.getBoundingClientRect();
         const last = raw[raw.length - 1];
-        if (last && last.stop === idx) last.bottom = r.bottom + y;
-        else raw.push({ stop: idx, top: r.top + y, bottom: r.bottom + y });
+        if (last && last.stop === idx && last.rideTo === undefined && rideTo < 0) last.bottom = r.bottom + y;
+        else raw.push({ stop: idx, top: r.top + y, bottom: r.bottom + y, rideTo: rideTo >= 0 ? rideTo : undefined });
       }
+      // 08.12. ("air" between the sections): a span reaches to the next section's top, so a scroll gap between two sections belongs to
+      // the ride from the first stop to the second — the move happens in the gap, where nothing stands over the picture
+      for (let k = 0; k + 1 < raw.length; k++) if (raw[k + 1].top > raw[k].bottom) raw[k].bottom = raw[k + 1].top;
       spans = raw;
       el.setAttribute("data-villa-spans", String(spans.length));
     };
     /** the frame for the scroll position, and the crossfade state for the placeholder/stills modes */
-    const frameAt = (): { frame: number; stop: VillaStop; stopIdx: number; next: VillaStop | null; t: number } => {
+    const frameAt = (): { frame: number; stop: VillaStop; stopIdx: number; next: VillaStop | null; t: number; ride: number } => {
       const y = window.scrollY, h = window.innerHeight;
       const focal = y + h * 0.34; // the reader's eye after a scroll: upper third, under the header (as tour-stage.tsx)
       let i = spans.findIndex((sp) => focal < sp.bottom);
       if (i < 0) i = spans.length - 1;
       const cur = spans[i], nxt = spans[i + 1];
+      if (cur.rideTo !== undefined) {
+        // a riding span (07.12., the hero): its own scroll distance drives the frames from this stop's first held frame to the target
+        // stop's first held frame — the camera moves from the first scrolled pixel, the door and the way in happen inside the hero.
+        // The distance ends where the focal line leaves the span, so the next span takes over exactly at the target's held frame.
+        const dist = Math.max(1, cur.bottom - cur.top - h * 0.34);
+        let p = clamp01((y - cur.top) / dist);
+        if (stills) p = p < 0.5 ? 0 : 1;
+        const a = VILLA_STOPS[cur.stop].held[0], b = VILLA_STOPS[cur.rideTo].held[0];
+        const frame = Math.max(1, Math.min(VILLA_FRAMES.total, Math.round(a + (b - a) * p)));
+        const si = stopOf(frame);
+        return { frame, stop: VILLA_STOPS[si], stopIdx: si, next: p < 1 ? VILLA_STOPS[cur.rideTo] : null, t: p, ride: p };
+      }
       const stop = VILLA_STOPS[cur.stop];
       const next = nxt ? VILLA_STOPS[nxt.stop] : null;
       const zone = nxt ? Math.min(h * 0.7, (cur.bottom - cur.top) * 0.5) : 0;
@@ -170,7 +187,7 @@ export function VillaStage() {
       // held frame while the section is read; over the zone the ride moves from the stop's last held frame to the next stop's first
       const from = stop.held[1], to = next ? next.held[0] : stop.held[1];
       const frame = next ? Math.round(from + (to - from) * easeOut(t)) : from;
-      return { frame: Math.max(1, Math.min(VILLA_FRAMES.total, frame)), stop, stopIdx: cur.stop, next, t };
+      return { frame: Math.max(1, Math.min(VILLA_FRAMES.total, frame)), stop, stopIdx: cur.stop, next, t, ride: 1 };
     };
 
     // ---------- draw ----------
@@ -186,11 +203,11 @@ export function VillaStage() {
       ctx.drawImage(bm, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
       ctx.globalAlpha = 1;
     };
-    let lastStop = -1, lastDrawn = "", lastHeld: boolean | null = null;
+    let lastStop = -1, lastDrawn = "", lastHeld: boolean | null = null, lastRide = "";
     const paint = () => {
       if (!spans.length) return;
       fit();
-      const { frame, stop, stopIdx, next, t } = frameAt();
+      const { frame, stop, stopIdx, next, t, ride } = frameAt();
       curFrame = frame;
       const url = urlFor(frame);
       const bm = ensure(frame);
@@ -210,6 +227,9 @@ export function VillaStage() {
       }
       el.setAttribute("data-villa-frame", String(frame));
       el.setAttribute("data-villa-t", t.toFixed(2));
+      // 07.12.: the hero's ride progress (0 at rest, 1 arrived at the hall) as a CSS variable — the hero's words and buttons fade on it
+      const rideStr = ride.toFixed(3);
+      if (rideStr !== lastRide) { lastRide = rideStr; el.setAttribute("data-villa-ride", ride.toFixed(2)); document.documentElement.style.setProperty("--villa-ride", rideStr); }
       // 07.12. (rail variants A/B): "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached);
       // between the two the ride moves. The rail folds or hides on this signal.
       const held = t <= 0 || t >= 1;

@@ -22,8 +22,22 @@ const SIZES = opt("sizes", "");
 const QUALITY = Number(opt("quality", "78"));
 const WIDTHS = [960, 1366, 1920];
 const TOTAL = 240;
-const COLOUR = flag("colour"); // default: black and white
+// 07.12. evening (the owner via Audit: "colours almost black and white" — the grayscale was Redesign's Monday choice, not 3D's):
+// colour is the default now; `--grey` restores the black-and-white treatment. `--colour` is accepted and means the default.
+const COLOUR = !flag("grey");
+// 08.12. (the owner: colour = "Weg 1", 3D's post-processing probe farbe_weg1_probe_1207 for the whole villa): PIL ImageEnhance.Color 1.3
+// then ImageEnhance.Contrast 1.05, ported here so every frame (and every re-render) gets it on the way through. Color(s) blends the
+// picture with its own luma (ITU-R 601-2: 0.299 R + 0.587 G + 0.114 B): out = s * img + (1 - s) * L, a 3x3 recomb. Contrast(c) blends
+// with a mid grey: out = c * img + (1 - c) * M. PIL takes M = the picture's own mean luma, which would flicker minimally over 240 frames;
+// 3D's recommendation for the sequence: M fixed at 128 (`--contrast-mean 128`, `auto` = PIL's per-picture mean; 062/185 sit at ~174/159,
+// the difference to 128 is under one level, so the check against 3D's probe holds to ±1). `--saturate 1 --contrast 1` or `--plain` = raw.
+const PLAIN = flag("plain");
+const SATURATE = PLAIN ? 1 : Number(opt("saturate", "1.3"));
+const CONTRAST = PLAIN ? 1 : Number(opt("contrast", "1.05"));
+const CONTRAST_MEAN = opt("contrast-mean", "128"); // a number, or "auto"
 const CONCURRENCY = Number(opt("jobs", "3"));
+const LUMA = [0.299, 0.587, 0.114];
+const satMatrix = (s) => LUMA.map((_, r) => LUMA.map((w, c) => (r === c ? s : 0) + (1 - s) * w));
 
 const parseFrames = (s) => {
   const out = new Set();
@@ -49,7 +63,16 @@ const one = async (f) => {
   // (the renders are opaque, the alpha is 100 % — flatten keeps that honest); grayscale unless --colour
   let base = sharp(src, { limitInputPixels: false }).flatten({ background: "#000" }).toColourspace("srgb");
   if (!COLOUR) base = base.grayscale();
-  const buf = await base.png({ compressionLevel: 0 }).toBuffer(); // 8-bit intermediate, decoded once
+  let buf = await base.png({ compressionLevel: 0 }).toBuffer(); // 8-bit intermediate, decoded once
+  if (COLOUR && (SATURATE !== 1 || CONTRAST !== 1)) {
+    // Weg 1: saturation as a luma blend (recomb), then contrast around the mean luma of the picture (the luma is unchanged by the blend)
+    let mean = Number(CONTRAST_MEAN);
+    if (CONTRAST_MEAN === "auto") { const st = await sharp(buf).stats(); mean = LUMA.reduce((n, w, k) => n + w * st.channels[k].mean, 0); }
+    let e = sharp(buf);
+    if (SATURATE !== 1) e = e.recomb(satMatrix(SATURATE));
+    if (CONTRAST !== 1) e = e.linear(CONTRAST, (1 - CONTRAST) * mean);
+    buf = await e.png({ compressionLevel: 0 }).toBuffer();
+  }
   const row = { frame: f, ms: 0 };
   for (const w of WIDTHS) {
     const out = join(OUT, String(w), `f-${pad(f)}.webp`);
@@ -70,7 +93,7 @@ const run = async () => {
   const ok = rows.filter((r) => !r.error);
   const sum = (w) => ok.reduce((n, r) => n + r[w], 0);
   const report = {
-    run: new Date().toISOString(), src: SRC, out: OUT, quality: QUALITY, colour: COLOUR, widths: WIDTHS, framesRequested: frames.length, framesWritten: ok.length,
+    run: new Date().toISOString(), src: SRC, out: OUT, quality: QUALITY, colour: COLOUR, saturate: COLOUR ? SATURATE : null, contrast: COLOUR ? CONTRAST : null, contrastMean: COLOUR ? CONTRAST_MEAN : null, widths: WIDTHS, framesRequested: frames.length, framesWritten: ok.length,
     errors: rows.filter((r) => r.error), totalBytes: Object.fromEntries(WIDTHS.map((w) => [w, sum(w)])),
     meanBytes: Object.fromEntries(WIDTHS.map((w) => [w, Math.round(sum(w) / Math.max(1, ok.length))])),
     minMaxBytes: Object.fromEntries(WIDTHS.map((w) => [w, [Math.min(...ok.map((r) => r[w])), Math.max(...ok.map((r) => r[w]))]])),

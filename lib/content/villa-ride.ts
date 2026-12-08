@@ -8,7 +8,8 @@
  * here — the engine passes through them on the way from one held frame to the next.
  *
  * FRAMES (07.12.): `public/media/villa/{960,1366,1920}/f-NNN.webp`, written by `scripts/villa-frames.mjs` from 3D's desktop set
- * (1920 x 1080 PNG, 16 bit -> 8 bit sRGB, the site's black-and-white treatment, WebP q78). The pipeline works per frame number and is
+ * (1920 x 1080 PNG, 16 bit -> 8 bit sRGB, in colour since 07.12. evening — the black-and-white treatment was Redesign's choice and the
+ * owner wants natural colours; `--grey` in the script restores it — WebP q78). The pipeline works per frame number and is
  * idempotent, so a re-render replaces only its own frames. `placeholder: true` switches the licensed Rundgang stills back in as stand-ins
  * (the scaffold state of 06.12.); the engine then crossfades between stills where it would scrub frames.
  */
@@ -65,10 +66,14 @@ export const VILLA_STOPS: VillaStop[] = [
  * is read; over the section's last part (today's crossfade zone) the ride moves to the next stop's first held frame, passing the
  * in-between frames. Consecutive sections on the same stop merge into one span.
  */
-export const VILLA_MAP: [string, string][] = [
-  [".hf", "front"],
-  ["#pain", "door"],
-  ["#demo", "door"], // the hero demonstration rises into the pain band's lower edge; both stand at the door (the first probe put #pain's focal line past its short span and the demo fell to the hall)
+export const VILLA_MAP: [string, string, string?][] = [
+  // 07.12. evening (the owner: "the door opens too late — from the first scroll the camera should go in, the door open early, headline
+  // and buttons fade"): the hero RIDES from the front to the hall — frames 1..62 (front, door, the way in) run over the hero's own
+  // scroll distance, the third field names the stop the ride arrives at. The page sections after it hold at the hall. Works with the
+  // frames as delivered and with 3D's re-render (door already opening in 11–27): the mapping is scroll → frame number only.
+  [".hf", "front", "hall"],
+  ["#pain", "hall"],
+  ["#demo", "hall"],
   [".flow", "hall"],
   ["#functions", "stairs"],
   ["#strengths", "gallery"],
@@ -88,6 +93,23 @@ export const VILLA_MAP: [string, string][] = [
  * recommendation to the owner; the owner decides on the before/after pictures). Phones keep the sheet in every mode.
  */
 export const VILLA_RAIL = { from: "hall", to: "pool", mode: "ab" } as const satisfies { from: string; to: string; mode: "c" | "a" | "b" | "ab" };
+
+/**
+ * The closing block on the final picture (the owner, 07.12.: "the dark offer card must disappear completely"). Two proposals, the owner
+ * chooses from pictures: "glass" = a light translucent panel over the whole width (hides the pool logo), "glass-right" = the same glass,
+ * narrow and on the right so the logo stays free (Redesign's recommendation), "none" = words and buttons directly on the picture with a
+ * soft white halo, right of the pool logo (3D: the logo lies at 36–65 % x). "dark" = today's panel. Read by app/[locale]/villa/page.tsx
+ * as `data-closing`; CSS in globals.css.
+ */
+export const VILLA_CLOSING: "dark" | "glass" | "glass-right" | "none" = "glass-right";
+
+/**
+ * "Air" between the sections (08.12., the owner: the villa should stay as free as possible during the ride). With "on", every section
+ * after the hero gets a scroll gap before it (42vh desktop / 36vh phone) in which no panel stands over the picture; the stage extends each
+ * span to the next section's top, so the move between two stops happens IN the gap — the villa is fully visible while the camera moves,
+ * and the panel arrives with the held frame. "off" = the sections follow each other as on the home. Read as `data-air` on the villa page.
+ */
+export const VILLA_AIR: "on" | "off" = "on";
 
 /** The engine's budget (draft §2): decoded bitmaps kept around the current frame, files prefetched to each side of it, parallel loads. */
 export const VILLA_BUDGET = { decodeWindow: 32, prefetch: 48, inFlight: 6, maxDpr: 2 } as const;
