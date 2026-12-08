@@ -165,14 +165,18 @@ export function VillaStage() {
     const frameAt = (): { frame: number; stop: VillaStop; stopIdx: number; next: VillaStop | null; t: number; ride: number } => {
       const y = window.scrollY, h = window.innerHeight;
       const focal = y + h * 0.34; // the reader's eye after a scroll: upper third, under the header (as tour-stage.tsx)
+      // where a move has to be finished (viewport y): the focal line — or, with the phone's 4:5 band (VILLA_PHONE "band"), the band's
+      // lower edge, so the camera has arrived while the next section's top is still under the picture and the picture stands whole
+      const bandBottom = headerPx() / dpr + window.innerWidth * 1.25 + 16;
+      const arrive = VILLA_PHONE === "band" && window.innerWidth < 1024 && bandBottom < h * 0.8 ? bandBottom : h * 0.34;
       let i = spans.findIndex((sp) => focal < sp.bottom);
       if (i < 0) i = spans.length - 1;
       const cur = spans[i], nxt = spans[i + 1];
       if (cur.rideTo !== undefined) {
         // a riding span (07.12., the hero): its own scroll distance drives the frames from this stop's first held frame to the target
         // stop's first held frame — the camera moves from the first scrolled pixel, the door and the way in happen inside the hero.
-        // The distance ends where the focal line leaves the span, so the next span takes over exactly at the target's held frame.
-        const dist = Math.max(1, cur.bottom - cur.top - h * 0.34);
+        // The distance ends where the arrival line leaves the span, so the next span takes over exactly at the target's held frame.
+        const dist = Math.max(1, cur.bottom - cur.top - arrive);
         let p = clamp01((y - cur.top) / dist);
         if (stills) p = p < 0.5 ? 0 : 1;
         const a = VILLA_STOPS[cur.stop].held[0], b = VILLA_STOPS[cur.rideTo].held[0];
@@ -183,7 +187,7 @@ export function VillaStage() {
       const stop = VILLA_STOPS[cur.stop];
       const next = nxt ? VILLA_STOPS[nxt.stop] : null;
       const zone = nxt ? Math.min(h * 0.7, (cur.bottom - cur.top) * 0.5) : 0;
-      let t = nxt ? clamp01((focal - (nxt.top - zone)) / zone) : 0;
+      let t = nxt ? clamp01((y + arrive - (nxt.top - zone)) / zone) : 0;
       if (stills) t = t < 0.5 ? 0 : 1;
       // held frame while the section is read; over the zone the ride moves from the stop's last held frame to the next stop's first
       const from = stop.held[1], to = next ? next.held[0] : stop.held[1];
