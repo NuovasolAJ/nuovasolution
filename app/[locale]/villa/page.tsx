@@ -17,7 +17,7 @@ import { TrustFaqClose } from "@/components/home/trust-faq";
 import { MobileCta } from "@/components/site/mobile-cta";
 import { VillaStage } from "@/components/home/villa-stage";
 import { home1103 } from "@/lib/content/home-1103";
-import { VILLA_AIR, VILLA_CLOSING } from "@/lib/content/villa-ride";
+import { VILLA_AIR, VILLA_CLOSING, VILLA_PHONE } from "@/lib/content/villa-ride";
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   if (!isLocale(params.locale)) return {};
@@ -36,7 +36,7 @@ export default function VillaPage({ params }: { params: { locale: string } }) {
   const locale = params.locale as Locale;
   const s = resolveSwitches();
   return (
-    <div data-style="v3" data-working-text={HOME_V3_WORKING_TEXT ? "true" : undefined} data-home="1103" data-tour="1127" data-villa="1206" data-closing={VILLA_CLOSING} data-air={VILLA_AIR} data-display={s.display}>
+    <div data-style="v3" data-working-text={HOME_V3_WORKING_TEXT ? "true" : undefined} data-home="1103" data-tour="1127" data-villa="1206" data-closing={VILLA_CLOSING} data-air={VILLA_AIR} data-phone={VILLA_PHONE} data-display={s.display}>
       {!s.live && <PreviewSwitch locale={locale} switches={s} />}
       <VillaStage />
       {/* the owner, 08.12. (OWNER_REDESIGN_ENTSCHEIDUNG_0812_v1 §1): NO extra card over the ride — the rail (C, A, B), the chips (D) and the

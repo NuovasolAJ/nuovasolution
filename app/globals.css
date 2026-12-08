@@ -2486,6 +2486,10 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
    closing block is longer than the other gaps — 56vh (was 30), phone 40vh (was 24) */
 [data-villa][data-air="on"] .closing { margin-top: 56vh; }
 @media (max-width: 1023px) { [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 36vh; } [data-villa][data-air="on"] .closing { margin-top: 40vh; } }
+/* 08.12., stage 2 (VILLA_PHONE "band", the owner's §3): the 4:5 band is 488 px high on a 390 px phone (58 vh of 844), so the gap between
+   two sections has to be wider than it for the picture to stand whole once — 62vh: the leaving section's bottom has passed the header
+   when the arriving section's top is still under the band. The cover mode keeps 36vh. */
+@media (max-width: 1023px) { [data-villa][data-air="on"][data-phone="band"] section:not(.hf):not(.closing) { margin-top: 62vh; } }
 /* the hero's words and buttons leave while the camera goes in (0 = at rest, 1 = arrived at the hall) */
 [data-villa] .hf-content { opacity: clamp(0, 1 - var(--villa-ride, 0) * 1.8, 1); transform: translateY(calc(var(--villa-ride, 0) * -28px)); will-change: opacity, transform; }
 [data-villa] .hf-edge { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }
