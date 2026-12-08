@@ -1,0 +1,6 @@
+[handy-390] 03-halle: {"stop":"hall","frame":62,"t":1,"held":"yes","draw":"band","band":"-478,60,868,488","bandBottom":548,"firstSectionTop":559,"pxOfBandCovered":0,"mobileCta":"shown"} y=800
+[handy-390] 04-treppe: {"stop":"hall","frame":82,"t":1,"held":"yes","draw":"band","band":"-412,60,868,488","bandBottom":548,"firstSectionTop":559,"pxOfBandCovered":0,"mobileCta":"shown"} y=4680
+[handy-390] 05-zimmer: {"stop":"gallery","frame":122,"t":1,"held":"yes","draw":"band","band":"-256,60,868,488","bandBottom":548,"firstSectionTop":539,"pxOfBandCovered":8,"mobileCta":"shown"} y=12520
+[handy-390] 06-balkon: {"stop":"room","frame":162,"t":1,"held":"yes","draw":"band","band":"-169,60,868,488","bandBottom":548,"firstSectionTop":547,"pxOfBandCovered":0,"mobileCta":"shown"} y=15880
+[handy-390] 07-pool: {"stop":"balcony","frame":182,"t":1,"held":"yes","draw":"band","band":"-221,60,868,488","bandBottom":548,"firstSectionTop":535,"pxOfBandCovered":13,"mobileCta":"hidden"} y=18320
+[handy-390] 09-vogel: {"stop":"pool","frame":220,"t":1,"held":"yes","draw":"band","band":"-239,60,868,488","bandBottom":548,"firstSectionTop":68,"pxOfBandCovered":480,"mobileCta":"shown"} y=23720
