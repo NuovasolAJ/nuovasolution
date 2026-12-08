@@ -86,13 +86,15 @@ function reduce(raw: Json, stub: boolean): WeeklyReport {
  * LOCAL STUB for the design preview: the week of the home page story, labelled on the page. `variant` (stub mode only, from the
  * page's `?stub=` query) picks the plan and the empty week so the three F94 contexts can be looked at locally:
  * `growth` (default) · `essential` · `trial` (Essential in the trial) · each with `-empty` = a week the backend sent without any
- * count, channel, previous week or open action — e.g. `trial-empty`.
+ * count, channel, previous week or open action — e.g. `trial-empty` — and with `-clear` (08.12., RV6's F94 note) = the full week
+ * in which the open tasks WERE counted and there are none: `tasks_open: 0` and no open action, the page's "empty" open-state.
  * The period is written as the contract names it (REPORTS_CONTRACT_REQUEST_1010 §2): Monday 00:00 to Sunday 23:59:59 IN the
  * tenant's timezone (F94 (2): the earlier UTC form rendered the Sunday as the Monday in Madrid).
  */
 function stubReport(variant = ""): WeeklyReport {
   const [planWord, modeWord] = variant.split("-");
   const empty = modeWord === "empty";
+  const clear = modeWord === "clear"; // counted, and nothing open
   const plan = planWord === "trial" ? { code: "essential", trial: true } : planWord === "essential" ? { code: "essential", trial: false } : { code: "growth", trial: false };
   // `-utc` and `-excl`: the two encodings of the week's end that made the page print the Monday (the fault state, for the probe) —
   // both WITHOUT `last_day`, so the guard path is what the probe sees. `-ld`: `last_day` next to a `to` the guard would read as the
@@ -109,12 +111,14 @@ function stubReport(variant = ""): WeeklyReport {
           period,
           generated_at: "2026-10-12T08:00:00+02:00",
           basis: { channels: ["whatsapp", "email"], source: "nuova_records" }, // COPY_1019 R-10: only the channels that exist
-          counts: { received: 23, answered: 23, by_channel: { whatsapp: 13, email: 10 }, viewings_requested: 6, viewings_confirmed: 4, valuations_requested: 2, tasks_closed: 11, tasks_open: 2, proposals_sent: 4 },
+          counts: { received: 23, answered: 23, by_channel: { whatsapp: 13, email: 10 }, viewings_requested: 6, viewings_confirmed: 4, valuations_requested: 2, tasks_closed: clear ? 13 : 11, tasks_open: clear ? 0 : 2, proposals_sent: 4 },
           previous: { received: 19, answered: 19, tasks_closed: 9 },
-          open_actions: [
-            { who: "Peter y Anna Keller", what: "Valoración de una villa en Elviria · falta proponer la visita", since: "2026-10-06T11:24:00+02:00" },
-            { who: "Sofía Lamas", what: "Alquiler de larga temporada en Fuengirola · esperando su respuesta", since: "2026-10-06T11:31:00+02:00" },
-          ],
+          open_actions: clear
+            ? []
+            : [
+                { who: "Peter y Anna Keller", what: "Valoración de una villa en Elviria · falta proponer la visita", since: "2026-10-06T11:24:00+02:00" },
+                { who: "Sofía Lamas", what: "Alquiler de larga temporada en Fuengirola · esperando su respuesta", since: "2026-10-06T11:31:00+02:00" },
+              ],
           plan,
         },
     true,
