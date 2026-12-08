@@ -1,0 +1,61 @@
+# Redesign — weiter ab hier (08.12.2026, evening)
+
+Written at Audit's request (quota at 94 %): the state of the villa ride after stage 1 of the owner's order, where the pictures are, what is still open, and what tomorrow starts with. Status of everything built: **implemented, waiting for the independent technical and final check.** Nothing pushed, nothing public.
+
+## 1. Where things stand
+
+| Item | State | Commit / place |
+|---|---|---|
+| Villa ride, stage 1 (owner's order d9e527f1 §1, §5, §6) | built and measured locally, committed | branch `villa_farbe_tuer`, commit **21a1ba0** (on 8ae4a6c), worktree `scratchpad\wt-villa-card`, served on `http://localhost:3184` |
+| F94 bundle (Daily's patch + report open-state + demo wording) | built, measured locally (10/10, regression 36/36), committed, **not pushed** | branch `f94_bundle`, commit **ce57e93** (on 1251ca6), worktree `scratchpad\wt-f94b`, served on `http://localhost:3186` (RV6's pre-check ran there) |
+| Audit's release F94-VORSCHAU-0812 (n8n repo c2ae9142) for `f94_bundle` = ce57e93, preview only | received 08.12. evening, **push not done yet** (Audit: only if it goes in one step; otherwise tomorrow first) | see §5 |
+
+## 2. The owner's pictures (clean stills, no bars)
+
+Folder `C:\Users\Usuario\Desktop\villa-karte-abc-1207\stufe1-0812\`
+
+- `vorher\vorher-01…10-{desktop-1366,handy-390}.png` + `vorher-messung.txt` — before (8ae4a6c, rail mode "none")
+- `nachher\nachher-01…10-{desktop-1366,handy-390}.png` + `nachher-messung.txt` — after (21a1ba0)
+- `nachher\nachher-09b-ruhe-logo-handy-390.png` — the calm moment on the phone (FAQ gone, 4:5 band alone under the header, logo centred, block below)
+- `nachher\nachher-3d-satz-{desktop-1366,handy-390}-{es,en}.png` — the 3D sentence above "Pregúntanos por el 3D"
+- `variante-d-0812\` — the A+B / D / none comparison of the afternoon (videos + stills), already answered by the owner
+
+Scenes 01–10: 01 front, 02 door, 03 hall, 04 stairs, 05 gallery + room, 06 balcony, 07 pool, 08 plans table over the pool, 09 bird's-eye with logo, 10 closing with CTA.
+
+## 3. What was built (stage 1)
+
+- **§1 no card at all**: `tour-rail.tsx`, `villa-chip.tsx` deleted, `.vr*`/`.vch*` CSS deleted, `card` out of the stops, `VILLA_RAIL`/`VILLA_CHIP_WORDS` out, hero `slot` and task-card `noFocus`/`plain` out. No replacement card.
+- **Confirmation G**: the four themes keep their normal page sections (same source `agencyTasks`); no link and no jump target is lost; exactly two strings leave the page: "Ver más"/"See more" and "Ver menos"/"See less". Served HTML of `/es/villa` contains no "Ver más", "Ver menos", rail or chip string (checked with grep on the local build). Stop positions move because the chip anchors are gone (elements without a box are skipped in `measure()`) — intended.
+- **§5 closing, phone**: picture drawn as a 4:5 band under the header (`data-villa-draw="band"`), 70vh `.closing-view` spacer for the calm moment, text + CTA block BELOW the band in the page flow (paper, no glass, nothing over the logo), fixed phone button hidden at the closing.
+- **§5 closing, desktop**: light glass block right, 350 px wide (was 380), so the logo has room.
+- **§6 the 3D sentence**: Copy a9588f0 §9, both sentences (the owner's word), one quiet line directly above the button, phone and desktop: `lib/content/home-1103.ts` `model3d.madeBy`, `components/home/stage-3d.tsx` `[data-model3d-made]`, `.m3d-made` (15 px, muted, max 60ch).
+
+## 4. Measured locally (21a1ba0 on 3184; probe outputs in `docs/website_redesign/evidence/villa_stufe1_1208/`)
+
+| Check | Before (8ae4a6c) | After (21a1ba0) |
+|---|---|---|
+| desktop 1366: logo x-range / glass block left | 492–888 / 903 | 492–888 / **933** |
+| desktop 1366: logo covered by block / header | 0 % / 0 % | 0 % / 0 % |
+| phone 390: draw mode | cover | **band** (`-239,60,868,488`) |
+| phone 390: logo inside viewport / cut left+right | no / 45 px | **yes / 0 px** |
+| phone 390: logo covered by block | 9.6 % | **0 %** |
+| phone 390: fixed button at the closing | hidden | hidden |
+| phone 390: calm moment | — | FAQ bottom at 60 (header edge), band 60–548, block top at 691 |
+| 3D sentence ES/EN | — | directly above the button; 2 lines at 1366, 4/3 lines at 390; 15 px `rgb(95,95,102)` |
+
+Probes: `villa-stills.mjs` (ten scenes + closing geometry), `villa-satz-stills.mjs` (sentence + calm moment). Lesson again: re-find a position right before the picture — the first calm-moment run jumped from the 3D section and landed 487 px too far because the page heights had not settled.
+
+## 5. Tomorrow, in this order
+
+1. **F94 preview push** under Audit's release F94-VORSCHAU-0812 (c2ae9142): re-read the n8n HEAD governance file; confirm that a branch push creates only a protected preview and does not touch the public site (check the Vercel project's production branch with `npx vercel project inspect nuovasolution-design-preview --scope team_xTIb9VCvR1QRDfJCFZnyzjVI` — if that is not certain: do not push, report); `npx vercel ls …`; fetch; push `f94_bundle` (ce57e93) only, no merge to main, public stays 1251ca6; poll `/api/build` until it reports ce57e93; name commit + `dpl_…` to RV6 (`nuovasolution-71`) and Audit (`nuovasolution-n8n-system-3b`). Then RV6's small request: a stub variant that reaches `data-report-open-state="empty"` (measured, zero open tasks) — as a follow-up commit on `f94_bundle` AFTER the push, because the release names ce57e93 exactly; Audit decides whether it gets its own release.
+2. **Answer to RV6** (was due tonight, goes with the file): scene mapping as in §2 above is correct (#5 = gallery and room, #6 = the balcony stop itself, #8 = plans over the pool, #9 = bird, #10 = `.closing`); air values: sections 42vh desktop / 36vh phone, closing 56vh desktop, phone closing margin 0 + `.closing-view` 70vh; no information moved out of the card (same source); exactly two strings disappear; stop shifts intended; the fault state for the register switch comes only with the paused switch build (separate local build/port).
+3. **Note for Audit (mixed-key card)**: a card stays visible if the filter in `agency-tasks.tsx:84` checks only the card's carrying key, and the unproven sub-claim is a per-line variant chosen by `live(key)` in `lib/content/agency-tasks.ts` (line text with a `when` key and an `alt` text). Register switch stays PAUSED until the owner decides per surface (Copy's table Wed 12:00).
+4. **Villa, still open from the order**: §2 desktop spacing where content covers the villa (no blanket shrinking); §3 stage 2 phone composition with the existing frames (2–3 clean phone stills), 3D test frames only with the owner's line after the desktop run; §10 videos A/B (desktop + phone) of the whole ride; hero sub-line only once Copy has replaced it in its file (no language restriction).
+5. Then "Tu correo" on `signup_path` (Copy's texts, only the replacement sentence visible while no way is live, BFF route to tenant-api `mailbox.detect` on staging, no push); plans-table switch + "En preparación" only after the owner's per-surface decision; Horario surface after API's step details.
+
+## 6. Housekeeping
+
+- Local servers: 3184 = villa worktree (21a1ba0), 3186 = f94 worktree (ce57e93). Own node processes; stop by PID only.
+- Shared working tree stays on `villa_scroll_c` — never switch it; all my work lives in the scratch worktrees named above.
+- Session names of 08.12.: Audit `nuovasolution-n8n-system-3b`, RV6 `nuovasolution-71`, Copy `nuovasolution-0e`, 3D `nuova-3d-10` (names change at every restart — ask).
+- 3D's desktop re-render (140 frames) arrives Wed at the earliest; `scripts/villa-frames.mjs --frames <dir>` replaces only delivered numbers.
