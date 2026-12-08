@@ -53,6 +53,18 @@ Probes: `villa-stills.mjs` (ten scenes + closing geometry), `villa-satz-stills.m
 4. **Villa, still open from the order**: §2 desktop spacing where content covers the villa (no blanket shrinking); §3 stage 2 phone composition with the existing frames (2–3 clean phone stills), 3D test frames only with the owner's line after the desktop run; §10 videos A/B (desktop + phone) of the whole ride; hero sub-line only once Copy has replaced it in its file (no language restriction).
 5. Then "Tu correo" on `signup_path` (Copy's texts, only the replacement sentence visible while no way is live, BFF route to tenant-api `mailbox.detect` on staging, no push); plans-table switch + "En preparación" only after the owner's per-surface decision; Horario surface after API's step details.
 
+## 5a. Restart in the evening (the owner lifted the pause) — what happened after §5 was written
+
+| Item | State | Commit / place |
+|---|---|---|
+| F94 preview push (release F94-VORSCHAU-0812, c2ae9142) | done: `ce57e93` → `dpl_44CJ3EUEN6DbA39MoK2U4Xr4cmLN`, preview only, public alias still 1251ca6; **RV6 verdict without finding** (`112ee6c`) | branch `f94_bundle` on the remote |
+| RV6's fixture for the "measured, nothing open" state | built: `?stub=growth-clear` (`-clear` on every plan word), local on 3186, **not pushed** (needs its own release) | `281e1ea` on `f94_bundle` |
+| 3D's fine-render frames 1–41, 142–240 (SHA 140/140, 3D acceptance 6258d07) | in the ride; stills before/after in `Desktop\villa-karte-abc-1207\3d-fein-0812\` | `7ab1fcc` on `villa_farbe_tuer`; served for RV6 on **3185** (own worktree `wt-villa-7ab1fcc`) |
+| RV6 §4 scene mapping, air values, frame numbers per stop | confirmed line by line; corrections: pool→bird passes 189–219, room→balcony 129–161; re-render range 142–219 (3D 2c75b68) | messages of 08.12. evening |
+| Stage 2 phone (owner §3): `VILLA_PHONE` "band" | built: 4:5 band at every stop, focal-x crop, arrival line = band bottom, 62vh air on phones in band mode; measured 5 of 6 stops band free (0–13 px of 488) | `16343b4`, `020a1a1`, `9bb77b8`, evidence `06d1e62`; pictures `stufe2-0812\{handy-cover,handy-band}\` |
+
+Tomorrow: the owner's word on stage 2 from the pictures (cover vs band; 3D's portrait camera stays the preferred way), Audit's release for `281e1ea` if F94 is to close with the fixture, the per-surface register decision, Copy's hero sub-line. 3D's re-render 142–219 only with the owner's line (Wed at the earliest); then the pipeline over exactly those numbers.
+
 ## 6. Housekeeping
 
 - Local servers: 3184 = villa worktree (21a1ba0), 3186 = f94 worktree (ce57e93). Own node processes; stop by PID only.
