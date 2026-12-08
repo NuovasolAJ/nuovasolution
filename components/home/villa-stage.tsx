@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_SOURCE, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
+import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_PHONE, VILLA_SOURCE, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
 
 /**
  * The villa ride's stage — Way 1 (the owner, 04.12. via Audit): one fixed, full-window canvas BEHIND the page; the sections scroll over
@@ -203,14 +203,16 @@ export function VillaStage() {
     const GROUND = "#f8f8f9"; // --ivory, the closing section's ground on phones
     const headerPx = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 60) * dpr;
     let lastBand = "";
-    const cover = (bm: ImageBitmap, alpha = 1, band = 0, closingTop = Infinity) => {
+    // `fx` (08.12., the owner's §3, VILLA_PHONE "band"): the focal point's x in % of the frame — the 4:5 band shows ~45 % of the frame's
+    // width, cut around it (50 = centred, as the closing's logo)
+    const cover = (bm: ImageBitmap, alpha = 1, band = 0, closingTop = Infinity, fx = 50) => {
       const cw = canvas.width, ch = canvas.height;
       const s0 = Math.max(cw / bm.width, ch / bm.height);
       let s = s0, x = (cw - bm.width * s0) / 2, y = (ch - bm.height * s0) / 2, clip: [number, number] | null = null;
       if (band > 0) {
         const bh = Math.round(cw * 1.25), s1 = Math.max(cw / bm.width, bh / bm.height);
         const top = Math.min(headerPx(), closingTop * dpr - bh - 16 * dpr);
-        const x1 = (cw - bm.width * s1) / 2, y1 = top + (bh - bm.height * s1) / 2;
+        const x1 = Math.min(0, Math.max(cw - bm.width * s1, cw / 2 - (fx / 100) * bm.width * s1)), y1 = top + (bh - bm.height * s1) / 2;
         const e = easeOut(band);
         s = s0 + (s1 - s0) * e; x += (x1 - x) * e; y += (y1 - y) * e;
         ctx.fillStyle = GROUND; ctx.fillRect(0, 0, cw, ch);
@@ -234,10 +236,14 @@ export function VillaStage() {
       const url = urlFor(frame);
       const bm = ensure(frame);
       // the phone's final picture (see `cover`): 0 everywhere, the pan's progress into the bird's-eye view, 1 while it holds there
+      // VILLA_PHONE "band" (08.12., the owner's §3): the band at every stop once the hero's ride has arrived; the crop follows the focal
+      // point of the stop (and slides to the next stop's over the move)
       const phone = window.innerWidth < 1024;
-      const band = !phone ? 0 : stop.key === "bird" ? 1 : next?.key === "bird" ? t : 0;
+      const band = !phone ? 0 : VILLA_PHONE === "band" ? Math.min(1, ride) : stop.key === "bird" ? 1 : next?.key === "bird" ? t : 0;
       const closingTop = band > 0 ? (document.querySelector(".closing")?.getBoundingClientRect().top ?? Infinity) : Infinity;
-      const drawKey = band > 0 ? `${url}|b${band.toFixed(3)}|${Math.round(closingTop)}` : url;
+      const fx0 = stop.focal?.[0] ?? 50, fx1 = next?.focal?.[0] ?? fx0;
+      const fx = VILLA_PHONE === "band" && band > 0 ? Math.round(fx0 + (fx1 - fx0) * easeOut(t)) : 50;
+      const drawKey = band > 0 ? `${url}|b${band.toFixed(3)}|${Math.round(closingTop)}|${fx}` : url;
       // placeholder mode: a move between two stops is a crossfade of their two stills; film mode: the frame itself
       if (VILLA_SOURCE.placeholder && next && t > 0 && t < 1) {
         const a = ensure(stop.held[1]), b = ensure(next.held[0]);
@@ -246,7 +252,7 @@ export function VillaStage() {
         else if (!a && bm) cover(bm);
         lastDrawn = `${url}|${t.toFixed(2)}`;
       } else if (bm) {
-        if (lastDrawn !== drawKey) { cover(bm, 1, band, closingTop); lastDrawn = drawKey; }
+        if (lastDrawn !== drawKey) { cover(bm, 1, band, closingTop, fx); lastDrawn = drawKey; }
       } else {
         // not decoded yet: hold the nearest held frame that is (the stills fallback), never a blank
         const fb = bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0]));

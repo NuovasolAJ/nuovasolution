@@ -101,6 +101,16 @@ export const VILLA_CLOSING: "dark" | "glass" | "glass-right" | "none" = "glass-r
  */
 export const VILLA_AIR: "on" | "off" = "on";
 
+/**
+ * The phone's picture (08.12., the owner's §3: "test first with full-width 4:5 picture areas" before 3D renders a portrait camera).
+ * "cover" = today's crop: the 16:9 frame fills the whole phone window, so a 390 px phone sees ~20 % of the frame's width behind the
+ * sections. "band" = at every stop the frame stands as a full-width 4:5 picture under the header (the band of the closing, now for the
+ * whole ride), cropped around the stop's focal point (3D's table), the page's ground below it; the sections scroll over it as before.
+ * The hero keeps the cover while its ride runs (the words stand on the dark veil) and the band settles in as the ride arrives.
+ * Desktop unaffected. Read by villa-stage.tsx; the owner chooses from pictures.
+ */
+export const VILLA_PHONE: "cover" | "band" = "band";
+
 /** The engine's budget (draft §2): decoded bitmaps kept around the current frame, files prefetched to each side of it, parallel loads. */
 export const VILLA_BUDGET = { decodeWindow: 32, prefetch: 48, inFlight: 6, maxDpr: 2 } as const;
 
