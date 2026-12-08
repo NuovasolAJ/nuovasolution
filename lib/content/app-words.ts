@@ -28,7 +28,7 @@ export const appWords = {
     eyebrow: { es: "Informe semanal", en: "Weekly report" },
     h1: { es: "Lo que pasó esta semana en tu agencia", en: "What happened in your agency this week" },
     lead: { es: "Recuentos de los registros que NuovaSolution guarda en los canales conectados. Lo que no se mide no aparece como cero.", en: "Counts of the records NuovaSolution keeps on the connected channels. What is not measured never appears as zero." },
-    demo: { es: "Datos de demostración: la semana del ejemplo de la página de inicio. No son datos de ninguna agencia.", en: "Demonstration data: the week of the home page example. Not any agency's data." },
+    demo: { es: "Datos de demostración. No son datos de ninguna agencia.", en: "Demonstration data. Not any agency's data." }, // Copy W-4 (08.12.): the home page's week has 25 enquiries on five channels, this one 23 on two — no longer "the week of the home page example"
     /** The three questions (final order §8). */
     handled: { title: { es: "Lo que atendió NuovaSolution", en: "What NuovaSolution handled" }, line: { es: "{answered} consultas respondidas y registradas de {received} recibidas", en: "{answered} enquiries answered and recorded out of {received} received" } },
     chances: { title: { es: "Chances que han surgido", en: "Chances that came up" }, line: { es: "{viewings} visitas pedidas, {confirmed} acordadas por el equipo · {valuations} valoraciones pedidas", en: "{viewings} viewings asked for, {confirmed} agreed by the team · {valuations} valuations asked for" } /* HANDOVER_1021 A-16 */ },
@@ -55,6 +55,7 @@ export const appWords = {
     trendThin: { es: "Semana pasada: {prevReceived} consultas. Son pocas para sacar una tendencia.", en: "Last week: {prevReceived} enquiries. Too few to read a trend into." },
     openTitle: { es: "Acciones pendientes", en: "Open actions" },
     openEmpty: { es: "Nada pendiente al cierre de la semana.", en: "Nothing open at the end of the week." },
+    openNoData: { es: "No tenemos datos de tareas pendientes de esta semana.", en: "We have no data on open tasks for this week." }, // Copy W-1 (08.12.): neither tasks_open nor open actions were sent
     since: { es: "desde", en: "since" },
     notMeasured: { es: "No medido", en: "Not measured" },
     notMeasuredLine: { es: "Sin datos esta semana: {list}.", en: "No data this week: {list}." }, // K-13 (Copy 29f08a9)

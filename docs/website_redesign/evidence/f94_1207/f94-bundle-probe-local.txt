@@ -1,0 +1,12 @@
+es growth       next="2" line="2 cosas esperan a una persona de tu equipo" open=list(2) demo="Datos de demostración. No son datos de ninguna agencia." -> JA
+es growth-empty next="No medido" line="" open=no-data(0) demo="Datos de demostración. No son datos de ninguna agencia." -> JA
+es D-1 /app/reports without agency -> /es/onboarding 200 JA
+es D-1 /app/reports/email without agency -> /es/onboarding 200 JA
+es D-3 no session -> /es/login JA
+en growth       next="2" line="2 things wait for a person in your team" open=list(2) demo="Demonstration data. Not any agency's data." -> JA
+en growth-empty next="Not measured" line="" open=no-data(0) demo="Demonstration data. Not any agency's data." -> JA
+en D-1 /app/reports without agency -> /en/onboarding 200 JA
+en D-1 /app/reports/email without agency -> /en/onboarding 200 JA
+en D-3 no session -> /en/login JA
+
+findings: 0

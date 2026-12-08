@@ -63,6 +63,9 @@ export function WeeklyReportView({ locale, report }: { locale: Locale; report: W
   const channels = visibleChannels(report);
   const c = report.counts;
   const n = (v: number | null) => (v === null ? l(w.notMeasured) : v.toLocaleString(locale === "es" ? "es-ES" : "en-GB"));
+  // W-1 (Copy 08.12., F94 (1) in a place the fix did not reach): the backend sent neither `tasks_open` nor open actions — the figure is
+  // "not measured", not "0", and the open-actions box says that there is no data instead of "Nada pendiente"
+  const openMeasured = c.tasks_open !== null || report.open_actions.length > 0;
   const openCount = c.tasks_open ?? report.open_actions.length;
   const missing = counts.filter((k) => (c[k] as number | null) === null).map((k) => l(w.counts[k as keyof typeof w.counts]));
   const tz = report.period.timezone || "Europe/Madrid";
@@ -85,7 +88,7 @@ export function WeeklyReportView({ locale, report }: { locale: Locale; report: W
   const three = [
     { key: "handled", title: l(w.handled.title), value: n(c.answered), line: handledLine },
     { key: "chances", title: l(w.chances.title), value: n(c.viewings_requested), line: chancesLine },
-    { key: "next", title: l(w.next.title), value: String(openCount), line: fill(l(w.next.line), { open: openCount }) },
+    { key: "next", title: l(w.next.title), value: openMeasured ? String(openCount) : l(w.notMeasured), line: openMeasured ? fill(l(w.next.line), { open: openCount }) : "" },
   ];
 
   return (
@@ -112,7 +115,7 @@ export function WeeklyReportView({ locale, report }: { locale: Locale; report: W
             ))}
           </ul>
         ) : (
-          <p className="mt-3 t-body-s text-text-secondary">{l(w.openEmpty)}</p>
+          <p className="mt-3 t-body-s text-text-secondary" data-report-open-state={openMeasured ? "empty" : "no-data"}>{openMeasured ? l(w.openEmpty) : l(w.openNoData)}</p>
         )}
       </section>
 

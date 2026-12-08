@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { isLocale, localePath, siteUrl, type Locale } from "@/lib/i18n/config";
-import { getOnboardingBundle } from "@/lib/contracts/server";
+import { getOnboardingBundle, hasAgency } from "@/lib/contracts/server";
 import { getWeeklyReport } from "@/lib/contracts/reports";
 import { loginHref, requireSession } from "@/lib/contracts/app-page";
 import { BackendRefusal } from "@/lib/contracts/supabase";
@@ -30,18 +30,22 @@ export default async function ReportEmailPage({ params, searchParams }: { params
   const p = (path: string) => localePath(locale, path);
   let agencyName: string | null = null;
   let report = null;
+  let register = false;
   try {
-    const bundle = await getOnboardingBundle();
-    if (bundle.kind === "register") redirect(p("/onboarding"));
-    agencyName = bundle.profile.business.name ?? null;
-    const r = await getWeeklyReport(stubVariant);
-    if (r.kind !== "report") redirect(p("/app/reports"));
-    report = r.report;
+    register = !(await hasAgency());
+    if (!register) {
+      // the name is the only thing from the onboarding; without it the mail says "tu agencia"
+      const bundle = await getOnboardingBundle().catch(() => null);
+      agencyName = bundle?.kind === "member" ? bundle.profile.business.name ?? null : null;
+      const r = await getWeeklyReport(stubVariant);
+      if (r.kind === "report") report = r.report;
+    }
   } catch (e) {
     const code = e instanceof BackendRefusal ? e.code : "generic";
     if (code === "no_session") redirect(loginHref(locale, "/app/reports/email", { state: "expired" }));
-    redirect(p("/app/reports"));
   }
+  if (register) redirect(p("/onboarding"));
+  if (!report) redirect(p("/app/reports"));
   const host = headers().get("host");
   const origin = host ? `${host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https"}://${host}` : siteUrl;
 
@@ -61,7 +65,7 @@ export default async function ReportEmailPage({ params, searchParams }: { params
       <div className="band band-sand band-shoulders">
         <div className="container-default pb-24 pt-8 md:pt-10">
           <div className="stage mx-auto max-w-[640px] overflow-hidden">
-            <WeeklyEmail locale={locale} report={report!} reportUrl={`${origin}${p("/app/reports")}`} agencyName={agencyName} logoUrl={`${origin}/images/logo-icon.png`} />
+            <WeeklyEmail locale={locale} report={report} reportUrl={`${origin}${p("/app/reports")}`} agencyName={agencyName} logoUrl={`${origin}/images/logo-icon.png`} />
           </div>
         </div>
       </div>

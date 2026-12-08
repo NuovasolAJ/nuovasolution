@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isLocale, localePath, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { getEntitlements, getOnboardingBundle } from "@/lib/contracts/server";
+import { getEntitlements, hasAgency } from "@/lib/contracts/server";
 import { getWeeklyReport, type WeeklyReportResult } from "@/lib/contracts/reports";
 import { loginHref, requireSession } from "@/lib/contracts/app-page";
 import { BackendRefusal } from "@/lib/contracts/supabase";
@@ -39,17 +39,20 @@ export default async function ReportsPage({ params, searchParams }: { params: { 
 
   let result: WeeklyReportResult | null = null;
   let problem: string | null = null;
+  let register = false;
   try {
-    const bundle = await getOnboardingBundle();
-    if (bundle.kind === "register") redirect(p("/onboarding"));
-    const ent = await getEntitlements().catch(() => null);
-    if (ent && ent.data.features["reporting.basic"] === "denied") result = { kind: "not_entitled" };
-    else result = await getWeeklyReport(stubVariant);
+    register = !(await hasAgency());
+    if (!register) {
+      const ent = await getEntitlements().catch(() => null);
+      if (ent && ent.data.features["reporting.basic"] === "denied") result = { kind: "not_entitled" };
+      else result = await getWeeklyReport(stubVariant);
+    }
   } catch (e) {
     const code = e instanceof BackendRefusal ? e.code : "generic";
     if (code === "no_session") redirect(loginHref(locale, "/app/reports", { state: "expired" }));
     problem = code;
   }
+  if (register) redirect(p("/onboarding")); // outside the try: redirect() throws and the catch would turn it into an error message
 
   return (
     <>

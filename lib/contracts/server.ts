@@ -100,6 +100,15 @@ export async function getOnboardingBundle(caseOverride?: number): Promise<Onboar
   return { kind: "member", state: { ...stripTenantIds(raw), client_id: "" }, profile, readiness, trial, role: actor.role ?? "agent", stub: false };
 }
 
+/**
+ * Does this login belong to an agency? Only tenant-api `session`. For pages that need nothing from the onboarding (the weekly
+ * report): production answers `session` and `reports.weekly`, but has no onboarding operations yet (F94, 08.12.2026).
+ */
+export async function hasAgency(): Promise<boolean> {
+  if (integrationMode() === "stub") return cookies().get(STUB_REGISTERED_COOKIE)?.value !== "0";
+  return (await sessionActor(sessionToken())).authorized;
+}
+
 export type PlansResult = { kind: "stub"; plans: Plan[] } | { kind: "live"; plans: Plan[] } | { kind: "awaiting_contract" };
 
 /** Plans. No price exists anywhere. The plan vocabulary is an open owner/Billing decision (v2 §5), so none is shown. */
