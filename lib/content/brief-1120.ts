@@ -28,12 +28,13 @@ export const brief1120 = {
   hero: {
     /* the owner, 26.11. (Copy 36e2e15): the hero goes back to his text of 17.11., character for character, nothing shortened; EN as on 17.11. (92f873d) */
     h1: T("Haz crecer tu inmobiliaria. No tu carga de trabajo.", "Grow your agency. Not your workload."),
-    sub: T("NuovaSolution capta clientes, responde consultas y hace seguimiento. Reactiva contactos, propone inmuebles y te muestra qué merece tu atención, para que tu negocio avance sin que todo dependa de ti.", "NuovaSolution brings in clients, answers enquiries and follows up. It re-engages past contacts, suggests properties and shows you what deserves your attention, so your business moves forward without everything depending on you."),
-    /** RV6 10c0da2 (27.11.): the subline's six claims mapped to Audit's register keys, in the sentence's order, so the instrument that reads
-        the cards' keys sees the hero's too — capta clientes · responde consultas · hace seguimiento · reactiva contactos · propone inmuebles ·
-        qué merece tu atención. Not rendered and not a gate (since 32236c1 nothing gates); a record for Audit, under the same field name as
-        every other surface and type-checked against claims.ts (RV6 3d4f277). */
-    keys: ["adsLeads", "instagram", "replyEmail", "replyWhatsapp", "whatsappOwnNumber", "followup", "matching", "reportTrend", "priorityWithReason"] satisfies ClaimKey[],
+    /* the owner's wording of 08.12. (Copy 51e32c1 §A): follow-up and re-engagement out of the hero until proven (his rules of 08.12.) */
+    sub: T("Mientras enseñas un piso, NuovaSolution responde a las consultas, recoge lo que busca cada cliente y te indica a quién llamar primero y por qué.", "While you're showing a flat, NuovaSolution answers enquiries, notes what each client is looking for and tells you who to call first and why."),
+    /** RV6 10c0da2 (27.11.): the subline's claims mapped to Audit's register keys, in the sentence's order, so the instrument that reads
+        the cards' keys sees the hero's too — responde a las consultas · recoge lo que busca · a quién llamar primero y por qué (Copy 51e32c1 §A).
+        Not rendered and not a gate (since 32236c1 nothing gates); a record for Audit, under the same field name as every other surface and
+        type-checked against claims.ts (RV6 3d4f277). */
+    keys: ["replyEmail", "replyWhatsapp", "crm", "priorityWithReason"] satisfies ClaimKey[],
     caption: T("Estás en una visita · 11:40", "You're at a viewing · 11:40"),
     cta: T("Ver cómo queda la tarea", "See the finished task"),
     ctaTrial: T("Prueba Essential gratis", "Try Essential free"),
@@ -126,8 +127,8 @@ export const brief1120 = {
     talk: { eyebrow: T("Enterprise", "Enterprise"), h: T("Hablemos de Enterprise", "Let's talk about Enterprise"), body: T("Cuéntanos cómo es tu agencia y cómo trabajáis. Te proponemos una conversación y después una propuesta por escrito.", "Tell us about your agency and how you work. We suggest a conversation, then a proposal in writing."), submit: T("Enviar", "Send") }, // the owner ec4181ed: offices appear nowhere (WORKING cut)
     contract: { eyebrow: T("Contratar", "Hire a plan"), h: T("Contratar {plan}", "Hire {plan}"), body: T("Te enviamos el precio y el contrato por escrito. Firmas solo si te encaja.", "We send you the price and the contract in writing. You sign only if it suits you."), submit: T("Enviar solicitud", "Send request") }, // Copy 441ba1c
     model3d: { eyebrow: T("Modelo 3D", "3D model"), h: T("Pide un modelo 3D de un inmueble", "Ask for a 3D model of a property"), body: T("Nos envías el plano y nos cuentas qué quieres enseñar. Te confirmamos por escrito qué incluye el modelo, el precio y cuándo te lo entregamos.", "You send us the plan and tell us what you want to show. We confirm in writing what the model includes, the price and when we deliver it."), submit: T("Enviar", "Send") }, // WORKING (Redesign)
-    other: { eyebrow: T("Contacto", "Contact"), h: T("Escríbenos", "Write to us"), body: T("Te contesta una persona del equipo, en español o en inglés.", "A person from our team answers, in Spanish or English."), submit: T("Enviar", "Send") },
-    lead: T("Contacto humano directo, en español o en inglés. Te explicamos el plan que te encaja y su precio.", "Direct human contact, in Spanish or English. We explain the plan that fits you and its price."),
+    other: { eyebrow: T("Contacto", "Contact"), h: T("Escríbenos", "Write to us"), body: T("Te contesta una persona del equipo.", "A person from our team answers."), submit: T("Enviar", "Send") }, // Copy 51e32c1 L17 (the owner, 08.12.: no text names a language as our scope)
+    lead: T("Contacto humano directo. Te explicamos cómo empezar y el precio.", "Direct human contact. We explain how to start and the price."), // Copy 51e32c1 L18
     interests: { trial: T("Prueba gratuita de Essential", "Free Essential trial"), demo: T("Demo de Growth", "Growth demo"), talk: T("Enterprise", "Enterprise"), contract: T("Contratar un plan", "Hire a plan"), model3d: T("Modelo 3D de un inmueble", "3D model of a property"), other: T("Otra consulta", "Something else") },
     subject: { trial: T("Prueba gratuita · 14 días con Essential", "Free trial · 14 days on Essential"), demo: T("Demo · plan Growth", "Demo · Growth plan"), talk: T("Conversación · plan Enterprise", "Conversation · Enterprise plan"), contract: T("Contratar {plan}", "Request the {plan} plan") },
     done: {
@@ -137,7 +138,7 @@ export const brief1120 = {
       talk: { h: T("Gracias. Una persona del equipo te escribe para acordar la conversación.", "Thank you. A person from our team will write to you to arrange the conversation."), next: [T("Acordamos el día.", "We agree a day."), T("Hablamos de tu equipo y de cómo trabajáis.", "We talk about your team and how you work."), /* Copy 4a549bd §4a (final) */ T("Te enviamos una propuesta por escrito.", "We send you a proposal in writing.")] },
       // Copy 91b9915 §4b (RV6 on bea7d19: the only confirmation without steps); {plan} comes from the link, as in contact.contract.h
       contract: { h: T("Gracias. Una persona del equipo te escribe con el precio y el contrato por escrito.", "Thank you. A person from our team will write to you with the price and the contract in writing."), next: [T("Te enviamos el precio y el contrato por escrito.", "We send you the price and the contract in writing."), T("Lo revisas con calma y vemos contigo cualquier duda.", "You read it at your own pace, and we go through any questions with you."), T("Firmas solo si te encaja, y preparamos {plan} contigo.", "You sign only if it suits you, and we set up {plan} with you.")] },
-      other: { h: T("Gracias. Una persona del equipo te contesta en español o en inglés.", "Thank you. A person from our team will answer in Spanish or English."), next: [] as L[] },
+      other: { h: T("Gracias. Una persona del equipo te contesta.", "Thank you. A person from our team will answer."), next: [] as L[] }, // Copy 51e32c1 L19
     },
   },
   /** Copy stage 1 §3.1a: "Cómo empezar". */
@@ -146,7 +147,7 @@ export const brief1120 = {
     steps: [
       { b: T("Pide tu prueba.", "Request your trial."), t: T("Te escribimos y la activamos contigo.", "We write to you and set it up with you.") }, // the owner ec4181ed: no "24 h"
       { b: T("Conecta tu buzón y tu WhatsApp.", "Connect your mailbox and your WhatsApp."), t: T("Lo probamos con un mensaje real.", "We test it with a real message.") },
-      { b: T("Empiezan tus 14 días.", "Your 14 days begin."), t: T("Las consultas en español reciben respuesta, y todas quedan en su ficha, con su prioridad y su motivo.", "Enquiries in Spanish get a reply, and every one lands on its record, with its priority and reason.") }, // K-3 (Copy 29f08a9)
+      { b: T("Empiezan tus 14 días.", "Your 14 days begin."), t: T("Las consultas reciben respuesta o pasan a tu equipo, y todas quedan en su ficha, con su prioridad y su motivo.", "Enquiries get a reply or go to your team, and every one lands on its record, with its priority and reason.") }, // K-3 (Copy 29f08a9); Copy 51e32c1 L11 (version A: the limit without naming a language)
     ],
     line: T("¿Growth o Enterprise? Te los enseñamos en una demo o en una conversación.", "Growth or Enterprise? We show you in a demo or a conversation."),
   },

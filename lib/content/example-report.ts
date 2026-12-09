@@ -30,7 +30,7 @@ export const exampleReport: Record<Locale, {
     example: "Datos de ejemplo",
     figures: [
       { title: "Consultas recibidas", value: "25", line: "consultas nuevas registradas en la semana" },
-      { title: "Respondidas", value: "25", line: "con una respuesta automática en español, al llegar" }, // Copy 88143c1 §2.2
+      { title: "Respondidas", value: "25", line: "con una respuesta automática, al llegar" }, // Copy 88143c1 §2.2; Copy 51e32c1 L20
       { title: "Visitas pedidas", value: "6", line: "clientes que pidieron ver un inmueble · 4 acordadas por el equipo · pedida no es acordada" },
       { title: "Esperan a una persona", value: "0", line: "consultas sin ninguna respuesta todavía · esta semana, ninguna" },
     ],
@@ -74,7 +74,7 @@ export const exampleReport: Record<Locale, {
     example: "Example data",
     figures: [
       { title: "Enquiries received", value: "25", line: "new enquiries recorded in the week" },
-      { title: "Answered", value: "25", line: "with an automatic reply in Spanish, on arrival" },
+      { title: "Answered", value: "25", line: "with an automatic reply, on arrival" }, // Copy 51e32c1 L20
       { title: "Viewings asked for", value: "6", line: "customers who asked to see a property · 4 agreed by the team · asked is not agreed" },
       { title: "Waiting for a person", value: "0", line: "enquiries without any reply yet · none this week" },
     ],

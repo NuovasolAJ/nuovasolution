@@ -59,7 +59,7 @@ export const home1103 = {
       return [
         { title: T("Llega la consulta", "The enquiry arrives")[locale], line: withChannels(f1[locale], locale) },
         // Copy 1108 V-1/V-2: the voice "en nombre de tu agencia" once a reply leaves the agency's own channel (mailbox or number)
-        { title: T("Responde en nombre de tu agencia", "It replies on behalf of your agency")[locale], line: T("En español, con una pregunta útil de vuelta, y dice que es un asistente.", "In Spanish, with one useful question back, and it says it is an assistant.")[locale] },
+        { title: T("Responde en nombre de tu agencia", "It replies on behalf of your agency")[locale], line: T("Con una pregunta útil de vuelta, y dice que es un asistente. Lo que no puede responder pasa a tu equipo.", "With one useful question back, and it says it is an assistant. What it cannot answer goes to your team.")[locale] }, // Copy 51e32c1 L3 (version A)
         { title: T("La ficha se completa", "The record fills in")[locale], line: f3[locale] },
         { title: T("Tu equipo llega preparado", "Your team arrives prepared")[locale], line: f5[locale] },
       ];
@@ -81,14 +81,14 @@ export const home1103 = {
       {
         key: "grow" as ChapterKey, name: T("Crece", "Grow"), line: (): L => {
           const first = T("No es solo responder antes.", "It's not just replying sooner.");
-          const second = T("Sabes de dónde llegan tus clientes, vuelves a ellos cuando entra un inmueble que encaja y das a conocer tu cartera.", "You know where your clients come from, you go back to them when a listing that fits comes in, and you get your portfolio seen.");
+          const second = T("Sabes de dónde llegan tus clientes.", "You know where your clients come from."); // Copy 51e32c1 §E (the owner, 08.12.: follow-up out until proven)
           return T(`${first.es} ${second.es}`, `${first.en} ${second.en}`);
         },
       },
     ],
     items: [
-      { key: "reply", chapter: "attend" as ChapterKey, keys: ["replyWhatsapp"] as ClaimKey[], title: T("Consultas respondidas", "Enquiries answered"), line: (): L => T("En español, por ⟦canales⟧, también fuera de horario.", "In Spanish, on ⟦canales⟧, also out of hours.") },
-      { key: "language", chapter: "attend" as ChapterKey, keys: ["languageNoted"] as ClaimKey[], title: T("El idioma de cada cliente", "Each client's language"), line: (): L => T("NuovaSolution detecta el idioma de cada cliente y lo guarda en su ficha. Si no es español, no se envía nada automáticamente: lo escribe una persona.", "NuovaSolution detects each client's language and keeps it on their record. If it is not Spanish, nothing is sent automatically: a person writes it.") },
+      { key: "reply", chapter: "attend" as ChapterKey, keys: ["replyWhatsapp"] as ClaimKey[], title: T("Consultas respondidas", "Enquiries answered"), line: (): L => T("Por ⟦canales⟧. Lo que no se puede responder automáticamente pasa a tu equipo.", "On ⟦canales⟧. What cannot be answered automatically goes to your team.") }, // Copy 51e32c1 L4 (no "fuera de horario": one test run only)
+      { key: "language", chapter: "attend" as ChapterKey, keys: ["languageNoted"] as ClaimKey[], title: T("El idioma de cada cliente", "Each client's language"), line: (): L => T("NuovaSolution detecta el idioma de cada cliente y lo guarda en su ficha. Si una consulta no se puede responder automáticamente, pasa a tu equipo.", "NuovaSolution detects each client's language and keeps it on their record. If an enquiry cannot be answered automatically, it goes to your team.") }, // Copy 51e32c1 L5 (version A)
       { key: "record", chapter: "organise" as ChapterKey, keys: ["crm"] as ClaimKey[], title: T("Lo importante, guardado", "What matters, kept"), line: (): L => T("Zona, presupuesto, idioma y lo que pide quedan en su ficha, en el CRM integrado.", "Area, budget, language and what they ask for stay on their record, in the built-in CRM.") },
       { key: "priority", chapter: "organise" as ChapterKey, keys: ["priorityWithReason"] as ClaimKey[], title: T("Leads importantes, con motivo", "Important leads, with a reason"), line: (): L => T("La ficha marca la prioridad y por qué, y avisa a la persona que toca.", "The record marks the priority and why, and alerts the right person.") },
       { key: "inbox", chapter: "organise" as ChapterKey, keys: ["labels"] as ClaimKey[], title: T("Tu buzón, ordenado", "Your inbox, sorted"), line: (): L => T("Cada correo llega con su etiqueta: visita, valoración, alquiler.", "Every e-mail arrives with its label: viewing, valuation, rental.") },
@@ -161,13 +161,13 @@ export const home1103 = {
       language: {
         title: T("Ficha de Peter y Anna Keller", "Peter and Anna Keller's record"),
         fields: {
-          es: [["Intención", "vender"], ["Zona", "Marbella · Elviria"], ["Inmueble", "villa"], ["Idioma", "español"], ["Respuesta", "automática, en español"]],
-          en: [["Intent", "selling"], ["Area", "Marbella · Elviria"], ["Property", "villa"], ["Language", "Spanish"], ["Reply", "automatic, in Spanish"]],
+          es: [["Intención", "vender"], ["Zona", "Marbella · Elviria"], ["Inmueble", "villa"], ["Idioma", "español"], ["Respuesta", "automática"]], // Copy 51e32c1 L6
+          en: [["Intent", "selling"], ["Area", "Marbella · Elviria"], ["Property", "villa"], ["Language", "Spanish"], ["Reply", "automatic"]],
         },
         history: T("Historial", "History"),
         events: {
-          es: [{ t: "mar 11:24", ch: "Email", what: "Consulta: quieren vender su villa y piden una valoración" }, { t: "mar 11:25", ch: "Email", what: "Respondida en español · falta proponer una fecha" }],
-          en: [{ t: "Tue 11:24", ch: "E-mail", what: "Enquiry: they want to sell their villa and ask for a valuation" }, { t: "Tue 11:25", ch: "E-mail", what: "Answered in Spanish · a date still to propose" }],
+          es: [{ t: "mar 11:24", ch: "Email", what: "Consulta: quieren vender su villa y piden una valoración" }, { t: "mar 11:25", ch: "Email", what: "Respondida · falta proponer una fecha" }], // Copy 51e32c1 L7
+          en: [{ t: "Tue 11:24", ch: "E-mail", what: "Enquiry: they want to sell their villa and ask for a valuation" }, { t: "Tue 11:25", ch: "E-mail", what: "Answered · a date still to propose" }],
         },
       },
       inbox: {
@@ -300,13 +300,13 @@ export const home1103 = {
     metrics: {
       es: [
         { k: "Consultas recibidas", d: "Consultas nuevas registradas en la semana.", v: "25" },
-        { k: "Respondidas", d: "Consultas con una respuesta automática en español, al llegar.", v: "25" }, // Copy 88143c1 §2.2 (the owner's week: all 25 in Spanish)
+        { k: "Respondidas", d: "Consultas con una respuesta automática al llegar.", v: "25" }, // Copy 88143c1 §2.2; Copy 51e32c1 L8
         { k: "Esperan a una persona", d: "Consultas que todavía no han recibido ninguna respuesta. Esta semana, ninguna.", v: "0" },
         { k: "Visitas pedidas", d: "Clientes que pidieron ver un inmueble; 4 ya acordadas por el equipo. Pedida no es acordada.", v: "6" },
       ],
       en: [
         { k: "Enquiries received", d: "New enquiries recorded in the week.", v: "25" },
-        { k: "Answered", d: "Enquiries with an automatic reply in Spanish, on arrival.", v: "25" },
+        { k: "Answered", d: "Enquiries with an automatic reply on arrival.", v: "25" },
         { k: "Waiting for a person", d: "Enquiries that have not had any reply yet. This week, none.", v: "0" },
         { k: "Viewings asked for", d: "Customers who asked to see a property; 4 already agreed by the team. Asked is not agreed.", v: "6" },
       ],
@@ -335,7 +335,7 @@ export const home1103 = {
       { k: T("De ellas, pedían visita", "Of those, asking for a viewing")[locale], without: "2", with: "2", d: T("Dos de las 6 visitas pedidas de la semana.", "Two of the week's 6 viewings asked for.")[locale] },
       { k: T("Sin respuesta hasta que abre la oficina", "No reply until the office opens")[locale], without: "9", with: "0", d: T("Con NuovaSolution, esas 9 reciben la respuesta automática al llegar.", "With NuovaSolution, those 9 get the automatic reply when they arrive.")[locale] },
       { k: T("Esperan al día siguiente", "Waiting until the next day")[locale], without: "5", with: "0", d: T("Las que llegaron después de las 20:00.", "Those that arrived after 20:00.")[locale] },
-      { k: T("Esperan a una persona para la primera respuesta", "Waiting for a person for the first reply")[locale], without: "25", with: "0", d: T("Con NuovaSolution, las 25 reciben la primera respuesta en español al llegar.", "With NuovaSolution, all 25 get their first reply in Spanish on arrival.")[locale] }, // Copy 88143c1 §2.2 (the owner's week: all 25 in Spanish; tone normal)
+      { k: T("Esperan a una persona para la primera respuesta", "Waiting for a person for the first reply")[locale], without: "25", with: "0", d: T("Con NuovaSolution, las 25 de este ejemplo reciben la primera respuesta al llegar.", "With NuovaSolution, all 25 in this example get their first reply on arrival.")[locale] }, // Copy 88143c1 §2.2; Copy 51e32c1 L9
       { k: T("En su ficha, con prioridad y motivo", "On their record, with priority and reason")[locale], without: T("lo que alguien anote", "whatever someone notes down")[locale], with: "25", d: T("Las 25, sin copiar nada a mano.", "All 25, with nothing copied by hand.")[locale] },
     ],
     closeWithout: T("9 consultas esperan a que abra la oficina; 5 de ellas, hasta el día siguiente. 2 de esas 9 pedían visita.", "9 enquiries wait for the office to open; 5 of them until the next day. 2 of those 9 were asking for a viewing."),
@@ -419,7 +419,7 @@ export const home1103 = {
 
   /** Copy 441ba1c §10 (16.11. 14:00): the phone's one core line (≤ 12 words) and one proof line per section; the long paragraphs stay on the desktop. */
   phoneCore: {
-    flow: { core: T("Cada consulta recibe respuesta, ficha y siguiente paso.", "Every enquiry gets a reply, a record and a next step."), proof: T("Probado en nuestra propia agencia el 13.11.", "Tested in our own agency on 13.11.") }, // Copy 6beb985 E-1
+    flow: { core: T("De la consulta al siguiente paso, todo en su ficha.", "From the enquiry to the next step, all on one record."), /* Copy 51e32c1 L27 */ proof: T("Probado en nuestra propia agencia el 13.11.", "Tested in our own agency on 13.11.") }, // Copy 6beb985 E-1
     areas: (): Record<"attend" | "organise" | "grow", { core: L; proof: L }> => ({
       attend: { core: T("Contesta en segundos por WhatsApp y en minutos por email.", "Replies in seconds on WhatsApp and in minutes by email."), proof: T("Medido en nuestra agencia: email, unos 2 minutos; WhatsApp, el mismo minuto.", "Measured in our agency: email, about 2 minutes; WhatsApp, the same minute.") /* Copy 88b2d1a */ },
       organise: { core: T("Cada consulta, en su ficha: qué busca, zona y presupuesto.", "Every enquiry on its record: what they want, area and budget."), proof: T("Con prioridad y motivo: «nombró inmueble, zona y presupuesto».", "With priority and reason: \"named a property, an area and a budget\".") }, // Copy 88b2d1a
@@ -473,7 +473,7 @@ export const home1103 = {
     optionalLine: T("La visualización 3D se contrata aparte, con cualquier paquete.", "3D visualisation is booked separately, with any plan."),
     groups: { es: ["Canales", "CRM", "Equipo", "Informes", "Integraciones", "Servicios"], en: ["Channels", "CRM", "Team", "Reporting", "Integrations", "Services"] },
     rows: [
-      { g: 0, icon: "reply", key: "replyWhatsapp" as ClaimKey, name: T("Respuestas en español por ⟦canales⟧", "Replies in Spanish on ⟦canales⟧") },
+      { g: 0, icon: "reply", key: "replyWhatsapp" as ClaimKey, name: T("Respuestas por ⟦canales⟧", "Replies on ⟦canales⟧") }, // Copy 51e32c1 L10 (the table stands in the preview only, the owner's rule of 08.12.)
       { g: 0, icon: "languages", key: "languageNoted" as ClaimKey, name: T("Detección del idioma", "Language detection") },
       { g: 0, icon: "mail", key: "mailboxConnection" as ClaimKey, name: T("Conexión con el correo de tu agencia", "Connection to your agency's mailbox") }, // Copy 018ba6c §6.4: Outlook is a mailbox, not a CRM; K-20 (the owner, 04.12., Copy da2d407 A): no brand names in the row, those stay in `entry.small` (:559)
       { g: 0, icon: "mail", key: "labels" as ClaimKey, name: T("Etiquetas en tu bandeja de Gmail", "Labels in your Gmail inbox") }, // Copy 31d749b D-8 (register line 14: Outlook has no labels)
@@ -512,12 +512,12 @@ export const home1103 = {
         es: [
           { b: "Pide tu prueba.", t: "Te escribimos y la activamos contigo." },
           { b: "Conecta tu buzón y tu WhatsApp.", t: "Lo probamos con un mensaje real." },
-          { b: "Empiezan tus 14 días.", t: "Las consultas en español reciben respuesta, y todas quedan en su ficha, con su prioridad y su motivo." }, // K-3
+          { b: "Empiezan tus 14 días.", t: "Las consultas reciben respuesta o pasan a tu equipo, y todas quedan en su ficha, con su prioridad y su motivo." }, // K-3; Copy 51e32c1 L11
         ],
         en: [
           { b: "Request your trial.", t: "We write to you and set it up with you." },
           { b: "Connect your mailbox and your WhatsApp.", t: "We test it with a real message." },
-          { b: "Your 14 days begin.", t: "Enquiries in Spanish get a reply, and every one lands on its record, with its priority and reason." }, // K-3
+          { b: "Your 14 days begin.", t: "Enquiries get a reply or go to your team, and every one lands on its record, with its priority and reason." }, // K-3; Copy 51e32c1 L11
         ],
       }[locale];
     },
@@ -528,7 +528,7 @@ export const home1103 = {
     h2: T("Cómo empezar y qué pasa con los datos", "How to start and what happens with the data"),
     /** Copy 441ba1c §8 TR-1 … TR-4 (16.11. 14:00): four points, no quotes, no logos, no figures; "Lo cancelas cuando quieras" stays out (Q-11c). */
     points: [
-      { t: T("Detrás hay personas", "People behind it"), l: T("Te acompaña una persona del equipo durante la prueba y después, en español o en inglés.", "A person from our team is with you during the trial and after it, in Spanish or English.") }, // Copy stage 1 §3.1
+      { t: T("Detrás hay personas", "People behind it"), l: T("Te acompaña una persona del equipo durante la prueba y después.", "A person from our team is with you during the trial and after it.") }, // Copy stage 1 §3.1; Copy 51e32c1 L12
       { t: T("Sin tarjeta", "No card"), l: T("La prueba de Essential es gratuita. No te pedimos tarjeta ni cuenta bancaria.", "The Essential trial is free. We ask for no card and no bank account.") }, // Copy stage 1 §3.1
       { t: T("Tus datos, guardados en la UE", "Your data, stored in the EU"), l: T("La base de datos está en Frankfurt y los servidores, en Alemania. El resto de servicios, en la política de privacidad.", "The database is in Frankfurt and the servers in Germany. The other services are listed in the privacy policy.") },
       { t: T("Las condiciones, por escrito", "The terms in writing"), l: T("Antes de empezar te confirmamos por escrito qué está activo.", "Before you start we confirm in writing what is active.") },
@@ -548,21 +548,19 @@ export const home1103 = {
     items: (locale: Locale): { q: string; a: string }[] => {
       const items: { q: L; a: L | null }[] = [
         // Copy 1108 V-4: the voice "en nombre de tu agencia" once a reply leaves the agency's own channel
-        { q: T("¿Qué hace NuovaSolution?", "What does NuovaSolution do?"), a: T("Responde en nombre de tu agencia, en español, a las consultas que llegan por ⟦canales⟧, y guarda lo importante de cada una en su ficha, con su prioridad y su motivo.", "It replies on behalf of your agency, in Spanish, to the enquiries that arrive on ⟦canales⟧, and keeps what matters from each one on its record, with its priority and reason.") },
-        // 16.11. (the owner's line 5, final wording by Copy): replies in Spanish, every language recognised, another language goes to the team
-        // Copy 441ba1c L-1; Copy 1120 §5a (c9121b5, the owner's point 4 of 09:05: otherLanguages hidden in BOTH views): no sentence announces more languages — the answer ends after the second sentence in both views
-        { q: T("¿En qué idiomas responde?", "Which languages does it reply in?"), a: T("Responde automáticamente solo en español. Reconoce el idioma de cada consulta y, si no es español, la pasa a tu equipo.", "It replies automatically in Spanish only. It recognises the language of every enquiry and, if it is not Spanish, passes it to your team.") }, // Copy 2ea3453: no "Hoy"
-        { q: T("¿Sabe el cliente que responde un asistente?", "Does the customer know an assistant is answering?"), a: T("Sí. Cada respuesta automática lo indica.", "Yes. Every automatic reply says so.") },
-        // the owner, 20.11. 09:05 (1): with `alert` off the question stays with its PX-s as the answer
-        { q: T("¿Avisa a mi equipo?", "Does it alert my team?"), a: T("Sí. Cuando una consulta es importante, avisa por email a la persona que toca, con el motivo.", "Yes. When an enquiry is important, it alerts the right person by e-mail, with the reason.") },
+        // the owner's line of 08.12. 15:04 (dd099794, replacing his line of 16.11.): no text restricts the agency to one language — the limit is said
+        // without naming a language (Copy 51e32c1 §D, version A); the home page shows these four, in this order (trust-faq.tsx takes the first four)
+        { q: T("¿Qué hace NuovaSolution?", "What does NuovaSolution do?"), a: T("Responde en nombre de tu agencia a las consultas que llegan por ⟦canales⟧, y guarda lo importante de cada una en su ficha, con su prioridad y su motivo. Si una consulta no se puede responder automáticamente, pasa a tu equipo.", "It replies on behalf of your agency to the enquiries that arrive on ⟦canales⟧, and keeps what matters from each one on its record, with its priority and reason. If an enquiry cannot be answered automatically, it goes to your team.") },
         // Copy 1113 §6: the free pilot, both views
         // Copy stage 1 §3.1 (d8ebc77): only Essential has the free 14 days
         { q: T("¿Cómo empiezo?", "How do I start?"), a: T("Con Essential: pides la prueba gratuita de 14 días y te escribimos para activarla. ¿Un equipo más grande? Pide una demo de Growth o habla con nosotros sobre Enterprise.", "With Essential: you request the free 14-day trial and we write to you to set it up. A larger team? Book a Growth demo or talk to us about Enterprise.") }, // Copy 31d749b §6.1
+        { q: T("¿Cuánto cuesta?", "What does it cost?"), a: T("La prueba de Essential es gratuita. El precio de cada plan te lo decimos antes de acordar nada.", "The Essential trial is free. We tell you the price of each plan before anything is agreed.") },
+        { q: T("¿Sabe el cliente que responde un asistente?", "Does the customer know an assistant is answering?"), a: T("Sí. Cada respuesta automática lo indica.", "Yes. Every automatic reply says so.") },
+        // from here on not on the home page (the first four only); the full list is /faq (lib/content/faq.ts)
         // Copy 018ba6c §6.4 (D-7): CRMs relevant in Spain, built on request — no automatic "se conecta"
         { q: T("¿Funciona con mi CRM?", "Does it work with my CRM?"), a: T("Incluye su propio CRM. Si ya trabajas con otro, vemos contigo cómo conectarlo.", "It includes its own CRM. If you already work with another one, we look at connecting it with you.") },
         // Copy 018ba6c §6.4 (register line 3): WhatsApp on our number until the agency has its own
         { q: T("¿Necesito un número de WhatsApp Business?", "Do I need a WhatsApp Business number?"), a: T("No. Puedes empezar con el número de WhatsApp de NuovaSolution y pasar al de tu agencia cuando lo tengas.", "No. You can start on NuovaSolution's WhatsApp number and move to your agency's own number when you have one.") },
-        { q: T("¿Cuánto cuesta?", "What does it cost?"), a: T("La prueba de Essential es gratuita. El precio de cada plan te lo decimos antes de acordar nada.", "The Essential trial is free. We tell you the price of each plan before anything is agreed.") },
       ];
       return items.filter((it): it is { q: L; a: L } => it.a !== null).map((it) => ({ q: it.q[locale], a: withChannels(it.a[locale], locale) }));
     },
@@ -589,7 +587,7 @@ export const home1103 = {
     emailLabel: T("Email", "Email"),
     phoneLabel: T("Teléfono", "Phone"), // Copy 1113 §0
     lines: [
-      T("Te contesta una persona, en español o en inglés.", "A person answers, in Spanish or English."),
+      T("Te contesta una persona.", "A person answers."), // Copy 51e32c1 L15
       T("La base de datos está en la Unión Europea (Fráncfort).", "The database is in the European Union (Frankfurt)."),
       T("Cada respuesta automática indica que la escribe un asistente.", "Every automatic reply says that an assistant wrote it."),
     ],
@@ -613,7 +611,7 @@ export const home1103 = {
       // Copy 88b2d1a (E2, 24.11.): two points per area
       points: [
         { t: T("Tareas del día y aviso a la persona que toca.", "Today's tasks, and an alert to the right person.") },
-        { t: T("Responde automáticamente en español; si escriben en otro idioma, la consulta pasa a tu equipo.", "It replies automatically in Spanish; if someone writes in another language, the enquiry goes to your team.") },
+        { t: T("Responde automáticamente; si una consulta no se puede responder así, pasa a tu equipo.", "It replies automatically; if an enquiry cannot be answered that way, it goes to your team.") }, // Copy 51e32c1 L16 (version A)
       ],
     },
     grow: {

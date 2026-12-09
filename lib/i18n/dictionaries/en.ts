@@ -8,7 +8,7 @@ export const en = {
     siteName: "NuovaSolution",
     title: "NuovaSolution · Enquiries answered and organised for real estate agencies", // HANDOVER_1021 D-2
     description:
-      "We answer enquiries on ⟦canales⟧ in Spanish, record each one and leave your team a clear task. Built for real estate agencies in Spain." /* HANDOVER_1021 D-3; the channels from the register per view (Copy 1116 §10 W-1) */,
+      "Replies to enquiries on ⟦canales⟧, each one on its record, and a clear task for your team when a person is needed. Built for real estate agencies in Spain." /* Copy 51e32c1 L1 (08.12.); the channels from the register (Copy 1116 §10 W-1) */,
   },
 
   nav: {
@@ -93,7 +93,7 @@ export const en = {
       q2: "Based on agency permissions and configuration.",
       q3: "Subject to applicable communication rules.",
       q4: "With human oversight and customer handling rules you define.",
-      q5: "Works with ⟦canales⟧, with replies in Spanish.", // Copy 1105 v3 §21
+      q5: "Works with ⟦canales⟧.", // Copy 1105 v3 §21; Copy 51e32c1 L2
     },
     bothHalves: "What is certified and what is still pending, stated plainly.",
     notAvailable: "Not available",

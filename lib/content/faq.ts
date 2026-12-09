@@ -41,12 +41,13 @@ export const faqGroups: FaqGroup[] = [
       {
         kb: "Q-01",
         q: { en: "What does NuovaSolution actually do?", es: "¿Qué hace NuovaSolution exactamente?" },
-        // Copy 1108 V-4 (the voice "en nombre de tu agencia" once a reply leaves the agency's own channel)
+        // Copy 1108 V-4 (the voice "en nombre de tu agencia" once a reply leaves the agency's own channel); Copy 51e32c1 §D L13 (the owner,
+        // 08.12.: no text names one language as our scope — the limit is said as "pasa a tu equipo", version A)
         a: {
-          en: "It replies on behalf of your agency, in Spanish, to the enquiries that arrive on ⟦canales⟧, and keeps what matters from each one on its record, with its priority and reason.",
-          es: "Responde en nombre de tu agencia, en español, a las consultas que llegan por ⟦canales⟧, y guarda lo importante de cada una en su ficha, con su prioridad y su motivo.",
+          en: "It replies on behalf of your agency to the enquiries that arrive on ⟦canales⟧, and keeps what matters from each one on its record, with its priority and reason. If an enquiry cannot be answered automatically, it goes to your team.",
+          es: "Responde en nombre de tu agencia a las consultas que llegan por ⟦canales⟧, y guarda lo importante de cada una en su ficha, con su prioridad y su motivo. Si una consulta no se puede responder automáticamente, pasa a tu equipo.",
         },
-        keys: ["mailboxConnection", "priorityWithReason"],
+        keys: ["replyWhatsapp", "replyEmail", "crm", "priorityWithReason"],
       },
       {
         kb: "Q-02",
@@ -71,17 +72,7 @@ export const faqGroups: FaqGroup[] = [
           es: "Sí. Cada respuesta que redacta el asistente lleva un aviso que lo indica. Es una obligación legal, no una opción, y no depende de tu plan.",
         },
       },
-      {
-        kb: "Q-06",
-        // Copy 1116 §2 L-faq: L-1 in the target view; Copy 1120 §5a (c9121b5, the owner's point 4 of 20.11. 09:05: otherLanguages hidden in BOTH views): no sentence announces more languages — the answer ends after the second sentence
-        q: { en: "Which languages does it reply in?", es: "¿En qué idiomas responde?" },
-        a: {
-          // Copy 2ea3453 (E2): no "Hoy"/"Today" — the fact stays
-          en: "It replies automatically in Spanish only. It recognises the language of every enquiry and, if it is not Spanish, passes it to your team.",
-          es: "Responde automáticamente solo en español. Reconoce el idioma de cada consulta y, si no es español, la pasa a tu equipo.",
-        },
-        // Copy 441ba1c (owner 16.11.): L-1 stands in both views; the public fallback is retired
-      },
+      // Q-06 "¿En qué idiomas responde?" left on 08.12. (Copy 51e32c1 §D L14, the owner's line of 08.12. 15:04: no text restricts us to one language)
       {
         kb: "Q-07",
         q: { en: "Does it commit my agency to anything?", es: "¿Compromete a mi agencia a algo?" },
@@ -103,10 +94,10 @@ export const faqGroups: FaqGroup[] = [
         kb: "Q-08",
         q: { en: "Will it invent details about a property?", es: "¿Se inventa datos de una propiedad?" },
         a: {
-          en: "No. What it answers comes from what the customer wrote and what your agency has confirmed. It proposes only listings from your portfolio.",
-          es: "No. Lo que responde sale de lo que escribió el cliente y de lo que tu agencia ha confirmado. Solo propone inmuebles de tu cartera.",
+          // Copy 51e32c1 §D: the second sentence (property suggestions) out and `matching` off until proven (the owner's rules of 08.12.)
+          en: "No. What it answers comes from what the customer wrote and what your agency has confirmed.",
+          es: "No. Lo que responde sale de lo que escribió el cliente y de lo que tu agencia ha confirmado.",
         },
-        keys: ["matching"],
       },
     ],
   },
@@ -230,12 +221,12 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         kb: "Q-21",
-        q: { en: "How long does setting up take?", es: "¿Cuánto se tarda en configurarlo?" },
+        // Copy 51e32c1 §D: the question asks how, not how long (no time promised); no keys
+        q: { en: "How is it set up?", es: "¿Cómo se configura?" },
         a: {
-          en: "You prepare your agency's details, your logo and your team. We connect the mailbox and WhatsApp with you and test each channel with a real message before calling it connected.",
-          es: "Tú preparas los datos de tu agencia, tu logo y tu equipo. Conectamos contigo el buzón y el WhatsApp y probamos cada canal con un mensaje real antes de darlo por conectado.",
+          en: "You prepare your agency's details. We connect each channel with you and test it with a real message before calling it connected.",
+          es: "Tú preparas los datos de tu agencia. Conectamos contigo cada canal y lo probamos con un mensaje real antes de darlo por conectado.",
         },
-        keys: ["mailboxConnection", "whatsappOwnNumber"],
       },
     ],
   },

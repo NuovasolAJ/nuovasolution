@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { agencyTasks, type AgencyTask, type TaskProof } from "@/lib/content/agency-tasks";
-import { live } from "@/lib/claims";
+import { live, PREVIEW_LINES } from "@/lib/claims";
 import { Rise } from "@/components/ui/motion";
 import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
 
@@ -9,7 +9,8 @@ import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
  * The agency tasks (the owner's E2 order of 24.11., point 5; his brief of 20.11. p. 4): four stacked cards instead of seven text cards.
  * Each card = one task, one line, ONE proof as a small product view, ONE action; the day story as a strip of six moments. The cards
  * stack on scroll (position: sticky, CSS only — nothing loops, nothing moves by itself); each card rises once into view (Rise, off with
- * reduced motion). No arrows anywhere (the owner, 24.11.). Texts: lib/content/agency-tasks.ts (Copy's short lines, WORKING cuts marked).
+ * reduced motion). No arrows anywhere (the owner, 24.11.). Texts: lib/content/agency-tasks.ts (Copy's lines; 51e32c1 of 08.12.). A card's
+ * `prep` line ("En preparación: …") renders only under PREVIEW_LINES (the owner's rule of 08.12.: preview only), marked data-preview-only.
  */
 function Proof({ p, locale, mark }: { p: TaskProof; locale: Locale; mark: string }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
@@ -32,13 +33,11 @@ function Proof({ p, locale, mark }: { p: TaskProof; locale: Locale; mark: string
       </div>
     );
   }
-  if (p.kind === "match") {
+  if (p.kind === "lines") {
+    // Copy 51e32c1 §B (reactivar): three lines of one record's story, the same rows as the record proof, without a source line
     return (
-      <div className="at-proof at-proof-match" data-task-proof="match">
-        {/* the owner's E2 point 6: a licensed photo ("¿por qué encaja este piso?") comes here once he has chosen one — no empty slot until then (the owner: no empty areas) */}
-        <p className="at-match-listing">{l(p.listing)}</p>
-        <p className="at-match-contact">{l(p.contact)}</p>
-        <p className="at-match-answer">{l(p.answer)}</p>
+      <div className="at-proof at-proof-lines" data-task-proof="lines">
+        <ul className="at-record">{p.items.map((f) => <li key={f.es}>{l(f)}</li>)}</ul>
         <p className="at-proof-mark">{mark}</p>
       </div>
     );
@@ -67,6 +66,7 @@ export function TaskCard({ t, i, locale, mark, noFocus = false }: { t: AgencyTas
         <p className="at-no tnum" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
         <h3 className="at-title">{l(t.title)}</h3>
         <p className="at-line">{l(t.line)}</p>
+        {t.prep && PREVIEW_LINES && <p className="at-prep" data-preview-only>{l(t.prep)}</p>}
         <a href={href} className="at-action" data-task-action={t.key} data-demo-open={t.action.open} data-chapter-jump={t.action.jump} tabIndex={noFocus ? -1 : undefined}>{l(t.action.label)}</a>
       </div>
       <Proof p={t.proof} locale={locale} mark={mark} />

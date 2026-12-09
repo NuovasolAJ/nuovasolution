@@ -84,11 +84,12 @@ export const capabilities: Capability[] = [
     // mailbox limit instead of "Gmail" alone; Outlook not named before O4 and production
     h1: { en: "Your enquiries get a reply even while you are at a viewing.", es: "Tus consultas reciben respuesta aunque estés en una visita." },
     lead: {
-      en: "While your team is with a client or out of the office, enquiries on WhatsApp and e-mail get a reply in Spanish and land on their record. Your team starts with what matters, not with the inbox.",
-      es: "Mientras tu equipo está con un cliente o fuera de la oficina, las consultas por WhatsApp y email reciben respuesta en español y quedan en su ficha. Tu equipo empieza por lo que importa, no por la bandeja de entrada.",
+      // Copy 51e32c1 L22 (version A: the limit without naming a language)
+      en: "While your team is with a client or out of the office, enquiries on WhatsApp and e-mail get an automatic reply or wait for your team, every one on its record. Your team starts with what matters, not with the inbox.",
+      es: "Mientras tu equipo está con un cliente o fuera de la oficina, las consultas por WhatsApp y email reciben respuesta automática o quedan para tu equipo, todas en su ficha. Tu equipo empieza por lo que importa, no por la bandeja de entrada.",
     },
     points: [
-      { text: { en: "A reply on WhatsApp, in Spanish.", es: "Respuesta por WhatsApp, en español." }, status: "live", keys: ["whatsappOwnNumber"] }, // 16.11. 14:00 (the owner's point 8)
+      { text: { en: "A reply on WhatsApp.", es: "Respuesta por WhatsApp." }, status: "live", keys: ["whatsappOwnNumber"] }, // 16.11. 14:00 (the owner's point 8); Copy 51e32c1 L23
       { text: { en: "A reply by e-mail, in your agency's mailbox.", es: "Respuesta por email, en el buzón de tu agencia." }, status: "live", keys: ["replyEmail"] }, // Copy 1107 D-1 (§13 N-5, V-28)
       { text: { en: "Every conversation stays on the customer's record.", es: "Cada conversación queda en la ficha del cliente." }, status: "live" }, // WCR-053
       { text: { en: "An e-mail alert to the right person when an enquiry matters.", es: "Un aviso por email a la persona adecuada cuando una consulta importa." }, status: "live", keys: ["alert"] }, // Copy 1105 v3 §21, 1107 D-23
@@ -97,8 +98,8 @@ export const capabilities: Capability[] = [
       // Outlook and Microsoft 365: no line (TEXTS_1013 §6b M-3: no credential, no entry point). Copy's FAQ answers the question.
     ],
     scenario: {
-      en: "A buyer writes on WhatsApp on a Tuesday morning, while the agent is at a viewing, asking whether the flat in Estepona can be viewed. The message is answered on WhatsApp in Spanish, and the conversation is recorded against the buyer for the agent after the viewing.", // WORKING (master order 2026-10-10); was WCR-055
-      es: "Una compradora escribe por WhatsApp un martes por la mañana, mientras el agente está en una visita, para preguntar si se puede ver el piso de Estepona. El mensaje se responde por WhatsApp en español, y la conversación queda registrada en la ficha de la compradora para el agente al terminar la visita.",
+      en: "A buyer writes on WhatsApp on a Tuesday morning, while the agent is at a viewing, asking whether the flat in Estepona can be viewed. The message is answered on WhatsApp, and the conversation is recorded against the buyer for the agent after the viewing.", // WORKING (master order 2026-10-10); was WCR-055; Copy 51e32c1 L24 (only "in Spanish" goes)
+      es: "Una compradora escribe por WhatsApp un martes por la mañana, mientras el agente está en una visita, para preguntar si se puede ver el piso de Estepona. El mensaje se responde por WhatsApp, y la conversación queda registrada en la ficha de la compradora para el agente al terminar la visita.",
     },
     fits: [
       { en: "Gmail", es: "Gmail" },
@@ -246,7 +247,7 @@ export const capabilities: Capability[] = [
       { text: { en: "One tap takes it, one tap completes it.", es: "Un toque la toma, un toque la completa." }, status: "live" },
       { text: { en: "Nobody can take the same task twice, and only the person who took it can close it.", es: "Nadie puede tomar la misma tarea dos veces, y solo quien la tomó puede cerrarla." }, status: "live" },
       // COPY_SYNC_1026 Y-4 (owner: the staff app's languages shown separately): the app in Spanish or English per account
-      { text: { en: "In Spanish or English, set per person's account.", es: "En español o en inglés, según la cuenta de cada persona." }, status: "live" },
+      { text: { en: "Each person uses it in the language of their account.", es: "Cada persona la usa en el idioma de su cuenta." }, status: "live" }, // Copy 51e32c1 L25
       { text: { en: "Daily Goals for each agent.", es: "Daily Goals para cada agente." }, status: "final_acceptance" },
       { text: { en: "An assistant that answers questions about your own leads, viewings and priorities.", es: "Una asistente que responde preguntas sobre tus propios leads, visitas y prioridades." }, status: "final_acceptance" },
       { text: { en: "Branded email, so what the assistant sends goes out under your agency's brand.", es: "Email con tu marca, para que lo que envíe la asistente salga con la marca de tu agencia." }, status: "final_acceptance" },

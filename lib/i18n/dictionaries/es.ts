@@ -9,7 +9,7 @@ export const es: Dictionary = {
     siteName: "NuovaSolution",
     title: "NuovaSolution · Consultas respondidas y ordenadas para agencias inmobiliarias", // HANDOVER_1021 D-2
     description:
-      "Respondemos en español a las consultas por ⟦canales⟧, las registramos en una ficha y dejamos a tu equipo una tarea clara. Hecho para agencias inmobiliarias en España." /* HANDOVER_1021 D-3; the channels from the register per view (Copy 1116 §10 W-1) */,
+      "Respuesta a las consultas por ⟦canales⟧, cada una en su ficha, y una tarea clara para tu equipo cuando hace falta una persona. Hecho para agencias inmobiliarias en España." /* Copy 51e32c1 L1 (08.12.); the channels from the register (Copy 1116 §10 W-1) */,
   },
 
   nav: {
@@ -87,7 +87,7 @@ export const es: Dictionary = {
       q2: "Según los permisos y la configuración de tu agencia.",
       q3: "Conforme a la normativa de comunicación aplicable.",
       q4: "Con supervisión humana y reglas de atención que defines tú.",
-      q5: "Funciona con ⟦canales⟧, con respuestas en español.", // Copy 1105 v3 §21
+      q5: "Funciona con ⟦canales⟧.", // Copy 1105 v3 §21; Copy 51e32c1 L2
     },
     bothHalves: "Lo que está certificado y lo que sigue pendiente, dicho con claridad.",
     notAvailable: "No disponible",

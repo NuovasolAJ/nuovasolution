@@ -84,6 +84,12 @@ export const replySpanish = (): boolean => isIncluded("replyWhatsapp") || isIncl
 
 /** The owner, 20.11. 09:05 (4): `otherLanguages` stays hidden on every page (the register's note of §14: ES + EN + DE each with its evidence first). */
 export const HIDDEN_BOTH: ClaimKey[] = ["otherLanguages"];
+/**
+ * The owner's rule of 08.12. (OWNER_ZEILEN_DI_0112_v1.md): "En preparación" stands only in the protected preview, never public. The lines so
+ * marked (Copy 51e32c1 §B, `prep` on the agency tasks) render while this is true. There is no public view mechanism since W1 (06.12.), so
+ * this is the ONE line a public release flips — it drops the lines and keeps every card. Not a gate: nothing else reads it.
+ */
+export const PREVIEW_LINES = true;
 /** Whether a surface bound to its keys is shown: 23.11. — no gate, every function is shown as the finished product; only HIDDEN_BOTH stays out. */
 export const live = (keys: ClaimKey | ClaimKey[]): boolean => { const ks = Array.isArray(keys) ? keys : [keys]; return !ks.some((k) => HIDDEN_BOTH.includes(k)); };
 export const shows = live;

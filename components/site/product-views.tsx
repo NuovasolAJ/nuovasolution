@@ -31,14 +31,14 @@ const T = {
   historyRows: {
     es: [
       { at: "martes 11:20", what: "WhatsApp de Laura: pregunta por el piso con terraza de Estepona, presupuesto hasta 320.000 €" },
-      { at: "martes 11:21", what: "Respuesta de NuovaSolution, en español; la ficha se actualiza: busca, presupuesto, idioma" },
+      { at: "martes 11:21", what: "Respuesta de NuovaSolution; la ficha se actualiza: busca, presupuesto, idioma" }, // Copy 51e32c1 L26
       { at: "martes 11:21", what: "Aviso por email a Elena: consulta importante (inmueble, zona y presupuesto)" },
       { at: "martes 11:23", what: "WhatsApp de Laura: vivienda habitual; quiere verlo la semana que viene" },
       { at: "martes 11:24", what: "Respuesta de NuovaSolution: lo guarda y pregunta si prefiere mañana o tarde" }, // Copy 1107 D-7
     ],
     en: [
       { at: "Tuesday 11:20", what: "WhatsApp from Laura: asks about the flat with a terrace in Estepona, budget up to €320,000" },
-      { at: "Tuesday 11:21", what: "Reply from NuovaSolution, in Spanish; the record is updated: looking for, budget, language" },
+      { at: "Tuesday 11:21", what: "Reply from NuovaSolution; the record is updated: looking for, budget, language" }, // Copy 51e32c1 L26
       { at: "Tuesday 11:21", what: "E-mail alert to Elena: important enquiry (property, area and budget named)" },
       { at: "Tuesday 11:23", what: "WhatsApp from Laura: a main home; she wants to see it next week" },
       { at: "Tuesday 11:24", what: "NuovaSolution's reply: it keeps this and asks whether she prefers morning or afternoon" }, // Copy 1107 D-7

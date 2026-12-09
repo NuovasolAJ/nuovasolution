@@ -42,13 +42,15 @@ export const platformTasks: PlatformTask[] = [
     title: { es: "Atender consultas", en: "Answer enquiries" },
     short: { es: "Atender", en: "Answer" },
     href: "/platform#answer",
-    line: { es: "Las consultas por ⟦canales⟧ se responden en español. Una consulta en otro idioma no recibe respuesta automática.", en: "Enquiries on ⟦canales⟧ are answered in Spanish. An enquiry in another language gets no automatic reply." },
+    // Copy 51e32c1 (platform page, L21, version A): the limit without naming a language; WhatsApp without the agency's own number and the
+    // mailbox without its connection until both are proven (the owner's rules of 08.12.)
+    line: { es: "Las consultas por ⟦canales⟧ reciben respuesta automática o pasan a tu equipo. Todas quedan en su ficha.", en: "Enquiries on ⟦canales⟧ get an automatic reply or go to your team. Every one lands on its record." },
     entries: [
-      { key: "whatsapp", name: { es: "WhatsApp", en: "WhatsApp" }, line: { es: "Respuesta por WhatsApp, con el número de tu agencia.", en: "Replies on WhatsApp, on your agency's own number." }, keys: ["replyWhatsapp", "whatsappOwnNumber"], slug: "ai-sales-agent", anchor: "#functions" },
-      { key: "email", name: { es: "Email", en: "Email" }, line: { es: "La misma respuesta para lo que llega al buzón de tu agencia.", en: "The same reply for what arrives in your agency's mailbox." }, keys: ["replyEmail", "mailboxConnection"], slug: "ai-sales-agent", anchor: "#functions" },
+      { key: "whatsapp", name: { es: "WhatsApp", en: "WhatsApp" }, line: { es: "Respuesta por WhatsApp.", en: "Replies on WhatsApp." }, keys: ["replyWhatsapp"], slug: "ai-sales-agent", anchor: "#functions" },
+      { key: "email", name: { es: "Email", en: "Email" }, line: { es: "La misma respuesta para lo que llega por email.", en: "The same reply for what arrives by e-mail." }, keys: ["replyEmail"], slug: "ai-sales-agent", anchor: "#functions" },
       { key: "webform", name: { es: "Formularios web", en: "Web forms" }, line: { es: "Lo que entra por tu web se trata como una consulta más.", en: "What comes in through your website is treated as an enquiry." }, keys: ["webform"], anchor: "#demo" },
       { key: "phone", name: { es: "Asistente telefónico", en: "Phone assistant" }, line: { es: "Una llamada que no se pierde: lo que pide, anotado, y una tarea.", en: "A call that is not lost: what they want, noted, and a task." }, keys: ["phoneAssistant"], anchor: "#demo" },
-      { key: "handover", name: { es: "Paso a una persona", en: "Handover to a person" }, line: { es: "Cuando alguien pide hablar con una persona, queda registrada como petición de llamada para tu equipo. La petición queda registrada, aparece en la lista de tareas y avisa en cada traspaso.", en: "When someone asks to speak to a person, it is recorded as a callback request for your team. The request is recorded, appears in the task list and alerts at each handover." }, keys: ["crm", "taskList", "alert"], slug: "ai-sales-agent", anchor: "#functions" },
+      { key: "handover", name: { es: "Paso a una persona", en: "Handover to a person" }, line: { es: "Cuando alguien pide hablar con una persona, la petición queda registrada y aparece en la lista de tareas.", en: "When someone asks to speak to a person, the request is recorded and appears in the task list." }, keys: ["crm", "taskList"], slug: "ai-sales-agent", anchor: "#functions" }, // Copy 51e32c1 (no alert until proven)
     ],
   },
   {
@@ -75,7 +77,7 @@ export const platformTasks: PlatformTask[] = [
       { key: "daily", name: { es: "El asistente de la mañana", en: "The morning assistant" }, line: { es: "Cada mañana te explica qué va primero, por qué, y el siguiente paso.", en: "Every morning it explains what comes first, why, and the next step." }, keys: ["dailyVoice"], slug: "daily-assistant", anchor: "#functions" },
       { key: "tasks", name: { es: "Tareas", en: "Tasks" }, line: { es: "Una tarea con dueño por cada visita o llamada pendiente.", en: "One task with an owner for each viewing or callback." }, keys: ["taskList"], slug: "daily-assistant", anchor: "#functions" },
       // the calendar row: not shown (§14; KALENDER undecided)
-      { key: "reports", name: { es: "Informes", en: "Reports" }, line: { es: "El informe completo en tu acceso de agencia y un resumen semanal por email. Lo que llega al cliente no se mide.", en: "The full report in your agency login and a weekly e-mail summary. What reaches the customer is not measured." }, keys: ["reportInLogin", "weeklyEmail"], anchor: "#report" },
+      { key: "reports", name: { es: "Informes", en: "Reports" }, line: { es: "Un resumen de la semana por email, cada lunes.", en: "A summary of the week by e-mail, every Monday." }, keys: ["weeklyEmail"], anchor: "#report" }, // Copy 51e32c1 (the report in the login stays in preparation, the owner's rules of 08.12.)
     ],
   },
   {
