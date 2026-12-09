@@ -138,13 +138,13 @@ export const demoChannels: DemoChannel[] = [
     chat: {
       status: T("en línea", "online"),
       time: "11:42",
-      message: T("Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?"),
+      message: T("Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?"),
       typingAt: 1,
       replyAt: 2,
       reply: T("Hola, Mila, soy el asistente de Marta. La disponibilidad de la ref. 9895153 te la confirma ella por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Mila, I'm Marta's assistant. Marta will confirm by phone whether ref. 9895153 is available. What time suits you for her to call?"),
       replyTime: "11:42",
       turns: [
-        { who: "customer", text: T("Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?"), time: "11:42", at: 0 },
+        { who: "customer", text: T("Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?"), time: "11:42", at: 0 },
         { who: "assistant", text: T("Hola, Mila, soy el asistente de Marta. La disponibilidad de la ref. 9895153 te la confirma ella por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Mila, I'm Marta's assistant. Marta will confirm by phone whether ref. 9895153 is available. What time suits you for her to call?"), time: "11:42", at: 2, typingAt: 1 },
         { who: "customer", text: T("Mejor esta tarde, a partir de las 17:00.", "Better this afternoon, from 5 pm."), time: "11:44", at: 3 },
         { who: "assistant", text: T("Gracias, Mila. Se lo paso a Marta con tu horario.", "Thank you, Mila. I'm passing it to Marta with your time."), time: "11:44", at: 5, typingAt: 4 },
@@ -154,7 +154,7 @@ export const demoChannels: DemoChannel[] = [
       title: T("Ficha de Mila", "Mila's record"),
       updated: T("WhatsApp · 11:44", "WhatsApp · 11:44"),
       fields: [
-        { k: T("Busca", "Looking for"), v: T("3 dormitorios en Nerja, hasta 350.000 €", "3 bedrooms in Nerja, up to €350,000"), at: 6 },
+        { k: T("Busca", "Looking for"), v: T("3 dormitorios en Nerja, hasta 350.000 €", "3 bedrooms in Nerja, up to €350,000"), at: 6 },
         { k: T("Pide", "Asks for"), v: T("Que la llamen, hoy a partir de las 17:00", "A call, today from 5 pm"), at: 7 },
         { k: T("Abierto", "Open"), v: T("Disponibilidad de la ref. 9895153, sin confirmar", "Availability of ref. 9895153, not confirmed"), at: 8 },
         { k: T("Llegó", "Arrived"), v: T("WhatsApp · 11:42", "WhatsApp · 11:42"), at: 9 },

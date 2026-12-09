@@ -43,7 +43,7 @@ export const brief1120 = {
     scene: { enquiry: T("Consulta por WhatsApp", "Enquiry on WhatsApp"), task: T("Tarea para Marta", "Task for Marta"), mark: T("Ejemplo · datos ficticios", "Example · fictional data") },
     /** Copy batch 1 §1.1 W-1 and W-2 (the first screen). */
     bubbles: [
-      { time: "11:42", who: "customer", es: "Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", en: "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?" },
+      { time: "11:42", who: "customer", es: "Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", en: "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?" },
       { time: "11:42", who: "assistant", es: "Hola, Mila, soy el asistente de Marta. La disponibilidad de la ref. 9895153 te la confirma ella por teléfono. ¿A qué hora te viene bien que te llame?", en: "Hi Mila, I'm Marta's assistant. Marta will confirm by phone whether ref. 9895153 is available. What time suits you for her to call?" },
     ] satisfies Bubble[],
     /** Copy batch 1 §1.2 + phone preview 1-A (11cf7a2): the task beside or below it — on the phone the title and ONE line. */
@@ -53,7 +53,7 @@ export const brief1120 = {
       title: T("Devolver la llamada por el piso de Nerja", "Call Mila about the flat in Nerja"), // the owner, 27.11. (Copy be3051c §3): ES unchanged, EN = the demo's end
       line: T("Pide que la llamen · Disponibilidad sin confirmar", "Asks for a call back · Availability not confirmed"),
       fields: [
-        { k: T("Busca", "Looking for"), v: T("3 dormitorios en Nerja, hasta 350.000 €", "3 bedrooms in Nerja, up to €350,000") },
+        { k: T("Busca", "Looking for"), v: T("3 dormitorios en Nerja, hasta 350.000 €", "3 bedrooms in Nerja, up to €350,000") },
         { k: T("Pide", "Asks for"), v: T("Que la llamen", "A call back") },
         { k: T("Abierto", "Open"), v: T("Disponibilidad de la ref. 9895153, sin confirmar", "Availability of ref. 9895153, not confirmed") },
         { k: T("Prioridad", "Priority"), v: T("Alta · nombró un inmueble y pide llamada", "High · named a property and asks for a call") },
