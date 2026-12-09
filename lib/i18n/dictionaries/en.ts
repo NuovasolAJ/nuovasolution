@@ -762,7 +762,7 @@ export const en = {
       agencyName: "Agency name",
       agencyNameHelp: "The name your customers know.",
       language: "Main language with your customers",
-      languageHelp: "Today automatic replies are written in Spanish. English is planned; German is on the roadmap (the phone is separate). This is your agency's default language.", // R25C SPRACHEN S2; WORKING, for Copy
+      languageHelp: "This is your agency's default language.", // Audit 09.12. under the owner's line dd099794: no language statement here either, and no unproven announcement
       timezone: "Time zone",
       submit: "Create agency and continue",
       submitting: "Creating your agency",

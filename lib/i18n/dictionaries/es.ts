@@ -712,7 +712,7 @@ export const es: Dictionary = {
       agencyName: "Nombre de la agencia",
       agencyNameHelp: "El nombre con el que te conocen tus clientes.",
       language: "Idioma principal con tus clientes",
-      languageHelp: "Hoy las respuestas automáticas se escriben en español. El inglés está previsto; el alemán está en la hoja de ruta (el teléfono es aparte). Este es el idioma por defecto de tu agencia.", // R25C SPRACHEN S2; WORKING, for Copy
+      languageHelp: "Este es el idioma por defecto de tu agencia.", // Audit 09.12. under the owner's line dd099794 ("nichts auf Sprache beschränken"): no language statement here either, and no unproven announcement; Copy's fuller sentence goes to the owner as a question, not onto the page
       timezone: "Zona horaria",
       submit: "Crear agencia y continuar",
       submitting: "Creando tu agencia",
