@@ -215,12 +215,16 @@ export function VillaStage() {
       let s = s0, x = (cw - bm.width * s0) / 2, y = (ch - bm.height * s0) / 2, clip: [number, number] | null = null;
       if (band > 0) {
         const bh = Math.round(cw * 1.25), s1 = Math.max(cw / bm.width, bh / bm.height);
-        const top = Math.min(headerPx(), closingTop * dpr - bh - 16 * dpr);
+        // 09.12. (RV6 2af7f00 B-5, Audit's order): the band never leaves the header — at the end of the scroll path `.closing` used to push
+        // it up under the fixed header (63–88 px of the logo covered at frame 240). Now the band's top stays at the header and `.closing`
+        // covers the band from below instead, clipped 16 px above it; the logo (45–55 % of the frame's height) stays whole at every stop.
+        const top = headerPx();
+        const visible = Math.max(0, Math.min(bh, closingTop * dpr - 16 * dpr - top));
         const x1 = Math.min(0, Math.max(cw - bm.width * s1, cw / 2 - (fx / 100) * bm.width * s1)), y1 = top + (bh - bm.height * s1) / 2;
         const e = easeOut(band);
         s = s0 + (s1 - s0) * e; x += (x1 - x) * e; y += (y1 - y) * e;
         ctx.fillStyle = GROUND; ctx.fillRect(0, 0, cw, ch);
-        if (band >= 1) clip = [top, bh];
+        if (band >= 1) clip = [top, visible];
       }
       if (clip) { ctx.save(); ctx.beginPath(); ctx.rect(0, clip[0], cw, clip[1]); ctx.clip(); }
       ctx.globalAlpha = alpha;
