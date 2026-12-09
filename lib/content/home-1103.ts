@@ -351,6 +351,8 @@ export const home1103 = {
     eyebrow: T("Un servicio aparte", "A separate service"),
     h2: T("Presentar un inmueble en 3D", "Present a property in 3D"),
     lead: T("Del plano acotado a un modelo que el cliente recorre con la mirada, vacío y amueblado.", "From the measured plan to a model the client can look around, empty and furnished."),
+    // Copy 9a9aeb5 §1, owner b74fdeb3 (09.12.): the benefit for the sale, desktop after the lead; "se hace una idea", never "ve" or "mide" (3D: an estimate, not a survey)
+    benefit: T("En una foto, el comprador ve una habitación vacía. En el modelo amueblado se hace una idea de lo que cabe, por ejemplo un despacho con una cama de invitados.", "In a photo, a buyer sees an empty room. In the furnished model they get an idea of what fits, for example a study with a guest bed."),
     steps: { es: ["Plano", "Modelo", "Vacío y amueblado", "Entrega"], en: ["Plan", "Model", "Empty and furnished", "Delivery"] },
     example: T("Casa de ejemplo ficticia", "Fictional example house"),
     cta: T("Pregúntanos por el 3D", "Ask us about 3D"),
@@ -426,7 +428,7 @@ export const home1103 = {
       grow: { core: T("Ves dónde se te escapa negocio y qué hacer esta semana.", "You see where business slips away and what to do this week."), proof: T("Del informe: consultas con la oficina cerrada, canales y visitas acordadas.", "From the report: enquiries with the office closed, channels and agreed viewings.") },
     }),
     report: { core: T("Tres cosas que mirar esta semana, cada una con su paso.", "Three things to look at this week, each with its step."), proof: T("Informe de ejemplo · datos ficticios", "Example report · fictional data") },
-    model3d: { core: T("Tu plano, convertido en un modelo 3D e imágenes para anuncios.", "Your floor plan, turned into a 3D model and listing images."), proof: T("Lo preparamos nosotros. No se crea solo ni al instante.", "Prepared by us. Not created automatically or instantly.") },
+    model3d: { core: T("Tu plano en 3D: el comprador se hace una idea de qué cabe.", "Your floor plan in 3D: buyers get an idea of what fits."), /* Copy 9a9aeb5 §1, owner b74fdeb3 */ proof: T("Lo preparamos nosotros. No se crea solo ni al instante.", "Prepared by us. Not created automatically or instantly.") },
     plans: { proof: T("La prueba de Essential, sin tarjeta. Las condiciones, por escrito.", "The Essential trial needs no card. The terms in writing.") }, // K-8 (Copy 29f08a9; not rendered on 6129177, source kept true)
     entry: { core: T("Prueba Essential gratis durante 14 días.", "Try Essential free for 14 days."), proof: T("Te escribimos para activarla.", "We write to you to set it up.") }, // Copy stage 1 §3.1; the owner ec4181ed: no "24 h"
     close: { proof: T("Lo preparamos contigo y lo usas con nosotros al lado.", "We set it up with you, and you use it with us alongside.") }, // K-7 (Copy 68f6cdd: no number without Q-2, no repeat of close.small)

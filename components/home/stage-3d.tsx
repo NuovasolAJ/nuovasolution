@@ -98,6 +98,7 @@ export function Stage3d({ locale }: { locale: Locale }) {
           <p className="t-eyebrow t-eyebrow-l text-text-accent" data-model3d-eyebrow>{l(w.eyebrow)}</p>
           <h2 id="m3d-h" className="t-display-m mt-3 text-text-primary">{l(w.h2)}</h2>
           <p className="mt-4 t-body-l text-text-secondary max-w-[52ch] m-hide">{l(w.lead)}</p>
+          <p className="mt-3 t-body-m text-text-secondary max-w-[52ch] m-hide" data-model3d-benefit>{l(w.benefit)}</p>
           <p className="m-only sec-core" data-phone-core="model3d">{l(home1103.phoneCore.model3d.core)}</p>
           <p className="m-only sec-proof">{l(home1103.phoneCore.model3d.proof)}</p>
           <p className="mt-4"><span className="status-pill" data-status="example" data-model3d-example>{l(w.example)}</span></p>
