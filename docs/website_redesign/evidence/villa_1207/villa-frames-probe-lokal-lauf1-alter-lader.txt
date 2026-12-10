@@ -1,0 +1,16 @@
+d1366 (dpr 1)  first paint: mode=film stop=front frame=8 — 240 req, 6742 kB, widths {"1366":240}, non-200 0
+  after the ride down (109 steps): stop=pool frame=204 failed=0 — new 682 req, 19405 kB, widths {"1366":682}, non-200 0 — cumulative 922 req, 26146 kB, widths {"1366":922}, non-200 0
+  after the way back: stop=front frame=8 failed=0 — new 838 req, 24136 kB, widths {"1366":838}, non-200 0 (frames kept are not re-requested; the window beyond the kept set is)
+  distinct frames 240, repeated requests 1520
+d1920 (dpr 1)  first paint: mode=film stop=front frame=8 — 240 req, 10858 kB, widths {"1920":240}, non-200 0
+  after the ride down (109 steps): stop=pool frame=200 failed=0 — new 784 req, 35563 kB, widths {"1920":784}, non-200 0 — cumulative 1024 req, 46421 kB, widths {"1920":1024}, non-200 0
+  after the way back: stop=front frame=8 failed=0 — new 981 req, 44463 kB, widths {"1920":981}, non-200 0 (frames kept are not re-requested; the window beyond the kept set is)
+  distinct frames 240, repeated requests 1765
+m390 (dpr 3)  first paint: mode=film stop=front frame=8 — 240 req, 4139 kB, widths {"960":240}, non-200 0
+  after the ride down (145 steps): stop=pool frame=188 failed=0 — new 682 req, 11894 kB, widths {"960":682}, non-200 0 — cumulative 922 req, 16033 kB, widths {"960":922}, non-200 0
+  after the way back: stop=front frame=8 failed=0 — new 887 req, 15461 kB, widths {"960":887}, non-200 0 (frames kept are not re-requested; the window beyond the kept set is)
+  distinct frames 240, repeated requests 1569
+d1366-reduced (dpr 1, reduced)  first paint: mode=stills stop=front frame=8 — 10 req, 265 kB, widths {"1366":10}, non-200 0
+  after the ride down (109 steps): stop=pool frame=188 failed=0 — new 7 req, 165 kB, widths {"1366":7}, non-200 0 — cumulative 17 req, 431 kB, widths {"1366":17}, non-200 0
+  after the way back: stop=front frame=8 failed=0 — new 7 req, 185 kB, widths {"1366":7}, non-200 0 (frames kept are not re-requested; the window beyond the kept set is)
+  distinct frames 17, repeated requests 7

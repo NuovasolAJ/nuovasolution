@@ -53,11 +53,9 @@ function Proof({ p, locale, mark }: { p: TaskProof; locale: Locale; mark: string
 }
 
 /**
- * One task card. `noFocus`: the villa rail (tour-rail.tsx) renders the same card as an aria-hidden duplicate over the ride — its link
- * must not take focus, and the card is a plain `li` there: the rail crossfades it itself, and `Rise`'s in-view reveal never fires
- * inside the fixed panel on the desktop (the scaffold's first probe: inline opacity 0 at 1366, the card invisible).
+ * One task card (08.12.: the villa ride's duplicate of it is gone — the owner's decision; the card stands once, here).
  */
-export function TaskCard({ t, i, locale, mark, noFocus = false }: { t: AgencyTask; i: number; locale: Locale; mark: string; noFocus?: boolean }) {
+export function TaskCard({ t, i, locale, mark }: { t: AgencyTask; i: number; locale: Locale; mark: string }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const href = t.action.href.startsWith("#") ? t.action.href : localePath(locale, t.action.href);
   const inner = (
@@ -67,13 +65,12 @@ export function TaskCard({ t, i, locale, mark, noFocus = false }: { t: AgencyTas
         <h3 className="at-title">{l(t.title)}</h3>
         <p className="at-line">{l(t.line)}</p>
         {t.prep && PREVIEW_LINES && <p className="at-prep" data-preview-only>{l(t.prep)}</p>}
-        <a href={href} className="at-action" data-task-action={t.key} data-demo-open={t.action.open} data-chapter-jump={t.action.jump} tabIndex={noFocus ? -1 : undefined}>{l(t.action.label)}</a>
+        <a href={href} className="at-action" data-task-action={t.key} data-demo-open={t.action.open} data-chapter-jump={t.action.jump}>{l(t.action.label)}</a>
       </div>
       <Proof p={t.proof} locale={locale} mark={mark} />
     </>
   );
   const style = { ["--i" as string]: i };
-  if (noFocus) return <li className="at-card" style={style} data-task={t.key}>{inner}</li>;
   return <Rise as="li" className="at-card" style={style} data-task={t.key} delay={0}>{inner}</Rise>;
 }
 const Card = TaskCard;

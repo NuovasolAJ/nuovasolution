@@ -1,0 +1,5 @@
+a hall y=1680: {"mode":"a","held":"yes","stop":"hall","frame":"68","visible":true,"cardsShown":true,"w":280,"h":452,"coverPct":12.1} -> karte-a-1-halle-1366.png
+a between hall/stairs y=2360: {"mode":"a","held":"no","stop":"hall","frame":"80","visible":true,"cardsShown":false,"w":280,"h":166,"coverPct":4.4} -> karte-a-zwischen-halle-treppe-1366.png
+a room y=6600: {"mode":"a","held":"yes","stop":"room","frame":"128","visible":true,"cardsShown":true,"w":280,"h":452,"coverPct":12.1} -> karte-a-2-zimmer-1366.png
+a balcony y=8040: {"mode":"a","held":"yes","stop":"balcony","frame":"168","visible":true,"cardsShown":true,"w":280,"h":452,"coverPct":12.1} -> karte-a-3-balkon-1366.png
+a pool y=9660: {"mode":"a","held":"yes","stop":"pool","frame":"188","visible":true,"cardsShown":true,"w":280,"h":452,"coverPct":12.1} -> karte-a-4-pool-1366.png

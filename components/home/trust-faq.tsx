@@ -14,7 +14,12 @@ import { Behind } from "./behind";
  * variants of 06.11. ("Cómo empezar" in two steps, "Acceso por invitación.") left on 06.12. (W1). No testimonials, no logos, no
  * figures (CLAUDE.md: only real proof). No status word.
  */
-export function TrustFaqClose({ locale }: { locale: Locale }) {
+/**
+ * `closingView` (08.12., the villa ride, the owner's §5): a free run before the closing block — on phones the stage draws the final
+ * picture (the pool with the logo) as a full-width 4:5 picture while this spacer passes, and the words and the button arrive UNDER it in
+ * the page flow. An empty, aria-hidden element; `display: none` everywhere but the villa page's phone layout (CSS .closing-view).
+ */
+export function TrustFaqClose({ locale, closingView = false }: { locale: Locale; closingView?: boolean }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const e = home1103.entry;
   const t = home1103.trust;
@@ -91,6 +96,7 @@ export function TrustFaqClose({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {closingView && <div className="closing-view" data-closing-view aria-hidden="true" />}
       <section aria-labelledby="close-h" className="closing" data-closing>
         <div className="container-default">
           <Rise className="closing-panel" y={24}>

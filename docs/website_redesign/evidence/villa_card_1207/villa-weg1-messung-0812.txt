@@ -1,0 +1,10 @@
+rest y=0: {"stop":"front","frame":1,"t":0,"ride":0,"hfOpacity":"1","veilOpacity":"1"}
+2-tuer-geht-auf y=280: {"stop":"door","frame":23,"t":0.37,"ride":0.37,"hfOpacity":"0.3376","veilOpacity":"1"}
+3-einfahrt y=450: {"stop":"door","frame":44,"t":0.7,"ride":0.7,"hfOpacity":"0","veilOpacity":"1"}
+hall y=720: {"stop":"hall","frame":68,"t":0,"ride":1,"hfOpacity":"0","veilOpacity":"1"}
+pool y=9660: {"stop":"pool","frame":188,"t":0,"ride":1,"hfOpacity":"0","veilOpacity":"1"}
+bird y=13500: {"stop":"bird","frame":240,"t":0,"ride":1,"hfOpacity":"0","veilOpacity":"1"}
+closing glass: {"bg":"rgba(255, 255, 255, 0.78)","color":"rgb(14, 14, 15)","w":1200,"h":409,"left":83}
+closing none: {"bg":"rgba(0, 0, 0, 0)","color":"rgb(14, 14, 15)","w":460,"h":483,"left":823}
+closing dark: {"bg":"rgba(12, 12, 14, 0.58)","color":"rgb(248, 248, 249)","w":1200,"h":409,"left":83}
+video -> C:\Users\Usuario\Desktop\villa-karte-abc-1207\farbe-tuer-0812\villa-weg1-eingang-bis-schluss-1366.webm

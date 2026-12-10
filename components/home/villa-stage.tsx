@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_SOURCE, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
+import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_PHONE, VILLA_SOURCE, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
 
 /**
  * The villa ride's stage — Way 1 (the owner, 04.12. via Audit): one fixed, full-window canvas BEHIND the page; the sections scroll over
@@ -10,8 +10,9 @@ import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_SOURCE, VILLA_STOPS, stopI
  * requestAnimationFrame, no React state per frame (as tour-stage.tsx does today). Both directions, exact, still the moment the scroll stops.
  *
  * Loading (draft §2): the current stop's held frame first, then every stop's held frame (they are the stills fallback), then the moving
- * frames in order of distance from the current frame, `inFlight` at a time; decoded `ImageBitmap`s are kept only in a window of
- * `decodeWindow` frames around the current one (240 decoded 1080p frames would be ~2 GB), the compressed files stay in the browser cache.
+ * frames inside a prefetch window (`prefetch` to each side) in order of distance, `inFlight` at a time; the plan is renewed at every stop
+ * and whenever a scrub has moved a third of the window. The compressed files are kept for the visit (one request per frame), decoded
+ * `ImageBitmap`s only in a window of `decodeWindow` frames around the current one (240 decoded 1080p frames would be ~2 GB).
  *
  * Stills mode (reduced motion, Save-Data, 2g/3g, or a frame that fails to load): only the held frames are drawn and they switch at the
  * middle of the move — every section and every action stays usable without the film (the owner's rule of 27.11.).
@@ -19,14 +20,15 @@ import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_SOURCE, VILLA_STOPS, stopI
  * SCAFFOLD (06.12.): with `VILLA_SOURCE.placeholder` the frame of a stop is one Rundgang still; where the ride would scrub between two
  * stops the stage crossfades the two stills on the canvas. The real frames replace this by the flag alone.
  *
- * The stage takes no pointer event and is aria-hidden; it writes `data-villa-frame`, `data-villa-stop`, `data-villa-t` and
- * `data-villa-mode` for the probes and dispatches `villa-stop` (detail: { stop, index, frame }) on the window when the stop changes —
- * the rail (tour-rail.tsx) listens to that, nothing else couples them.
+ * The stage takes no pointer event and is aria-hidden; it writes `data-villa-frame`, `data-villa-stop`, `data-villa-t`, `data-villa-held`,
+ * `data-villa-draw`/`data-villa-band` and `data-villa-mode` for the probes and dispatches `villa-stop` / `villa-held` on the window.
+ * 08.12. (the owner): nothing stands over the ride any more — no rail, no chip; the sections alone tell the story.
  */
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
 
-type Span = { stop: number; top: number; bottom: number };
+/** a page span over one stop; `rideTo` (07.12.) = the span scrubs from this stop's first held frame to that stop's over its own height */
+type Span = { stop: number; top: number; bottom: number; rideTo?: number };
 
 export function VillaStage() {
   const root = useRef<HTMLDivElement>(null);
@@ -57,49 +59,84 @@ export function VillaStage() {
       if (VILLA_SOURCE.placeholder) return VILLA_SOURCE.placeholderSrc(VILLA_STOPS[stopOf(frame)].placeholder, pickWidth(VILLA_SOURCE.placeholderWidths, needW()));
       return VILLA_SOURCE.src(pickWidth(VILLA_SOURCE.widths, needW()), frame);
     };
-    // in placeholder mode every frame of a stop is the same file: key the cache by URL, not by frame
+    // Two caches, keyed by URL (in placeholder mode every frame of a stop is the same file): the compressed files (`blobs`, fetched
+    // once per visit, ~25–60 kB each — the whole set is 4–11 MB depending on the width) and the decoded bitmaps (`bitmaps`, only a window
+    // around the current frame plus the stops' held frames; a decoded 1080p frame is ~8 MB). 07.12.: the first measured build fetched
+    // all 240 frames at the first paint and fetched a frame again every time it left the decode window — now the plan is a prefetch
+    // window and a dropped bitmap is decoded again from its blob, never fetched again.
+    const blobs = new Map<string, Blob>();
     const bitmaps = new Map<string, ImageBitmap>();
-    const loading = new Map<string, Promise<ImageBitmap | null>>();
+    const loading = new Map<string, Promise<void>>();
+    const decoding = new Map<string, Promise<ImageBitmap | null>>();
     const failed = new Set<string>();
     let inFlight = 0;
+    let curFrame = VILLA_STOPS[0].held[0];
     const queue: number[] = [];
-    const fetchBitmap = (url: string): Promise<ImageBitmap | null> => {
+    const isStopFrame = (f: number) => VILLA_STOPS.some((s) => s.held[0] === f);
+    const inWindow = (f: number) => Math.abs(f - curFrame) <= VILLA_BUDGET.decodeWindow / 2;
+    const decode = (url: string): Promise<ImageBitmap | null> => {
       if (bitmaps.has(url)) return Promise.resolve(bitmaps.get(url)!);
+      if (decoding.has(url)) return decoding.get(url)!;
+      const b = blobs.get(url);
+      if (!b) return Promise.resolve(null);
+      const p = createImageBitmap(b)
+        .then((bm) => { bitmaps.set(url, bm); return bm; })
+        .catch(() => { failed.add(url); el.setAttribute("data-villa-failed", String(failed.size)); return null; })
+        .finally(() => decoding.delete(url));
+      decoding.set(url, p);
+      return p;
+    };
+    /** fetch a frame's file once; decode it at once when it is a stop frame or inside the decode window */
+    const load = (f: number): Promise<void> => {
+      const url = urlFor(f);
+      if (blobs.has(url) || failed.has(url)) return Promise.resolve();
       if (loading.has(url)) return loading.get(url)!;
-      if (failed.has(url)) return Promise.resolve(null);
       inFlight++;
       const p = fetch(url, { cache: "force-cache" })
         .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
-        .then((b) => createImageBitmap(b))
-        .then((bm) => { bitmaps.set(url, bm); return bm; })
-        .catch(() => { failed.add(url); el.setAttribute("data-villa-failed", String(failed.size)); return null; })
+        .then((b) => { blobs.set(url, b); if (isStopFrame(f) || inWindow(f)) return decode(url).then(() => undefined); })
+        .catch(() => { failed.add(url); el.setAttribute("data-villa-failed", String(failed.size)); })
         .finally(() => { inFlight--; loading.delete(url); pump(); });
       loading.set(url, p);
       return p;
+    };
+    /** the bitmap for a frame: decoded, or decoded now from its blob, or fetched — `null` while it is not there yet */
+    const ensure = (f: number): ImageBitmap | null => {
+      const url = urlFor(f);
+      const bm = bitmaps.get(url);
+      if (bm) return bm;
+      if (blobs.has(url)) decode(url).then(() => schedule());
+      else if (!loading.has(url) && !failed.has(url)) load(f).then(() => schedule());
+      return null;
     };
     const pump = () => {
       while (inFlight < VILLA_BUDGET.inFlight && queue.length) {
         const f = queue.shift()!;
         const url = urlFor(f);
-        if (!bitmaps.has(url) && !loading.has(url) && !failed.has(url)) fetchBitmap(url).then(() => schedule());
+        if (!blobs.has(url) && !loading.has(url) && !failed.has(url)) load(f).then(() => schedule());
       }
     };
-    // the loading order around a frame: the held frames of every stop first (stills fallback), then by distance from `frame`
+    // the loading order around a frame: the held frames of every stop first (stills fallback), then the prefetch window by distance
+    let planned = -1e9;
     const plan = (frame: number) => {
+      planned = frame;
       queue.length = 0;
       const seen = new Set<number>();
       const push = (f: number) => { if (f >= 1 && f <= VILLA_FRAMES.total && !seen.has(f)) { seen.add(f); queue.push(f); } };
       push(frame);
       for (const s of VILLA_STOPS) push(s.held[0]);
-      if (!stills) for (let d = 1; d <= VILLA_FRAMES.total; d++) { push(frame + d); push(frame - d); if (seen.size >= VILLA_FRAMES.total) break; }
+      if (!stills) for (let d = 1; d <= VILLA_BUDGET.prefetch; d++) { push(frame + d); push(frame - d); }
       pump();
     };
-    // the decode window: drop bitmaps whose frames are farther than the window (held frames of the stops stay — they are the fallback)
+    // the decode window: drop bitmaps whose frames are farther than the window (held frames of the stops stay — they are the fallback);
+    // their blobs stay, so coming back decodes again without a request
     const trim = (frame: number) => {
       if (VILLA_SOURCE.placeholder) return; // nine files in total
       const keep = new Set<string>(VILLA_STOPS.map((s) => urlFor(s.held[0])));
       for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f));
       bitmaps.forEach((bm, url) => { if (!keep.has(url)) { bm.close(); bitmaps.delete(url); } });
+      // and decode what is in the window already fetched, so a scrub finds its frames ready
+      for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) { const u = f >= 1 && f <= VILLA_FRAMES.total ? urlFor(f) : ""; if (u && blobs.has(u) && !bitmaps.has(u)) decode(u).then(() => schedule()); }
     };
 
     // ---------- scroll -> frame ----------
@@ -107,34 +144,55 @@ export function VillaStage() {
     const measure = () => {
       const y = window.scrollY;
       const raw: Span[] = [];
-      for (const [sel, key] of VILLA_MAP) {
+      for (const [sel, key, rideKey] of VILLA_MAP) {
         const s = document.querySelector(sel);
         const idx = stopIndex(key);
         if (!s || idx < 0) continue;
+        const rideTo = rideKey ? stopIndex(rideKey) : -1;
         const r = s.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue; // an element without a box (display: none on this layout, e.g. .closing-view on the desktop)
         const last = raw[raw.length - 1];
-        if (last && last.stop === idx) last.bottom = r.bottom + y;
-        else raw.push({ stop: idx, top: r.top + y, bottom: r.bottom + y });
+        if (last && last.stop === idx && last.rideTo === undefined && rideTo < 0) last.bottom = r.bottom + y;
+        else raw.push({ stop: idx, top: r.top + y, bottom: r.bottom + y, rideTo: rideTo >= 0 ? rideTo : undefined });
       }
+      // 08.12. ("air" between the sections): a span reaches to the next section's top, so a scroll gap between two sections belongs to
+      // the ride from the first stop to the second — the move happens in the gap, where nothing stands over the picture
+      for (let k = 0; k + 1 < raw.length; k++) if (raw[k + 1].top > raw[k].bottom) raw[k].bottom = raw[k + 1].top;
       spans = raw;
       el.setAttribute("data-villa-spans", String(spans.length));
     };
     /** the frame for the scroll position, and the crossfade state for the placeholder/stills modes */
-    const frameAt = (): { frame: number; stop: VillaStop; stopIdx: number; next: VillaStop | null; t: number } => {
+    const frameAt = (): { frame: number; stop: VillaStop; stopIdx: number; next: VillaStop | null; t: number; ride: number } => {
       const y = window.scrollY, h = window.innerHeight;
       const focal = y + h * 0.34; // the reader's eye after a scroll: upper third, under the header (as tour-stage.tsx)
+      // where a move has to be finished (viewport y): the focal line — or, with the phone's 4:5 band (VILLA_PHONE "band"), the band's
+      // lower edge, so the camera has arrived while the next section's top is still under the picture and the picture stands whole
+      const bandBottom = headerPx() / dpr + window.innerWidth * 1.25 + 16;
+      const arrive = VILLA_PHONE === "band" && window.innerWidth < 1024 && bandBottom < h * 0.8 ? bandBottom : h * 0.34;
       let i = spans.findIndex((sp) => focal < sp.bottom);
       if (i < 0) i = spans.length - 1;
       const cur = spans[i], nxt = spans[i + 1];
+      if (cur.rideTo !== undefined) {
+        // a riding span (07.12., the hero): its own scroll distance drives the frames from this stop's first held frame to the target
+        // stop's first held frame — the camera moves from the first scrolled pixel, the door and the way in happen inside the hero.
+        // The distance ends where the arrival line leaves the span, so the next span takes over exactly at the target's held frame.
+        const dist = Math.max(1, cur.bottom - cur.top - arrive);
+        let p = clamp01((y - cur.top) / dist);
+        if (stills) p = p < 0.5 ? 0 : 1;
+        const a = VILLA_STOPS[cur.stop].held[0], b = VILLA_STOPS[cur.rideTo].held[0];
+        const frame = Math.max(1, Math.min(VILLA_FRAMES.total, Math.round(a + (b - a) * p)));
+        const si = stopOf(frame);
+        return { frame, stop: VILLA_STOPS[si], stopIdx: si, next: p < 1 ? VILLA_STOPS[cur.rideTo] : null, t: p, ride: p };
+      }
       const stop = VILLA_STOPS[cur.stop];
       const next = nxt ? VILLA_STOPS[nxt.stop] : null;
       const zone = nxt ? Math.min(h * 0.7, (cur.bottom - cur.top) * 0.5) : 0;
-      let t = nxt ? clamp01((focal - (nxt.top - zone)) / zone) : 0;
+      let t = nxt ? clamp01((y + arrive - (nxt.top - zone)) / zone) : 0;
       if (stills) t = t < 0.5 ? 0 : 1;
       // held frame while the section is read; over the zone the ride moves from the stop's last held frame to the next stop's first
       const from = stop.held[1], to = next ? next.held[0] : stop.held[1];
       const frame = next ? Math.round(from + (to - from) * easeOut(t)) : from;
-      return { frame: Math.max(1, Math.min(VILLA_FRAMES.total, frame)), stop, stopIdx: cur.stop, next, t };
+      return { frame: Math.max(1, Math.min(VILLA_FRAMES.total, frame)), stop, stopIdx: cur.stop, next, t, ride: 1 };
     };
 
     // ---------- draw ----------
@@ -142,42 +200,92 @@ export function VillaStage() {
       const w = Math.ceil(window.innerWidth * dpr), h = Math.ceil(window.innerHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     };
-    const cover = (bm: ImageBitmap, alpha = 1) => {
+    // 08.12., the owner's §5 (phones): at the end of the ride the picture settles into a full-width 4:5 picture under the header — the whole
+    // pool logo inside (3D: 36–65 % x of the frame; a 4:5 crop of the 16:9 frame shows ~45 % of its width on a 390 px phone) — and the
+    // page's ground fills the rest of the window; the closing block stands under the picture in the flow and pushes it up when it reaches
+    // it. `band` runs 0 (cover, as everywhere) → 1 (the 4:5 picture) over the pan into the bird's-eye view.
+    const GROUND = "#f8f8f9"; // --ivory, the closing section's ground on phones
+    const headerPx = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 60) * dpr;
+    let lastBand = "";
+    // `fx` (08.12., the owner's §3, VILLA_PHONE "band"): the focal point's x in % of the frame — the 4:5 band shows ~45 % of the frame's
+    // width, cut around it (50 = centred, as the closing's logo)
+    const cover = (bm: ImageBitmap, alpha = 1, band = 0, closingTop = Infinity, fx = 50) => {
       const cw = canvas.width, ch = canvas.height;
-      const s = Math.max(cw / bm.width, ch / bm.height);
-      const dw = bm.width * s, dh = bm.height * s;
+      const s0 = Math.max(cw / bm.width, ch / bm.height);
+      let s = s0, x = (cw - bm.width * s0) / 2, y = (ch - bm.height * s0) / 2, clip: [number, number] | null = null;
+      if (band > 0) {
+        const bh = Math.round(cw * 1.25), s1 = Math.max(cw / bm.width, bh / bm.height);
+        // 09.12. (RV6 2af7f00 B-5, Audit's order): the band never leaves the header — at the end of the scroll path `.closing` used to push
+        // it up under the fixed header (63–88 px of the logo covered at frame 240). Now the band's top stays at the header and `.closing`
+        // covers the band from below instead, clipped 16 px above it; the logo (45–55 % of the frame's height) stays whole at every stop.
+        const top = headerPx();
+        const visible = Math.max(0, Math.min(bh, closingTop * dpr - 16 * dpr - top));
+        const x1 = Math.min(0, Math.max(cw - bm.width * s1, cw / 2 - (fx / 100) * bm.width * s1)), y1 = top + (bh - bm.height * s1) / 2;
+        const e = easeOut(band);
+        s = s0 + (s1 - s0) * e; x += (x1 - x) * e; y += (y1 - y) * e;
+        ctx.fillStyle = GROUND; ctx.fillRect(0, 0, cw, ch);
+        if (band >= 1) clip = [top, visible];
+      }
+      if (clip) { ctx.save(); ctx.beginPath(); ctx.rect(0, clip[0], cw, clip[1]); ctx.clip(); }
       ctx.globalAlpha = alpha;
-      ctx.drawImage(bm, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      ctx.drawImage(bm, x, y, bm.width * s, bm.height * s);
       ctx.globalAlpha = 1;
+      if (clip) ctx.restore();
+      // for the probes: where the frame is drawn, in CSS px (x, y, w, h), while the band is on
+      const b = band > 0 ? `${Math.round(x / dpr)},${Math.round(y / dpr)},${Math.round((bm.width * s) / dpr)},${Math.round((bm.height * s) / dpr)}` : "";
+      if (b !== lastBand) { lastBand = b; if (b) el.setAttribute("data-villa-band", b); else el.removeAttribute("data-villa-band"); el.setAttribute("data-villa-draw", b ? "band" : "cover"); }
     };
-    let lastStop = -1, lastDrawn = "";
+    let lastStop = -1, lastDrawn = "", lastHeld: boolean | null = null, lastRide = "";
     const paint = () => {
       if (!spans.length) return;
       fit();
-      const { frame, stop, stopIdx, next, t } = frameAt();
+      const { frame, stop, stopIdx, next, t, ride } = frameAt();
+      curFrame = frame;
       const url = urlFor(frame);
-      const bm = bitmaps.get(url);
+      const bm = ensure(frame);
+      // the phone's final picture (see `cover`): 0 everywhere, the pan's progress into the bird's-eye view, 1 while it holds there
+      // VILLA_PHONE "band" (08.12., the owner's §3): the band at every stop once the hero's ride has arrived; the crop follows the focal
+      // point of the stop (and slides to the next stop's over the move)
+      const phone = window.innerWidth < 1024;
+      const band = !phone ? 0 : VILLA_PHONE === "band" ? Math.min(1, ride) : stop.key === "bird" ? 1 : next?.key === "bird" ? t : 0;
+      const closingTop = band > 0 ? (document.querySelector(".closing")?.getBoundingClientRect().top ?? Infinity) : Infinity;
+      const fx0 = stop.focal?.[0] ?? 50, fx1 = next?.focal?.[0] ?? fx0;
+      const fx = VILLA_PHONE === "band" && band > 0 ? Math.round(fx0 + (fx1 - fx0) * easeOut(t)) : 50;
+      const drawKey = band > 0 ? `${url}|b${band.toFixed(3)}|${Math.round(closingTop)}|${fx}` : url;
       // placeholder mode: a move between two stops is a crossfade of their two stills; film mode: the frame itself
       if (VILLA_SOURCE.placeholder && next && t > 0 && t < 1) {
-        const a = bitmaps.get(urlFor(stop.held[1])), b = bitmaps.get(urlFor(next.held[0]));
+        const a = ensure(stop.held[1]), b = ensure(next.held[0]);
         if (a) cover(a);
         if (b) cover(b, easeOut(t));
         else if (!a && bm) cover(bm);
         lastDrawn = `${url}|${t.toFixed(2)}`;
       } else if (bm) {
-        if (lastDrawn !== url) { cover(bm); lastDrawn = url; }
+        if (lastDrawn !== drawKey) { cover(bm, 1, band, closingTop, fx); lastDrawn = drawKey; }
       } else {
         // not decoded yet: hold the nearest held frame that is (the stills fallback), never a blank
         const fb = bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0]));
         if (fb && lastDrawn !== "fb" + url) { cover(fb); lastDrawn = "fb" + url; }
-        if (!loading.has(url) && !failed.has(url)) fetchBitmap(url).then(() => schedule());
       }
       el.setAttribute("data-villa-frame", String(frame));
       el.setAttribute("data-villa-t", t.toFixed(2));
-      if (stopIdx !== lastStop) {
-        lastStop = stopIdx;
-        el.setAttribute("data-villa-stop", stop.key);
-        window.dispatchEvent(new CustomEvent("villa-stop", { detail: { stop: stop.key, index: stopIdx, frame } }));
+      // 07.12.: the hero's ride progress (0 at rest, 1 arrived at the hall) as a CSS variable — the hero's words and buttons fade on it
+      const rideStr = ride.toFixed(3);
+      if (rideStr !== lastRide) { lastRide = rideStr; el.setAttribute("data-villa-ride", ride.toFixed(2)); document.documentElement.style.setProperty("--villa-ride", rideStr); }
+      // 07.12.: "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached); between the two the
+      // ride moves. Written for the probes (the rail that read it is gone since 08.12.).
+      const held = t <= 0 || t >= 1;
+      if (held !== lastHeld) {
+        lastHeld = held;
+        el.setAttribute("data-villa-held", held ? "yes" : "no");
+        window.dispatchEvent(new CustomEvent("villa-held", { detail: { held } }));
+      }
+      // a new stop, or a scrub that moved a third of the prefetch window: plan the loads around the new frame and trim the decoded set
+      if (stopIdx !== lastStop || Math.abs(frame - planned) > VILLA_BUDGET.prefetch / 3) {
+        if (stopIdx !== lastStop) {
+          lastStop = stopIdx;
+          el.setAttribute("data-villa-stop", stop.key);
+          window.dispatchEvent(new CustomEvent("villa-stop", { detail: { stop: stop.key, index: stopIdx, frame } }));
+        }
         plan(frame);
         trim(frame);
       }
@@ -187,7 +295,7 @@ export function VillaStage() {
     const onResize = () => { measure(); schedule(); };
 
     // first paint: the first stop's held frame at the viewport width, then the plan
-    fetchBitmap(urlFor(VILLA_STOPS[0].held[0])).then(() => { measure(); paint(); plan(frameAt().frame); });
+    load(VILLA_STOPS[0].held[0]).then(() => { measure(); paint(); plan(frameAt().frame); });
     measure(); schedule();
     const t1 = setTimeout(onResize, 600), t2 = setTimeout(onResize, 2000);
     const ro = new ResizeObserver(onResize); ro.observe(document.body);

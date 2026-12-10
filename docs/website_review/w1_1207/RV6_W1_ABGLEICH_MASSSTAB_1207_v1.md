@@ -165,6 +165,24 @@ Sonde: `checks/w1hrefcheck.mjs`. Geprüft bei **1440** — `href`-Werte sind nic
 
 Lauf C ist der wichtigste: er belegt, dass die Ausnahme nur den **genau angekündigten** Weg freigibt. Eine Liste, die irgendetwas nennt, entschuldigt nichts. Ohne diesen Lauf wäre „nur diese gelten als erklärt" eine Behauptung über meinen Code gewesen statt eine geprüfte Eigenschaft.
 
+### 8.2 Redesigns Vorab-Liste geprüft, und eine Leseregel für den Montagsbericht
+
+**Vorab geprüft, 06.12. abends.** Redesigns Liste liegt seit `54e5785` im Repo: `docs/website_redesign/evidence/w1_1206/v7-erklaerliste-w1.json`, Feld `changes`, 15 Einträge. Ich habe sie gegen den gebundenen Vorzustand `w1-href-ref-3446b18.json` geprüft, **bevor** gemessen wird:
+
+- **Form:** alle 15 Einträge tragen `route`, `from`, `to` als nicht-leere Zeichenketten und einen Grund — meine Sonde nimmt die Liste also an, ohne Abbruch.
+- **Herkunft:** **15 von 15** Einträgen sind im Vorzustand mit genau dieser `route`, `href`, `zone` und diesem Linktext wiederzufinden. Die `from`-Werte sind also tatsächlich abgeschrieben und nicht aus dem Gedächtnis — das war meine Sorge, sie ist erledigt.
+- Der Eintrag `/es/signup` „Ir al contenido" hat `from` = `to` = `#main`. Das ist **richtig so**: V-7c vergleicht `href` **und** das aufgelöste Ziel; die Abweichung entsteht am aufgelösten Ziel (`/es/signup#main` → `/es/contact#main`), und die Ausnahme greift über die unveränderte `href`. Der Eintrag wird verbraucht, nicht als „nicht eingetreten" gemeldet.
+
+**Die Leseregel, und warum sie vor der Messung hier stehen muss.** `/es/signup` trägt im Vorzustand **39** Links, `/es/contact` **40**. Liefert die Route nach F81 die Kontaktseite, weicht die Linkanzahl ab — und dann greift meine eigene Gestaltung von **V-7a**: bei abweichender Anzahl sind V-7b und V-7c für diese Route **„nicht geprüft"**, weil ein Vergleich je Index nach verschobenen Indizes nichts aussagt. Folge: die drei angekündigten `/es/signup`-Einträge können gar nicht verbraucht werden und erscheinen in der Ausgabe als **„angekündigt, nicht eingetreten"**.
+
+Das ist die Torwirkung von V-7a, **keine falsche Ankündigung durch Redesign.** Mein Montagsbericht muss das so schreiben, und nicht anders:
+
+> `/es/signup`: V-7a **NEIN** (39 → 40 Links), Ursache **F81**, in E-7 der Erwartungsliste vorhergesagt. V-7b/V-7c für diese Route nicht beurteilt. Die drei angekündigten Einträge bleiben deshalb unverbraucht — das ist die Torwirkung von V-7a, nicht eine Ankündigung, die nicht eingetreten ist.
+
+Dasselbe gilt für `/es/login` (38 → 37, V-7a, Ursache F81) — Redesign führt beide selbst unter `countChangesNotCoveredByList` und nennt sie ausdrücklich **Hinweise, keine Ausnahmen**. Das ist richtig: eine Anzahl-Änderung kann die Liste nicht erklären, und sie bleibt als F81-Befund gegen `3446b18` stehen, nicht als W1. **Für die Trennung der beiden Berichte heißt das: diese Befunde gehören in den F81-Teil, nicht in das W1-Urteil.**
+
+Das Feld `localOnlyDeviations` (fehlender `tel:`-Link ohne `NUOVA_E14_PHONE`) ist ebenfalls kein Ausnahmeantrag; es deckt sich mit meinen Null-Vorhersagen N-1 bis N-3: **auf der Kennung muss dieses Delta 0 sein, sonst ist es ein Befund.**
+
 ---
 
 ## 9 · Was am Montag unter K-22 passiert

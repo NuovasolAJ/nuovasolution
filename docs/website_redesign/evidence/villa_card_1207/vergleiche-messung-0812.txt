@@ -1,0 +1,24 @@
+[desktop-1366] veil gestern halle: {"stop":"hall","frame":68,"t":0} -> schleier-gestern-halle-desktop-1366.png
+[desktop-1366] veil gestern pool: {"stop":"pool","frame":188,"t":0} -> schleier-gestern-pool-desktop-1366.png
+[desktop-1366] veil heute halle: {"stop":"hall","frame":68,"t":0} -> schleier-heute-halle-desktop-1366.png
+[desktop-1366] veil heute pool: {"stop":"pool","frame":188,"t":0} -> schleier-heute-pool-desktop-1366.png
+[desktop-1366] veil ohne halle: {"stop":"hall","frame":68,"t":0} -> schleier-ohne-halle-desktop-1366.png
+[desktop-1366] veil ohne pool: {"stop":"pool","frame":188,"t":0} -> schleier-ohne-pool-desktop-1366.png
+[desktop-1366] cards c halle-halt: {"mode":"c","visible":true,"w":400,"h":622,"cover":23.7} {"stop":"hall","frame":68,"t":0} -> karten-heute-halle-halt-desktop-1366.png
+[desktop-1366] cards c zwischen-halle-treppe: {"mode":"c","visible":true,"w":400,"h":622,"cover":23.7} {"stop":"hall","frame":80,"t":0.47} -> karten-heute-zwischen-halle-treppe-desktop-1366.png
+[desktop-1366] cards ab halle-halt: {"mode":"ab","visible":true,"w":280,"h":452,"cover":12.1} {"stop":"hall","frame":68,"t":0} -> karten-ab-halle-halt-desktop-1366.png
+[desktop-1366] cards ab zwischen-halle-treppe: {"mode":"ab","visible":false,"w":280,"h":452,"cover":0} {"stop":"hall","frame":80,"t":0.47} -> karten-ab-zwischen-halle-treppe-desktop-1366.png
+[desktop-1366] air off between hall/stairs y=2320: covered 85 % {"stop":"hall","frame":80,"t":0.45} -> luft-aus-zwischen-halle-treppe-desktop-1366.png
+[desktop-1366] air on between hall/stairs y=3300: covered 45.1 % {"stop":"hall","frame":80,"t":0.47} -> luft-an-zwischen-halle-treppe-desktop-1366.png
+[handy-390] veil gestern halle: {"stop":"hall","frame":68,"t":0} -> schleier-gestern-halle-handy-390.png
+[handy-390] veil gestern pool: {"stop":"pool","frame":188,"t":0} -> schleier-gestern-pool-handy-390.png
+[handy-390] veil heute halle: {"stop":"hall","frame":68,"t":0} -> schleier-heute-halle-handy-390.png
+[handy-390] veil heute pool: {"stop":"pool","frame":188,"t":0} -> schleier-heute-pool-handy-390.png
+[handy-390] veil ohne halle: {"stop":"hall","frame":68,"t":0} -> schleier-ohne-halle-handy-390.png
+[handy-390] veil ohne pool: {"stop":"pool","frame":188,"t":0} -> schleier-ohne-pool-handy-390.png
+[handy-390] cards c halle-halt: {"mode":"c","visible":true,"w":358,"h":225,"cover":24.4} {"stop":"hall","frame":68,"t":0} -> karten-heute-halle-halt-handy-390.png
+[handy-390] cards c zwischen-halle-treppe: {"mode":"c","visible":true,"w":358,"h":225,"cover":24.4} {"stop":"hall","frame":80,"t":0.47} -> karten-heute-zwischen-halle-treppe-handy-390.png
+[handy-390] cards ab halle-halt: {"mode":"ab","visible":true,"w":358,"h":225,"cover":24.4} {"stop":"hall","frame":68,"t":0} -> karten-ab-halle-halt-handy-390.png
+[handy-390] cards ab zwischen-halle-treppe: {"mode":"ab","visible":false,"w":358,"h":225,"cover":0} {"stop":"hall","frame":80,"t":0.47} -> karten-ab-zwischen-halle-treppe-handy-390.png
+[handy-390] air off between hall/stairs y=3060: covered 86.8 % {"stop":"hall","frame":80,"t":0.45} -> luft-aus-zwischen-halle-treppe-handy-390.png
+[handy-390] air on between hall/stairs y=3980: covered 52.3 % {"stop":"hall","frame":80,"t":0.47} -> luft-an-zwischen-halle-treppe-handy-390.png

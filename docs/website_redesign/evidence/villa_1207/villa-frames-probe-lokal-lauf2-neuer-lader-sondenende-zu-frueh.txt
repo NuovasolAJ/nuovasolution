@@ -1,0 +1,16 @@
+d1366 (dpr 1)  first paint: mode=film stop=front frame=8 — 63 req, 1315 kB, widths {"1366":63}, non-200 0
+  after the ride down (109 steps): stop=pool frame=211 failed=0 — new 177 req, 5427 kB, widths {"1366":177}, non-200 0 — cumulative 240 req, 6742 kB, widths {"1366":240}, non-200 0
+  after the way back: stop=front frame=8 failed=0 — new 0 req, 0 kB, widths {}, non-200 0 (frames kept are not re-requested; the window beyond the kept set is)
+  distinct frames 240, repeated requests 0
+d1920 (dpr 1)  first paint: mode=film stop=front frame=8 — 63 req, 2045 kB, widths {"1920":63}, non-200 0
+  after the ride down (109 steps): stop=pool frame=207 failed=0 — new 177 req, 8814 kB, widths {"1920":177}, non-200 0 — cumulative 240 req, 10858 kB, widths {"1920":240}, non-200 0
+  after the way back: stop=front frame=8 failed=0 — new 0 req, 0 kB, widths {}, non-200 0 (frames kept are not re-requested; the window beyond the kept set is)
+  distinct frames 240, repeated requests 0
+m390 (dpr 3)  first paint: mode=film stop=front frame=8 — 63 req, 839 kB, widths {"960":63}, non-200 0
+  after the ride down (145 steps): stop=pool frame=188 failed=0 — new 173 req, 3240 kB, widths {"960":173}, non-200 0 — cumulative 236 req, 4078 kB, widths {"960":236}, non-200 0
+  after the way back: stop=front frame=8 failed=0 — new 0 req, 0 kB, widths {}, non-200 0 (frames kept are not re-requested; the window beyond the kept set is)
+  distinct frames 236, repeated requests 0
+d1366-reduced (dpr 1, reduced)  first paint: mode=stills stop=front frame=8 — 10 req, 265 kB, widths {"1366":10}, non-200 0
+  after the ride down (109 steps): stop=pool frame=188 failed=0 — new 7 req, 165 kB, widths {"1366":7}, non-200 0 — cumulative 17 req, 431 kB, widths {"1366":17}, non-200 0
+  after the way back: stop=front frame=8 failed=0 — new 0 req, 0 kB, widths {}, non-200 0 (frames kept are not re-requested; the window beyond the kept set is)
+  distinct frames 17, repeated requests 0

@@ -1,0 +1,60 @@
+[desktop-1366] ab 1-halle-halt: {"covered":34.5,"overlay":4.9,"notes":1,"chip":{"w":0,"h":0,"top":0,"gapToSection":224}} {"stop":"hall","frame":68,"t":0,"held":"yes"} -> karte-ab-1-halle-halt-desktop-1366.png
+[desktop-1366] ab 2-zwischen-halle-treppe: {"covered":45.1,"overlay":0,"notes":0,"chip":null} {"stop":"hall","frame":80,"t":0.47,"held":"no"} -> karte-ab-2-zwischen-halle-treppe-desktop-1366.png
+[desktop-1366] ab 3-pool-halt: {"covered":75.1,"overlay":7.7,"notes":1,"chip":{"w":0,"h":0,"top":0,"gapToSection":218}} {"stop":"pool","frame":188,"t":0,"held":"yes"} -> karte-ab-3-pool-halt-desktop-1366.png
+[desktop-1366] ab: hall y=960, between y=3300, pool y=12240, bird y=17400
+[desktop-1366] d 1-halle-halt chip closed: {"covered":23.2,"overlay":0,"notes":1,"chip":{"w":196,"h":40,"top":224,"gapToSection":14}} {"stop":"hall","frame":68,"t":0,"held":"yes"}
+[desktop-1366] d 1-halle-halt open: {"covered":29.8,"overlay":0,"notes":2,"chip":{"w":212,"h":40,"top":224,"gapToSection":218}} {"stop":"hall","frame":68,"t":0,"held":"yes"} -> karte-d-1-halle-halt-offen-desktop-1366.png
+[desktop-1366] d 2-zwischen-halle-treppe: {"covered":45.1,"overlay":0,"notes":0,"chip":null} {"stop":"hall","frame":80,"t":0.45,"held":"no"} -> karte-d-2-zwischen-halle-treppe-desktop-1366.png
+[desktop-1366] d 3-pool-halt: {"covered":59.6,"overlay":0,"notes":1,"chip":{"w":258,"h":40,"top":200,"gapToSection":14}} {"stop":"pool","frame":188,"t":0,"held":"yes"} -> karte-d-3-pool-halt-desktop-1366.png
+[desktop-1366] d: chips hidden between hall and stairs = JA; pool chip visible at the pool stop = JA
+[desktop-1366] d: hall y=960, between y=3340, pool y=12360, bird y=17580
+[desktop-1366] none 1-halle-halt: {"covered":22.5,"overlay":0,"notes":0,"chip":{"w":0,"h":0,"top":0,"gapToSection":224}} {"stop":"hall","frame":68,"t":0,"held":"yes"} -> karte-none-1-halle-halt-desktop-1366.png
+[desktop-1366] none 2-zwischen-halle-treppe: {"covered":45.1,"overlay":0,"notes":0,"chip":null} {"stop":"hall","frame":80,"t":0.47,"held":"no"} -> karte-none-2-zwischen-halle-treppe-desktop-1366.png
+[desktop-1366] none 3-pool-halt: {"covered":63.1,"overlay":0,"notes":0,"chip":{"w":0,"h":0,"top":0,"gapToSection":218}} {"stop":"pool","frame":188,"t":0,"held":"yes"} -> karte-none-3-pool-halt-desktop-1366.png
+[desktop-1366] none: hall y=960, between y=3300, pool y=12240, bird y=17400
+[desktop-1366] bird reached y=17580: {"covered":57.8,"overlay":0,"notes":0,"chip":null}
+[desktop-1366] video ab pause at hall (y=930, held=yes): rail shown, chips on ["hall"]
+[desktop-1366] video ab pause at room (y=8220, held=yes): rail shown, chips on ["room"]
+[desktop-1366] video ab pause at balcony (y=10245, held=yes): rail shown, chips on ["balcony"]
+[desktop-1366] video ab pause at pool (y=12210, held=yes): rail shown, chips on ["pool"]
+[desktop-1366] video d pause at hall (y=935, held=yes): rail hidden, chips on ["hall"]
+[desktop-1366] video d pause at room (y=8279, held=yes): rail hidden, chips on ["room"]
+[desktop-1366] video d pause at balcony (y=10387, held=yes): rail hidden, chips on ["balcony"]
+[desktop-1366] video d pause at pool (y=12393, held=yes): rail hidden, chips on ["pool"]
+[desktop-1366] video d pause at bird (y=17595, held=yes): rail hidden, chips on []
+[desktop-1366] video none pause at hall (y=928, held=yes): rail hidden, chips on ["hall"]
+[desktop-1366] video none pause at room (y=8208, held=yes): rail hidden, chips on ["room"]
+[desktop-1366] video none pause at balcony (y=10256, held=yes): rail hidden, chips on ["balcony"]
+[desktop-1366] video none pause at pool (y=12208, held=yes): rail hidden, chips on ["pool"]
+[desktop-1366] video none pause at bird (y=17376, held=yes): rail hidden, chips on []
+video -> C:\Users\Usuario\Desktop\villa-karte-abc-1207\variante-d-0812\vergleich-karten-ab-d-ohne-desktop-1366.webm
+[handy-390] ab 1-halle-halt: {"covered":43.3,"overlay":0,"notes":1,"chip":{"w":0,"h":0,"top":0,"gapToSection":240}} {"stop":"hall","frame":68,"t":0,"held":"yes"} -> karte-ab-1-halle-halt-handy-390.png
+[handy-390] ab 2-zwischen-halle-treppe: {"covered":52.3,"overlay":0,"notes":0,"chip":null} {"stop":"hall","frame":80,"t":0.47,"held":"no"} -> karte-ab-2-zwischen-halle-treppe-handy-390.png
+[handy-390] ab 3-pool-halt: {"covered":86.8,"overlay":24.4,"notes":1,"chip":{"w":0,"h":0,"top":0,"gapToSection":255}} {"stop":"pool","frame":188,"t":0,"held":"yes"} -> karte-ab-3-pool-halt-handy-390.png
+[handy-390] ab: hall y=900, between y=3980, pool y=16740, bird y=21840
+[handy-390] d 1-halle-halt chip closed: {"covered":23.6,"overlay":0,"notes":1,"chip":{"w":358,"h":44,"top":240,"gapToSection":14}} {"stop":"hall","frame":68,"t":0,"held":"yes"}
+[handy-390] d 1-halle-halt open: {"covered":40.5,"overlay":0,"notes":2,"chip":{"w":358,"h":44,"top":240,"gapToSection":179}} {"stop":"hall","frame":68,"t":0,"held":"yes"} -> karte-d-1-halle-halt-offen-handy-390.png
+[handy-390] d 2-zwischen-halle-treppe: {"covered":52.3,"overlay":0,"notes":0,"chip":null} {"stop":"hall","frame":80,"t":0.47,"held":"no"} -> karte-d-2-zwischen-halle-treppe-handy-390.png
+[handy-390] d 3-pool-halt: {"covered":61.2,"overlay":0,"notes":1,"chip":{"w":358,"h":44,"top":249,"gapToSection":14}} {"stop":"pool","frame":188,"t":0,"held":"yes"} -> karte-d-3-pool-halt-handy-390.png
+[handy-390] d: chips hidden between hall and stairs = JA; pool chip visible at the pool stop = JA
+[handy-390] d: hall y=900, between y=4040, pool y=16920, bird y=22080
+[handy-390] none 1-halle-halt: {"covered":18.8,"overlay":0,"notes":0,"chip":{"w":0,"h":0,"top":0,"gapToSection":240}} {"stop":"hall","frame":68,"t":0,"held":"yes"} -> karte-none-1-halle-halt-handy-390.png
+[handy-390] none 2-zwischen-halle-treppe: {"covered":52.3,"overlay":0,"notes":0,"chip":null} {"stop":"hall","frame":80,"t":0.47,"held":"no"} -> karte-none-2-zwischen-halle-treppe-handy-390.png
+[handy-390] none 3-pool-halt: {"covered":62.3,"overlay":0,"notes":0,"chip":{"w":0,"h":0,"top":0,"gapToSection":255}} {"stop":"pool","frame":188,"t":0,"held":"yes"} -> karte-none-3-pool-halt-handy-390.png
+[handy-390] none: hall y=900, between y=3980, pool y=16740, bird y=21840
+[handy-390] bird reached y=22080: {"covered":46.2,"overlay":0,"notes":0,"chip":null}
+[handy-390] video ab pause at hall (y=864, held=yes): rail shown, chips on ["hall"]
+[handy-390] video ab pause at room (y=11682, held=yes): rail shown, chips on ["room"]
+[handy-390] video ab pause at balcony (y=14616, held=yes): rail shown, chips on ["balcony"]
+[handy-390] video ab pause at pool (y=16722, held=yes): rail shown, chips on ["pool"]
+[handy-390] video d pause at hall (y=882, held=yes): rail hidden, chips on ["hall"]
+[handy-390] video d pause at room (y=11760, held=yes): rail hidden, chips on ["room"]
+[handy-390] video d pause at balcony (y=14742, held=yes): rail hidden, chips on ["balcony"]
+[handy-390] video d pause at pool (y=16905, held=yes): rail hidden, chips on ["pool"]
+[handy-390] video d pause at bird (y=22050, held=yes): rail hidden, chips on []
+[handy-390] video none pause at hall (y=861, held=yes): rail hidden, chips on ["hall"]
+[handy-390] video none pause at room (y=11676, held=yes): rail hidden, chips on ["room"]
+[handy-390] video none pause at balcony (y=14616, held=yes): rail hidden, chips on ["balcony"]
+[handy-390] video none pause at pool (y=16716, held=yes): rail hidden, chips on ["pool"]
+[handy-390] video none pause at bird (y=21819, held=yes): rail hidden, chips on []
+video -> C:\Users\Usuario\Desktop\villa-karte-abc-1207\variante-d-0812\vergleich-karten-ab-d-ohne-handy-390.webm

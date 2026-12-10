@@ -1,0 +1,9 @@
+[1366] hero bottom (document y) = 862; scrollHeight = 13806
+[1366] first frame > 1 (camera starts moving) at y=240; door stop (frame 22) at y=640; door opening frames (>=29) at y=1160; hall stop (frame 62) at y=1680; hero height = 862
+[390] hero bottom (document y) = 836; scrollHeight = 18134
+[390] first frame > 1 (camera starts moving) at y=240; door stop (frame 22) at y=560; door opening frames (>=29) at y=2040; hall stop (frame 62) at y=2560; hero height = 836
+[390] front y=0 rail={"w":358,"h":225,"top":559,"visible":false,"cover":24.4} -> handy-390-heute-1-front.png
+[390] hall y=2580 rail={"w":358,"h":225,"top":547,"visible":true,"cover":24.4} -> handy-390-heute-2-hall.png
+[390] room y=10200 rail={"w":358,"h":225,"top":547,"visible":true,"cover":24.4} -> handy-390-heute-3-room.png
+[390] pool y=14280 rail={"w":358,"h":225,"top":547,"visible":true,"cover":24.4} -> handy-390-heute-4-pool.png
+[390] bird y=18180 rail={"w":358,"h":225,"top":559,"visible":false,"cover":24.4} -> handy-390-heute-5-bird.png

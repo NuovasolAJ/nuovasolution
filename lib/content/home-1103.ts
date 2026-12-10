@@ -356,6 +356,11 @@ export const home1103 = {
     steps: { es: ["Plano", "Modelo", "Vacío y amueblado", "Entrega"], en: ["Plan", "Model", "Empty and furnished", "Delivery"] },
     example: T("Casa de ejemplo ficticia", "Fictional example house"),
     cta: T("Pregúntanos por el 3D", "Ask us about 3D"),
+    /** 08.12. (the owner's point 6; Copy a9588f0 §9, 3D confirmed the authorship): the villa of the ride is our own 3D work — one quiet line above the button. */
+    madeBy: T(
+      "La villa que estás recorriendo en esta web ha sido creada y renderizada en 3D por NuovaSolution. Es un ejemplo, no un inmueble real.",
+      "The villa you're exploring on this website was created and rendered in 3D by NuovaSolution. It is an example, not a real property.",
+    ),
     pathTitle: T("Tu camino", "Your path"),
     pathMark: T("Ejemplo de conversación", "Example conversation"), // Copy 441ba1c §3 (Q-10 "el jueves" open with 3D)
     /** 16.11. 14:00 (the owner's point 1; D6 decided): the four steps as a short order chat — the agency sends the plan and its wish, we confirm,
