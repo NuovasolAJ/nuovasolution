@@ -1,3 +1,42 @@
+# Redesign — weiter ab hier (10.12.2026, Thursday evening — newest section first)
+
+Written at Audit's request (Thu 10.12. 20:10, quota back): the state after the evening's build, what is open, and what runs first on Friday. Status of everything built: **implemented, waiting for the independent technical and final check.** Nothing pushed, nothing public; public stays 1251ca6.
+
+## 0.1 Where things stand (Thu 10.12., ~22:00)
+
+| Item | State | Commit / place |
+|---|---|---|
+| Branch **`villa_texte_1012`** = texte_0812 (3155f09) + villa_farbe_tuer (b739da9) merged | built, measured, committed, **not pushed** | worktree `scratchpad\wt-villa-texte`, served on **`http://localhost:3189`**, LAN **`http://192.168.1.103:3189/es/villa`** (Wi-Fi, inbound rule for node allowed, listens on all addresses; the DHCP address can change) |
+| Merge | one conflict (agency-tasks.tsx: `prep` line kept, `noFocus` of the old rail gone); `model3d.benefit` and `model3d.madeBy` both stay | `65c1b7e` |
+| 3D's re-render 142–219 (acceptance green 20:04, 5f711f0) | exactly 78 files differ fein→bg, sha256 -c OK, pipeline 78/78 | `30f0ff9`, sizes `evidence/villa_nachrender_1210/` |
+| Owner's variant B for "Cuando un cliente vuelve" (33f0ffa8, Copy's text) | on texte_0812, merged in; Copy accepted (dd40cb7) | `4c221ff` → merge `8ea3307` |
+| 3D's portrait set for the phone (mobile_1080x1920, 240 frames, same stop table) | pipeline with `--widths 540,810,1080` → `public/media/villa-m/`; `VILLA_PHONE_SET` "portrait" (one line back to "landscape"); band = full width, 70 % of the portrait height around `VILLA_PORTRAIT_FY` 50 | `174579b` (amended before it was named: the first run was squashed to 16:9 by the pipeline's fixed height — fixed, width-only resize) |
+| Owner 4c0c7daf: phone = band (default), final picture **without veil** | `.villa[data-villa-stop="bird"] .villa-veil { background: none }` | `7bd7751` |
+| Footer under the fixed ride canvas (page end of /villa showed only ground — pre-existing on 1bcb713) | `footer[data-canvas="deep"] { position: relative; z-index: 1 }` | `ce64301` |
+| Evidence (probe scripts, measurement txt/json, size tables) | committed | `b2dbac0` |
+| Copy's cosmetic note: EN prep line "in." alone on the last line | `text-wrap: pretty` on `.at-prep`; measured: every prep line ends with ≥ 2 words at 1366/390 ES/EN | **`bdaffde`** = the state served on 3189 (BUILD_ID zLVFDnUwaTBlVTheYrj3f) |
+
+## 0.2 Measured locally (ce64301 on 3189; `docs/website_redesign/evidence/villa_handy_1210/handy-hochformat-ce64301-messung.txt`)
+
+8 cells (360/390/412/430 × ES/EN), **0 findings**: at every held stop the band is full width with its top at the header; only `/media/villa-m/` frames are requested on the phone (240 per visit), 0 portrait requests at 1366; the door is passed inside the hero's ride (frames 22–41 drawn, never held — by design since 07.12.); veil = gradient on the way, none at the bird's-eye stop; calm moment at the bird's-eye hold exists at every width (FAQ gone under the header, closing top ≥ band bottom + 16, frame 240); the page end shows the footer on the phone and at 1366/1440. Desktop re-render stills: frames 150/156/168/188/210/217/240 reached.
+
+Owner's stills: `C:\Users\Usuario\Desktop\villa-karte-abc-1207\handy-hochformat-1210\` (per stop at 390 ES: `ce64301-NN-<stop>-es-390.png`, calm moment `ce64301-09b-ruhe-logo-<locale>-<w>.png`, page end, bird per width) and `…\nachrender-1210\7bd7751-fNNN-<stop>-es-1366.png`.
+
+## 0.3 Open
+
+- Owner's phone preview: Fri 11.12. from 09:00, `http://192.168.1.103:3189/es/villa` in the office Wi-Fi (same network as the PC). Start the server first thing (see 0.4). If the address changed: `Get-NetIPAddress -AddressFamily IPv4`.
+- RV6: clause (a) 1366 ES unmeasured, A-4 two readings, B-5 on 1bcb713, then (c), (d) — his own builds; the new base for the next measurement is `villa_texte_1012` (tell him the commit and that 3185/3188 are not needed).
+- Copy's hint: the fixed "Prueba Essential gratis" bar over a day-card title at 390 — not measured.
+- Not released: alt text of the furnished 3D picture, §8a (the owner decides Friday).
+- 3D: `_alt_1208` and `_bad_1209_2108` untouched; a portrait focal point per stop (`VILLA_PORTRAIT_FY` is one value for all) only if the owner asks from the pictures.
+
+## 0.4 What runs first on Friday (Thu 10.12. from 20:00 = tonight, done; Fri 09:00 = next)
+
+1. `cd scratchpad\wt-villa-texte` → `git log --oneline -1` (must be `bdaffde` or the handover commit on top of it, branch `villa_texte_1012`; the `.next` build of bdaffde is in place, no rebuild) → `npx next start -p 3189` → `curl http://192.168.1.103:3189/es/villa` = 200 → tell Audit "läuft, Commit <hash>, Port 3189, Adresse …".
+2. No push, no publication without the owner's own line.
+
+---
+
 # Redesign — weiter ab hier (08.12.2026, evening)
 
 Written at Audit's request (quota at 94 %): the state of the villa ride after stage 1 of the owner's order, where the pictures are, what is still open, and what tomorrow starts with. Status of everything built: **implemented, waiting for the independent technical and final check.** Nothing pushed, nothing public.
