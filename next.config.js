@@ -32,6 +32,14 @@ function storageOrigin() {
 }
 const storage = storageOrigin();
 
+// Local LAN preview (10.12.): the owner opens a local `next start` over plain http on a LAN
+// address from a phone. There, `upgrade-insecure-requests` makes the browser lift every
+// sub-request (CSS, chunks, frames) to https, where nothing answers, and the page arrives as
+// bare HTML; localhost is exempt, so it never showed at the desk. With NUOVA_LAN_PREVIEW=1 at
+// build time the directive and HSTS are left out. Honoured only in stub builds; Vercel never
+// sets it, so the public CSP is unchanged.
+const lanPreview = buildMode === "stub" && process.env.NUOVA_LAN_PREVIEW === "1";
+
 // Content Security Policy. Self plus the external services the site may use:
 // Vercel Analytics (cookieless page views), the optional scheduling embed and, outside stub
 // builds, the storage origin above.
@@ -50,7 +58,7 @@ const csp = [
   `connect-src 'self' https://vitals.vercel-insights.com https://app.cal.com https://cal.com${storage ? ` ${storage}` : ""}`,
   "frame-src https://app.cal.com https://cal.com",
   "media-src 'self'",
-  "upgrade-insecure-requests",
+  ...(lanPreview ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 // Indexing is an owner release, never a default (audit Z21): every deployment without the live
@@ -67,7 +75,7 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
   // Review WR-27: no includeSubDomains/preload until the owner decides it for every subdomain
   // (flows.* and others are not served by this site); preload is hard to undo.
-  { key: "Strict-Transport-Security", value: "max-age=63072000" },
+  ...(lanPreview ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000" }]),
 ];
 
 const nextConfig = {

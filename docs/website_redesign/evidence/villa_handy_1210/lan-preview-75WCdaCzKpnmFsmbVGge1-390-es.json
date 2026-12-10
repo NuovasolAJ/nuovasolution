@@ -1,0 +1,21 @@
+{
+  "status": 200,
+  "csp_has_upgrade": false,
+  "hsts": null,
+  "https_requests": 0,
+  "css_requests": 3,
+  "js_requests": 15,
+  "frames_portrait": 56,
+  "frames_landscape": 0,
+  "failed": 1,
+  "failed_sample": [
+    "http://192.168.1.103:3189/_vercel/insights/script.js net::ERR_ABORTED"
+  ],
+  "styled": {
+    "bodyFont": "__inter_5bda0f, __inter_Fallback_5bda0f,",
+    "headerH": 60,
+    "villaCanvas": true,
+    "jsClass": "__variable_5bda0f __variable_72c686 js"
+  },
+  "frames_portrait_after_scroll": 120
+}
