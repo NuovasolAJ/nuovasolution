@@ -14,7 +14,8 @@ Written at Audit's request (Thu 10.12. 20:10, quota back): the state after the e
 | Owner 4c0c7daf: phone = band (default), final picture **without veil** | `.villa[data-villa-stop="bird"] .villa-veil { background: none }` | `7bd7751` |
 | Footer under the fixed ride canvas (page end of /villa showed only ground — pre-existing on 1bcb713) | `footer[data-canvas="deep"] { position: relative; z-index: 1 }` | `ce64301` |
 | Evidence (probe scripts, measurement txt/json, size tables) | committed | `b2dbac0` |
-| Copy's cosmetic note: EN prep line "in." alone on the last line | `text-wrap: pretty` on `.at-prep`; measured: every prep line ends with ≥ 2 words at 1366/390 ES/EN | **`bdaffde`** = the state served on 3189 (BUILD_ID zLVFDnUwaTBlVTheYrj3f) |
+| Copy's cosmetic note: EN prep line "in." alone on the last line | `text-wrap: pretty` on `.at-prep`; measured: every prep line ends with ≥ 2 words at 1366/390 ES/EN | **`bdaffde`** (BUILD_ID zLVFDnUwaTBlVTheYrj3f, replaced the same evening, see next row) |
+| **21:23 the owner's iPhone got bare HTML** over http on the LAN address: the CSP's `upgrade-insecure-requests` lifted CSS/JS/frames to https where nothing answers (localhost is exempt, so the desk never showed it; Audit's reading) | `NUOVA_LAN_PREVIEW=1` at build time leaves out the directive and HSTS, stub builds only, Vercel never sets it, public CSP unchanged; proven from `192.168.1.103` (not localhost), Chromium 390: 0 https requests, CSS applied, hydrated, 120 portrait frames after the first scroll | **`e64a720`** = the state served on 3189 (**BUILD_ID 75WCdaCzKpnmFsmbVGge1**, built with the switch); `evidence/villa_handy_1210/lan-preview-*` |
 
 ## 0.2 Measured locally (ce64301 on 3189; `docs/website_redesign/evidence/villa_handy_1210/handy-hochformat-ce64301-messung.txt`)
 
@@ -32,7 +33,7 @@ Owner's stills: `C:\Users\Usuario\Desktop\villa-karte-abc-1207\handy-hochformat-
 
 ## 0.4 What runs first on Friday (Thu 10.12. from 20:00 = tonight, done; Fri 09:00 = next)
 
-1. `cd scratchpad\wt-villa-texte` → `git log --oneline -1` (must be `bdaffde` or the handover commit on top of it, branch `villa_texte_1012`; the `.next` build of bdaffde is in place, no rebuild) → `npx next start -p 3189` → `curl http://192.168.1.103:3189/es/villa` = 200 → tell Audit "läuft, Commit <hash>, Port 3189, Adresse …".
+1. `cd scratchpad\wt-villa-texte` → `git log --oneline -1` (must be `e64a720` or the handover commit on top of it, branch `villa_texte_1012`; the `.next` build 75WCdaCzKpnmFsmbVGge1 is in place, built WITH the switch, no rebuild) → `npx next start -p 3189` → `curl -D - http://192.168.1.103:3189/es/villa` = 200 and the CSP line without `upgrade-insecure-requests` → tell Audit "läuft, Commit <hash>, Port 3189, Adresse …". **If a rebuild is ever needed for the phone preview: `NUOVA_LAN_PREVIEW=1 npm run build`** (without it the phone gets bare HTML again). The owner's phone may have to close the tab and type the address again (cache).
 2. No push, no publication without the owner's own line.
 
 ---
