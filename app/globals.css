@@ -2483,6 +2483,8 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
 .villa-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(246, 246, 248, 0) 0%, rgba(246, 246, 248, 0.08) 100%); transition: background 400ms ease; }
 .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(90deg, rgba(12, 12, 14, 0.74) 0%, rgba(12, 12, 14, 0.62) 24%, rgba(12, 12, 14, 0.34) 40%, rgba(12, 12, 14, 0.08) 50%, rgba(12, 12, 14, 0) 56%); opacity: clamp(0, 1 - var(--villa-ride, 0) * 1.6, 1); }
 @media (max-width: 1023px) { .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(180deg, rgba(12, 12, 14, 0.5) 0%, rgba(12, 12, 14, 0.58) 50%, rgba(12, 12, 14, 0.7) 100%); } }
+/* 10.12., the owner (OWNER_ZEILEN 4c0c7daf): the final picture (the bird's-eye view with the logo) without any veil — the 0–8 % white stays on the way, fades out at the last stop */
+.villa[data-villa-stop="bird"] .villa-veil { background: none; }
 /* "air" between the sections (VILLA_AIR, 08.12.): a scroll gap before every section after the hero, in which the villa stands free and
    the camera moves to the next stop; the panels arrive with the held frame */
 [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 42vh; }
