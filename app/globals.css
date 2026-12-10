@@ -2476,6 +2476,9 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
    The stage: one fixed canvas behind the page (same place and ground as .tour). The veil keeps the text readable; at the entrance
    (stop "front") it is the hero's dark shade, as .tour-scene[data-scene="s1"]. Tokens only; no new colour. */
 .villa { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #e9e7e2; pointer-events: none; }
+/* 10.12.: the footer stands ABOVE the fixed ride canvases (.villa, .tour) — unpositioned, it was painted under them, so the page end of
+   /villa showed only the canvas's ground (pre-existing on 1bcb713, found by the phone probe of the portrait set) */
+footer[data-canvas="deep"] { position: relative; z-index: 1; }
 .villa-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* 07.12. evening (the owner: "colours almost black and white"): the veil over the frames is 0–8 % now (was 18–30 % white); the frames
    themselves come in colour from the pipeline. At the front stop the dark gradient for the white hero words covers the left ~55 % only
