@@ -49,7 +49,7 @@ export const agencyTasks = {
     {
       key: "reactivar", keys: ["crm"],
       title: T("Cuando un cliente vuelve", "When a client comes back"), // Copy 51e32c1 §B
-      line: T("Si vuelve a escribir, lo que buscaba sigue en su ficha. No tiene que contarlo otra vez.", "If they write again, what they were looking for is still on their record. They don't have to explain it again."),
+      line: T("Si vuelve a escribir, lo que buscaba sigue en su ficha. Tu equipo sabe qué ofrecerle, y el cliente no tiene que contarlo otra vez.", "If they write again, what they were looking for is still on their record. Your team knows what to offer, and the client doesn't have to explain it again."),
       prep: T("En preparación: escribir a tus contactos, con su permiso, cuando entra un inmueble que encaja.", "In preparation: writing to your contacts, with their permission, when a listing that fits comes in."),
       proof: { kind: "lines", items: [T("En marzo: Javier busca un ático en Benalmádena, hasta 280.000 €", "In March: Javier is looking for a penthouse in Benalmádena, up to €280,000"), T("Hoy escribe: «¿Tenéis algo nuevo?»", "Today he writes: \"Do you have anything new?\""), T("En su ficha: zona, tipo y presupuesto", "On his record: area, type and budget")] },
       action: { label: T("Ver cómo queda la ficha", "See the record"), href: "#functions", jump: "organise" }, // Copy 51e32c1 §B: "Organiza" with the record
