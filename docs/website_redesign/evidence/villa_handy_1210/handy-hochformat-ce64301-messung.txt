@@ -1,0 +1,97 @@
+[es 360] calm moment at bird: JA y=24540 faq bottom 41 <= header 60, closing top 601 >= band bottom 510 + 16, frame 240, veil none
+[es 360] page end footer: top -316 bottom 800, element under the window middle is the footer -> JA
+[es 360] front y=0 frame 1 null band=null header 60 closing 22001 -> JA
+[es 360] door (ride-through, 4 steps in 22-41) y=420 frame 23 band band=-12,-26,383,682 header 60 closing 21581 -> JA
+[es 360] hall y=900 frame 62 band band=0,-35,360,640 header 60 closing 21101 -> JA
+[es 360] stairs y=5100 frame 88 band band=0,-35,360,640 header 60 closing 16862 -> JA
+[es 360] gallery y=7680 frame 108 band band=0,-35,360,640 header 60 closing 14282 -> JA
+[es 360] room y=13140 frame 128 band band=0,-35,360,640 header 60 closing 10727 -> JA
+[es 360] balcony y=16560 frame 168 band band=0,-35,360,640 header 60 closing 8204 -> JA
+[es 360] pool y=18900 frame 188 band band=0,-35,360,640 header 60 closing 6695 -> JA
+[es 360] bird y=24360 frame 240 band band=0,-35,360,640 header 60 closing 781 -> JA
+[es 360] page end frame 240 band band=0,-35,360,640 closing -836 -> JA; frames requested 240, portrait only: JA
+[es 390] calm moment at bird: JA y=24400 faq bottom 43 <= header 60, closing top 633 >= band bottom 548 + 16, frame 240, veil none
+[es 390] page end footer: top -252 bottom 844, element under the window middle is the footer -> JA
+[es 390] front y=0 frame 1 null band=null header 60 closing 22033 -> JA
+[es 390] door (ride-through, 3 steps in 22-41) y=420 frame 26 band band=-8,-34,407,723 header 60 closing 21613 -> JA
+[es 390] hall y=840 frame 62 band band=0,-43,390,693 header 60 closing 21193 -> JA
+[es 390] stairs y=4980 frame 88 band band=0,-43,390,693 header 60 closing 17014 -> JA
+[es 390] gallery y=7620 frame 108 band band=0,-43,390,693 header 60 closing 14374 -> JA
+[es 390] room y=13020 frame 128 band band=0,-43,390,693 header 60 closing 10839 -> JA
+[es 390] balcony y=16380 frame 168 band band=0,-43,390,693 header 60 closing 8403 -> JA
+[es 390] pool y=18780 frame 188 band band=0,-43,390,693 header 60 closing 6771 -> JA
+[es 390] bird y=24180 frame 240 band band=0,-43,390,693 header 60 closing 853 -> JA
+[es 390] page end frame 240 band band=0,-43,390,693 closing -754 -> JA; frames requested 240, portrait only: JA
+[es 412] calm moment at bird: JA y=24680 faq bottom 51 <= header 60, closing top 692 >= band bottom 575 + 16, frame 240, veil none
+[es 412] page end footer: top -180 bottom 915, element under the window middle is the footer -> JA
+[es 412] front y=0 frame 1 null band=null header 60 closing 22459 -> JA
+[es 412] door (ride-through, 4 steps in 22-41) y=420 frame 23 band band=-13,-36,438,779 header 60 closing 22039 -> JA
+[es 412] hall y=900 frame 62 band band=0,-49,412,732 header 60 closing 21559 -> JA
+[es 412] stairs y=5040 frame 88 band band=0,-49,412,732 header 60 closing 17380 -> JA
+[es 412] gallery y=7680 frame 108 band band=0,-49,412,732 header 60 closing 14740 -> JA
+[es 412] room y=13140 frame 128 band band=0,-49,412,732 header 60 closing 11103 -> JA
+[es 412] balcony y=16500 frame 168 band band=0,-49,412,732 header 60 closing 8680 -> JA
+[es 412] pool y=19020 frame 188 band band=0,-49,412,732 header 60 closing 6890 -> JA
+[es 412] bird y=24480 frame 240 band band=0,-49,412,732 header 60 closing 892 -> JA
+[es 412] page end frame 240 band band=0,-49,412,732 closing -652 -> JA; frames requested 240, portrait only: JA
+[es 430] calm moment at bird: JA y=24440 faq bottom 44 <= header 60, closing top 697 >= band bottom 598 + 16, frame 240, veil none
+[es 430] page end footer: top -163 bottom 932, element under the window middle is the footer -> JA
+[es 430] front y=0 frame 1 null band=null header 60 closing 22554 -> JA
+[es 430] door (ride-through, 4 steps in 22-41) y=420 frame 23 band band=-12,-40,454,808 header 60 closing 22134 -> JA
+[es 430] hall y=900 frame 62 band band=0,-53,430,764 header 60 closing 21654 -> JA
+[es 430] stairs y=5040 frame 88 band band=0,-53,430,764 header 60 closing 17475 -> JA
+[es 430] gallery y=7680 frame 108 band band=0,-53,430,764 header 60 closing 14835 -> JA
+[es 430] room y=13140 frame 128 band band=0,-53,430,764 header 60 closing 11025 -> JA
+[es 430] balcony y=16380 frame 168 band band=0,-53,430,764 header 60 closing 8624 -> JA
+[es 430] pool y=18780 frame 188 band band=0,-53,430,764 header 60 closing 6919 -> JA
+[es 430] bird y=24180 frame 240 band band=0,-53,430,764 header 60 closing 957 -> JA
+[es 430] page end frame 240 band band=0,-53,430,764 closing -636 -> JA; frames requested 240, portrait only: JA
+[en 360] calm moment at bird: JA y=24560 faq bottom 48 <= header 60, closing top 608 >= band bottom 510 + 16, frame 240, veil none
+[en 360] page end footer: top -296 bottom 800, element under the window middle is the footer -> JA
+[en 360] front y=0 frame 1 null band=null header 60 closing 22237 -> JA
+[en 360] door (ride-through, 4 steps in 22-41) y=420 frame 23 band band=-12,-26,383,682 header 60 closing 21817 -> JA
+[en 360] hall y=900 frame 62 band band=0,-35,360,640 header 60 closing 21337 -> JA
+[en 360] stairs y=5340 frame 88 band band=0,-35,360,640 header 60 closing 16858 -> JA
+[en 360] gallery y=7920 frame 108 band band=0,-35,360,640 header 60 closing 14278 -> JA
+[en 360] room y=13380 frame 128 band band=0,-35,360,640 header 60 closing 10677 -> JA
+[en 360] balcony y=16740 frame 168 band band=0,-35,360,640 header 60 closing 8222 -> JA
+[en 360] pool y=19140 frame 188 band band=0,-35,360,640 header 60 closing 6571 -> JA
+[en 360] bird y=24360 frame 240 band band=0,-35,360,640 header 60 closing 808 -> JA
+[en 360] page end frame 240 band band=0,-35,360,640 closing -764 -> JA; frames requested 240, portrait only: JA
+[en 390] calm moment at bird: JA y=24240 faq bottom 59 <= header 60, closing top 650 >= band bottom 548 + 16, frame 240, veil none
+[en 390] page end footer: top -252 bottom 844, element under the window middle is the footer -> JA
+[en 390] front y=0 frame 1 null band=null header 60 closing 22166 -> JA
+[en 390] door (ride-through, 3 steps in 22-41) y=420 frame 26 band band=-8,-34,407,723 header 60 closing 21746 -> JA
+[en 390] hall y=840 frame 62 band band=0,-43,390,693 header 60 closing 21326 -> JA
+[en 390] stairs y=5160 frame 88 band band=0,-43,390,693 header 60 closing 16967 -> JA
+[en 390] gallery y=7740 frame 108 band band=0,-43,390,693 header 60 closing 14387 -> JA
+[en 390] room y=13140 frame 128 band band=0,-43,390,693 header 60 closing 10716 -> JA
+[en 390] balcony y=16380 frame 168 band band=0,-43,390,693 header 60 closing 8345 -> JA
+[en 390] pool y=18720 frame 188 band band=0,-43,390,693 header 60 closing 6713 -> JA
+[en 390] bird y=24060 frame 240 band band=0,-43,390,693 header 60 closing 830 -> JA
+[en 390] page end frame 240 band band=0,-43,390,693 closing -722 -> JA; frames requested 240, portrait only: JA
+[en 412] calm moment at bird: JA y=24720 faq bottom 49 <= header 60, closing top 689 >= band bottom 575 + 16, frame 240, veil none
+[en 412] page end footer: top -181 bottom 915, element under the window middle is the footer -> JA
+[en 412] front y=0 frame 1 null band=null header 60 closing 22733 -> JA
+[en 412] door (ride-through, 4 steps in 22-41) y=420 frame 23 band band=-13,-36,438,779 header 60 closing 22313 -> JA
+[en 412] hall y=900 frame 62 band band=0,-49,412,732 header 60 closing 21833 -> JA
+[en 412] stairs y=5340 frame 88 band band=0,-49,412,732 header 60 closing 17354 -> JA
+[en 412] gallery y=7920 frame 108 band band=0,-49,412,732 header 60 closing 14774 -> JA
+[en 412] room y=13440 frame 128 band band=0,-49,412,732 header 60 closing 10983 -> JA
+[en 412] balcony y=16740 frame 168 band band=0,-49,412,732 header 60 closing 8545 -> JA
+[en 412] pool y=19140 frame 188 band band=0,-49,412,732 header 60 closing 6853 -> JA
+[en 412] bird y=24480 frame 240 band band=0,-49,412,732 header 60 closing 929 -> JA
+[en 412] page end frame 240 band band=0,-49,412,732 closing -653 -> JA; frames requested 240, portrait only: JA
+[en 430] calm moment at bird: JA y=24560 faq bottom 48 <= header 60, closing top 701 >= band bottom 598 + 16, frame 240, veil none
+[en 430] page end footer: top -164 bottom 932, element under the window middle is the footer -> JA
+[en 430] front y=0 frame 1 null band=null header 60 closing 22735 -> JA
+[en 430] door (ride-through, 4 steps in 22-41) y=420 frame 25 band band=-11,-41,451,802 header 60 closing 22315 -> JA
+[en 430] hall y=900 frame 62 band band=0,-53,430,764 header 60 closing 21835 -> JA
+[en 430] stairs y=5220 frame 88 band band=0,-53,430,764 header 60 closing 17476 -> JA
+[en 430] gallery y=7860 frame 108 band band=0,-53,430,764 header 60 closing 14836 -> JA
+[en 430] room y=13380 frame 128 band band=0,-53,430,764 header 60 closing 10993 -> JA
+[en 430] balcony y=16620 frame 168 band band=0,-53,430,764 header 60 closing 8610 -> JA
+[en 430] pool y=19020 frame 188 band band=0,-53,430,764 header 60 closing 6867 -> JA
+[en 430] bird y=24300 frame 240 band band=0,-53,430,764 header 60 closing 961 -> JA
+[en 430] page end frame 240 band band=0,-53,430,764 closing -637 -> JA; frames requested 240, portrait only: JA
+FAILS: 0

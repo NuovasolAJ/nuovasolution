@@ -1,0 +1,8 @@
+[es 1366] frame 150: {"y":9980,"stop":"room","frame":150,"draw":null}
+[es 1366] frame 157: {"y":10060,"stop":"room","frame":156,"draw":null}
+[es 1366] frame 168: {"y":10360,"stop":"balcony","frame":168,"draw":null}
+[es 1366] frame 188: {"y":12480,"stop":"pool","frame":188,"draw":null}
+[es 1366] frame 210: {"y":17260,"stop":"pool","frame":210,"draw":null}
+[es 1366] frame 218: {"y":17380,"stop":"pool","frame":217,"draw":null}
+[es 1366] frame 240: {"y":17640,"stop":"bird","frame":240,"draw":null}
+[es 1366] frames requested 240, portrait requests: 0 (expect 0)
