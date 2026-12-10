@@ -36,7 +36,24 @@ export const VILLA_SOURCE = {
   src: (width: number, frame: number) => `/media/villa/${width}/f-${String(frame).padStart(3, "0")}.webp`,
   placeholderWidths: [960, 1280, 1920] as const,
   placeholderSrc: (base: string, width: number) => `${base}-${width}.webp`,
+  /** 10.12.: 3D's portrait set (mobile_1080x1920, the same time axis and stop table as the desktop set, portrait cameras; 3D's acceptance
+   *  of 10.12. 20:04, SHA256SUMS_mobile_hk.txt) through the same pipeline into `public/media/villa-m/{540,810,1080}/f-NNN.webp`. */
+  phone: {
+    widths: [540, 810, 1080] as const,
+    frame: { width: 1080, height: 1920 } as const,
+    src: (width: number, frame: number) => `/media/villa-m/${width}/f-${String(frame).padStart(3, "0")}.webp`,
+  },
 };
+
+/**
+ * Which frames the phone draws (10.12.). "portrait" = 3D's portrait set under 1024 px (the hero's cover fills the phone window natively,
+ * the 4:5 band at every stop is cut from the portrait frame's height around `VILLA_PORTRAIT_FY`); "landscape" = the state of 09.12.: the
+ * desktop frames, the band cut from their width around the stop's focal x. One line, so the owner can compare both from pictures.
+ */
+export const VILLA_PHONE_SET: "portrait" | "landscape" = "portrait";
+
+/** The 4:5 band's vertical anchor in the portrait frame, in % of its height (50 = the middle; 3D's cameras centre the subject). */
+export const VILLA_PORTRAIT_FY = 50;
 
 /**
  * The nine held stops in ride order (3D's table). 08.12., the owner (OWNER_REDESIGN_ENTSCHEIDUNG_0812_v1 §1): NO card over the ride any

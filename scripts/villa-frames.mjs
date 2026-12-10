@@ -20,7 +20,9 @@ const SRC = opt("src", "C:/src/nuova-3d/deliverables/villa/renders/desktop_1920x
 const OUT = opt("out", "public/media/villa");
 const SIZES = opt("sizes", "");
 const QUALITY = Number(opt("quality", "78"));
-const WIDTHS = [960, 1366, 1920];
+// 10.12.: `--widths 540,810,1080` for 3D's portrait set (mobile_1080x1920 -> public/media/villa-m, lib/content/villa-ride.ts VILLA_SOURCE.phone);
+// the default is the desktop set's three widths
+const WIDTHS = opt("widths", "960,1366,1920").split(",").map((s) => Number(s.trim())).filter((n) => n > 0);
 const TOTAL = 240;
 // 07.12. evening (the owner via Audit: "colours almost black and white" — the grayscale was Redesign's Monday choice, not 3D's):
 // colour is the default now; `--grey` restores the black-and-white treatment. `--colour` is accepted and means the default.
@@ -76,7 +78,9 @@ const one = async (f) => {
   const row = { frame: f, ms: 0 };
   for (const w of WIDTHS) {
     const out = join(OUT, String(w), `f-${pad(f)}.webp`);
-    await sharp(buf).resize({ width: w, height: Math.round((w * 1080) / 1920), fit: "fill", kernel: "lanczos3" }).webp({ quality: QUALITY, effort: 4, smartSubsample: true }).toFile(out);
+    // 10.12.: the width alone, the height follows the source's aspect (the desktop set stays 960x540 / 1366x768 / 1920x1080; the
+    // portrait set becomes 540x960 / 810x1440 / 1080x1920 — the earlier fixed 16:9 height squashed the first portrait run)
+    await sharp(buf).resize({ width: w, kernel: "lanczos3" }).webp({ quality: QUALITY, effort: 4, smartSubsample: true }).toFile(out);
     row[w] = statSync(out).size;
   }
   row.ms = Date.now() - t0;

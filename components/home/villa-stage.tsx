@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_PHONE, VILLA_SOURCE, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
+import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_PHONE, VILLA_PHONE_SET, VILLA_PORTRAIT_FY, VILLA_SOURCE, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
 
 /**
  * The villa ride's stage — Way 1 (the owner, 04.12. via Audit): one fixed, full-window canvas BEHIND the page; the sections scroll over
@@ -55,8 +55,12 @@ export function VillaStage() {
     const pickWidth = (list: readonly number[], need: number) => list.find((w) => w >= need) ?? list[list.length - 1];
     const dpr = Math.min(VILLA_BUDGET.maxDpr, window.devicePixelRatio || 1);
     const needW = () => Math.ceil(window.innerWidth * dpr);
+    // 10.12.: under 1024 px the phone draws 3D's portrait set (VILLA_PHONE_SET "portrait"); the caches are keyed by URL, so a window that
+    // crosses 1024 px simply loads the other set
+    const portrait = () => VILLA_PHONE_SET === "portrait" && window.innerWidth < 1024;
     const urlFor = (frame: number): string => {
       if (VILLA_SOURCE.placeholder) return VILLA_SOURCE.placeholderSrc(VILLA_STOPS[stopOf(frame)].placeholder, pickWidth(VILLA_SOURCE.placeholderWidths, needW()));
+      if (portrait()) return VILLA_SOURCE.phone.src(pickWidth(VILLA_SOURCE.phone.widths, needW()), frame);
       return VILLA_SOURCE.src(pickWidth(VILLA_SOURCE.widths, needW()), frame);
     };
     // Two caches, keyed by URL (in placeholder mode every frame of a stop is the same file): the compressed files (`blobs`, fetched
@@ -220,7 +224,10 @@ export function VillaStage() {
         // covers the band from below instead, clipped 16 px above it; the logo (45–55 % of the frame's height) stays whole at every stop.
         const top = headerPx();
         const visible = Math.max(0, Math.min(bh, closingTop * dpr - 16 * dpr - top));
-        const x1 = Math.min(0, Math.max(cw - bm.width * s1, cw / 2 - (fx / 100) * bm.width * s1)), y1 = top + (bh - bm.height * s1) / 2;
+        // landscape frames: the band shows ~45 % of the frame's width, cut around the stop's focal x. Portrait frames (10.12., 3D's
+        // set 9:16): the frame fills the band's width, the band shows 70 % of its height, cut around VILLA_PORTRAIT_FY (50 = the middle)
+        const x1 = Math.min(0, Math.max(cw - bm.width * s1, cw / 2 - (fx / 100) * bm.width * s1));
+        const y1 = bm.height > bm.width ? top + Math.min(0, Math.max(bh - bm.height * s1, bh / 2 - (VILLA_PORTRAIT_FY / 100) * bm.height * s1)) : top + (bh - bm.height * s1) / 2;
         const e = easeOut(band);
         s = s0 + (s1 - s0) * e; x += (x1 - x) * e; y += (y1 - y) * e;
         ctx.fillStyle = GROUND; ctx.fillRect(0, 0, cw, ch);
