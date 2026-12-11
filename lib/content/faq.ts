@@ -180,6 +180,12 @@ export const faqGroups: FaqGroup[] = [
         a: { en: "Everything in Essential for 14 days.", es: "Todo lo de Essential durante 14 días." },
       },
       {
+        // 11.12. the owner 4340fba2 (TEXT-14-TAGE), Copy 7da4c48: what happens after the trial — no automatic renewal; on counsel's list before publication
+        kb: "Q-T3",
+        q: { en: "What happens after the 14 days?", es: "¿Qué pasa después de los 14 días?" },
+        a: { en: "You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal.", es: "Tú decides. Si quieres seguir, te decimos el precio y lo acordamos por escrito. Si no, no pagas nada. No hay renovación automática." },
+      },
+      {
         kb: "Q-11b",
         q: { en: "Can I start on my own, without talking to you?", es: "¿Puedo empezar yo solo, sin hablar con vosotros?" },
         a: { en: "We set up the trial with you: you request it and we write to you.", es: "La prueba la activamos contigo: la pides y te escribimos." }, // Copy stage 1 §3.2; the owner ec4181ed: no "24 h"

@@ -368,15 +368,16 @@ export const home1103 = {
     pathChat: (locale: Locale): { name: string; from: "agency" | "us"; who: string; text: string; time: string; attach?: string; thumb?: "model" | "pictures" }[] => [
       { name: T("Plano y deseos", "Plan and wishes")[locale], from: "agency", who: T("Tu agencia", "Your agency")[locale], text: T("Os envío el plano. Quiero enseñar el salón y la terraza.", "Here's the floor plan. I want to show the living room and the terrace.")[locale], time: "", attach: "plano-estepona.pdf" },
       { name: T("Confirmamos", "We confirm")[locale], from: "us", who: "NuovaSolution", text: T("Recibido. Te preparamos el modelo de la vivienda, vacío y amueblado. Te avisamos cuando esté listo.", "Got it. We'll build the model of the home, empty and furnished. We'll let you know when it's ready.")[locale], time: "" },
-      { name: T("Construimos el modelo", "We build the model")[locale], from: "us", who: "NuovaSolution", text: T("Tu modelo está listo. Entra con tu acceso y míralo.", "Your model is ready. Log in and take a look.")[locale], time: "", thumb: "model" },
-      { name: T("Lo ves y compartes las imágenes", "You view it and share the images")[locale], from: "us", who: "NuovaSolution", text: T("Aquí tienes las imágenes para tus anuncios y redes. Van marcadas como visualización.", "Here are the images for your listings and social media. They are marked as a visualisation.")[locale], time: "", thumb: "pictures" },
+      // 11.12. (the owner 4340fba2, Copy 7da4c48): step 3 without the access sentence, step 4 names empty and furnished (the slider stands under it)
+      { name: T("Construimos el modelo", "We build the model")[locale], from: "us", who: "NuovaSolution", text: T("Tu modelo está listo. Lo revisamos contigo antes de entregarlo.", "Your model is ready. We go through it with you before we deliver it.")[locale], time: "", thumb: "model" },
+      { name: T("Lo ves y compartes las imágenes", "You view it and share the images")[locale], from: "us", who: "NuovaSolution", text: T("Aquí tienes las imágenes para tus anuncios y redes, vacías y amuebladas. Van marcadas como visualización.", "Here are the images for your listings and social media, empty and furnished. They are marked as a visualisation.")[locale], time: "", thumb: "pictures" },
     ],
     // Copy 1116 §7.2: a guided process in four steps, each with its line, and the note that nothing is created automatically or instantly
     pathLine: T("Cada modelo lo preparamos nosotros. No se crea solo ni al instante.", "Every model is prepared by us. It is not created automatically or instantly."),
     path: { es: ["Plano y deseos", "Confirmamos", "Construimos el modelo", "Lo ves y compartes las imágenes"], en: ["Plan and wishes", "We confirm", "We build the model", "You view it and share the images"] },
     pathLines: {
-      es: ["Nos envías el plano y nos cuentas qué quieres enseñar.", "Confirmamos contigo qué incluye el modelo y cuándo te lo entregamos.", "Lo construimos a partir de tu plano y lo revisamos.", "Ves el modelo con tu acceso y usas sus imágenes en tus anuncios y redes."],
-      en: ["You send us the plan and tell us what you want to show.", "We confirm with you what the model includes and when we deliver it.", "We build it from your plan and check it.", "You view the model with your login and use its images in your listings and social media."],
+      es: ["Nos envías el plano y nos cuentas qué quieres enseñar.", "Confirmamos contigo qué incluye el modelo y cuándo te lo entregamos.", "Lo construimos a partir de tu plano y lo revisamos.", "Recibes el modelo y usas sus imágenes en tus anuncios y redes."],
+      en: ["You send us the plan and tell us what you want to show.", "We confirm with you what the model includes and when we deliver it.", "We build it from your plan and check it.", "You receive the model and use its images in your listings and social media."],
     },
     planAlt: T("Plano acotado de la planta baja de la casa de ejemplo, dibujado a escala", "Dimensioned plan of the example house's ground floor, drawn to scale"),
     modelAlt: T("Casa de ejemplo ficticia: la planta baja de cerca, amueblada, vista del visor", "Fictional example house: the ground floor up close, furnished, a view from the viewer"),
@@ -384,7 +385,7 @@ export const home1103 = {
     modelLine: T("La planta baja, girando.", "The ground floor, turning."),
     mark: T("Casa de ejemplo ficticia, visualización", "Fictional demo house, visualisation"),
     emptyAlt: T("Casa de ejemplo ficticia: el mismo salón vacío, desde la misma cámara", "Fictional example house: the same living room, empty, from the same camera"),
-    furnishedAlt: T("Casa de ejemplo ficticia: el mismo salón con mobiliario ilustrativo, desde la misma cámara", "Fictional example house: the same living room with illustrative furnishing, from the same camera"),
+    furnishedAlt: T("Casa de ejemplo ficticia: el mismo salón con mobiliario ilustrativo a escala real, desde la misma cámara", "Fictional example house: the same living room with illustrative furniture at real scale, from the same camera"), // 11.12. the owner 4340fba2 (ALT-TEXT-3D)
     pairLabel: T("Comparar el salón vacío y amueblado desde la misma cámara", "Compare the living room empty and furnished from the same camera"),
     empty: T("Vacío", "Empty"),
     furnished: T("Amueblado", "Furnished"),

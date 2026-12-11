@@ -386,9 +386,10 @@ export const es: Dictionary = {
     cta: "Prueba Essential gratis", // Copy stage 1 §3.4
     ctaSecondary: "Hablar sobre los planes",
     faqEyebrow: "Preguntas",
-    // Copy stage 1 §3.4: "¿Qué pasa después de los 14 días?" is left out until API answers O-6 (unproven)
+    // 11.12. the owner 4340fba2 (TEXT-14-TAGE), Copy 7da4c48: the question after the trial is in now — no automatic renewal; on counsel's list before publication
     faq: [
       { q: "¿Necesito una tarjeta para probar Essential?", a: "No. Durante los 14 días no se cobra nada ni se pide tarjeta." },
+      { q: "¿Qué pasa después de los 14 días?", a: "Tú decides. Si quieres seguir, te decimos el precio y lo acordamos por escrito. Si no, no pagas nada. No hay renovación automática." },
       { q: "¿Puedo pagar online?", a: "En este sitio no. Te enviamos una factura y la pagas por transferencia." },
       { q: "¿Tengo que hablar con alguien antes?", a: "Solo para activar la prueba: te escribimos. La demo es opcional." },
     ],

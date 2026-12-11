@@ -58,6 +58,19 @@ function TurnClip({ label, posterAlt }: { label: string; posterAlt: string }) {
   );
 }
 
+/** 11.12. (the owner): step 3 of "Tu camino" shows the turning model again — the poster until the bubble is in view, the clip only then (nothing loads before it is seen; the ride is not slowed) */
+function PathClip({ label, posterAlt }: { label: string; posterAlt: string }) {
+  const { ref, seen } = useSeen(0.3);
+  return (
+    <div ref={ref} className="tc-clip" data-model3d-path-clip={seen ? "on" : "off"}>
+      {seen ? <TurnClip label={label} posterAlt={posterAlt} /> : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={MEDIA.loopPoster} alt={posterAlt} width={1600} height={900} loading="lazy" decoding="async" className="m3d-clip-poster" />
+      )}
+    </div>
+  );
+}
+
 function Img({ src, alt, w, h, className }: { src: string; alt: string; w: number; h: number; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" className={className} />;
@@ -179,8 +192,9 @@ export function Stage3d({ locale }: { locale: Locale }) {
                   <span className="tc-who">{s.who}</span>
                   <span className="tc-text">{s.text}</span>
                   {s.attach && <span className="tc-attach"><FileText size={14} strokeWidth={2} aria-hidden="true" />{s.attach}</span>}
-                  {s.thumb === "model" && <Img src={MEDIA.loopPoster} alt={l(w.modelAlt)} w={1600} h={900} className="tc-thumb" />}
-                  {s.thumb === "pictures" && <span className="tc-thumbs"><Img src={MEDIA.furnished} alt={l(w.furnishedAlt)} w={1200} h={800} className="tc-thumb" /><Img src={MEDIA.empty} alt={l(w.emptyAlt)} w={1200} h={800} className="tc-thumb" /></span>}
+                  {/* 11.12. (the owner, via Audit): step 3 = the turning model as the clip again (loaded when seen), step 4 = the empty/furnished slider instead of two pictures side by side */}
+                  {s.thumb === "model" && <PathClip label={l(w.modelFilm)} posterAlt={l(w.modelAlt)} />}
+                  {s.thumb === "pictures" && <CompareSlider label={l(w.pairLabel)} beforeLabel={l(w.empty)} afterLabel={l(w.furnished)} className="tc-pair" initial={62} sweepFrom={reduce ? undefined : 6} before={<Img src={MEDIA.empty} alt={l(w.emptyAlt)} w={1200} h={800} className="h-full w-full object-cover" />} after={<Img src={MEDIA.furnished} alt={l(w.furnishedAlt)} w={1200} h={800} className="h-full w-full object-cover" />} />}
                   {s.time && <span className="tc-time tnum">{s.time}</span>}
                 </div>
               </li>

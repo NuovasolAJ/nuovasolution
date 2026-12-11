@@ -1,4 +1,17 @@
-# Redesign — weiter ab hier (10.12.2026, Thursday evening — newest section first)
+# Redesign — weiter ab hier (11.12.2026, Friday — newest section first)
+
+## 0.0 Fri 11.12. morning: the owner's "total laggy" on the iPhone → `a5e2f10`
+
+- The owner scrolled the ride on his iPhone (Chrome on iOS) Thu 21:35–21:41 over the LAN: "total laggy", stutters, blank beige area twice, shade over nothing before the first frame. His stills stay outside the repo (`…\7b137eec0ae05e74\…\images\1296–1304.png`).
+- Cause measured (Chrome trace per candidate, `evidence/villa_fluss_1211/villa-trace-1211.mjs`): `--villa-ride` set on `<html>` at every hero step re-resolved the whole document's style (93 ms per step at 4× CPU; 40 ms with the variable on `.villa`/`.hf`; 31 ms without it). Decoding on the page thread (106 ms per 810×1440 frame at 4×) → `villa-worker.ts`. Stop changes drew the stop's still for 2–3 steps (15 jumps) → the last drawn picture is held. Every paint draws + 1 s keep-alive; frame 1 as `.villa` CSS ground.
+- **Instrument lesson:** the probe's own in-page hooks (rAF/drawImage/longtask wrappers) inflated the step times (82 vs 9 steps over 50 ms). The comparison that counts is `NOPATCH=1`, interleaved, two runs each, 4× CPU: p99 86 → 52 ms, steps over 50 ms 44/41 → 11/13 of 1075, hero median 78 → 35 ms. Medians at rest unchanged (20.5 ms). Files `…\fluss-1211\{5d35c74-vorher,a5e2f10-nachher}-nopatch-cpu4-lauf{1,2}-ergebnis.json`.
+- The blank canvas on the iPhone is NOT reproduced in Chromium (supported reading: iOS drops the canvas content, the old code did not redraw). Acceptance = the owner's own scrolling, 13:00 if RV6 confirms with his own probe on his own build of `a5e2f10`.
+- Port 3189 serves build `5YyZz0zQXFFri5u2IzvwD` = code of `a5e2f10`; LAN address today `http://192.168.1.101:3189/es/villa` (DHCP changed overnight; re-read before telling the owner). Do not rebuild 3189 before RV6 and the owner have checked it.
+- Afternoon (source first, build after the owner's check): "Tu camino" step 3 = TurnClip video (load when visible), step 4 = CompareSlider; Copy's five lines 4340fba2. 3D re-renders the mobile set from 15:50 into `_q5_neu/`, swapped in per block (97–141 ≈17:50, 33–96 ≈20:30, 1–32 maybe Sun/Mon) with `SHA256SUMS_mobile_q5.txt`.
+
+---
+
+# Redesign — weiter ab hier (10.12.2026, Thursday evening)
 
 Written at Audit's request (Thu 10.12. 20:10, quota back): the state after the evening's build, what is open, and what runs first on Friday. Status of everything built: **implemented, waiting for the independent technical and final check.** Nothing pushed, nothing public; public stays 1251ca6.
 

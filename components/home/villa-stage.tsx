@@ -290,7 +290,7 @@ export function VillaStage() {
     // browser that drops the canvas's content (iOS under memory pressure, a tab switch) gets it back at the next scroll, wake-up or the
     // 1 s keep-alive; and while the requested frame is not decoded yet the LAST drawn picture stays, never the stop's still, never the ground.
     let lastBm: ImageBitmap | null = null, drawnFrame = -1;
-    const hero = document.querySelector<HTMLElement>(".hf");
+    const heroContent = document.querySelector<HTMLElement>(".hf .hf-content"), heroEdge = document.querySelector<HTMLElement>(".hf .hf-edge");
     const paint = () => {
       if (!spans.length) return;
       fit();
@@ -331,7 +331,13 @@ export function VillaStage() {
       // 11.12. (trace, evidence/villa_fluss_1211/): set on <html>, every step of the hero ride re-resolved the style of the WHOLE document
       // (UpdateLayoutTree 1.874 s over 42 steps at 4× CPU, 93 ms per step); set on the two subtrees that read it — the stage (the veil)
       // and the hero section (.hf-content, .hf-edge) — the same ride costs 31 ms per step
-      if (rideStr !== lastRide) { lastRide = rideStr; el.setAttribute("data-villa-ride", ride.toFixed(2)); el.style.setProperty("--villa-ride", rideStr); if (hero) hero.style.setProperty("--villa-ride", rideStr); }
+      // 11.12. second step (Audit's point 3): the hero's words and edge get their opacity/transform directly (two elements), no variable in
+      // the hero subtree at all — the same values as the CSS rules under [data-villa] (.hf-content, .hf-edge), which stay as the no-JS state
+      if (rideStr !== lastRide) {
+        lastRide = rideStr; el.setAttribute("data-villa-ride", ride.toFixed(2)); el.style.setProperty("--villa-ride", rideStr);
+        if (heroContent) { heroContent.style.opacity = String(clamp01(1 - ride * 1.8)); heroContent.style.transform = `translateY(${(-28 * ride).toFixed(1)}px)`; }
+        if (heroEdge) heroEdge.style.opacity = String(clamp01(1 - ride * 3));
+      }
       // 07.12.: "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached); between the two the
       // ride moves. Written for the probes (the rail that read it is gone since 08.12.).
       const held = t <= 0 || t >= 1;
