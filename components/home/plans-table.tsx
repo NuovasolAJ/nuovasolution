@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 /**
  * The plans. The owner's brief of 20.11.2026 (p. 5) with Copy's stage 1 (d8ebc77) and screen 2-A (11cf7a2): three tiers, each with its
  * audience, its 2–3 differences (API confirms them — until then Copy's draft, marked `data-plan-diffs="api-pending"`), ONE main
- * action — Essential the free 14-day trial (activated on request), Growth a demo, Enterprise a conversation — with the line under it
+ * action — Essential the free 14-day trial (activated on request), Growth the contract request (11.12., no Growth demo), Enterprise a conversation — with the line under it
  * and, small, what happens after the click; "Ver todo lo que incluye" and "Solicitar contratación" (the owner's R-4 line, 23.11.: it opens
  * the contract request with the plan kept, only under Essential and Growth where that request is handled) are quiet text links, not buttons
  * (the owner's M6: three wide elements looked like three main actions). The desktop keeps the comparison matrix (a ✓ where the plan
@@ -41,11 +41,12 @@ function PlanAction({ code, name, locale, where }: { code: PlanCode; name: strin
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const b = brief1120.plans;
   return (
-    <div className="plans-ways plans-ways-1120" data-plan-ways={where === "table" ? code : `card-${code}`} data-plan-offer={code === "essential" ? "trial" : code === "growth" ? "demo" : "talk"}>
+    <div className="plans-ways plans-ways-1120" data-plan-ways={where === "table" ? code : `card-${code}`} data-plan-offer={code === "essential" ? "trial" : code === "growth" ? "contract" : "talk"}>
       <a href={localePath(locale, brief1120.href[code])} className="plans-cta plans-cta-main" title={l(b.actionNext[code])} aria-label={`${l(b.action[code])} · ${l(b.actionNext[code])}`} data-plan-cta={where === "table" ? code : `card-${code}`} data-pilot-cta={`plan-${where}`}>{l(b.action[code])}</a>
       <p className="plans-way-line">{l(b.actionLine[code])}</p>
       <p className="plans-way-next" data-plan-next={code}>{l(b.actionNext[code])}</p>
-      {code !== "enterprise" && <a href={localePath(locale, brief1120.hrefDirect(code))} className="plans-way-link" aria-label={l(home1103.plans.wayDirectAria).replace("{plan}", name)} data-plan-direct={where === "table" ? code : `card-${code}`}>{l(b.direct)}</a>}
+      {/* 11.12. (the owner): Growth's button IS the contract request, so no second quiet link under it */}
+      {code === "essential" && <a href={localePath(locale, brief1120.hrefDirect(code))} className="plans-way-link" aria-label={l(home1103.plans.wayDirectAria).replace("{plan}", name)} data-plan-direct={where === "table" ? code : `card-${code}`}>{l(b.direct)}</a>}
     </div>
   );
 }

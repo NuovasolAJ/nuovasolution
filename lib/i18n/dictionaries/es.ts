@@ -262,7 +262,7 @@ export const es: Dictionary = {
     offer: {
       eyebrow: "Planes",
       h2: "Prueba Essential gratis y elige después", // Copy stage 1 §3.4
-      lead: "Essential: 14 días gratis, sin tarjeta. Growth y Enterprise empiezan con una demo o una conversación. Te decimos el precio antes de acordar nada.",
+      lead: "Essential: 14 días gratis, sin tarjeta. Para Growth y Enterprise te decimos el precio antes de acordar nada.", // Copy adb074b §1.3 (the owner 11.12.: no Growth demo)
       link: "Ver los planes",
     },
     ask: {
@@ -370,16 +370,16 @@ export const es: Dictionary = {
     eyebrow: "Planes",
     // Copy stage 1 §3.4 (d8ebc77): only Essential has the free 14 days
     h1Neutral: "Elige tu plan",
-    leadNeutral: "Essential se prueba gratis 14 días, sin tarjeta. Growth empieza con una demo y Enterprise, con una conversación.",
+    leadNeutral: "Essential se prueba gratis 14 días, sin tarjeta. Para Growth te enviamos el precio y el contrato por escrito; Enterprise empieza con una conversación.",
     h1: "Elige tu plan",
-    lead: "Essential se prueba gratis 14 días, sin tarjeta. Growth empieza con una demo y Enterprise, con una conversación.",
+    lead: "Essential se prueba gratis 14 días, sin tarjeta. Para Growth te enviamos el precio y el contrato por escrito; Enterprise empieza con una conversación.",
     plansEyebrow: "Los planes",
     included: "Incluido",
     baselineHeading: "Qué incluye cada plan",
     baseline: ["CRM", "Lead Engine", "Respuestas automáticas", "Seguimiento básico", "Property matching", "Reporting básico"],
     baselineLine: "Todos los planes incluyen las respuestas, la ficha y el CRM. Las tareas del equipo, desde Growth.", // Copy 1105 v3 §21 (hangs on plans + taskList)
     noPriceHeading: "Precio",
-    noPriceBody: "Te decimos el precio para tu agencia antes de acordar nada. No hay facturación en autoservicio. Prueba Essential gratis o pide una demo.", // Copy stage 1 §3.4
+    noPriceBody: "Te decimos el precio para tu agencia antes de acordar nada. No hay facturación en autoservicio. Prueba Essential gratis o solicita la contratación.", // Copy stage 1 §3.4; last sentence WORKING TEXT 11.12. (no Growth demo)
     notAvailable: "La facturación en autoservicio no está disponible.",
     stubNote: "Los nombres y contenidos de los planes que se muestran aquí proceden de datos locales de prueba mientras la conexión con el backend está pendiente. No son una oferta.",
     plansAwaiting: "Los nombres y contenidos de los planes se leen del backend. En este entorno esa conexión todavía no está disponible, así que no se muestra ninguno.",

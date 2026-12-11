@@ -3,7 +3,7 @@ import { brief1120 } from "@/lib/content/brief-1120";
 
 /**
  * The request form on /contact. The owner's brief of 20.11.2026 + Copy stage 1 §3.3 (d8ebc77): ONE request form with the plan's
- * interest preselected from the link — Essential's free trial (activated on request, T-4), Growth's demo, Enterprise's conversation
+ * interest preselected from the link — Essential's free trial (activated on request, T-4), Growth's contract request (11.12.: no Growth demo), Enterprise's conversation
  * ("talk"), the direct contract, the 3D model, anything else — each with its own card (eyebrow, h, body, submit) and its own
  * confirmation with the next steps. The form's labels and the error lines are WORKING until Copy confirms them; no line promises a
  * reply channel that does not exist. The preview sends nothing to anybody (the route answers "simulated" until API/Hosting name an intake).
@@ -65,14 +65,15 @@ export const pilotRequest = {
 /** The interest from the link (`?interes=`); the older values of the one-offer era map onto the plan's way. */
 export const interestFromQuery = (v: string | undefined, plan?: string): PilotInterest => {
   if (v === "trial" || v === "prueba") return "trial";
-  if (v === "demo") return "demo";
+  // 11.12. (the owner): there is no Growth demo — an older demo link lands on the contract request for its plan, without a plan on "other"
+  if (v === "demo") return plan === "growth" ? "contract" : "other";
   if (v === "talk" || v === "enterprise" || v === "conversacion") return "talk";
   if (v === "contratar" || v === "contract") return "contract";
   if (v === "3d" || v === "model3d") return "model3d";
   if (v === "otro" || v === "other") return "other";
   // "pilot" from older links: the plan decides
   if (plan === "essential") return "trial";
-  if (plan === "growth") return "demo";
+  if (plan === "growth") return "contract";
   if (plan === "enterprise") return "talk";
   return "other";
 };

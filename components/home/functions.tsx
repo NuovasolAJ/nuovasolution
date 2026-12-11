@@ -395,7 +395,8 @@ function TeamSurface({ locale }: { locale: Locale }) {
   const isTaken = (s: string) => s.startsWith("Tomada") || s.startsWith("Taken");
   return (
     <div className="ps" data-ps="team" data-daily={open ? "open" : "closed"}>
-      <div className="ps-head"><span className="ps-title">{l(p.title)}</span><span className="ps-meta">{rows.length}</span></div>
+      {/* 11.12. (the owner, Copy adb074b §2): no bare number top right — one of the rows is taken, so "3" was not even true as a task count */}
+      <div className="ps-head"><span className="ps-title">{l(p.title)}</span></div>
       {!open ? (
         <>
           <m.p className="ps-assistant" {...stagger(0)}>{l(p.assistant)}</m.p>

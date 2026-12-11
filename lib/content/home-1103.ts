@@ -463,7 +463,7 @@ export const home1103 = {
     inherits: T("Cada plan incluye todo lo del anterior.", "Each plan includes everything in the one before."),
     /** 16.11. 14:00 (the owner's point 2, his own words): the line above the table. EN WORKING for Copy. */
     // Copy stage 1 §1/§2 (d8ebc77): the line above the plans; one offer per plan (lib/content/brief-1120.ts `plans.action`); "Empieza 14 días gratis" under Growth is gone
-    pilotLine: T("Essential se prueba gratis 14 días, sin tarjeta. Growth empieza con una demo y Enterprise, con una conversación.", "You can try Essential free for 14 days, no card. Growth starts with a demo, Enterprise with a conversation."),
+    pilotLine: T("Essential se prueba gratis 14 días, sin tarjeta. Para Growth te enviamos el precio y el contrato por escrito; Enterprise empieza con una conversación.", "You can try Essential free for 14 days, no card. For Growth we send you the price and the contract in writing; Enterprise starts with a conversation."), // Copy adb074b §1.3 (the owner 11.12.: no Growth demo)
     pilotLinePhone: T("14 días gratis con Essential, sin tarjeta.", "14 days free on Essential, no card."),
     direct: T("Solicitar contratación", "Request this plan"), // the owner's R-4 line (23.11.): the link opens a request form, so it says so; EN per Copy
     wayDirectAria: T("Solicitar la contratación de {plan}", "Request the {plan} plan"),
@@ -529,7 +529,7 @@ export const home1103 = {
         ],
       }[locale];
     },
-    line: T("¿Growth o Enterprise? Te los enseñamos en una demo o en una conversación.", "Growth or Enterprise? We show you in a demo or a conversation."), // Copy stage 1 §3.1a: the line under the steps
+    line: T("¿Growth o Enterprise? Te decimos el precio antes de acordar nada.", "Growth or Enterprise? We tell you the price before anything is agreed."), // Copy adb074b §1.3 (the owner 11.12.: no Growth demo); was Copy stage 1 §3.1a
     small: T("Conectamos contigo tu buzón de Gmail.", "We connect your Gmail mailbox with you."), // K-6 (Copy 29f08a9); Copy d020f99 §3a (Monday (a)): Outlook left out while `outlook` is not live in production — back to "Gmail o de Outlook" once it is
   },
   trust: {
@@ -561,7 +561,7 @@ export const home1103 = {
         { q: T("¿Qué hace NuovaSolution?", "What does NuovaSolution do?"), a: T("Responde en nombre de tu agencia a las consultas que llegan por ⟦canales⟧, y guarda lo importante de cada una en su ficha, con su prioridad y su motivo. Si una consulta no se puede responder automáticamente, pasa a tu equipo.", "It replies on behalf of your agency to the enquiries that arrive on ⟦canales⟧, and keeps what matters from each one on its record, with its priority and reason. If an enquiry cannot be answered automatically, it goes to your team.") },
         // Copy 1113 §6: the free pilot, both views
         // Copy stage 1 §3.1 (d8ebc77): only Essential has the free 14 days
-        { q: T("¿Cómo empiezo?", "How do I start?"), a: T("Con Essential: pides la prueba gratuita de 14 días y te escribimos para activarla. ¿Un equipo más grande? Pide una demo de Growth o habla con nosotros sobre Enterprise.", "With Essential: you request the free 14-day trial and we write to you to set it up. A larger team? Book a Growth demo or talk to us about Enterprise.") }, // Copy 31d749b §6.1
+        { q: T("¿Cómo empiezo?", "How do I start?"), a: T("Con Essential: pides la prueba gratuita de 14 días y te escribimos para activarla. ¿Un equipo más grande? Solicita Growth y te enviamos el precio y el contrato por escrito, o habla con nosotros sobre Enterprise.", "With Essential: you request the free 14-day trial and we write to you to set it up. A larger team? Request Growth and we send you the price and the contract in writing, or talk to us about Enterprise.") }, // Copy 31d749b §6.1; second sentence Copy adb074b §1.3 (no Growth demo)
         { q: T("¿Cuánto cuesta?", "What does it cost?"), a: T("La prueba de Essential es gratuita. El precio de cada plan te lo decimos antes de acordar nada.", "The Essential trial is free. We tell you the price of each plan before anything is agreed.") },
         { q: T("¿Sabe el cliente que responde un asistente?", "Does the customer know an assistant is answering?"), a: T("Sí. Cada respuesta automática lo indica.", "Yes. Every automatic reply says so.") },
         // from here on not on the home page (the first four only); the full list is /faq (lib/content/faq.ts)

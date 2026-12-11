@@ -291,7 +291,7 @@ export const en = {
     offer: {
       eyebrow: "Plans",
       h2: "Try Essential free, then choose", // Copy 7b64ae1 S-4
-      lead: "Essential: 14 days free, no card. Growth and Enterprise start with a demo or a conversation. We tell you the price before anything is agreed.",
+      lead: "Essential: 14 days free, no card. For Growth and Enterprise we tell you the price before anything is agreed.", // Copy adb074b §1.3 (the owner 11.12.: no Growth demo)
       link: "See the plans",
     },
     ask: {
@@ -404,16 +404,16 @@ export const en = {
     // LAUNCH_COPY_v1 §5.1 interim wording (trial plan not Essential yet); the Essential wording after TRIAL_PLAN_ALIGNED.
     // Copy stage 1 §3.4 (d8ebc77): only Essential has the free 14 days
     h1Neutral: "Choose your plan",
-    leadNeutral: "You can try Essential free for 14 days, no card. Growth starts with a demo, Enterprise with a conversation.",
+    leadNeutral: "You can try Essential free for 14 days, no card. For Growth we send you the price and the contract in writing; Enterprise starts with a conversation.",
     h1: "Choose your plan",
-    lead: "You can try Essential free for 14 days, no card. Growth starts with a demo, Enterprise with a conversation.",
+    lead: "You can try Essential free for 14 days, no card. For Growth we send you the price and the contract in writing; Enterprise starts with a conversation.",
     plansEyebrow: "The plans",
     included: "Included",
     baselineHeading: "What every plan includes",
     baseline: ["CRM", "Lead Engine", "Automatic replies", "Basic follow up", "Property matching", "Core reporting"],
     baselineLine: "All plans include the replies, the record and the CRM. The team's tasks, from Growth.", // Copy 1105 v3 §21
     noPriceHeading: "Pricing",
-    noPriceBody: "We tell you the price for your agency before anything is agreed. There is no self-service billing. Try Essential free or book a demo.", // Copy stage 1 §3.4
+    noPriceBody: "We tell you the price for your agency before anything is agreed. There is no self-service billing. Try Essential free or request a plan.", // Copy stage 1 §3.4; last sentence WORKING TEXT 11.12. (no Growth demo)
     notAvailable: "Billing self-service is not available.",
     stubNote: "Plan names and contents shown here come from a local stub while the backend connection is pending. They are not an offer.",
     plansAwaiting: "Plan names and contents are read from the backend. In this environment that connection is not available yet, so none are shown.",

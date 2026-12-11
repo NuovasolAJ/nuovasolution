@@ -171,7 +171,7 @@ export const faqGroups: FaqGroup[] = [
         kb: "Q-T1",
         q: { en: "Can I try it for free?", es: "¿Puedo probarlo gratis?" },
         // Copy stage 1 §3.2 (d8ebc77, T-4: the trial is activated on request)
-        a: { en: "Yes, with Essential: 14 days free, no card. We write to you to set up the trial. Growth we show you in a demo, Enterprise in a conversation, with the terms in writing.", es: "Sí, con Essential: 14 días gratis, sin tarjeta. Te escribimos para activar la prueba. Growth te lo enseñamos en una demo y Enterprise, en una conversación, con las condiciones por escrito." },
+        a: { en: "Yes, with Essential: 14 days free, no card. We write to you to set up the trial. Growth and Enterprise have no free trial: we send you the price and the terms in writing before anything is agreed.", es: "Sí, con Essential: 14 días gratis, sin tarjeta. Te escribimos para activar la prueba. Growth y Enterprise no tienen prueba gratuita: te enviamos el precio y las condiciones por escrito antes de acordar nada." }, // Copy adb074b §1.3 (the owner 11.12.: no Growth demo)
       },
       {
         kb: "Q-T2",

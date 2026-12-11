@@ -127,7 +127,8 @@ export function PilotRequestForm({ locale, interest: initial = "other", live, pl
         <label className={cn(field, "prq-field-wide")}>
           <span className="prq-label">{l(w.interest)}</span>
           <select name="interest" value={interest} onChange={(e) => setInterest(e.target.value as PilotInterest)} className="prq-input prq-select" data-prq="interest">
-            {(Object.keys(w.interests) as PilotInterest[]).map((k) => <option key={k} value={k}>{l(w.interests[k])}</option>)}
+            {/* 11.12. (the owner): no Growth demo — the "demo" interest is not offered; the texts behind it leave with Copy's wording */}
+            {(Object.keys(w.interests) as PilotInterest[]).filter((k) => k !== "demo").map((k) => <option key={k} value={k}>{l(w.interests[k])}</option>)}
           </select>
           {interest === "contract" && <span className="prq-hint" data-prq-contract-note>{l(w.contractNote)}</span>}
         </label>

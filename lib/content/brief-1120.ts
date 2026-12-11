@@ -93,21 +93,23 @@ export const brief1120 = {
         { text: T("Clientes nuevos desde tus redes sociales.", "New clients from your social media."), keys: ["instagram"] },
       ],
     } satisfies Record<PlanCode, { text: L; keys: ClaimKey[] }[]>,
-    action: { essential: T("Prueba Essential gratis durante 14 días", "Try Essential free for 14 days"), growth: T("Pide una demo de Growth", "Book a Growth demo"), enterprise: T("Habla con nosotros sobre Enterprise", "Talk to us about Enterprise") } satisfies Record<PlanCode, L>,
+    // 11.12. (the owner, 20:36 via Audit; Copy adb074b §1.1): there is NO demo for Growth — the trial exists for Essential only. Growth's
+    // one action is the contract request (the owner's R-4 quiet link is now the button); Enterprise unchanged.
+    action: { essential: T("Prueba Essential gratis durante 14 días", "Try Essential free for 14 days"), growth: T("Solicitar contratación", "Request this plan"), enterprise: T("Habla con nosotros sobre Enterprise", "Talk to us about Enterprise") } satisfies Record<PlanCode, L>,
     actionLine: {
       // the owner ec4181ed (23.11.): no "24 h" on the screen — WORKING cuts of Copy's lines until Copy confirms
       essential: T("Sin tarjeta. Te escribimos para activarla.", "No card. We write to you to set it up."),
-      growth: T("Te escribimos para acordar el día de la demo.", "We write to you to agree the day of the demo."), // Copy 4a549bd §4a (final)
+      growth: T("Te enviamos el precio y el contrato por escrito.", "We send you the price and the contract in writing."), // Copy adb074b §1.1 (= contact.contract.body's first sentence)
       enterprise: T("Te escribimos para acordar la conversación.", "We write to you to arrange the conversation."), // Copy 4a549bd §4a (final)
     } satisfies Record<PlanCode, L>,
     actionNext: {
       essential: T("Abre la solicitud de la prueba, con Essential ya elegido.", "Opens the trial request with Essential already selected."),
-      growth: T("Abre la solicitud de demo, con Growth ya elegido.", "Opens the demo request with Growth already selected."),
+      growth: T("Abre la solicitud, con Growth ya elegido.", "Opens the request with Growth already selected."), // Copy adb074b §1.1
       enterprise: T("Abre el formulario de contacto, con Enterprise ya elegido.", "Opens the contact form with Enterprise already selected."),
     } satisfies Record<PlanCode, L>,
     // the owner's R-4 line (23.11.): the quiet link opens a request form, so it says so; the chosen plan travels in the href and stays in the form
     direct: T("Solicitar contratación", "Request this plan"), // EN per Copy 23.11.: the link names the plan, not a legal document
-    line: T("Essential se prueba gratis 14 días, sin tarjeta. Growth empieza con una demo y Enterprise, con una conversación.", "You can try Essential free for 14 days, no card. Growth starts with a demo, Enterprise with a conversation."),
+    line: T("Essential se prueba gratis 14 días, sin tarjeta. Para Growth te enviamos el precio y el contrato por escrito; Enterprise empieza con una conversación.", "You can try Essential free for 14 days, no card. For Growth we send you the price and the contract in writing; Enterprise starts with a conversation."), // Copy adb074b §1.3 (no Growth demo)
     linePhone: T("14 días gratis con Essential, sin tarjeta.", "14 days free on Essential, no card."),
     more: T("y {n} más", "and {n} more"),
     compare: T("Ver las diferencias", "See the differences"),
@@ -118,7 +120,7 @@ export const brief1120 = {
   /** Copy stage 1 §0: the global button (header, menu, closing band, the sticky bar). */
   global: { label: T("Prueba Essential gratis", "Try Essential free"), line: T("14 días gratis, sin tarjeta.", "14 days free, no card."), nav: T("Prueba Essential", "Try Essential") /* Copy c683f2f §3 (T-1) */ },
   /** The targets: ONE line per plan (Q-1: Essential's sign-up replaces the request once the owner says self-start); the direct contract keeps the plan. */
-  href: { essential: "/contact?interes=trial&plan=essential", growth: "/contact?interes=demo&plan=growth", enterprise: "/contact?interes=talk&plan=enterprise" } satisfies Record<PlanCode, string>,
+  href: { essential: "/contact?interes=trial&plan=essential", growth: "/contact?interes=contratar&plan=growth" /* 11.12. the owner: no Growth demo, the contract request */, enterprise: "/contact?interes=talk&plan=enterprise" } satisfies Record<PlanCode, string>,
   hrefDirect: (plan: PlanCode) => `/contact?interes=contratar&plan=${plan}`,
   /** Copy stage 1 §3.3: the request form per interest and its confirmation. */
   contact: {
@@ -149,6 +151,6 @@ export const brief1120 = {
       { b: T("Conecta tu buzón y tu WhatsApp.", "Connect your mailbox and your WhatsApp."), t: T("Lo probamos con un mensaje real.", "We test it with a real message.") },
       { b: T("Empiezan tus 14 días.", "Your 14 days begin."), t: T("Las consultas reciben respuesta o pasan a tu equipo, y todas quedan en su ficha, con su prioridad y su motivo.", "Enquiries get a reply or go to your team, and every one lands on its record, with its priority and reason.") }, // K-3 (Copy 29f08a9); Copy 51e32c1 L11 (version A: the limit without naming a language)
     ],
-    line: T("¿Growth o Enterprise? Te los enseñamos en una demo o en una conversación.", "Growth or Enterprise? We show you in a demo or a conversation."),
+    line: T("¿Growth o Enterprise? Te decimos el precio antes de acordar nada.", "Growth or Enterprise? We tell you the price before anything is agreed."), // Copy adb074b §1.3 (no Growth demo)
   },
 };
