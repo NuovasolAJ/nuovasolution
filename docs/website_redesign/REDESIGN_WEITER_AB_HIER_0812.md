@@ -1,5 +1,24 @@
 # Redesign — weiter ab hier (11.12.2026, Friday — newest section first)
 
+## 0.0a Fri 11.12. evening: the road to "ready for publication" (Audit's order 18:26; owner's phone look moved to the evening)
+
+Status of everything built: **implemented, waiting for the independent technical and final check.** Public stays `1251ca6`, no push, public CSP unchanged. Earliest error-free public date named to Audit at 14:38: **Wed 16.12.**, realistic Thu 17.12., Fri 18.12. last day under the LAUNCH-VOLLMACHT.
+
+| # | What is missing before Wed 16.12. | Who | When |
+|---|---|---|---|
+| 1 | Owner's phone look at `http://192.168.1.101:3189/es/villa` (ride smooth, end = closing card over the bird picture per B-5, page +231 px from the clip and the slider) | owner via Audit | Fri 11.12. evening (moved from 16:15) |
+| 2 | 3D's re-rendered phone blocks 97–141, 33–96, 1–32 into `mobile_1080x1920/_q5_neu/` with `SHA256SUMS_mobile_q5.txt`; folder exists, empty at 18:28; swap = checksum check, then `node scripts/villa-frames.mjs --src <dir> --out public/media/villa-m --widths 540,810,1080 --frames a-b`, one commit per block, no rebuild of 3189 while the owner looks | 3D renders, Redesign swaps | blocks as 3D delivers (Fri evening / Sun / Mon); the swap is a separate push if it lands after the Monday line |
+| 3 | Owner line on the ride's place: the home `app/[locale]/page.tsx` does NOT carry the stage, `/villa` is a noindex route; public = move the stage to the home (planned since 06.12., one build step) or release `/villa` as its own page | owner via Audit; Redesign builds | line Mon 14.12. 09–15; build the same day |
+| 4 | Tonight's text decisions: the login sentence "El informe real de tu agencia está en tu acceso" (example-report.ts:29/73, home-story.ts:421; not live before 21.12. per Daily) out; the assistant's night sentence; Copy delivers, Redesign builds one commit | owner via Audit → Copy → Redesign | decision Fri evening; commit Mon morning |
+| 5 | `PREVIEW_LINES` → `false` in `lib/claims.ts:92` for the public build ("En preparación" lines drop, cards stay; the owner's rule of 08.12.); source carries no "Próximamente" and no ⟦…⟧ on legal pages (checked 11.12.) | Redesign | in the same Monday commit as 4, before the push |
+| 6 | The three counsel sentences, if the owner wants to publish without counsel's answer: Q-T3 (`faq.ts`) deletable; step 3 needs a THIRD Copy sentence (the old one was the login promise); the KI-Hinweis is not in the website source | owner via Audit; Copy; Redesign | with 4 |
+| 7 | `PUSH-VORSCHAU` line from the owner for the named commit → fast-forward push of `villa_texte_1012` (44+ commits over `1251ca6`, base `1251ca6`) → `/api/build` polled until it returns the commit → commit + `dpl_…` in one line to RV6, Copy, Audit | owner; Redesign | Mon 14.12. 09–15 |
+| 8 | RV6 measures exactly once on the deployment id: phone/desktop, normal/throttled, (a)–(d), B-1 on the new state, K-17/K-18 on the home with the frames (phone JS 45 kB; frames via the worker after hydration; 10.6 MB per phone visit of the full set, the owner must know the data load); public CSP unchanged proven on the headers | RV6 | Mon afternoon / Tue 15.12. |
+| 9 | Owner's design acceptance on the deployment (not on 3189) | owner via Audit | Tue 15.12. / Wed 16.12. 09–15 |
+| 10 | Publication line (V-1 "nothing false, no hole" = Audit's register) → production push by the lane in charge; Redesign pushes nothing public without the line | owner; Audit; Hosting | Wed 16.12. at the earliest |
+
+Not conditions, for the record: RV6's B-1 (logo under `.closing` at frame 240) = the owner's decision; the bird end (ivory clip from y 25 189) = B-5 design, no change proposed (`a18353e`); Copy's sticky-bar hint unmeasured; port 3190 (ef8367c) can go when RV6 says so.
+
 ## 0.0 Fri 11.12. morning: the owner's "total laggy" on the iPhone → `a5e2f10`
 
 - The owner scrolled the ride on his iPhone (Chrome on iOS) Thu 21:35–21:41 over the LAN: "total laggy", stutters, blank beige area twice, shade over nothing before the first frame. His stills stay outside the repo (`…\7b137eec0ae05e74\…\images\1296–1304.png`).
