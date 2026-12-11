@@ -422,9 +422,10 @@ export const en = {
     faqEyebrow: "Questions",
     faq: [
       { q: "Do I need a card to try Essential?", a: "No. Nothing is charged and no card is asked for during the 14 days." }, // Copy stage 1 §3.4
-      { q: "What happens after the 14 days?", a: "You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal." }, // 11.12. the owner 4340fba2, Copy 7da4c48
       { q: "Can I pay online?", a: "Not on this site. We send an invoice and you pay by bank transfer." },
       { q: "Do I have to talk to someone first?", a: "Only to set up the trial: we write to you. The demo is optional." }, // Copy stage 1 §3.4; no "24 h"
+      // 11.12. the owner 4340fba2, Copy 7da4c48 — LAST on purpose: packages/page.tsx picks by position (0 and 3 hang on the trial, 1 on plans, 2 public answer), Copy 6e1dda1
+      { q: "What happens after the 14 days?", a: "You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal." },
     ],
     faqPublicAnswer: "No sales call is needed: write to us and we will show you the system.", // Copy 1105 v3 V-37
     tiersEyebrow: "Three plans, side by side",
