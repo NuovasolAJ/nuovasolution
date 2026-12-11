@@ -1,0 +1,66 @@
+[
+  {
+    "locale": "es",
+    "width": 1366,
+    "build": "chunks",
+    "count": 2,
+    "pairs": [
+      {
+        "q": "¿Puedo pagar online?",
+        "a": "En este sitio no. Te enviamos una factura y la pagas por transferencia."
+      },
+      {
+        "q": "¿Tengo que hablar con alguien antes?",
+        "a": "No hace falta una llamada comercial: escríbenos y te enseñamos el sistema."
+      }
+    ]
+  },
+  {
+    "locale": "es",
+    "width": 390,
+    "build": "chunks",
+    "count": 2,
+    "pairs": [
+      {
+        "q": "¿Puedo pagar online?",
+        "a": "En este sitio no. Te enviamos una factura y la pagas por transferencia."
+      },
+      {
+        "q": "¿Tengo que hablar con alguien antes?",
+        "a": "No hace falta una llamada comercial: escríbenos y te enseñamos el sistema."
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "width": 1366,
+    "build": "chunks",
+    "count": 2,
+    "pairs": [
+      {
+        "q": "Can I pay online?",
+        "a": "Not on this site. We send an invoice and you pay by bank transfer."
+      },
+      {
+        "q": "Do I have to talk to someone first?",
+        "a": "No sales call is needed: write to us and we will show you the system."
+      }
+    ]
+  },
+  {
+    "locale": "en",
+    "width": 390,
+    "build": "chunks",
+    "count": 2,
+    "pairs": [
+      {
+        "q": "Can I pay online?",
+        "a": "Not on this site. We send an invoice and you pay by bank transfer."
+      },
+      {
+        "q": "Do I have to talk to someone first?",
+        "a": "No sales call is needed: write to us and we will show you the system."
+      }
+    ]
+  }
+]
