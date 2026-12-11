@@ -1,0 +1,54 @@
+[
+  {
+    "locale": "es",
+    "width": 1366,
+    "clipState": "on",
+    "turnReady": "true",
+    "compare": "62",
+    "step3": "3 Construimos el modelo NuovaSolution Tu modelo está listo. Lo revisamos contigo antes de entregarlo.",
+    "step4": "4 Lo ves y compartes las imágenes NuovaSolution Aquí tienes las imágenes para tus anuncios y redes, vacías y amuebladas. Van marcadas como visualización. Vacío Amueblado Comparar el salón vacío y amueblado desde la misma cámara",
+    "faqFound": true,
+    "faqText": "¿Qué pasa después de los 14 días? Tú decides. Si quieres seguir, te decimos el precio y lo acordamos por escrito. Si no, no pagas nada. No hay renovación automática.",
+    "packagesFound": true,
+    "packagesText": "¿Qué pasa después de los 14 días? Tú decides. Si quieres seguir, te decimos el precio y lo acordamos por escrito. Si no, no pagas nada. No hay renovación automática."
+  },
+  {
+    "locale": "es",
+    "width": 390,
+    "clipState": "on",
+    "turnReady": "true",
+    "compare": "62",
+    "step3": "3 Construimos el modelo NuovaSolution Tu modelo está listo. Lo revisamos contigo antes de entregarlo.",
+    "step4": "4 Lo ves y compartes las imágenes NuovaSolution Aquí tienes las imágenes para tus anuncios y redes, vacías y amuebladas. Van marcadas como visualización. Vacío Amueblado Comparar el salón vacío y amueblado desde la misma cámara",
+    "faqFound": true,
+    "faqText": "¿Qué pasa después de los 14 días? Tú decides. Si quieres seguir, te decimos el precio y lo acordamos por escrito. Si no, no pagas nada. No hay renovación automática.",
+    "packagesFound": true,
+    "packagesText": "¿Qué pasa después de los 14 días? Tú decides. Si quieres seguir, te decimos el precio y lo acordamos por escrito. Si no, no pagas nada. No hay renovación automática."
+  },
+  {
+    "locale": "en",
+    "width": 1366,
+    "clipState": "on",
+    "turnReady": "true",
+    "compare": "62",
+    "step3": "3 We build the model NuovaSolution Your model is ready. We go through it with you before we deliver it.",
+    "step4": "4 You view it and share the images NuovaSolution Here are the images for your listings and social media, empty and furnished. They are marked as a visualisation. Empty Furnished Compare the living room empty and furnished from the same camera",
+    "faqFound": true,
+    "faqText": "What happens after the 14 days? You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal.",
+    "packagesFound": true,
+    "packagesText": "What happens after the 14 days? You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal."
+  },
+  {
+    "locale": "en",
+    "width": 390,
+    "clipState": "on",
+    "turnReady": "true",
+    "compare": "62",
+    "step3": "3 We build the model NuovaSolution Your model is ready. We go through it with you before we deliver it.",
+    "step4": "4 You view it and share the images NuovaSolution Here are the images for your listings and social media, empty and furnished. They are marked as a visualisation. Empty Furnished Compare the living room empty and furnished from the same camera",
+    "faqFound": true,
+    "faqText": "What happens after the 14 days? You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal.",
+    "packagesFound": true,
+    "packagesText": "What happens after the 14 days? You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal."
+  }
+]
