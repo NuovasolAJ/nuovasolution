@@ -1,0 +1,67 @@
+{
+  "build": null,
+  "probePoints": {
+    "whole": 24701,
+    "half": 24945,
+    "header": 25189,
+    "end": 26018
+  },
+  "rows": [
+    {
+      "point": "whole",
+      "y": 24701,
+      "maxY": 26018,
+      "frame": "240",
+      "drawn": "240",
+      "stop": "bird",
+      "draw": "band",
+      "band": "0,-43,390,693",
+      "closingTop": 564,
+      "closingH": 470,
+      "footerTop": 1066,
+      "headerH": "60px"
+    },
+    {
+      "point": "half",
+      "y": 24945,
+      "maxY": 26018,
+      "frame": "240",
+      "drawn": "240",
+      "stop": "bird",
+      "draw": "band",
+      "band": "0,-43,390,693",
+      "closingTop": 320,
+      "closingH": 470,
+      "footerTop": 822,
+      "headerH": "60px"
+    },
+    {
+      "point": "header",
+      "y": 25189,
+      "maxY": 26018,
+      "frame": "240",
+      "drawn": "240",
+      "stop": "bird",
+      "draw": "band",
+      "band": "0,-43,390,693",
+      "closingTop": 76,
+      "closingH": 470,
+      "footerTop": 578,
+      "headerH": "60px"
+    },
+    {
+      "point": "end",
+      "y": 26018,
+      "maxY": 26018,
+      "frame": "240",
+      "drawn": "240",
+      "stop": "bird",
+      "draw": "band",
+      "band": "0,-43,390,693",
+      "closingTop": -753,
+      "closingH": 470,
+      "footerTop": -251,
+      "headerH": "60px"
+    }
+  ]
+}
