@@ -2476,6 +2476,12 @@ html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-dura
    The stage: one fixed canvas behind the page (same place and ground as .tour). The veil keeps the text readable; at the entrance
    (stop "front") it is the hero's dark shade, as .tour-scene[data-scene="s1"]. Tokens only; no new colour. */
 .villa { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #e9e7e2; pointer-events: none; }
+/* 11.12. (the owner's iPhone, 10.12. 21:35: beige ground instead of the villa, and the hero's shade over nothing before the first
+   frame): the ride's first frame lies UNDER the canvas as the stage's own ground, cover-fit and centred exactly as the stage draws it —
+   before the first draw, and whenever the browser drops the canvas's content, the villa stands there instead of the ground. Phones get
+   the portrait set's first frame (VILLA_PHONE_SET "portrait", villa-ride.ts); the canvas paints over it with opaque frames. */
+.villa { background-image: url("/media/villa/960/f-001.webp"); background-position: center; background-size: cover; background-repeat: no-repeat; }
+@media (max-width: 1023px) { .villa { background-image: url("/media/villa-m/540/f-001.webp"); } }
 /* 10.12.: the footer stands ABOVE the fixed ride canvases (.villa, .tour) — unpositioned, it was painted under them, so the page end of
    /villa showed only the canvas's ground (pre-existing on 1bcb713, found by the phone probe of the portrait set) */
 footer[data-canvas="deep"] { position: relative; z-index: 1; }

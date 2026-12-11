@@ -1,0 +1,117 @@
+{
+  "tag": "PFXEI6-nachher-cpu4",
+  "base": "http://192.168.1.101:3189",
+  "cpu": 4,
+  "viewport": "390x844@3 isMobile",
+  "stepPx": 24,
+  "first": {
+    "firstDrawMs": 5731,
+    "firstFrame": -1,
+    "fetchesAtFirst": 0
+  },
+  "ride": {
+    "ticks": 1075,
+    "scrollPx": 25787,
+    "seconds": 34.5,
+    "rafDt": {
+      "median": 24.2,
+      "p90": 45.2,
+      "p99": 186.9,
+      "max": 408.2,
+      "over50ms": 74,
+      "over100ms": 33
+    },
+    "frameLag": {
+      "median": 0,
+      "p90": 0,
+      "max": 20,
+      "ticksLagOver2": 18,
+      "ticksLagOver10": 4
+    },
+    "movingTicks": 173,
+    "movingLag": {
+      "median": 0,
+      "p90": 2,
+      "over2": 14,
+      "over10": 3
+    },
+    "fallbackDraws": 0
+  },
+  "totals": {
+    "fetches": 0,
+    "decodes": 0,
+    "draws": 1083,
+    "longTasks": 80,
+    "loader": "worker",
+    "frameRequestsIncludingWorker": 241
+  },
+  "decode": {
+    "n": 0,
+    "medianMs": null,
+    "p90Ms": null,
+    "maxMs": null,
+    "bitmap": null
+  },
+  "draw": {
+    "n": 1103,
+    "medianMs": 0,
+    "p90Ms": 0.2,
+    "maxMs": 9
+  },
+  "fetchMs": {
+    "median": null,
+    "p90": null
+  },
+  "longTasks": {
+    "n": 85,
+    "totalMs": 9685,
+    "maxMs": 409
+  },
+  "resize": {
+    "before": {
+      "rgb": [
+        203,
+        221,
+        238
+      ],
+      "w": 780,
+      "h": 1688,
+      "draws": 1097,
+      "req": "68",
+      "stop": "hall",
+      "held": "yes",
+      "blank": false
+    },
+    "after": {
+      "rgb": [
+        200,
+        217,
+        238
+      ],
+      "w": 780,
+      "h": 1520,
+      "draws": 1100,
+      "req": "68",
+      "stop": "hall",
+      "held": "yes",
+      "blank": false,
+      "drawsSince": 3
+    },
+    "back": {
+      "rgb": [
+        203,
+        221,
+        238
+      ],
+      "w": 780,
+      "h": 1688,
+      "draws": 1103,
+      "req": "68",
+      "stop": "hall",
+      "held": "yes",
+      "blank": false,
+      "drawsSince": 3
+    },
+    "verdict": "picture stays"
+  }
+}

@@ -68,6 +68,10 @@ export function VillaStage() {
     // around the current frame plus the stops' held frames; a decoded 1080p frame is ~8 MB). 07.12.: the first measured build fetched
     // all 240 frames at the first paint and fetched a frame again every time it left the decode window — now the plan is a prefetch
     // window and a dropped bitmap is decoded again from its blob, never fetched again.
+    // 11.12. (the owner's iPhone, "total laggy"; measured in docs/website_redesign/evidence/villa_fluss_1211/): fetching and decoding run in
+    // a worker (villa-worker.ts) — on the page's thread one 810×1440 frame took 106 ms to decode with a 4× throttled CPU and the hero ride
+    // ran at 7–10 steps per second. The page keeps only the decoded bitmaps it receives; the worker keeps the files. Without a worker
+    // (or when it fails) the page-thread path below still works.
     const blobs = new Map<string, Blob>();
     const bitmaps = new Map<string, ImageBitmap>();
     const loading = new Map<string, Promise<void>>();
@@ -78,6 +82,28 @@ export function VillaStage() {
     const queue: number[] = [];
     const isStopFrame = (f: number) => VILLA_STOPS.some((s) => s.held[0] === f);
     const inWindow = (f: number) => Math.abs(f - curFrame) <= VILLA_BUDGET.decodeWindow / 2;
+    let worker: Worker | null = null;
+    try {
+      if (typeof Worker !== "undefined") worker = new Worker(new URL("./villa-worker.ts", import.meta.url));
+    } catch {
+      worker = null;
+    }
+    if (worker) {
+      worker.onmessage = (e: MessageEvent<{ type: "bitmap"; url: string; bitmap: ImageBitmap } | { type: "failed"; url: string } | { type: "ready" }>) => {
+        const m = e.data;
+        if (m.type === "bitmap") {
+          const old = bitmaps.get(m.url);
+          if (old && old !== lastBm) old.close();
+          bitmaps.set(m.url, m.bitmap);
+          schedule();
+        } else if (m.type === "failed") {
+          failed.add(m.url);
+          el.setAttribute("data-villa-failed", String(failed.size));
+        }
+      };
+      worker.onerror = () => { worker?.terminate(); worker = null; el.setAttribute("data-villa-loader", "page"); plan(curFrame); };
+    }
+    el.setAttribute("data-villa-loader", worker ? "worker" : "page");
     const decode = (url: string): Promise<ImageBitmap | null> => {
       if (bitmaps.has(url)) return Promise.resolve(bitmaps.get(url)!);
       if (decoding.has(url)) return decoding.get(url)!;
@@ -104,11 +130,12 @@ export function VillaStage() {
       loading.set(url, p);
       return p;
     };
-    /** the bitmap for a frame: decoded, or decoded now from its blob, or fetched — `null` while it is not there yet */
+    /** the bitmap for a frame: decoded, or asked for now (the worker, or decoded from its blob / fetched on the page) — `null` while it is not there yet */
     const ensure = (f: number): ImageBitmap | null => {
       const url = urlFor(f);
       const bm = bitmaps.get(url);
       if (bm) return bm;
+      if (worker) { if (planned !== f) plan(f); return null; }
       if (blobs.has(url)) decode(url).then(() => schedule());
       else if (!loading.has(url) && !failed.has(url)) load(f).then(() => schedule());
       return null;
@@ -121,15 +148,29 @@ export function VillaStage() {
       }
     };
     // the loading order around a frame: the held frames of every stop first (stills fallback), then the prefetch window by distance
-    let planned = -1e9;
+    let planned = -1e9, planDir = 1;
     const plan = (frame: number) => {
+      if (Number.isFinite(planned) && frame !== planned) planDir = frame > planned ? 1 : -1; // the scroll direction gets its frames first
       planned = frame;
+      if (worker) {
+        // the worker's lists: decode = the frame, the decode window around it (direction first), every stop's held frame; fetch = the
+        // rest of the prefetch window. Only what the page does not hold decoded.
+        const seen = new Set<string>();
+        const decodeL: string[] = [], fetchL: string[] = [];
+        const want = (f: number, list: string[]) => { if (f < 1 || f > VILLA_FRAMES.total) return; const u = urlFor(f); if (seen.has(u)) return; seen.add(u); if (!bitmaps.has(u)) list.push(u); };
+        want(frame, decodeL);
+        if (!stills) for (let d = 1; d <= VILLA_BUDGET.decodeWindow / 2; d++) { want(frame + d * planDir, decodeL); want(frame - d * planDir, decodeL); }
+        for (const s of VILLA_STOPS) want(s.held[0], decodeL);
+        if (!stills) for (let d = VILLA_BUDGET.decodeWindow / 2 + 1; d <= VILLA_BUDGET.prefetch; d++) { want(frame + d * planDir, fetchL); want(frame - d * planDir, fetchL); }
+        worker.postMessage({ type: "plan", decode: decodeL, fetch: fetchL, inFlight: VILLA_BUDGET.inFlight });
+        return;
+      }
       queue.length = 0;
       const seen = new Set<number>();
       const push = (f: number) => { if (f >= 1 && f <= VILLA_FRAMES.total && !seen.has(f)) { seen.add(f); queue.push(f); } };
       push(frame);
       for (const s of VILLA_STOPS) push(s.held[0]);
-      if (!stills) for (let d = 1; d <= VILLA_BUDGET.prefetch; d++) { push(frame + d); push(frame - d); }
+      if (!stills) for (let d = 1; d <= VILLA_BUDGET.prefetch; d++) { push(frame + d * planDir); push(frame - d * planDir); }
       pump();
     };
     // the decode window: drop bitmaps whose frames are farther than the window (held frames of the stops stay — they are the fallback);
@@ -138,7 +179,9 @@ export function VillaStage() {
       if (VILLA_SOURCE.placeholder) return; // nine files in total
       const keep = new Set<string>(VILLA_STOPS.map((s) => urlFor(s.held[0])));
       for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f));
-      bitmaps.forEach((bm, url) => { if (!keep.has(url)) { bm.close(); bitmaps.delete(url); } });
+      // the last drawn bitmap stays (11.12.: it is what the canvas holds while the next frame is not there yet — never the ground)
+      bitmaps.forEach((bm, url) => { if (!keep.has(url) && bm !== lastBm) { bm.close(); bitmaps.delete(url); } });
+      if (worker) return; // the worker decodes the window from the plan
       // and decode what is in the window already fetched, so a scrub finds its frames ready
       for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) { const u = f >= 1 && f <= VILLA_FRAMES.total ? urlFor(f) : ""; if (u && blobs.has(u) && !bitmaps.has(u)) decode(u).then(() => schedule()); }
     };
@@ -243,6 +286,11 @@ export function VillaStage() {
       if (b !== lastBand) { lastBand = b; if (b) el.setAttribute("data-villa-band", b); else el.removeAttribute("data-villa-band"); el.setAttribute("data-villa-draw", b ? "band" : "cover"); }
     };
     let lastStop = -1, lastDrawn = "", lastHeld: boolean | null = null, lastRide = "";
+    // 11.12.: the bitmap on the canvas right now and its frame. The canvas is painted on EVERY paint (a draw costs 0.0 ms, measured) — a
+    // browser that drops the canvas's content (iOS under memory pressure, a tab switch) gets it back at the next scroll, wake-up or the
+    // 1 s keep-alive; and while the requested frame is not decoded yet the LAST drawn picture stays, never the stop's still, never the ground.
+    let lastBm: ImageBitmap | null = null, drawnFrame = -1;
+    const hero = document.querySelector<HTMLElement>(".hf");
     const paint = () => {
       if (!spans.length) return;
       fit();
@@ -266,18 +314,24 @@ export function VillaStage() {
         if (b) cover(b, easeOut(t));
         else if (!a && bm) cover(bm);
         lastDrawn = `${url}|${t.toFixed(2)}`;
-      } else if (bm) {
-        if (lastDrawn !== drawKey) { cover(bm, 1, band, closingTop, fx); lastDrawn = drawKey; }
       } else {
-        // not decoded yet: hold the nearest held frame that is (the stills fallback), never a blank
-        const fb = bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0]));
-        if (fb && lastDrawn !== "fb" + url) { cover(fb); lastDrawn = "fb" + url; }
+        // the requested frame, or — not decoded yet — the last drawn picture, or (first paint only) the nearest held frame that is there
+        const use = bm ?? lastBm ?? bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0])) ?? null;
+        if (use) {
+          cover(use, 1, band, closingTop, fx);
+          if (use !== lastBm) { lastBm = use; drawnFrame = bm ? frame : use === bitmaps.get(urlFor(stop.held[0])) ? stop.held[0] : VILLA_STOPS[0].held[0]; }
+          lastDrawn = drawKey;
+          el.setAttribute("data-villa-drawn", String(drawnFrame));
+        }
       }
       el.setAttribute("data-villa-frame", String(frame));
       el.setAttribute("data-villa-t", t.toFixed(2));
       // 07.12.: the hero's ride progress (0 at rest, 1 arrived at the hall) as a CSS variable — the hero's words and buttons fade on it
       const rideStr = ride.toFixed(3);
-      if (rideStr !== lastRide) { lastRide = rideStr; el.setAttribute("data-villa-ride", ride.toFixed(2)); document.documentElement.style.setProperty("--villa-ride", rideStr); }
+      // 11.12. (trace, evidence/villa_fluss_1211/): set on <html>, every step of the hero ride re-resolved the style of the WHOLE document
+      // (UpdateLayoutTree 1.874 s over 42 steps at 4× CPU, 93 ms per step); set on the two subtrees that read it — the stage (the veil)
+      // and the hero section (.hf-content, .hf-edge) — the same ride costs 31 ms per step
+      if (rideStr !== lastRide) { lastRide = rideStr; el.setAttribute("data-villa-ride", ride.toFixed(2)); el.style.setProperty("--villa-ride", rideStr); if (hero) hero.style.setProperty("--villa-ride", rideStr); }
       // 07.12.: "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached); between the two the
       // ride moves. Written for the probes (the rail that read it is gone since 08.12.).
       const held = t <= 0 || t >= 1;
@@ -301,20 +355,28 @@ export function VillaStage() {
     const schedule = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
     const onResize = () => { measure(); schedule(); };
 
-    // first paint: the first stop's held frame at the viewport width, then the plan
-    load(VILLA_STOPS[0].held[0]).then(() => { measure(); paint(); plan(frameAt().frame); });
-    measure(); schedule();
+    // first paint: the first stop's held frame at the viewport width, then the plan (with the worker the plan itself brings the frame)
+    measure();
+    if (worker) { plan(frameAt().frame); schedule(); }
+    else { load(VILLA_STOPS[0].held[0]).then(() => { measure(); paint(); plan(frameAt().frame); }); schedule(); }
     const t1 = setTimeout(onResize, 600), t2 = setTimeout(onResize, 2000);
     const ro = new ResizeObserver(onResize); ro.observe(document.body);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", onResize);
+    // 11.12.: the canvas is painted again when the page comes back into view, after a back/forward return, on focus, and once a second
+    // while visible (0.0 ms per draw) — a dropped canvas never stays empty
+    const wake = () => schedule();
+    document.addEventListener("visibilitychange", wake); window.addEventListener("pageshow", wake); window.addEventListener("focus", wake);
+    const keep = setInterval(() => { if (document.visibilityState === "visible") schedule(); }, 1000);
     // a failing frame set falls back to the stills (the held frames) for the rest of the visit
     const onFail = () => { if (failed.size >= 3 && !stills) { stills = true; setMode(); } };
     const fo = new MutationObserver(onFail); fo.observe(el, { attributes: true, attributeFilter: ["data-villa-failed"] });
     return () => {
-      clearTimeout(t1); clearTimeout(t2); ro.disconnect(); fo.disconnect();
+      clearTimeout(t1); clearTimeout(t2); clearInterval(keep); ro.disconnect(); fo.disconnect();
       window.removeEventListener("scroll", schedule); window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", wake); window.removeEventListener("pageshow", wake); window.removeEventListener("focus", wake);
       if (raf) cancelAnimationFrame(raf);
+      worker?.terminate();
       bitmaps.forEach((bm) => bm.close());
     };
   }, []);

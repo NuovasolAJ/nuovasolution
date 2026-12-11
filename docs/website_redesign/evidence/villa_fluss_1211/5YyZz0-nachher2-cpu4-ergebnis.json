@@ -1,0 +1,135 @@
+{
+  "tag": "5YyZz0-nachher2-cpu4",
+  "base": "http://192.168.1.101:3189",
+  "cpu": 4,
+  "viewport": "390x844@3 isMobile",
+  "stepPx": 24,
+  "first": {
+    "firstDrawMs": 2480,
+    "firstFrame": -1,
+    "fetchesAtFirst": 0
+  },
+  "ride": {
+    "ticks": 1075,
+    "scrollPx": 25787,
+    "seconds": 33.1,
+    "rafDt": {
+      "median": 24.6,
+      "p90": 46.7,
+      "p99": 109,
+      "max": 165.9,
+      "over50ms": 82,
+      "over100ms": 20
+    },
+    "frameLag": {
+      "median": 0,
+      "p90": 0,
+      "max": 20,
+      "ticksLagOver2": 6,
+      "ticksLagOver10": 1
+    },
+    "movingTicks": 173,
+    "movingLag": {
+      "median": 0,
+      "p90": 0,
+      "over2": 2,
+      "over10": 0
+    },
+    "fallbackDraws": 0
+  },
+  "totals": {
+    "fetches": 0,
+    "decodes": 0,
+    "draws": 1081,
+    "longTasks": 82,
+    "loader": "worker",
+    "frameRequestsIncludingWorker": 241
+  },
+  "decode": {
+    "n": 0,
+    "medianMs": null,
+    "p90Ms": null,
+    "maxMs": null,
+    "bitmap": null
+  },
+  "draw": {
+    "n": 1096,
+    "medianMs": 0,
+    "p90Ms": 0.2,
+    "maxMs": 9.5
+  },
+  "fetchMs": {
+    "median": null,
+    "p90": null
+  },
+  "longTasks": {
+    "n": 83,
+    "totalMs": 6680,
+    "maxMs": 265
+  },
+  "pageThread": {
+    "rafCallbacks": {
+      "n": 2775,
+      "totalMs": 2010,
+      "maxMs": 50.5,
+      "over16": 4
+    },
+    "workerMessages": {
+      "n": 318,
+      "totalMs": 21,
+      "maxMs": 0.7
+    },
+    "timers": {
+      "n": 38,
+      "totalMs": 3,
+      "maxMs": 0.5
+    }
+  },
+  "resize": {
+    "before": {
+      "rgb": [
+        203,
+        221,
+        238
+      ],
+      "w": 780,
+      "h": 1688,
+      "draws": 1090,
+      "req": "68",
+      "stop": "hall",
+      "held": "yes",
+      "blank": false
+    },
+    "after": {
+      "rgb": [
+        200,
+        217,
+        238
+      ],
+      "w": 780,
+      "h": 1520,
+      "draws": 1093,
+      "req": "68",
+      "stop": "hall",
+      "held": "yes",
+      "blank": false,
+      "drawsSince": 3
+    },
+    "back": {
+      "rgb": [
+        203,
+        221,
+        238
+      ],
+      "w": 780,
+      "h": 1688,
+      "draws": 1096,
+      "req": "68",
+      "stop": "hall",
+      "held": "yes",
+      "blank": false,
+      "drawsSince": 3
+    },
+    "verdict": "picture stays"
+  }
+}
