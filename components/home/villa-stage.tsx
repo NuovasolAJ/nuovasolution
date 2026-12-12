@@ -498,6 +498,9 @@ export function VillaStage() {
     const heroContent = document.querySelector<HTMLElement>(".hf .hf-content"), heroEdge = document.querySelector<HTMLElement>(".hf .hf-edge");
     // 12.12. (the owner's phone look of 11.12., point 7): the caption on the picture ("Visita en curso · 11:40", outside .hf-content) leaves with the edge
     const heroMark = document.querySelector<HTMLElement>(".hf .hf-mark");
+    // 12.12. preview 7: the soft veil behind the lead line (CSS `.hf-lead::before`, opacity from `--hf-ride`) — the variable sits on the lead
+    // itself, so one element re-resolves per step, not the hero subtree (the 11.12. trace)
+    const heroLead = document.querySelector<HTMLElement>(".hf .hf-lead");
     const paint = () => {
       if (!spans.length) return;
       // `?ride=dpr1` / `dpr15`: the backing store at 1 (1.5) device pixels per CSS pixel while the page moves (a quarter / half of the
@@ -580,6 +583,7 @@ export function VillaStage() {
         if (heroContent) { heroContent.style.opacity = String(clamp01(1 - Math.max(0, ride - 0.35) * 2.2)); heroContent.style.transform = `translateY(${(-28 * ride).toFixed(1)}px)`; }
         if (heroEdge) heroEdge.style.opacity = String(clamp01(1 - ride * 3));
         if (heroMark) heroMark.style.opacity = String(clamp01(1 - ride * 3));
+        if (heroLead) heroLead.style.setProperty("--hf-ride", rideStr);
       }
       // 07.12.: "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached); between the two the
       // ride moves. Written for the probes (the rail that read it is gone since 08.12.).
