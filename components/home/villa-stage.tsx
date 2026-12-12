@@ -56,9 +56,13 @@ export function VillaStage() {
     const dpr15On = rideFlags.has("dpr15"), velOn = rideFlags.has("vel");
     const VEL_FAST = 1400, VEL_SLOW = 500; // px/s, `vel`
     // `gl`: the frames are drawn by WebGL from textures uploaded when a bitmap ARRIVES (one upload per file, none per draw); a draw is
-    // one quad. `blend`: between two neighbouring frames the picture is a crossfade by the fraction of the position (Audit's point 3,
-    // 13:3x: ~90 px per frame change, so a slow scroll steps visibly even at 60 draws/s) — two quads in gl, two drawImage in 2D.
-    const glOn = rideFlags.has("gl"), blendOn = rideFlags.has("blend");
+    // one quad. Preview 5 (the owner on preview 4, 13:35: the crossfade between neighbours doubled every object — "Gespenstobjekt"):
+    // `blend` is gone, code and switch. `x2` (3D's PLAN_X2_1212: twice the frames on the same path; here 3D's 61 TEST pictures of the
+    // leg 189–219, odd = the original, even = computed in between — ghost edges, for the question "does the stepping go away at half the
+    // step" only, never for the page): inside the leg the phone asks for the half-step file; the scroll → position mapping stays in the
+    // 240 count, so does the stop table.
+    const glOn = rideFlags.has("gl"), x2On = rideFlags.has("x2");
+    const X2 = { from: 189, to: 219, dir: "/media/villa-m-x2test" } as const;
     let stills = lightByQuery || reduce || !!nav.connection?.saveData || /(^|\b)(2g|3g)\b/.test(nav.connection?.effectiveType ?? "");
     const setMode = () => el.setAttribute("data-villa-mode", stills ? "stills" : VILLA_SOURCE.placeholder ? "placeholder" : "film");
     setMode();
@@ -84,18 +88,49 @@ export function VillaStage() {
     const LOW_W = VILLA_SOURCE.phone.widths[0];
     let lastScrollAt = 0, lastScrollY = 0, vel = 0; // `vel`: scroll speed in px/s, smoothed over the last scroll events, 0 at rest
     const moving = () => performance.now() - lastScrollAt < 220;
+    // the phone's file for a position: with `x2` inside the test leg the half-step file (position 189 = f-001, 189.5 = f-002, …), else
+    // the frame of the set. Positions outside the leg are whole frames (the position is rounded in `paint` before it gets here).
+    const phoneSrc = (w: number, pos: number): string => {
+      if (x2On && pos >= X2.from && pos <= X2.to) return `${X2.dir}/${w}/f-${String(Math.round((pos - X2.from) * 2) + 1).padStart(3, "0")}.webp`;
+      return VILLA_SOURCE.phone.src(w, Math.round(pos));
+    };
     const urlFor = (frame: number): string => {
       frame = snapHalf(frame);
-      if (VILLA_SOURCE.placeholder) return VILLA_SOURCE.placeholderSrc(VILLA_STOPS[stopOf(frame)].placeholder, pickWidth(VILLA_SOURCE.placeholderWidths, needW()));
-      if (portrait()) return VILLA_SOURCE.phone.src(LOW_W, frame);
-      return VILLA_SOURCE.src(pickWidth(VILLA_SOURCE.widths, needW()), frame);
+      if (VILLA_SOURCE.placeholder) return VILLA_SOURCE.placeholderSrc(VILLA_STOPS[stopOf(Math.round(frame))].placeholder, pickWidth(VILLA_SOURCE.placeholderWidths, needW()));
+      if (portrait()) return phoneSrc(LOW_W, frame);
+      return VILLA_SOURCE.src(pickWidth(VILLA_SOURCE.widths, needW()), Math.round(frame));
     };
     /** the sharp file of a frame on the phone (null where the small set already is the right one, or off the phone) */
     const sharpUrl = (frame: number): string | null => {
       if (VILLA_SOURCE.placeholder || !portrait()) return null;
       const w = pickWidth(VILLA_SOURCE.phone.widths, needW());
-      return w === LOW_W ? null : VILLA_SOURCE.phone.src(w, snapHalf(frame));
+      return w === LOW_W ? null : phoneSrc(w, snapHalf(frame));
     };
+    // the plan's step between two asked-for positions: half a frame inside the x2 test leg, else one frame
+    const planStep = () => (x2On && portrait() ? 0.5 : 1);
+    // Preview 5 (Audit's point 2 on the owner's HUD photos: Σ 49/53 "not decoded at draw"): the decode window runs AHEAD in the scroll
+    // direction and grows with the speed — `aheadN` frames forward (8 at rest, up to 24 at a fast scrub: ~0.8 s of scroll at the measured
+    // px per frame), `BEHIND` back; the plan is renewed every 4 frames (it was 16, with a window of ±8 — the window ran dry before the
+    // next plan at any steady scroll)
+    const BEHIND = 4, AHEAD_MIN = 8, AHEAD_MAX = 24, REPLAN = 4;
+    let aheadN = AHEAD_MIN;
+    // Preview 5 (Audit's point 5: the iPhone in low-power mode paints at 30 Hz): the frame rate is sampled while the page scrolls (20 rAF
+    // ticks, median > 25 ms = 30 Hz), re-sampled every 3 s of scrolling; at 30 Hz the lighter tier is taken by itself (`vel`: half the
+    // thresholds; `dpr15`: 1 instead of 1.5)
+    let lowRate = false, rateRaf = 0, lastRateAt = -1e9;
+    const sampleRate = () => {
+      const gaps: number[] = []; let prev = performance.now();
+      const tick = () => {
+        const now = performance.now(); gaps.push(now - prev); prev = now;
+        if (gaps.length < 20) { rateRaf = requestAnimationFrame(tick); return; }
+        rateRaf = 0; lastRateAt = now;
+        const med = gaps.slice().sort((a, b) => a - b)[10];
+        const low = med > 25;
+        if (low !== lowRate) { lowRate = low; el.setAttribute("data-villa-rate", low ? "30" : "60"); schedule(); }
+      };
+      rateRaf = requestAnimationFrame(tick);
+    };
+    el.setAttribute("data-villa-rate", "60");
     // ---------- `?ride=probe`: the on-device readout ----------
     // Numbers the owner's iPhone can give without a debugger: paints and draws per second, CPU time of a draw (the GPU's part is not
     // visible from here), the worker's decode time and file size, how often the frame asked for was not decoded at draw time, the file on
@@ -119,7 +154,7 @@ export function VillaStage() {
           `fps ${per(stats.rafN)} · paints ${per(stats.paints)}/s · draws ${per(stats.draws)}/s · frame changes ${per(stats.changes)}/s`,
           `draw cpu ${stats.draws ? (stats.drawMs / stats.draws).toFixed(1) : "–"} ms avg · ${stats.drawMax.toFixed(1)} max · ${el.getAttribute("data-villa-renderer")}${stats.upN ? ` · tex upload ${(stats.upMs / stats.upN).toFixed(1)} ms × ${stats.upN}` : ""}`,
           `decode ${stats.decN ? (stats.decMs / stats.decN).toFixed(0) : "–"} ms avg · ${stats.decMax.toFixed(0)} max · ${per(stats.decN)}/s`,
-          `not decoded at draw: ${stats.miss} now · Σ ${stats.missTotal}`,
+          `not decoded at draw: ${stats.miss} now · Σ ${stats.missTotal} · ahead ${readyAhead()} (plan ${aheadN}) · rate ${lowRate ? 30 : 60}`,
           `file ${stats.file || "–"} · ${stats.bytes ? Math.round(stats.bytes / 1024) + " kB" : "–"}`,
           `canvas ${canvasEl?.width ?? 0}×${canvasEl?.height ?? 0} · dpr ${dpr} (device ${(window.devicePixelRatio || 1).toFixed(2)}) · v ${Math.round(vel)} px/s · bitmaps ${bitmaps.size}`,
           `flags ${Array.from(rideFlags).join(",") || "–"} · ${el.getAttribute("data-villa-mode")} · ${el.getAttribute("data-villa-loader")}`,
@@ -147,6 +182,12 @@ export function VillaStage() {
     const queue: number[] = [];
     const isStopFrame = (f: number) => VILLA_STOPS.some((s) => s.held[0] === f);
     const inWindow = (f: number) => Math.abs(f - curFrame) <= VILLA_BUDGET.decodeWindow / 2;
+    /** `?ride=probe`: how many positions in the scroll direction, counted from the current one, lie decoded and ready (stops at the first gap) */
+    const readyAhead = (): number => {
+      let n = 0; const st = planStep();
+      for (let f = curFrame + st * planDir; f >= 1 && f <= VILLA_FRAMES.total && n < 99; f += st * planDir) { if (!bitmaps.has(urlFor(f))) break; n++; }
+      return n;
+    };
     let worker: Worker | null = null;
     try {
       if (typeof Worker !== "undefined") worker = new Worker(new URL("./villa-worker.ts", import.meta.url));
@@ -229,9 +270,11 @@ export function VillaStage() {
         const su = !moving() ? sharpUrl(frame) : null;
         if (su && !bitmaps.has(su)) { seen.add(su); decodeL.push(su); }
         want(frame, decodeL);
-        if (!stills) for (let d = 1; d <= VILLA_BUDGET.decodeWindow / 2; d++) { want(frame + d * planDir, decodeL); want(frame - d * planDir, decodeL); }
+        // Preview 5: decode `aheadN` positions forward and BEHIND back (the forward ones first), fetch the rest of the prefetch window
+        const st = planStep();
+        if (!stills) { for (let d = st; d <= aheadN; d += st) want(frame + d * planDir, decodeL); for (let d = st; d <= BEHIND; d += st) want(frame - d * planDir, decodeL); }
         for (const s of VILLA_STOPS) want(s.held[0], decodeL);
-        if (!stills) for (let d = VILLA_BUDGET.decodeWindow / 2 + 1; d <= VILLA_BUDGET.prefetch; d++) { want(frame + d * planDir, fetchL); want(frame - d * planDir, fetchL); }
+        if (!stills) { for (let d = aheadN + st; d <= VILLA_BUDGET.prefetch; d += st) want(frame + d * planDir, fetchL); for (let d = BEHIND + st; d <= VILLA_BUDGET.prefetch / 2; d += st) want(frame - d * planDir, fetchL); }
         worker.postMessage({ type: "plan", decode: decodeL, fetch: fetchL, inFlight: VILLA_BUDGET.inFlight });
         return;
       }
@@ -248,7 +291,9 @@ export function VillaStage() {
     const trim = (frame: number) => {
       if (VILLA_SOURCE.placeholder) return; // nine files in total
       const keep = new Set<string>(VILLA_STOPS.map((s) => urlFor(s.held[0])));
-      for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f));
+      // Preview 5: the kept window is the planned one — `aheadN` forward, the old half window back (a direction change finds its frames)
+      const st = planStep(), back = Math.max(BEHIND, VILLA_BUDGET.decodeWindow / 2);
+      for (let d = -back; d <= aheadN; d += st) { const f = frame + d * planDir; if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f)); }
       const su = sharpUrl(frame); if (su) keep.add(su); // 12.12.: the sharp file of the frame at rest stays; older sharp files go with the window
       // the last drawn bitmap stays (11.12.: it is what the canvas holds while the next frame is not there yet — never the ground)
       bitmaps.forEach((bm, url) => { if (!keep.has(url) && bm !== lastBm) { dropTex(bm); bm.close(); bitmaps.delete(url); } });
@@ -298,7 +343,7 @@ export function VillaStage() {
         let p = clamp01((y - cur.top) / dist);
         if (stills) p = p < 0.5 ? 0 : 1;
         const a = VILLA_STOPS[cur.stop].held[0], b = VILLA_STOPS[cur.rideTo].held[0];
-        const fpos = Math.max(1, Math.min(VILLA_FRAMES.total, a + (b - a) * p)); // the continuous position (`blend` reads the fraction)
+        const fpos = Math.max(1, Math.min(VILLA_FRAMES.total, a + (b - a) * p)); // the continuous position (`x2` reads the half step)
         const frame = Math.round(fpos);
         const si = stopOf(frame);
         return { frame, fpos, stop: VILLA_STOPS[si], stopIdx: si, next: p < 1 ? VILLA_STOPS[cur.rideTo] : null, t: p, ride: p };
@@ -370,8 +415,7 @@ export function VillaStage() {
     let lastBand = "";
     // `fx` (08.12., the owner's §3, VILLA_PHONE "band"): the focal point's x in % of the frame — the 4:5 band shows ~45 % of the frame's
     // width, cut around it (50 = centred, as the closing's logo)
-    // `bm2`/`mix` (12.12., `blend`): the next frame drawn over the first with alpha `mix` — the crossfade between two neighbours
-    const cover = (bm: ImageBitmap, alpha = 1, band = 0, closingTop = Infinity, fx = 50, bm2: ImageBitmap | null = null, mix = 0) => {
+    const cover = (bm: ImageBitmap, alpha = 1, band = 0, closingTop = Infinity, fx = 50) => {
       const cw = canvas.width, ch = canvas.height;
       const s0 = Math.max(cw / bm.width, ch / bm.height);
       let s = s0, x = (cw - bm.width * s0) / 2, y = (ch - bm.height * s0) / 2, clip: [number, number] | null = null;
@@ -400,14 +444,12 @@ export function VillaStage() {
         g.uniform2f(uSize, cw, ch);
         const quad = (b: ImageBitmap, a: number) => { const t = texFor(b); if (!t) return; g.bindTexture(g.TEXTURE_2D, t); g.uniform4f(uRect, x, y, w, hgt); g.uniform1f(uAlpha, a); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); };
         quad(bm, alpha);
-        if (bm2 && mix > 0) quad(bm2, mix);
         if (clip) g.disable(g.SCISSOR_TEST);
       } else {
         if (band > 0) { ctx.fillStyle = GROUND; ctx.fillRect(0, 0, cw, ch); }
         if (clip) { ctx.save(); ctx.beginPath(); ctx.rect(0, clip[0], cw, clip[1]); ctx.clip(); }
         ctx.globalAlpha = alpha;
         ctx.drawImage(bm, x, y, w, hgt);
-        if (bm2 && mix > 0) { ctx.globalAlpha = mix; ctx.drawImage(bm2, x, y, bm2.width * s, bm2.height * s); }
         ctx.globalAlpha = 1;
         if (clip) ctx.restore();
       }
@@ -433,21 +475,23 @@ export function VillaStage() {
       // pixels at DPR 2), the device's ratio again once the scroll has rested (the settle timer paints once more).
       // `?ride=vel`: the ratio follows the speed — down at once (the next paint must stay fluid), up in steps of 0.5 per paint.
       if (!moving()) vel = 0;
-      const lowDpr = dpr1On ? 1 : dpr15On ? 1.5 : null;
+      // at 30 Hz (`lowRate`) the lighter tier: dpr15 draws at 1, vel's thresholds are halved
+      const lowDpr = dpr1On ? 1 : dpr15On ? (lowRate ? 1 : 1.5) : null;
+      const vFast = lowRate ? VEL_FAST / 2 : VEL_FAST, vSlow = lowRate ? VEL_SLOW / 2 : VEL_SLOW;
       let wantDpr = baseDpr;
-      if (velOn) wantDpr = !moving() ? baseDpr : vel > VEL_FAST ? Math.min(baseDpr, 1) : vel > VEL_SLOW ? Math.min(baseDpr, 1.5) : baseDpr;
+      if (velOn) wantDpr = !moving() ? baseDpr : vel > vFast ? Math.min(baseDpr, 1) : vel > vSlow ? Math.min(baseDpr, 1.5) : baseDpr;
       else if (lowDpr !== null && moving()) wantDpr = Math.min(baseDpr, lowDpr);
       if (wantDpr < dpr) dpr = wantDpr;
       else if (wantDpr > dpr) dpr = velOn ? Math.min(wantDpr, dpr + 0.5) : wantDpr;
       if (fit()) force = true;
       if (dpr !== wantDpr) schedule(); // the next step up
       const r0 = frameAt();
-      // `blend` while the page moves: the lower neighbour is the frame, the upper one is drawn over it by the fraction; at rest the
-      // nearest frame alone (no ghost in a still picture)
-      const useBlend = blendOn && !halfOn && !stills && !VILLA_SOURCE.placeholder && moving();
-      const frame = snapHalf(useBlend ? Math.floor(r0.fpos) : r0.frame), { stop, stopIdx, next, t, ride } = r0;
-      const mix = useBlend ? r0.fpos - frame : 0;
+      // `x2` inside the test leg: the position rounded to the half frame (the file of the half step); everywhere else the whole frame
+      const inX2 = x2On && portrait() && !stills && r0.fpos >= X2.from && r0.fpos <= X2.to;
+      const frame = inX2 ? Math.round(r0.fpos * 2) / 2 : snapHalf(r0.frame), { stop, stopIdx, next, t, ride } = r0;
       curFrame = frame;
+      // the look-ahead follows the speed: ~0.8 s of scroll at the ride's px per frame, between AHEAD_MIN and AHEAD_MAX
+      if (spans.length) { const pxPerFrame = Math.max(1, (spans[spans.length - 1].bottom - spans[0].top) / VILLA_FRAMES.total); aheadN = Math.max(AHEAD_MIN, Math.min(AHEAD_MAX, Math.round((vel * 0.8) / pxPerFrame))); }
       stats.paints++;
       const url = urlFor(frame);
       const bm = ensure(frame);
@@ -459,8 +503,7 @@ export function VillaStage() {
       const closingTop = band > 0 ? (document.querySelector(".closing")?.getBoundingClientRect().top ?? Infinity) : Infinity;
       const fx0 = stop.focal?.[0] ?? 50, fx1 = next?.focal?.[0] ?? fx0;
       const fx = VILLA_PHONE === "band" && band > 0 ? Math.round(fx0 + (fx1 - fx0) * easeOut(t)) : 50;
-      const bm2 = useBlend && mix > 0.02 && frame < VILLA_FRAMES.total ? (bitmaps.get(urlFor(frame + 1)) ?? (ensure(frame + 1), null)) : null;
-      const drawKey = (band > 0 ? `${url}|b${band.toFixed(3)}|${Math.round(closingTop)}|${fx}` : url) + (bm2 ? `|m${mix.toFixed(2)}` : "");
+      const drawKey = band > 0 ? `${url}|b${band.toFixed(3)}|${Math.round(closingTop)}|${fx}` : url;
       // placeholder mode: a move between two stops is a crossfade of their two stills; film mode: the frame itself
       if (VILLA_SOURCE.placeholder && next && t > 0 && t < 1) {
         const a = ensure(stop.held[1]), b = ensure(next.held[0]);
@@ -478,14 +521,14 @@ export function VillaStage() {
         if (use) {
           if (force || use !== lastBm || drawKey !== lastDrawn) {
             const d0 = probeOn ? performance.now() : 0;
-            cover(use, 1, band, closingTop, fx, use === bm ? bm2 : null, mix);
+            cover(use, 1, band, closingTop, fx);
             if (probeOn) { const d = performance.now() - d0; stats.draws++; stats.drawMs += d; stats.drawMax = Math.max(stats.drawMax, d); }
           }
           if (use !== lastBm) { stats.changes++; lastBm = use; drawnFrame = bm ? frame : use === bitmaps.get(urlFor(stop.held[0])) ? stop.held[0] : VILLA_STOPS[0].held[0]; }
           lastDrawn = drawKey;
           el.setAttribute("data-villa-drawn", String(drawnFrame));
           el.setAttribute("data-villa-sharp", sbm ? "yes" : "no");
-          if (probeOn) { const u = sbm ? sharp! : bm ? url : ""; stats.file = `${u.replace(/^.*\/media\/villa(-m)?\//, "").replace(".webp", "")} ${use.width}×${use.height}`; stats.bytes = bytesOf.get(u) ?? 0; }
+          if (probeOn) { const u = sbm ? sharp! : bm ? url : ""; stats.file = `${u.replace(/^.*\/media\/villa(-m(-x2test)?)?\//, "").replace(".webp", "")} ${use.width}×${use.height}`; stats.bytes = bytesOf.get(u) ?? 0; }
         }
         force = false;
       }
@@ -515,8 +558,9 @@ export function VillaStage() {
         el.setAttribute("data-villa-held", held ? "yes" : "no");
         window.dispatchEvent(new CustomEvent("villa-held", { detail: { held } }));
       }
-      // a new stop, or a scrub that moved a third of the prefetch window: plan the loads around the new frame and trim the decoded set
-      if (stopIdx !== lastStop || Math.abs(frame - planned) > VILLA_BUDGET.prefetch / 3) {
+      // a new stop, or a scrub that moved REPLAN frames (preview 5: 4, was a third of the prefetch window = 16 — more than the decode
+      // window reached): plan the loads around the new frame and trim the decoded set
+      if (stopIdx !== lastStop || Math.abs(frame - planned) >= REPLAN) {
         if (stopIdx !== lastStop) {
           lastStop = stopIdx;
           el.setAttribute("data-villa-stop", stop.key);
@@ -544,6 +588,7 @@ export function VillaStage() {
       else vel = 0;
       lastScrollAt = now; lastScrollY = y;
       schedule();
+      if (!rateRaf && now - lastRateAt > 3000) sampleRate();
       if (portrait() || dpr1On || dpr15On || velOn) { window.clearTimeout(settle); settle = window.setTimeout(() => { plan(curFrame); schedule(); }, 240); }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -561,6 +606,7 @@ export function VillaStage() {
       window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", wake); window.removeEventListener("pageshow", wake); window.removeEventListener("focus", wake);
       if (raf) cancelAnimationFrame(raf);
+      if (rateRaf) cancelAnimationFrame(rateRaf);
       if (hudRaf) cancelAnimationFrame(hudRaf); if (hudTimer) window.clearInterval(hudTimer); hud?.remove();
       worker?.terminate();
       bitmaps.forEach((bm) => { dropTex(bm); bm.close(); });

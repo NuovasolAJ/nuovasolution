@@ -1,0 +1,48 @@
+{
+ "base": "http://127.0.0.1:3189",
+ "label": "vorher-S2C6CaAOZwl8QPDfn_acT",
+ "flags": "dpr15,probe",
+ "build": {
+  "commit": "unknown",
+  "ref": "unknown",
+  "deployment": "unknown",
+  "env": "local",
+  "mode": "stub"
+ },
+ "runs": [
+  {
+   "speed": 400,
+   "seconds": 48.8,
+   "px": 19648,
+   "sigmaBefore": 2,
+   "sigmaAfter": 37,
+   "missesDuringRun": 35,
+   "rate": -1,
+   "aheadMin": null,
+   "aheadAvg": null,
+   "aheadSamples": 0,
+   "drawn": "209",
+   "frame": "209",
+   "renderer": "2d",
+   "hud": "fps 59 · paints 6/s · draws 6/s · frame changes 2/s\ndraw cpu 1.0 ms avg · 2.6 max · 2d\ndecode 12 ms avg · 20 max · 4/s\nnot decoded at draw: 0 now · Σ 37\nfile 810/f-209 810×1440 · 140 kB\ncanvas 780×1688 · dpr 2 (device 2.00) · v 0 px/s · bitmaps 45\nflags dpr15,probe · film · worker",
+   "errors": []
+  },
+  {
+   "speed": 1000,
+   "seconds": 19.6,
+   "px": 19648,
+   "sigmaBefore": 2,
+   "sigmaAfter": 38,
+   "missesDuringRun": 36,
+   "rate": -1,
+   "aheadMin": null,
+   "aheadAvg": null,
+   "aheadSamples": 0,
+   "drawn": "209",
+   "frame": "209",
+   "renderer": "2d",
+   "hud": "fps 61 · paints 31/s · draws 30/s · frame changes 4/s\ndraw cpu 0.1 ms avg · 0.3 max · 2d\ndecode 21 ms avg · 38 max · 18/s\nnot decoded at draw: 3 now · Σ 38\nfile 540/f-209 540×960 · 74 kB\ncanvas 585×1266 · dpr 1.5 (device 2.00) · v 1024 px/s · bitmaps 43\nflags dpr15,probe · film · worker",
+   "errors": []
+  }
+ ]
+}

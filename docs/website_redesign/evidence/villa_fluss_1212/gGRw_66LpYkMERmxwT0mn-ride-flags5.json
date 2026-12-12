@@ -1,0 +1,96 @@
+{
+ "base": "http://127.0.0.1:3189",
+ "build": {
+  "commit": "unknown",
+  "ref": "unknown",
+  "deployment": "unknown",
+  "env": "local",
+  "mode": "stub"
+ },
+ "checks": {
+  "x2": {
+   "rows": [
+    {
+     "name": "out",
+     "y": 13400,
+     "frame": "151",
+     "drawn": "151",
+     "sharp": "yes",
+     "file": "810/f-151 810×1440 ",
+     "rate": "60"
+    },
+    {
+     "name": "in",
+     "y": 17800,
+     "frame": "195.5",
+     "drawn": "195.5",
+     "sharp": "yes",
+     "file": "810/f-014 810×1440 ",
+     "rate": "60"
+    },
+    {
+     "name": "in+40",
+     "y": 17840,
+     "frame": "195.5",
+     "drawn": "195.5",
+     "sharp": "yes",
+     "file": "810/f-014 810×1440 ",
+     "rate": "60"
+    },
+    {
+     "name": "in+80",
+     "y": 17880,
+     "frame": "196",
+     "drawn": "196",
+     "sharp": "yes",
+     "file": "810/f-015 810×1440 ",
+     "rate": "60"
+    }
+   ],
+   "x2Requested": 63,
+   "x2Sample": [
+    "/media/villa-m-x2test/540/f-001.webp",
+    "/media/villa-m-x2test/540/f-002.webp",
+    "/media/villa-m-x2test/540/f-003.webp",
+    "/media/villa-m-x2test/540/f-004.webp"
+   ],
+   "errors": [],
+   "pass": [
+    "f-151"
+   ]
+  },
+  "rate30": {
+   "rateBefore": "60",
+   "ratesDuring": [
+    "60",
+    "30"
+   ],
+   "canvasWidthsDuring": [
+    780,
+    585,
+    390
+   ],
+   "rateAfter": "30",
+   "canvasAtRest": [
+    "780x1688"
+   ],
+   "hudDuring": "fps 28 · paints 28/s · draws 28/s · frame changes 2/s\ndraw cpu 0.1 ms avg · 0.2 max · 2d\ndecode – ms avg · 0 max · 0/s\nnot decoded at draw: 0 now · Σ 1 · ahead 5 (plan 8) · rate 30\nfile 540/f-072 540×960 · 13 kB\ncanvas 390×844 · dpr 1 (device 2.00) · v 826 px/s · bitmaps 25\nflags dpr15,probe · film · worker",
+   "errors": [],
+   "pass": true
+  },
+  "noBlend": {
+   "renderer": "gl",
+   "hudFlags": "flags vel,gl,blend,probe · film · worker",
+   "glCanvasWidthsDuringFastScrub": [
+    780,
+    390
+   ],
+   "canvasAtRest": [
+    "780x1688 hidden",
+    "780x1688 gl"
+   ],
+   "errors": [],
+   "pass": true
+  }
+ }
+}
