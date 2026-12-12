@@ -383,7 +383,7 @@ export function Surface({ k, locale }: { k: Key; locale: Locale }) {
   return <TeamSurface locale={locale} />;
 }
 
-/** The team's day with the small Daily view (after staff-v13): "Tomar" (marked "Demo") opens the list; the voice bar only while `dailyVoice` is live (§18 S-6). */
+/** The team's day with the small Daily view (after staff-v13): "Tomar la tarea" opens the list (12.12.: no "Demo" mark inside the button, one line under the list says what it does); the voice bar only while `dailyVoice` is live (§18 S-6). */
 function TeamSurface({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const p = home1103.functions.ui.team;
@@ -404,10 +404,12 @@ function TeamSurface({ locale }: { locale: Locale }) {
             {rows.map((r, i) => (
               <m.li key={r.who} className="ps-task" {...stagger(1 + i)}>
                 <span className="ps-task-main"><span className="ps-task-kind">{r.kind}</span><span className="ps-row-who">{r.who}</span><span className="ps-row-sub">{r.why}</span><span className="ps-task-step">{r.step}</span></span>
-                {isTaken(r.state) ? <span className="ps-take is-taken">{r.state}</span> : <button type="button" className="ps-take" onClick={(e) => { e.stopPropagation(); setTaken(i); setOpen(true); }} data-ps-take={i}>{l(p.take)}<span className="ps-take-demo">{l(p.demo)}</span></button>}
+                {/* 12.12. (the owner's phone look, point 8; Copy BEISPIELNAMEN_TOMAR §4): the whole action as the button's text, no "Demo" mark inside it */}
+                {isTaken(r.state) ? <span className="ps-take is-taken">{r.state}</span> : <button type="button" className="ps-take" onClick={(e) => { e.stopPropagation(); setTaken(i); setOpen(true); }} data-ps-take={i}>{l(p.take)}</button>}
               </m.li>
             ))}
           </ul>
+          <p className="ps-foot" data-ps-take-hint>{l(p.takeHint)}</p>
         </>
       ) : (
         <div className="daily" onClick={(e) => e.stopPropagation()} data-daily-view>

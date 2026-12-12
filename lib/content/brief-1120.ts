@@ -35,7 +35,8 @@ export const brief1120 = {
         Not rendered and not a gate (since 32236c1 nothing gates); a record for Audit, under the same field name as every other surface and
         type-checked against claims.ts (RV6 3d4f277). */
     keys: ["replyEmail", "replyWhatsapp", "crm", "priorityWithReason"] satisfies ClaimKey[],
-    caption: T("Estás en una visita · 11:40", "You're at a viewing · 11:40"),
+    /* 12.12. (the owner's phone look, point 7; Copy GROWTH_OHNE_DEMO §3.2): a diary entry, not a status about the visitor; still no listing data */
+    caption: T("Visita en curso · 11:40", "Viewing under way · 11:40"),
     cta: T("Ver cómo queda la tarea", "See the finished task"),
     ctaTrial: T("Prueba Essential gratis", "Try Essential free"),
     trialLine: T("14 días gratis, sin tarjeta.", "14 days free, no card."),

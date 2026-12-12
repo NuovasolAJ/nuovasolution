@@ -838,11 +838,12 @@ html.js .hf-image { animation: hf-drift 24s ease-in-out infinite alternate; }
 /* the link from the surface to the record: a grey mark that turns the house green once the record starts to fill */
 .demo-link { display: flex; align-items: center; gap: 8px; padding: 0 6px; font-size: 0.875rem; font-weight: 500; color: var(--text-muted); }
 .demo-link-line { display: none; }
-.demo-link-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink-200); color: var(--ink-700); transform: rotate(90deg); transition: background-color 360ms var(--ease-out), color 360ms var(--ease-out), box-shadow 360ms var(--ease-out); }
+/* 12.12. (the owner's phone look of 11.12., point 7): the check is never rotated — turned 90° on the phone it read as an arrow pointing left; the words
+   under it say what happens (Copy §3.1 "Se guarda en la ficha") */
+.demo-link-mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink-200); color: var(--ink-700); transition: background-color 360ms var(--ease-out), color 360ms var(--ease-out), box-shadow 360ms var(--ease-out); }
 .demo-link-mark.is-lit, html:not(.js) .demo-link-mark { background: var(--brand); box-shadow: none; color: var(--ivory); }
 @media (min-width: 768px) {
   .demo-link { flex-direction: column; justify-content: flex-start; align-self: stretch; padding: 14px 0 0; }
-  .demo-link-mark { transform: none; }
   .demo-link-word { display: none; }
   .demo-link-line { display: block; flex: 1; width: 1px; min-height: 24px; background: var(--border-hairline); }
 }
@@ -1238,6 +1239,9 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 .m3d-step-no { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; }
 .m3d-step-name { font-size: 0.9375rem; font-weight: 600; line-height: 1.25; }
 @media (max-width: 639px) { .m3d-step { min-height: 56px; padding: 10px 10px; } .m3d-step-name { font-size: 0.8125rem; } }
+/* 12.12. (the owner's phone look of 11.12., point 5): no tab row 01–04 on the phone — four tabs squeezed into 390 px cut their names; the frame
+   shows the first step (the plan) with its line under it, the turning model and the empty/furnished slider stand in "Tu camino" below */
+@media (max-width: 1023px) { .m3d-steps { display: none; } }
 /* E2 (the owner, 24.11.): black buttons — the 3D action too */
 .m3d-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 22px; border-radius: 12px; border: 0; background: var(--ink-950); color: #fff; font-size: 1rem; font-weight: 600; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color var(--motion-micro) var(--ease-standard); }
 .m3d-cta:active { transform: scale(0.97); }
@@ -2506,13 +2510,16 @@ footer[data-canvas="deep"] { position: relative; z-index: 1; }
    closing block is longer than the other gaps — 56vh (was 30), phone 40vh (was 24) */
 [data-villa][data-air="on"] .closing { margin-top: 56vh; }
 @media (max-width: 1023px) { [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 36vh; } [data-villa][data-air="on"] .closing { margin-top: 40vh; } }
-/* 08.12., stage 2 (VILLA_PHONE "band", the owner's §3): the 4:5 band is 488 px high on a 390 px phone (58 vh of 844), so the gap between
-   two sections has to be wider than it for the picture to stand whole once — 62vh: the leaving section's bottom has passed the header
-   when the arriving section's top is still under the band. The cover mode keeps 36vh. */
-@media (max-width: 1023px) { [data-villa][data-air="on"][data-phone="band"] section:not(.hf):not(.closing) { margin-top: 62vh; } }
+/* 08.12., stage 2 (VILLA_PHONE "band", the owner's §3): the 4:5 band is 488 px high on a 390 px phone (58 vh of 844); the gap between two
+   sections was 62vh so the picture stood whole once between them. 12.12. (the owner's phone look of 11.12., point 2: "leere Strecken"):
+   back to 36vh as in the cover mode — the band stands whole already while the hero's words have left (the ride arrives at the hall
+   inside the hero), and no stretch between two texts is longer than one screen. */
+@media (max-width: 1023px) { [data-villa][data-air="on"][data-phone="band"] section:not(.hf):not(.closing) { margin-top: 36vh; } }
 /* the hero's words and buttons leave while the camera goes in (0 = at rest, 1 = arrived at the hall) */
 [data-villa] .hf-content { opacity: clamp(0, 1 - var(--villa-ride, 0) * 1.8, 1); transform: translateY(calc(var(--villa-ride, 0) * -28px)); will-change: opacity, transform; }
 [data-villa] .hf-edge { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }
+/* 12.12. (the owner's phone look, point 7): the caption on the picture leaves with the edge — the no-JS state; villa-stage.tsx sets the value directly */
+[data-villa] .hf-mark { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }
 @media (prefers-reduced-motion: reduce) { .villa-veil { transition: none; } }
 /* 08.12., the owner's §1: no card over the ride any more (the rail of variant C, A/B, the chips of D and their CSS are gone). */
 

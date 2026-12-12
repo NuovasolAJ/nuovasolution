@@ -211,7 +211,10 @@ export const home1103 = {
           es: [{ kind: "Visita pedida", who: "Laura Serrano · WhatsApp", why: "nombró inmueble, zona y presupuesto", step: "Proponerle día y hora", state: "Abierta" }, { kind: "Valoración", who: "Carmen Ortega · Email", why: "propietaria que pide cita esta semana", step: "Proponer una fecha", state: "Abierta" }, { kind: "Rellamada", who: "Álvaro Pons · Teléfono", why: "pidió que le llamen por la tarde", step: "Llamar a partir de las 16:00", state: "Tomada · Marcos" }],
           en: [{ kind: "Viewing requested", who: "Laura Serrano · WhatsApp", why: "named a property, an area and a budget", step: "Propose a day and time", state: "Open" }, { kind: "Valuation", who: "Carmen Ortega · E-mail", why: "an owner asking for a visit this week", step: "Propose a date", state: "Open" }, { kind: "Callback", who: "Álvaro Pons · Phone", why: "asked to be called in the afternoon", state: "Taken · Marcos", step: "Call from 16:00" }],
         },
-        take: T("Tomar", "Take"),
+        /* 12.12. (the owner's phone look of 11.12., point 8; Copy BEISPIELNAMEN_TOMAR §4): the whole action on the button, no "Demo" mark inside it
+           (the Daily view already says it is an example); one line under the list says what the button does */
+        take: T("Tomar la tarea", "Take the task"),
+        takeHint: T("Pulsa «Tomar la tarea» para ver la app del equipo.", "Tap \"Take the task\" to see the team's app."),
         demo: T("Demo", "Demo"),
         taken: T("Tomada · Elena", "Taken · Elena"),
         assistant: T("Primero Laura: pidió visita y nombró zona y presupuesto.", "Laura first: she asked for a viewing and named an area and a budget."),

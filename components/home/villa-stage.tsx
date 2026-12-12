@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_PHONE, VILLA_PHONE_SET, VILLA_PORTRAIT_FY, VILLA_SOURCE, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
+import { VILLA_BUDGET, VILLA_FRAMES, VILLA_MAP, VILLA_PHONE, VILLA_PHONE_SET, VILLA_PORTRAIT_FY, VILLA_SOURCE, VILLA_SPREAD, VILLA_STOPS, stopIndex, type VillaStop } from "@/lib/content/villa-ride";
 
 /**
  * The villa ride's stage — Way 1 (the owner, 04.12. via Audit): one fixed, full-window canvas BEHIND the page; the sections scroll over
@@ -233,12 +233,15 @@ export function VillaStage() {
       }
       const stop = VILLA_STOPS[cur.stop];
       const next = nxt ? VILLA_STOPS[nxt.stop] : null;
-      const zone = nxt ? Math.min(h * 0.7, (cur.bottom - cur.top) * 0.5) : 0;
+      // 12.12. (VILLA_SPREAD, the owner's point 2): on phones the move is spread linearly over the whole span — t runs 0 → 1 from the
+      // section's top at the arrival line to the next section's top at it; the desktop keeps the end zone with the held frame before it
+      const spread = VILLA_SPREAD === "phone" && window.innerWidth < 1024 && !!nxt;
+      const zone = nxt ? (spread ? Math.max(1, nxt.top - cur.top) : Math.min(h * 0.7, (cur.bottom - cur.top) * 0.5)) : 0;
       let t = nxt ? clamp01((y + arrive - (nxt.top - zone)) / zone) : 0;
       if (stills) t = t < 0.5 ? 0 : 1;
       // held frame while the section is read; over the zone the ride moves from the stop's last held frame to the next stop's first
       const from = stop.held[1], to = next ? next.held[0] : stop.held[1];
-      const frame = next ? Math.round(from + (to - from) * easeOut(t)) : from;
+      const frame = next ? Math.round(from + (to - from) * (spread ? t : easeOut(t))) : from;
       return { frame: Math.max(1, Math.min(VILLA_FRAMES.total, frame)), stop, stopIdx: cur.stop, next, t, ride: 1 };
     };
 
@@ -291,6 +294,8 @@ export function VillaStage() {
     // 1 s keep-alive; and while the requested frame is not decoded yet the LAST drawn picture stays, never the stop's still, never the ground.
     let lastBm: ImageBitmap | null = null, drawnFrame = -1;
     const heroContent = document.querySelector<HTMLElement>(".hf .hf-content"), heroEdge = document.querySelector<HTMLElement>(".hf .hf-edge");
+    // 12.12. (the owner's phone look of 11.12., point 7): the caption on the picture ("Visita en curso · 11:40", outside .hf-content) leaves with the edge
+    const heroMark = document.querySelector<HTMLElement>(".hf .hf-mark");
     const paint = () => {
       if (!spans.length) return;
       fit();
@@ -337,6 +342,7 @@ export function VillaStage() {
         lastRide = rideStr; el.setAttribute("data-villa-ride", ride.toFixed(2)); el.style.setProperty("--villa-ride", rideStr);
         if (heroContent) { heroContent.style.opacity = String(clamp01(1 - ride * 1.8)); heroContent.style.transform = `translateY(${(-28 * ride).toFixed(1)}px)`; }
         if (heroEdge) heroEdge.style.opacity = String(clamp01(1 - ride * 3));
+        if (heroMark) heroMark.style.opacity = String(clamp01(1 - ride * 3));
       }
       // 07.12.: "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached); between the two the
       // ride moves. Written for the probes (the rail that read it is gone since 08.12.).

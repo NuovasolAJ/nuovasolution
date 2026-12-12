@@ -128,6 +128,16 @@ export const VILLA_AIR: "on" | "off" = "on";
  */
 export const VILLA_PHONE: "cover" | "band" = "band";
 
+/**
+ * 12.12. (the owner's phone look of 11.12., point 2 — "text, then scroll scroll scroll, then something comes"; RV6's count on ef8367c at
+ * 390×844: the drawn picture stood still over 1 800–4 500 px per section, e.g. 3 100 px at the hall over #pain, #demo and .flow):
+ * "phone" = on phones the move from a stop's held frame to the next stop's first held frame is spread linearly over the WHOLE span
+ * (section + gap) instead of running in the end zone only — the camera creeps while the section is read, one frame step every
+ * ~140–320 px of scroll, and no still stretch is longer than one step. "off" = the held frame stands while the section is read and the
+ * move runs in the end zone (the 07.12. design, unchanged on the desktop). Read by villa-stage.tsx (`frameAt`).
+ */
+export const VILLA_SPREAD: "off" | "phone" = "phone";
+
 /** The engine's budget (draft §2): decoded bitmaps kept around the current frame, files prefetched to each side of it, parallel loads. */
 export const VILLA_BUDGET = { decodeWindow: 32, prefetch: 48, inFlight: 6, maxDpr: 2 } as const;
 

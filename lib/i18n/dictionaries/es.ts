@@ -379,7 +379,7 @@ export const es: Dictionary = {
     baseline: ["CRM", "Lead Engine", "Respuestas automáticas", "Seguimiento básico", "Property matching", "Reporting básico"],
     baselineLine: "Todos los planes incluyen las respuestas, la ficha y el CRM. Las tareas del equipo, desde Growth.", // Copy 1105 v3 §21 (hangs on plans + taskList)
     noPriceHeading: "Precio",
-    noPriceBody: "Te decimos el precio para tu agencia antes de acordar nada. No hay facturación en autoservicio. Prueba Essential gratis o solicita la contratación.", // Copy stage 1 §3.4; last sentence WORKING TEXT 11.12. (no Growth demo)
+    noPriceBody: "Te decimos el precio para tu agencia antes de acordar nada. No hay facturación en autoservicio. Prueba Essential gratis o solicita la contratación.", // Copy stage 1 §3.4; last sentence FINAL (Copy 74a6dd7, 11.12.: no Growth demo)
     notAvailable: "La facturación en autoservicio no está disponible.",
     stubNote: "Los nombres y contenidos de los planes que se muestran aquí proceden de datos locales de prueba mientras la conexión con el backend está pendiente. No son una oferta.",
     plansAwaiting: "Los nombres y contenidos de los planes se leen del backend. En este entorno esa conexión todavía no está disponible, así que no se muestra ninguno.",
@@ -391,10 +391,10 @@ export const es: Dictionary = {
     faq: [
       { q: "¿Necesito una tarjeta para probar Essential?", a: "No. Durante los 14 días no se cobra nada ni se pide tarjeta." },
       { q: "¿Puedo pagar online?", a: "En este sitio no. Te enviamos una factura y la pagas por transferencia." },
-      { q: "¿Tengo que hablar con alguien antes?", a: "Solo para activar la prueba: te escribimos. La demo es opcional." },
+      { q: "¿Tengo que hablar con alguien antes?", a: "Solo para activar la prueba: te escribimos." }, // 12.12. Copy 8b1ab28 §3.3: no demo sentence (Growth without a demo)
       { q: "¿Qué pasa después de los 14 días?", a: "Tú decides. Si quieres seguir, te decimos el precio y lo acordamos por escrito. Si no, no pagas nada. No hay renovación automática." },
     ],
-    faqPublicAnswer: "No hace falta una llamada comercial: escríbenos y te enseñamos el sistema.", // Copy 1105 v3 V-37
+    faqPublicAnswer: "No hace falta una llamada comercial: escríbenos y te decimos el precio para tu agencia.", // Copy 1105 v3 V-37; 12.12. Copy 74a6dd7 (Audit's YES af588c4): no showing promised for every plan
     tiersEyebrow: "Tres planes, uno al lado del otro",
     tiersLead: "Qué incluye cada plan, según el catálogo de planes.",
     proposalLine: "Cuéntanos tu agencia, tu equipo y tus canales y te enviamos una propuesta.", // the owner ec4181ed: offices appear nowhere

@@ -1,0 +1,20 @@
+{
+ "build": "fS9wmFJonvpaZq-bSQ7gq (.next/BUILD_ID; the page-side build regex found nothing, as on 11.12.)",
+ "probe": "still-strecken-1212.mjs, 390x844, DPR 3, touch, 100 px steps, 90 ms per step, Chromium (Playwright), ES, port 3189 local",
+ "note": "maxY was read once at the start (21102) and the page grew while lazy sections laid out (.closing top 22713), so the pool and bird stretch at the end is not fully covered by this run; RV6 measures independently with his clause",
+ "maxY": 21102,
+ "longest": [
+  { "px": 400, "from": 6400, "to": 6800, "drawn": 102, "stop": "stairs" },
+  { "px": 400, "from": 11500, "to": 11900, "drawn": 122, "stop": "gallery" },
+  { "px": 300, "from": 4000, "to": 4300, "drawn": 82, "stop": "hall" },
+  { "px": 300, "from": 7000, "to": 7300, "drawn": 110, "stop": "gallery" },
+  { "px": 300, "from": 7400, "to": 7700, "drawn": 111, "stop": "gallery" },
+  { "px": 300, "from": 8100, "to": 8400, "drawn": 113, "stop": "gallery" },
+  { "px": 300, "from": 8500, "to": 8800, "drawn": 114, "stop": "gallery" },
+  { "px": 300, "from": 8900, "to": 9200, "drawn": 115, "stop": "gallery" }
+ ],
+ "tops": { "#pain": 1140, "#demo": 1386, ".flow": 3452, "#functions": 4605, "#strengths": 7003, "#report": 12168, "#model-3d": 15097, "#plans": 17449, "#start": 19451, "#faq": 21629, ".closing": 22713 },
+ "distinctDrawn": 112,
+ "comparison": "RV6 on ef8367c (RV6_VILLA_KLAUSEL_S_NACHRECHNUNG_1212_v1.md): 4500 px gallery, 4400 px pool, 3100 px hall, 2400 px room, 1800 px stairs, 1800 px balcony",
+ "tomar": "tomar-open-1212.mjs on the previous build we_gYlZIAZa7zi8w9vH95: Organiza opened, [data-ps-take] 2, button hit at its centre (elementFromPoint inside it), no blocker in the ancestor chain, tap switched data-daily closed -> open; the owner's iPhone failure is not reproduced (no WebKit engine on this machine)"
+}

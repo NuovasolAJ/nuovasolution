@@ -115,7 +115,8 @@ export const demoWords = {
   priority: { es: "Prioridad", en: "Priority" },
   next: { es: "Siguiente paso", en: "Next step" },
   sent: { es: "enviado", en: "sent" },
-  toRecord: { es: "a la ficha", en: "to the record" },
+  // 12.12. (the owner's phone look, point 7; Copy GROWTH_OHNE_DEMO §3.1): says what happens, points nowhere (the owner's rule of 24.11.: no direction hints)
+  toRecord: { es: "Se guarda en la ficha", en: "Saved on the record" },
   surfaceLabel: { es: "Demostración: una consulta, la respuesta y lo que queda en la ficha de cliente", en: "Demonstration: an enquiry, the reply and what stays on the customer record" },
   translation: { es: "Traducción", en: "Translation" },
   online: { es: "en línea", en: "online" },

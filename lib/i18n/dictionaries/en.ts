@@ -413,7 +413,7 @@ export const en = {
     baseline: ["CRM", "Lead Engine", "Automatic replies", "Basic follow up", "Property matching", "Core reporting"],
     baselineLine: "All plans include the replies, the record and the CRM. The team's tasks, from Growth.", // Copy 1105 v3 §21
     noPriceHeading: "Pricing",
-    noPriceBody: "We tell you the price for your agency before anything is agreed. There is no self-service billing. Try Essential free or request a plan.", // Copy stage 1 §3.4; last sentence WORKING TEXT 11.12. (no Growth demo)
+    noPriceBody: "We tell you the price for your agency before anything is agreed. There is no self-service billing. Try Essential free or request a plan.", // Copy stage 1 §3.4; last sentence FINAL (Copy 74a6dd7, 11.12.: no Growth demo)
     notAvailable: "Billing self-service is not available.",
     stubNote: "Plan names and contents shown here come from a local stub while the backend connection is pending. They are not an offer.",
     plansAwaiting: "Plan names and contents are read from the backend. In this environment that connection is not available yet, so none are shown.",
@@ -423,11 +423,11 @@ export const en = {
     faq: [
       { q: "Do I need a card to try Essential?", a: "No. Nothing is charged and no card is asked for during the 14 days." }, // Copy stage 1 §3.4
       { q: "Can I pay online?", a: "Not on this site. We send an invoice and you pay by bank transfer." },
-      { q: "Do I have to talk to someone first?", a: "Only to set up the trial: we write to you. The demo is optional." }, // Copy stage 1 §3.4; no "24 h"
+      { q: "Do I have to talk to someone first?", a: "Only to set up the trial: we write to you." }, // Copy stage 1 §3.4; no "24 h"; 12.12. Copy 8b1ab28 §3.3: no demo sentence
       // 11.12. the owner 4340fba2, Copy 7da4c48 — LAST on purpose: packages/page.tsx picks by position (0 and 3 hang on the trial, 1 on plans, 2 public answer), Copy 6e1dda1
       { q: "What happens after the 14 days?", a: "You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal." },
     ],
-    faqPublicAnswer: "No sales call is needed: write to us and we will show you the system.", // Copy 1105 v3 V-37
+    faqPublicAnswer: "No sales call is needed: write to us and we tell you the price for your agency.", // Copy 1105 v3 V-37; 12.12. Copy 74a6dd7 (Audit's YES af588c4): no showing promised for every plan
     tiersEyebrow: "Three plans, side by side",
     tiersLead: "What each plan includes, read from the plan catalogue.",
     proposalLine: "Tell us about your agency, your team and your channels, and we send you a proposal.", // the owner ec4181ed: offices appear nowhere

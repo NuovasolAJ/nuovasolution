@@ -15,7 +15,7 @@ import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
  * task with ONE line, readable on the first screen without sound or motion; the main action opens the finished task in the demonstration
  * ("Ver cómo queda la tarea"); the quiet second action is the one free way, Essential's 14-day trial (Copy stage 1 §0). The picture
  * stays the 3D lane's render until the owner hands over licensed property photography (3D lane, 20.11.: none in the repository); its
- * caption "Estás en una visita · 11:40" names no listing data (Copy batch 1 §1). The assistant's reply W-2 and the task's fields come
+ * caption "Visita en curso · 11:40" (Copy §3.2, 12.12.) names no listing data (Copy batch 1 §1) and fades with the hero's ride (villa-stage.tsx). The assistant's reply W-2 and the task's fields come
  * on the demo's screens 1-B / 1-C, so the first screen shows only what is needed. What stays from before: the picture, the eyebrow, the
  * pain line under the hero and the demonstration's surfaces.
  */

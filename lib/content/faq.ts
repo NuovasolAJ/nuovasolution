@@ -181,7 +181,8 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         // 11.12. the owner 4340fba2 (TEXT-14-TAGE), Copy 7da4c48: what happens after the trial — no automatic renewal; on counsel's list before publication
-        kb: "Q-T3",
+        // 12.12. Copy 8b1ab28 §3.1: its own id — "Q-T3" was carried twice (with "¿Qué cuesta?"), and faq/page.tsx makes the accordion id from it
+        kb: "Q-T4",
         q: { en: "What happens after the 14 days?", es: "¿Qué pasa después de los 14 días?" },
         a: { en: "You decide. If you want to go on, we tell you the price and agree it in writing. If not, you pay nothing. There is no automatic renewal.", es: "Tú decides. Si quieres seguir, te decimos el precio y lo acordamos por escrito. Si no, no pagas nada. No hay renovación automática." },
       },
