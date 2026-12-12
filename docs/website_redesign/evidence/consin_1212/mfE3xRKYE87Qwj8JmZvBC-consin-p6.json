@@ -1,0 +1,354 @@
+{
+ "base": "http://127.0.0.1:3191",
+ "build": "mfE3xRKYE87Qwj8JmZvBC",
+ "pages": [
+  {
+   "path": "/es/villa",
+   "w": 390,
+   "count": 1,
+   "file": "C:\\Users\\Usuario\\AppData\\Local\\Temp\\claude\\d06aa7b2d3814af7\\941acdf5-e980-442b-84bf-feb36682f07b\\scratchpad\\consin-1212\\p6\\mfE3xRKYE87Qwj8JmZvBC-consin-p6-es_villa-390.png",
+   "errors": [],
+   "steps": [
+    {
+     "text": "Maria G. pregunta por un ático en Benalmádena.",
+     "lines": 3,
+     "chars": 46
+    },
+    {
+     "text": "10 h 20 min sin respuesta",
+     "lines": 2,
+     "chars": 25
+    },
+    {
+     "text": "Abre la oficina y alguien lee el mensaje.",
+     "lines": 3,
+     "chars": 41
+    },
+    {
+     "text": "Puede que ya haya escrito a otra agencia.",
+     "lines": 2,
+     "chars": 41
+    },
+    {
+     "text": "Maria G. pregunta por un ático en Benalmádena.",
+     "lines": 3,
+     "chars": 46
+    },
+    {
+     "text": "NuovaSolution responde a sus preguntas.",
+     "lines": 2,
+     "chars": 39
+    },
+    {
+     "text": "Le propone inmuebles tuyos que encajan.",
+     "lines": 3,
+     "chars": 39
+    },
+    {
+     "text": "Crea su ficha, con prioridad y motivo.",
+     "lines": 3,
+     "chars": 38
+    },
+    {
+     "text": "Y si es necesario, avisa a tu equipo.",
+     "lines": 2,
+     "chars": 37
+    }
+   ],
+   "marks": [
+    12,
+    16,
+    14
+   ],
+   "sides": [
+    {
+     "side": "without",
+     "x": 46,
+     "y": 13224,
+     "w": 298
+    },
+    {
+     "side": "with",
+     "x": 46,
+     "y": 13557,
+     "w": 298
+    },
+    {
+     "side": "without",
+     "x": 46,
+     "y": 14099,
+     "w": 298
+    },
+    {
+     "side": "with",
+     "x": 46,
+     "y": 14480,
+     "w": 298
+    }
+   ],
+   "text": "EJEMPLO CON DATOS FICTICIOS La misma consulta, dos finales Sin NuovaSolution 23:40 Maria G. pregunta por un ático en Benalmádena. 10 h 20 min sin respuesta 10:00 Abre la oficina y alguien lee el mensaje. Puede que ya haya escrito a otra agencia. Con NuovaSolution 23:40 Maria G. pregunta por un ático en Benalmádena. 23:41 NuovaSolution responde a sus preguntas. Le propone inmuebles tuyos que encajan. Crea su ficha, con prioridad y motivo. Y si es necesario, avisa a tu equipo. EJEMPLO CON DATOS FICTICIOS · LA MISMA SEMANA La misma semana, dos finales Sin NuovaSolution Sin respuesta hasta que abre la oficina 9 Esperan al día siguiente 5 Esperan a una persona para la primera respuesta 25 En su ficha, con prioridad y motivo lo que alguien anote 9 consultas esperan. 2 de ellas pedían visita. Con NuovaSolution Sin respuesta hasta que abre la oficina 0 Esperan al día siguiente 0 Esperan a una persona para la primera respuesta 0 En su ficha, con prioridad y motivo 25 NuovaSolution responde las 25 consultas y guarda cada una en su ficha. En este ejemplo nadie contesta con la oficina cerrada. Tu agencia puede trabajar de otra forma.",
+   "overflow": false
+  },
+  {
+   "path": "/es/villa",
+   "w": 1440,
+   "count": 1,
+   "file": "C:\\Users\\Usuario\\AppData\\Local\\Temp\\claude\\d06aa7b2d3814af7\\941acdf5-e980-442b-84bf-feb36682f07b\\scratchpad\\consin-1212\\p6\\mfE3xRKYE87Qwj8JmZvBC-consin-p6-es_villa-1440.png",
+   "errors": [],
+   "steps": [
+    {
+     "text": "Maria G. pregunta por un ático en Benalmádena.",
+     "lines": 2,
+     "chars": 46
+    },
+    {
+     "text": "10 h 20 min sin respuesta",
+     "lines": 2,
+     "chars": 25
+    },
+    {
+     "text": "Abre la oficina y alguien lee el mensaje.",
+     "lines": 2,
+     "chars": 41
+    },
+    {
+     "text": "Puede que ya haya escrito a otra agencia.",
+     "lines": 1,
+     "chars": 41
+    },
+    {
+     "text": "Maria G. pregunta por un ático en Benalmádena.",
+     "lines": 2,
+     "chars": 46
+    },
+    {
+     "text": "NuovaSolution responde a sus preguntas.",
+     "lines": 1,
+     "chars": 39
+    },
+    {
+     "text": "Le propone inmuebles tuyos que encajan.",
+     "lines": 2,
+     "chars": 39
+    },
+    {
+     "text": "Crea su ficha, con prioridad y motivo.",
+     "lines": 2,
+     "chars": 38
+    },
+    {
+     "text": "Y si es necesario, avisa a tu equipo.",
+     "lines": 1,
+     "chars": 37
+    }
+   ],
+   "marks": [
+    12,
+    16,
+    14
+   ],
+   "sides": [
+    {
+     "side": "without",
+     "x": 150,
+     "y": 9694,
+     "w": 560
+    },
+    {
+     "side": "with",
+     "x": 730,
+     "y": 9694,
+     "w": 560
+    },
+    {
+     "side": "without",
+     "x": 150,
+     "y": 10082,
+     "w": 560
+    },
+    {
+     "side": "with",
+     "x": 730,
+     "y": 10082,
+     "w": 560
+    }
+   ],
+   "text": "EJEMPLO CON DATOS FICTICIOS La misma consulta, dos finales Sin NuovaSolution 23:40 Maria G. pregunta por un ático en Benalmádena. 10 h 20 min sin respuesta 10:00 Abre la oficina y alguien lee el mensaje. Puede que ya haya escrito a otra agencia. Con NuovaSolution 23:40 Maria G. pregunta por un ático en Benalmádena. 23:41 NuovaSolution responde a sus preguntas. Le propone inmuebles tuyos que encajan. Crea su ficha, con prioridad y motivo. Y si es necesario, avisa a tu equipo. EJEMPLO CON DATOS FICTICIOS · LA MISMA SEMANA La misma semana, dos finales Sin NuovaSolution Sin respuesta hasta que abre la oficina 9 Esperan al día siguiente 5 Esperan a una persona para la primera respuesta 25 En su ficha, con prioridad y motivo lo que alguien anote 9 consultas esperan. 2 de ellas pedían visita. Con NuovaSolution Sin respuesta hasta que abre la oficina 0 Esperan al día siguiente 0 Esperan a una persona para la primera respuesta 0 En su ficha, con prioridad y motivo 25 NuovaSolution responde las 25 consultas y guarda cada una en su ficha. En este ejemplo nadie contesta con la oficina cerrada. Tu agencia puede trabajar de otra forma.",
+   "overflow": false
+  },
+  {
+   "path": "/es/example-report",
+   "w": 390,
+   "count": 1,
+   "file": "C:\\Users\\Usuario\\AppData\\Local\\Temp\\claude\\d06aa7b2d3814af7\\941acdf5-e980-442b-84bf-feb36682f07b\\scratchpad\\consin-1212\\p6\\mfE3xRKYE87Qwj8JmZvBC-consin-p6-es_example-report-390.png",
+   "errors": [],
+   "steps": [
+    {
+     "text": "Maria G. pregunta por un ático en Benalmádena.",
+     "lines": 3,
+     "chars": 46
+    },
+    {
+     "text": "10 h 20 min sin respuesta",
+     "lines": 2,
+     "chars": 25
+    },
+    {
+     "text": "Abre la oficina y alguien lee el mensaje.",
+     "lines": 3,
+     "chars": 41
+    },
+    {
+     "text": "Puede que ya haya escrito a otra agencia.",
+     "lines": 2,
+     "chars": 41
+    },
+    {
+     "text": "Maria G. pregunta por un ático en Benalmádena.",
+     "lines": 3,
+     "chars": 46
+    },
+    {
+     "text": "NuovaSolution responde a sus preguntas.",
+     "lines": 2,
+     "chars": 39
+    },
+    {
+     "text": "Le propone inmuebles tuyos que encajan.",
+     "lines": 3,
+     "chars": 39
+    },
+    {
+     "text": "Crea su ficha, con prioridad y motivo.",
+     "lines": 3,
+     "chars": 38
+    },
+    {
+     "text": "Y si es necesario, avisa a tu equipo.",
+     "lines": 1,
+     "chars": 37
+    }
+   ],
+   "marks": [
+    12,
+    16,
+    14
+   ],
+   "sides": [
+    {
+     "side": "without",
+     "x": 36,
+     "y": 3432,
+     "w": 318
+    },
+    {
+     "side": "with",
+     "x": 36,
+     "y": 3764,
+     "w": 318
+    },
+    {
+     "side": "without",
+     "x": 36,
+     "y": 4260,
+     "w": 318
+    },
+    {
+     "side": "with",
+     "x": 36,
+     "y": 4642,
+     "w": 318
+    }
+   ],
+   "text": "EJEMPLO CON DATOS FICTICIOS La misma consulta, dos finales Sin NuovaSolution 23:40 Maria G. pregunta por un ático en Benalmádena. 10 h 20 min sin respuesta 10:00 Abre la oficina y alguien lee el mensaje. Puede que ya haya escrito a otra agencia. Con NuovaSolution 23:40 Maria G. pregunta por un ático en Benalmádena. 23:41 NuovaSolution responde a sus preguntas. Le propone inmuebles tuyos que encajan. Crea su ficha, con prioridad y motivo. Y si es necesario, avisa a tu equipo. EJEMPLO CON DATOS FICTICIOS · LA MISMA SEMANA La misma semana, dos finales Sin NuovaSolution Sin respuesta hasta que abre la oficina 9 Esperan al día siguiente 5 Esperan a una persona para la primera respuesta 25 En su ficha, con prioridad y motivo lo que alguien anote 9 consultas esperan. 2 de ellas pedían visita. Con NuovaSolution Sin respuesta hasta que abre la oficina 0 Esperan al día siguiente 0 Esperan a una persona para la primera respuesta 0 En su ficha, con prioridad y motivo 25 NuovaSolution responde las 25 consultas y guarda cada una en su ficha. En este ejemplo nadie contesta con la oficina cerrada. Tu agencia puede trabajar de otra forma.",
+   "overflow": false
+  },
+  {
+   "path": "/en/villa",
+   "w": 390,
+   "count": 1,
+   "file": "C:\\Users\\Usuario\\AppData\\Local\\Temp\\claude\\d06aa7b2d3814af7\\941acdf5-e980-442b-84bf-feb36682f07b\\scratchpad\\consin-1212\\p6\\mfE3xRKYE87Qwj8JmZvBC-consin-p6-en_villa-390.png",
+   "errors": [],
+   "steps": [
+    {
+     "text": "Maria G. asks about a penthouse in Benalmádena.",
+     "lines": 3,
+     "chars": 47
+    },
+    {
+     "text": "10 h 20 min without a reply",
+     "lines": 2,
+     "chars": 27
+    },
+    {
+     "text": "The office opens and someone reads the message.",
+     "lines": 3,
+     "chars": 47
+    },
+    {
+     "text": "She may already have written to another agency.",
+     "lines": 2,
+     "chars": 47
+    },
+    {
+     "text": "Maria G. asks about a penthouse in Benalmádena.",
+     "lines": 3,
+     "chars": 47
+    },
+    {
+     "text": "NuovaSolution answers her questions.",
+     "lines": 2,
+     "chars": 36
+    },
+    {
+     "text": "It suggests homes of yours that fit.",
+     "lines": 3,
+     "chars": 36
+    },
+    {
+     "text": "It creates her record, with priority and reason.",
+     "lines": 3,
+     "chars": 48
+    },
+    {
+     "text": "And if needed, it alerts your team.",
+     "lines": 1,
+     "chars": 35
+    }
+   ],
+   "marks": [
+    12,
+    16,
+    14
+   ],
+   "sides": [
+    {
+     "side": "without",
+     "x": 46,
+     "y": 13357,
+     "w": 298
+    },
+    {
+     "side": "with",
+     "x": 46,
+     "y": 13690,
+     "w": 298
+    },
+    {
+     "side": "without",
+     "x": 46,
+     "y": 14211,
+     "w": 298
+    },
+    {
+     "side": "with",
+     "x": 46,
+     "y": 14611,
+     "w": 298
+    }
+   ],
+   "text": "EXAMPLE WITH FICTIONAL DATA The same enquiry, two endings Without NuovaSolution 23:40 Maria G. asks about a penthouse in Benalmádena. 10 h 20 min without a reply 10:00 The office opens and someone reads the message. She may already have written to another agency. With NuovaSolution 23:40 Maria G. asks about a penthouse in Benalmádena. 23:41 NuovaSolution answers her questions. It suggests homes of yours that fit. It creates her record, with priority and reason. And if needed, it alerts your team. EXAMPLE WITH FICTIONAL DATA · THE SAME WEEK The same week, two endings Without NuovaSolution No reply until the office opens 9 Waiting until the next day 5 Waiting for a person for the first reply 25 On their record, with priority and reason whatever someone notes down 9 enquiries wait. 2 of them were asking for a viewing. With NuovaSolution No reply until the office opens 0 Waiting until the next day 0 Waiting for a person for the first reply 0 On their record, with priority and reason 25 NuovaSolution answers all 25 enquiries and keeps each one on its record. In this example nobody answers while the office is closed. Your agency may work differently.",
+   "overflow": false
+  }
+ ]
+}
