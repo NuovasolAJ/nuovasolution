@@ -36,6 +36,10 @@ balcony→pool 92, pool→bird 140. "Hängt" = the sparse legs; this is what 3D'
 Source `C:/src/nuova-3d/deliverables/villa/renders/mobile_1080x1920_adaptiv/` — `scroll_map.csv` (`datei;pos240;t;quelle;etappe`, raster
 names `frame-<32·(f−1)+1>.png`), `SHA256SUMS_mobile_adaptiv.txt`, `FUELLSTAND_adaptiv.txt`. Read-only there, never touch 3D's folders.
 
+3D 14:58: lists are written atomically (SHA list first, table last, temp file + rename), so a table on disk means PNGs and sums are complete.
+Build points: the milestone signal first (≈ 11:35, after Audit's 09:00 release; owner test ≈ 11:45), then every group signal (g2 stairs ≈ 15:15,
+g3 gallery ≈ 21:35, rest Monday); each signal carries time, group and row count. No build before the milestone (table = 240 originals until then).
+
 Procedure after the signal (≈ 3 min):
 1. in `wt-villa-texte`: `node scripts/villa-adaptiv.mjs --check` then `node scripts/villa-adaptiv.mjs` (SHA mismatch = hard stop, report to 3D).
 2. `wt-villa-p7`: `git checkout -q --detach <current commit of villa_texte_1012>`, `NUOVA_LAN_PREVIEW=1 npm run build`, stop 3192, start again;
