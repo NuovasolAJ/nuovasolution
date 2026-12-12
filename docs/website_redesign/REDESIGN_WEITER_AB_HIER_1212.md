@@ -48,6 +48,15 @@ Procedure after the signal (≈ 3 min):
 4. ONE message to Audit (copy 3D): commit, BUILD_ID, `http://192.168.1.101:3192/es/villa?ride=vel,map` (and `dpr15,map`).
 Open decision (Audit): commit `public/media/villa-ma/` like `villa-m` once the first 3D group is in.
 
+## Next build (Audit 15:5x, only after 19:15 — owner session quota)
+
+One build, then one message: a soft veil only behind the hero lead line "Mientras enseñas un piso…" while the ride is in the hero
+(RV6 clause K on preview 6: 8 of 88 lines under 4.5:1, worst 1.83:1 at roll 300/350 at FULL opacity — white text on a brightened picture;
+y 0–200 clean). Rules: token, no brown, text colour stays; yardstick ≥ 4.5:1 at every roll value where the line's opacity > 0.5; check the
+"Visita en curso" mark at y 250 too. Into the next preview on 3189's successor port or a new one (tell RV6 first), RV6 measures once, the owner
+judges Sunday on the phone; if he dislikes it, it goes. Hydration: no separate push on `website_enterprise_redesign`; it is a release condition
+(RV6 re-measures with "reduce" on /es and /es/villa before any push).
+
 ## Waiting for others
 
 - Audit: owner verdict on preview 6; default switch (vel or dpr15) only with the owner's line; Copy's 22 "Hilfswerkzeug" places (`575bac4`)
