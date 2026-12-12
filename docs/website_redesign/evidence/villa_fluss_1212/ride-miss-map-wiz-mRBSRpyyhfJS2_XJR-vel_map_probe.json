@@ -1,0 +1,48 @@
+{
+ "base": "http://127.0.0.1:3192",
+ "label": "map-wiz-mRBSRpyyhfJS2_XJR",
+ "flags": "vel,map,probe",
+ "build": {
+  "commit": "unknown",
+  "ref": "unknown",
+  "deployment": "unknown",
+  "env": "local",
+  "mode": "stub"
+ },
+ "runs": [
+  {
+   "speed": 400,
+   "seconds": 48.8,
+   "px": 19648,
+   "sigmaBefore": 3,
+   "sigmaAfter": 9,
+   "missesDuringRun": 6,
+   "rate": 60,
+   "aheadMin": 0,
+   "aheadAvg": 6.6,
+   "aheadSamples": 95,
+   "drawn": "204",
+   "frame": "204",
+   "renderer": "2d",
+   "hud": "fps 60 · paints 8/s · draws 4/s · frame changes 2/s\ndraw cpu 0.1 ms avg · 0.1 max · 2d\ndecode 16 ms avg · 20 max · 6/s\nnot decoded at draw: 0 now · Σ 9 · ahead 8 (plan 8) · rate 60\nfile 810/f-6497 810×1440 · 177 kB\ncanvas 780×1688 · dpr 2 (device 2.00) · v 0 px/s · bitmaps 29\nflags vel,map,probe · film · worker",
+   "errors": []
+  },
+  {
+   "speed": 1000,
+   "seconds": 19.6,
+   "px": 19648,
+   "sigmaBefore": 4,
+   "sigmaAfter": 13,
+   "missesDuringRun": 9,
+   "rate": 60,
+   "aheadMin": 0,
+   "aheadAvg": 7.4,
+   "aheadSamples": 39,
+   "drawn": "203",
+   "frame": "203",
+   "renderer": "2d",
+   "hud": "fps 61 · paints 34/s · draws 32/s · frame changes 2/s\ndraw cpu 0.1 ms avg · 0.3 max · 2d\ndecode – ms avg · 0 max · 0/s\nnot decoded at draw: 0 now · Σ 13 · ahead 7 (plan 8) · rate 60\nfile 540/f-6465 540×960 · 85 kB\ncanvas 585×1266 · dpr 1.5 (device 2.00) · v 1029 px/s · bitmaps 26\nflags vel,map,probe · film · worker",
+   "errors": []
+  }
+ ]
+}

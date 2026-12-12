@@ -1,0 +1,79 @@
+{
+ "base": "http://127.0.0.1:3192",
+ "build": "wiz-mRBSRpyyhfJS2_XJR",
+ "errors": [],
+ "requests": {
+  "ma": 248,
+  "m": 1,
+  "other": 0,
+  "mFiles": [
+   "villa-m/540/f-001.webp"
+  ]
+ },
+ "rows": [
+  {
+   "y": 0,
+   "map": "240",
+   "frame": "1",
+   "drawn": "1",
+   "stop": "front",
+   "file": "810/f-0001 810×1440",
+   "ahead": "8"
+  },
+  {
+   "y": 500,
+   "map": "240",
+   "frame": "51",
+   "drawn": "51",
+   "stop": "door",
+   "file": "810/f-1601 810×1440",
+   "ahead": "8"
+  },
+  {
+   "y": 3000,
+   "map": "240",
+   "frame": "78",
+   "drawn": "78",
+   "stop": "hall",
+   "file": "810/f-2465 810×1440",
+   "ahead": "8"
+  },
+  {
+   "y": 9000,
+   "map": "240",
+   "frame": "115",
+   "drawn": "115",
+   "stop": "gallery",
+   "file": "810/f-3649 810×1440",
+   "ahead": "8"
+  },
+  {
+   "y": 13000,
+   "map": "240",
+   "frame": "142",
+   "drawn": "142",
+   "stop": "room",
+   "file": "810/f-4513 810×1440",
+   "ahead": "8"
+  },
+  {
+   "y": 17900,
+   "map": "240",
+   "frame": "192",
+   "drawn": "192",
+   "stop": "pool",
+   "file": "810/f-6113 810×1440",
+   "ahead": "8"
+  },
+  {
+   "y": 20500,
+   "map": "240",
+   "frame": "211",
+   "drawn": "211",
+   "stop": "pool",
+   "file": "810/f-6721 810×1440",
+   "ahead": "9"
+  }
+ ],
+ "pass": true
+}
