@@ -1,0 +1,222 @@
+{
+ "vel": {
+  "fast": [
+   390,
+   844
+  ],
+  "slow": [
+   780,
+   1688
+  ],
+  "rest": [
+   780,
+   1688
+  ],
+  "hudFast": "fps 56 · paints 22/s · draws 14/s · frame changes 6/s\ndraw cpu 0.7 ms avg · 1.9 max · 2d\ndecode 7 ms avg · 14 max · 44/s\nnot decoded at draw: 2 now · Σ 4\nfile 540/f-074 540×960 · 14 kB\ncanvas 390×844 · dpr 1 (device 2.00) · v 3062 px/s · bitmaps 27\nflags vel,probe · film · worker",
+  "hudSlow": "fps 60 · paints 14/s · draws 14/s · frame changes 0/s\ndraw cpu 0.3 ms avg · 1.8 max · 2d\ndecode – ms avg · 0 max · 0/s\nnot decoded at draw: 0 now · Σ 4\nfile 540/f-079 540×960 · 12 kB\ncanvas 780×1688 · dpr 2 (device 2.00) · v 189 px/s · bitmaps 27\nflags vel,probe · film · worker",
+  "errs": []
+ },
+ "dpr15": {
+  "moving": [
+   585,
+   1266
+  ],
+  "rest": [
+   780,
+   1688
+  ],
+  "errs": []
+ },
+ "gl": {
+  "s0": {
+   "drawn": "1",
+   "frame": "1",
+   "renderer": "gl",
+   "mode": "film",
+   "ride": "0.00"
+  },
+  "s1": {
+   "drawn": "80",
+   "frame": "80",
+   "renderer": "gl",
+   "mode": "film",
+   "ride": "1.00"
+  },
+  "s2": {
+   "drawn": "80",
+   "frame": "80",
+   "renderer": "gl",
+   "mode": "film",
+   "ride": "1.00"
+  },
+  "centrePixelMoving": [
+   0,
+   0,
+   0,
+   255
+  ],
+  "hudMoving": "fps 53 · paints 18/s · draws 16/s · frame changes 6/s\ndraw cpu 0.1 ms avg · 0.1 max · gl · tex upload 2.5 ms × 8\ndecode 15 ms avg · 22 max · 16/s\nnot decoded at draw: 0 now · Σ 5\nfile 540/f-079 540×960 · 12 kB\ncanvas 780×1688 · dpr 2 (device 2.00) · v 1593 px/s · bitmaps 43\nflags gl,blend,probe · film · worker",
+  "hudRest": "fps 55 · paints 8/s · draws 8/s · frame changes 4/s\ndraw cpu 0.1 ms avg · 0.2 max · gl · tex upload 1.6 ms × 1\ndecode 7 ms avg · 7 max · 2/s\nnot decoded at draw: 0 now · Σ 5\nfile 810/f-080 810×1440 · 21 kB\ncanvas 780×1688 · dpr 2 (device 2.00) · v 0 px/s · bitmaps 44\nflags gl,blend,probe · film · worker",
+  "errs": []
+ },
+ "hero390": {
+  "rows": [
+   {
+    "ride": 0,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0.11,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0.35,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0.58,
+    "words": 0.484203,
+    "veil": 1
+   },
+   {
+    "ride": 0.82,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   }
+  ],
+  "bad": []
+ },
+ "hero1440": {
+  "rows": [
+   {
+    "ride": 0,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0.01,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0.11,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0.21,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0.32,
+    "words": 1,
+    "veil": 1
+   },
+   {
+    "ride": 0.42,
+    "words": 0.849938,
+    "veil": 1
+   },
+   {
+    "ride": 0.52,
+    "words": 0.623601,
+    "veil": 1
+   },
+   {
+    "ride": 0.62,
+    "words": 0.397263,
+    "veil": 1
+   },
+   {
+    "ride": 0.73,
+    "words": 0.170926,
+    "veil": 1
+   },
+   {
+    "ride": 0.83,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 0.93,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   },
+   {
+    "ride": 1,
+    "words": 0,
+    "veil": 1
+   }
+  ],
+  "bad": []
+ }
+}
