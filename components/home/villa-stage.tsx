@@ -67,7 +67,7 @@ export function VillaStage() {
     // scroll position; the table arrives once per visit, until then the normal set is drawn. Positions, not frame numbers, are the
     // keys of the plan in this mode — `stepPos` walks the table's entries, `nearestPos` snaps a continuous position to an entry.
     const mapOn = rideFlags.has("map");
-    let mapPos: number[] = [], mapName: string[] = [];
+    let mapPos: number[] = [], mapName: string[] = [], mapWait = mapOn; // no plan of the normal set while the table is on its way (7 wasted fetches in the first probe)
     const mapLive = () => mapOn && mapPos.length > 0 && portrait();
     const mapIdx = (pos: number): number => { // the entry nearest to pos (binary search)
       let lo = 0, hi = mapPos.length - 1;
@@ -77,11 +77,12 @@ export function VillaStage() {
     const nearestPos = (pos: number) => (mapLive() ? mapPos[mapIdx(pos)] : pos);
     if (mapOn) {
       fetch(VILLA_SOURCE.phone.map, { cache: "force-cache" }).then((r) => (r.ok ? r.json() : null)).then((m: { entries?: [string, number][] } | null) => {
-        if (!m?.entries?.length) { el.setAttribute("data-villa-map", "failed"); return; }
+        mapWait = false;
+        if (!m?.entries?.length) { el.setAttribute("data-villa-map", "failed"); planned = -1e9; schedule(); return; }
         mapName = m.entries.map((e) => e[0]); mapPos = m.entries.map((e) => e[1]);
         el.setAttribute("data-villa-map", String(mapPos.length));
         planned = -1e9; schedule();
-      }).catch(() => el.setAttribute("data-villa-map", "failed"));
+      }).catch(() => { mapWait = false; el.setAttribute("data-villa-map", "failed"); planned = -1e9; schedule(); });
     }
     let stills = lightByQuery || reduce || !!nav.connection?.saveData || /(^|\b)(2g|3g)\b/.test(nav.connection?.effectiveType ?? "");
     const setMode = () => el.setAttribute("data-villa-mode", stills ? "stills" : VILLA_SOURCE.placeholder ? "placeholder" : "film");
@@ -284,6 +285,7 @@ export function VillaStage() {
     // the loading order around a frame: the held frames of every stop first (stills fallback), then the prefetch window by distance
     let planned = -1e9, planDir = 1;
     const plan = (frame: number) => {
+      if (mapWait) return; // map mode: the first plan waits for the table (or its failure)
       if (Number.isFinite(planned) && frame !== planned) planDir = frame > planned ? 1 : -1; // the scroll direction gets its frames first
       planned = frame;
       if (worker) {
