@@ -1,0 +1,350 @@
+{
+ "base": "http://127.0.0.1:3191",
+ "build": "GFztpByUt4XurLj72Yt6P-fillbw2",
+ "flags": "vel",
+ "size": "390x844",
+ "dpr": 3,
+ "errors": [],
+ "judged": 17,
+ "nein": 0,
+ "worst": 4.99,
+ "results": [
+  {
+   "y": 250,
+   "ride": "0.23",
+   "drawn": "15",
+   "veilOpacity": "0.924",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "opacity": 0.282,
+     "cores": 1423,
+     "p5": 2.36,
+     "min": 2.33,
+     "median": 2.4,
+     "groundLum": [
+      0.037,
+      0.044
+     ],
+     "verdict": "under 0.5 (reported)"
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 13656,
+     "p5": 9.89,
+     "min": 8.7,
+     "median": 10.36,
+     "groundLum": [
+      0.046,
+      0.06
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3561,
+     "p5": 9.89,
+     "min": 8.92,
+     "median": 10.15,
+     "groundLum": [
+      0.047,
+      0.058
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2245,
+     "p5": 9.71,
+     "min": 9,
+     "median": 10.01,
+     "groundLum": [
+      0.05,
+      0.06
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 6653,
+     "p5": 10.06,
+     "min": 8.82,
+     "median": 11.01,
+     "groundLum": [
+      0.024,
+      0.059
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3105,
+     "p5": 9.58,
+     "min": 8.61,
+     "median": 10.35,
+     "groundLum": [
+      0.036,
+      0.063
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 8693,
+     "p5": 9.4,
+     "min": 8.36,
+     "median": 10.46,
+     "groundLum": [
+      0.025,
+      0.064
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Mientras enseñas un piso, NuovaSolution responde a las consu",
+     "cls": "hf-lead",
+     "opacity": 1,
+     "cores": 6596,
+     "p5": 16.17,
+     "min": 14.53,
+     "median": 18.11,
+     "groundLum": [
+      0.005,
+      0.012
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Mientras enseñas un piso, NuovaSolution responde a las consu",
+     "cls": "hf-lead",
+     "opacity": 1,
+     "cores": 7182,
+     "p5": 15.86,
+     "min": 14.59,
+     "median": 17.92,
+     "groundLum": [
+      0.005,
+      0.012
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Mientras enseñas un piso, NuovaSolution responde a las consu",
+     "cls": "hf-lead",
+     "opacity": 1,
+     "cores": 7365,
+     "p5": 16.18,
+     "min": 14.43,
+     "median": 18.06,
+     "groundLum": [
+      0.002,
+      0.012
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Mientras enseñas un piso, NuovaSolution responde a las consu",
+     "cls": "hf-lead",
+     "opacity": 1,
+     "cores": 1283,
+     "p5": 16.12,
+     "min": 14.85,
+     "median": 18.05,
+     "groundLum": [
+      0.002,
+      0.013
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 300,
+   "ride": "0.35",
+   "drawn": "22",
+   "veilOpacity": "1",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "verdict": "hidden",
+     "opacity": 0
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2849,
+     "p5": 5.81,
+     "min": 4.73,
+     "median": 16.73,
+     "groundLum": [
+      0.002,
+      0.157
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1044,
+     "p5": 12.86,
+     "min": 5.91,
+     "median": 17.65,
+     "groundLum": [
+      0.003,
+      0.117
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3342,
+     "p5": 4.99,
+     "min": 4.26,
+     "median": 16.6,
+     "groundLum": [
+      0.003,
+      0.192
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Mientras enseñas un piso, NuovaSolution responde a las consu",
+     "cls": "hf-lead",
+     "opacity": 1,
+     "cores": 6589,
+     "p5": 13.7,
+     "min": 10.89,
+     "median": 15.71,
+     "groundLum": [
+      0.003,
+      0.038
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Mientras enseñas un piso, NuovaSolution responde a las consu",
+     "cls": "hf-lead",
+     "opacity": 1,
+     "cores": 7159,
+     "p5": 13.6,
+     "min": 11.37,
+     "median": 15.45,
+     "groundLum": [
+      0.003,
+      0.032
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Mientras enseñas un piso, NuovaSolution responde a las consu",
+     "cls": "hf-lead",
+     "opacity": 1,
+     "cores": 7319,
+     "p5": 13.01,
+     "min": 11.12,
+     "median": 14.8,
+     "groundLum": [
+      0.004,
+      0.037
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Mientras enseñas un piso, NuovaSolution responde a las consu",
+     "cls": "hf-lead",
+     "opacity": 1,
+     "cores": 1275,
+     "p5": 13.05,
+     "min": 11.61,
+     "median": 14.9,
+     "groundLum": [
+      0.014,
+      0.038
+     ],
+     "verdict": "JA"
+    }
+   ]
+  }
+ ]
+}
