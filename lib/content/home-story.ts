@@ -14,7 +14,7 @@ import type { Locale } from "@/lib/i18n/config";
  *                        held as a draft for a person (the AI notice is approved in Spanish only).
  *   Tuesday 11:31        Maria G. (tenant) sends the web form in Spanish, long-term rental in Fuengirola.
  *   Tuesday 11:37        Alejandro J. (buyer) calls about the price of EST-118.
- *   Wednesday 08:30      the morning assistant tells Rafael what comes first and why; she proposes Thursday 10:00 to Carina.
+ *   Wednesday 08:30      the morning assistant tells Rafael what comes first and why; it proposes Thursday 10:00 to Carina.
  *   Wednesday 17:30      A new listing EST-240 fits Carina; an allowed follow-up goes out by email.
  *   The week             The weekly overview counts what was handled; the details are in the login.
  *

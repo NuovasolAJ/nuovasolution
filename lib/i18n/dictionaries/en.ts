@@ -150,9 +150,9 @@ export const en = {
   home: {
     // Section texts: PRODUCT_TEXTS_C3_v1 §2 (H1 to H9). Card and view data: synthetic, labelled.
     // One sales path (owner criteria 2026-09-28): the pain of an agency, what NuovaSolution does on one
-    // continuous example (Carina M., a two bedroom flat in Estepona), the visible benefit, the next
+    // continuous example (Carina D., a two bedroom flat in Estepona), the visible benefit, the next
     // step. Texts PRODUCT_TEXTS_C3_v1 §2; status sentences are not rendered (audit R27).
-    // Texts LAUNCH_COPY_v1 §3 and §4 (2026-09-28): one person (Carina M.), one property (a two bedroom flat
+    // Texts LAUNCH_COPY_v1 §3 and §4 (2026-09-28): one person (Carina D., since 12.12. one of the owner's five), one property (a two bedroom flat
     // in Estepona), four surfaces. The ES disclosure line is the owner-approved WhatsApp text v1.0-es, quoted.
     hero: {
       eyebrow: "For real estate agencies in Spain",
@@ -165,7 +165,7 @@ export const en = {
       cards: {
         synthetic: "Illustrative example",
         // One person across every surface, the same as in the Daily captures (daily_media/MANIFEST.md): Carina D., Thursday morning.
-        enquiry: { channel: "WhatsApp · new enquiry", time: "Tuesday 11:20", text: "Hello, I am Carina D.. Is the two bedroom flat in Estepona still free to view? We are in Manchester and could come on Thursday morning.", from: "Carina D." }, // D-09
+        enquiry: { channel: "WhatsApp · new enquiry", time: "Tuesday 11:20", text: "Hello, I am Carina. Is the two bedroom flat in Estepona still free to view? We are in Manchester and could come on Thursday morning.", from: "Carina D." }, // D-09
         answer: {
           label: "Answered by NuovaSolution, under your agency's name",
           time: "Tuesday 11:20",
@@ -233,7 +233,7 @@ export const en = {
         columns: { asked: "Asked for", next: "Next" },
         rows: [
           { name: "Carina D.", asked: "2 bedrooms, Estepona · EST-204", next: "A task for your team" },
-          { name: "Owners in Elviria", asked: "A valuation in Marbella", next: "Call this week" },
+          { name: "Owners in Elviria", asked: "Valuation of a villa in Elviria", next: "Call this week" },
           { name: "Rafael D.", asked: "A villa in Benahavís", next: "Reply on WhatsApp" },
           { name: "Maria G.", asked: "A long term rental in Fuengirola", next: "Wait for her reply" },
         ],

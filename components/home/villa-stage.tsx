@@ -44,7 +44,12 @@ export function VillaStage() {
     const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
     // 12.12. (the owner's iPhone 11, "voll laggy"): `?ride=stills` switches the same build to the light version — one held frame per stop, a
     // cut instead of the move — so the owner compares both on the same device; nothing else differs between the two
-    const lightByQuery = new URLSearchParams(window.location.search).get("ride") === "stills";
+    // 12.12. (Audit, preview 3): `?ride=` takes a comma list of switches for the owner's comparison on one device — `stills` (above),
+    // `probe` (a small readout on the page: frames per second, ms per draw and per decode, frames not decoded at draw, the file drawn),
+    // `dpr1` (the canvas at device pixel ratio 1 while the page moves, sharp again at rest), `half` (every second frame on the move).
+    // All of them are inert without the query; the public page never sets one.
+    const rideFlags = new Set((new URLSearchParams(window.location.search).get("ride") ?? "").split(",").map((s) => s.trim()).filter(Boolean));
+    const lightByQuery = rideFlags.has("stills"), probeOn = rideFlags.has("probe"), dpr1On = rideFlags.has("dpr1"), halfOn = rideFlags.has("half");
     let stills = lightByQuery || reduce || !!nav.connection?.saveData || /(^|\b)(2g|3g)\b/.test(nav.connection?.effectiveType ?? "");
     const setMode = () => el.setAttribute("data-villa-mode", stills ? "stills" : VILLA_SOURCE.placeholder ? "placeholder" : "film");
     setMode();
@@ -56,8 +61,11 @@ export function VillaStage() {
       return 0;
     };
     const pickWidth = (list: readonly number[], need: number) => list.find((w) => w >= need) ?? list[list.length - 1];
-    const dpr = Math.min(VILLA_BUDGET.maxDpr, window.devicePixelRatio || 1);
-    const needW = () => Math.ceil(window.innerWidth * dpr);
+    const baseDpr = Math.min(VILLA_BUDGET.maxDpr, window.devicePixelRatio || 1);
+    let dpr = baseDpr; // `?ride=dpr1`: 1 while the page moves (see `paint`), `baseDpr` at rest
+    const needW = () => Math.ceil(window.innerWidth * baseDpr);
+    // `?ride=half`: between the stops only every second frame is asked for and drawn (the odd ones; a stop's held frame always itself)
+    const snapHalf = (f: number) => (halfOn && f % 2 === 0 && !VILLA_STOPS.some((s) => s.held[0] === f || s.held[1] === f) ? Math.max(1, f - 1) : f);
     // 10.12.: under 1024 px the phone draws 3D's portrait set (VILLA_PHONE_SET "portrait"); the caches are keyed by URL, so a window that
     // crosses 1024 px simply loads the other set
     const portrait = () => VILLA_PHONE_SET === "portrait" && window.innerWidth < 1024;
@@ -68,6 +76,7 @@ export function VillaStage() {
     let lastScrollAt = 0;
     const moving = () => performance.now() - lastScrollAt < 220;
     const urlFor = (frame: number): string => {
+      frame = snapHalf(frame);
       if (VILLA_SOURCE.placeholder) return VILLA_SOURCE.placeholderSrc(VILLA_STOPS[stopOf(frame)].placeholder, pickWidth(VILLA_SOURCE.placeholderWidths, needW()));
       if (portrait()) return VILLA_SOURCE.phone.src(LOW_W, frame);
       return VILLA_SOURCE.src(pickWidth(VILLA_SOURCE.widths, needW()), frame);
@@ -76,8 +85,40 @@ export function VillaStage() {
     const sharpUrl = (frame: number): string | null => {
       if (VILLA_SOURCE.placeholder || !portrait()) return null;
       const w = pickWidth(VILLA_SOURCE.phone.widths, needW());
-      return w === LOW_W ? null : VILLA_SOURCE.phone.src(w, frame);
+      return w === LOW_W ? null : VILLA_SOURCE.phone.src(w, snapHalf(frame));
     };
+    // ---------- `?ride=probe`: the on-device readout ----------
+    // Numbers the owner's iPhone can give without a debugger: paints and draws per second, CPU time of a draw (the GPU's part is not
+    // visible from here), the worker's decode time and file size, how often the frame asked for was not decoded at draw time, the file on
+    // the canvas. Reset every tick except the running totals marked Σ.
+    const stats = { paints: 0, draws: 0, drawMs: 0, drawMax: 0, missTotal: 0, miss: 0, decN: 0, decMs: 0, decMax: 0, rafN: 0, file: "", bytes: 0 };
+    const bytesOf = new Map<string, number>();
+    let hud: HTMLDivElement | null = null, hudTimer = 0, hudRaf = 0;
+    if (probeOn) {
+      hud = document.createElement("div");
+      hud.setAttribute("data-villa-probe", "");
+      hud.style.cssText = "position:fixed;left:8px;top:calc(var(--header-h,60px) + 8px);z-index:2147483000;pointer-events:none;font:11px/1.35 ui-monospace,Menlo,monospace;color:#fff;background:rgba(14,14,15,.78);padding:6px 8px;border-radius:6px;white-space:pre;max-width:calc(100vw - 16px)";
+      document.body.appendChild(hud);
+      const tickRaf = () => { stats.rafN++; hudRaf = requestAnimationFrame(tickRaf); };
+      hudRaf = requestAnimationFrame(tickRaf);
+      let lastTick = performance.now();
+      hudTimer = window.setInterval(() => {
+        const now = performance.now(), dt = Math.max(0.001, (now - lastTick) / 1000); lastTick = now;
+        const per = (n: number) => (n / dt).toFixed(0);
+        const canvasEl = canvasRef.current;
+        const lines = [
+          `fps ${per(stats.rafN)} · paints ${per(stats.paints)}/s · draws ${per(stats.draws)}/s`,
+          `draw cpu ${stats.draws ? (stats.drawMs / stats.draws).toFixed(1) : "–"} ms avg · ${stats.drawMax.toFixed(1)} max`,
+          `decode ${stats.decN ? (stats.decMs / stats.decN).toFixed(0) : "–"} ms avg · ${stats.decMax.toFixed(0)} max · ${per(stats.decN)}/s`,
+          `not decoded at draw: ${stats.miss} now · Σ ${stats.missTotal}`,
+          `file ${stats.file || "–"} · ${stats.bytes ? Math.round(stats.bytes / 1024) + " kB" : "–"}`,
+          `canvas ${canvasEl?.width ?? 0}×${canvasEl?.height ?? 0} · dpr ${dpr} (device ${(window.devicePixelRatio || 1).toFixed(2)}) · bitmaps ${bitmaps.size}`,
+          `flags ${Array.from(rideFlags).join(",") || "–"} · ${el.getAttribute("data-villa-mode")} · ${el.getAttribute("data-villa-loader")}`,
+        ];
+        hud!.textContent = lines.join("\n");
+        stats.paints = stats.draws = stats.drawMs = stats.drawMax = stats.miss = stats.decN = stats.decMs = stats.decMax = stats.rafN = 0;
+      }, 500);
+    }
     // Two caches, keyed by URL (in placeholder mode every frame of a stop is the same file): the compressed files (`blobs`, fetched
     // once per visit, ~25–60 kB each — the whole set is 4–11 MB depending on the width) and the decoded bitmaps (`bitmaps`, only a window
     // around the current frame plus the stops' held frames; a decoded 1080p frame is ~8 MB). 07.12.: the first measured build fetched
@@ -104,12 +145,13 @@ export function VillaStage() {
       worker = null;
     }
     if (worker) {
-      worker.onmessage = (e: MessageEvent<{ type: "bitmap"; url: string; bitmap: ImageBitmap } | { type: "failed"; url: string } | { type: "ready" }>) => {
+      worker.onmessage = (e: MessageEvent<{ type: "bitmap"; url: string; bitmap: ImageBitmap; ms?: number; bytes?: number } | { type: "failed"; url: string } | { type: "ready" }>) => {
         const m = e.data;
         if (m.type === "bitmap") {
           const old = bitmaps.get(m.url);
           if (old && old !== lastBm) old.close();
           bitmaps.set(m.url, m.bitmap);
+          if (probeOn) { stats.decN++; stats.decMs += m.ms ?? 0; stats.decMax = Math.max(stats.decMax, m.ms ?? 0); if (m.bytes) bytesOf.set(m.url, m.bytes); }
           schedule();
         } else if (m.type === "failed") {
           failed.add(m.url);
@@ -322,9 +364,15 @@ export function VillaStage() {
     const heroMark = document.querySelector<HTMLElement>(".hf .hf-mark");
     const paint = () => {
       if (!spans.length) return;
+      // `?ride=dpr1`: the backing store at 1 device pixel per CSS pixel while the page moves (a quarter of the pixels at DPR 2), the
+      // device's ratio again once the scroll has rested (the settle timer paints once more)
+      const wantDpr = dpr1On && moving() ? 1 : baseDpr;
+      if (wantDpr !== dpr) dpr = wantDpr;
       if (fit()) force = true;
-      const { frame, stop, stopIdx, next, t, ride } = frameAt();
+      const r0 = frameAt();
+      const frame = snapHalf(r0.frame), { stop, stopIdx, next, t, ride } = r0;
       curFrame = frame;
+      stats.paints++;
       const url = urlFor(frame);
       const bm = ensure(frame);
       // the phone's final picture (see `cover`): 0 everywhere, the pan's progress into the bird's-eye view, 1 while it holds there
@@ -349,12 +397,18 @@ export function VillaStage() {
         const sharp = bm && !moving() ? sharpUrl(frame) : null;
         const sbm = sharp ? bitmaps.get(sharp) ?? null : null;
         const use = sbm ?? bm ?? lastBm ?? bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0])) ?? null;
+        if (!bm && !VILLA_SOURCE.placeholder) { stats.miss++; stats.missTotal++; }
         if (use) {
-          if (force || use !== lastBm || drawKey !== lastDrawn) cover(use, 1, band, closingTop, fx);
+          if (force || use !== lastBm || drawKey !== lastDrawn) {
+            const d0 = probeOn ? performance.now() : 0;
+            cover(use, 1, band, closingTop, fx);
+            if (probeOn) { const d = performance.now() - d0; stats.draws++; stats.drawMs += d; stats.drawMax = Math.max(stats.drawMax, d); }
+          }
           if (use !== lastBm) { lastBm = use; drawnFrame = bm ? frame : use === bitmaps.get(urlFor(stop.held[0])) ? stop.held[0] : VILLA_STOPS[0].held[0]; }
           lastDrawn = drawKey;
           el.setAttribute("data-villa-drawn", String(drawnFrame));
           el.setAttribute("data-villa-sharp", sbm ? "yes" : "no");
+          if (probeOn) { const u = sbm ? sharp! : bm ? url : ""; stats.file = `${u.replace(/^.*\/media\/villa(-m)?\//, "").replace(".webp", "")} ${use.width}×${use.height}`; stats.bytes = bytesOf.get(u) ?? 0; }
         }
         force = false;
       }
@@ -407,7 +461,7 @@ export function VillaStage() {
     const onScroll = () => {
       lastScrollAt = performance.now();
       schedule();
-      if (portrait()) { window.clearTimeout(settle); settle = window.setTimeout(() => { plan(curFrame); schedule(); }, 240); }
+      if (portrait() || dpr1On) { window.clearTimeout(settle); settle = window.setTimeout(() => { plan(curFrame); schedule(); }, 240); }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
@@ -424,6 +478,7 @@ export function VillaStage() {
       window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", wake); window.removeEventListener("pageshow", wake); window.removeEventListener("focus", wake);
       if (raf) cancelAnimationFrame(raf);
+      if (hudRaf) cancelAnimationFrame(hudRaf); if (hudTimer) window.clearInterval(hudTimer); hud?.remove();
       worker?.terminate();
       bitmaps.forEach((bm) => bm.close());
     };

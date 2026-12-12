@@ -148,7 +148,7 @@ export const es: Dictionary = {
       ctaSecondary: "Ver cómo funciona", // COPY_HERO_1003 §1
       cards: {
         synthetic: "Ejemplo ilustrativo",
-        enquiry: { channel: "WhatsApp · consulta nueva", time: "martes 11:20", text: "Hola, soy Carina D.. ¿Se puede ver el piso de dos dormitorios en Estepona? Estamos en Manchester y podríamos ir el jueves por la mañana.", from: "Carina D." },
+        enquiry: { channel: "WhatsApp · consulta nueva", time: "martes 11:20", text: "Hola, soy Carina. ¿Se puede ver el piso de dos dormitorios en Estepona? Estamos en Manchester y podríamos ir el jueves por la mañana.", from: "Carina D." },
         answer: {
           label: "Respondido por NuovaSolution, con el nombre de tu agencia",
           time: "martes 11:20",
@@ -210,7 +210,7 @@ export const es: Dictionary = {
         columns: { asked: "Pide", next: "Siguiente" },
         rows: [
           { name: "Carina D.", asked: "2 dormitorios, Estepona · EST-204", next: "Una tarea para tu equipo" },
-          { name: "Propietarios de Elviria", asked: "Una valoración en Marbella", next: "Llamar esta semana" },
+          { name: "Propietarios de Elviria", asked: "Valoración de una villa en Elviria", next: "Llamar esta semana" },
           { name: "Rafael D.", asked: "Una villa en Benahavís", next: "Responder por WhatsApp" },
           { name: "Maria G.", asked: "Un alquiler de larga estancia en Fuengirola", next: "Esperar su respuesta" },
         ],

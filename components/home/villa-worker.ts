@@ -48,8 +48,10 @@ const decodeOne = async () => {
       const b = await load(url);
       if (!b) continue;
       try {
+        const t0 = performance.now();
         const bm = await createImageBitmap(b);
-        post({ type: "bitmap", url, bitmap: bm }, [bm]);
+        // 12.12. (`?ride=probe`): the decode time and the file size travel with the bitmap, the stage's on-device readout shows them
+        post({ type: "bitmap", url, bitmap: bm, ms: performance.now() - t0, bytes: b.size }, [bm]);
       } catch {
         failed.add(url);
         post({ type: "failed", url });

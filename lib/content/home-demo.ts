@@ -53,7 +53,7 @@ export interface DemoChannel {
   };
   mail?: {
     folder: L;
-    inbox: { from: L; subject: L; time: string; selected?: boolean; unread?: boolean }[]; // 12.12.: `from` in both languages (the owners in Elviria carry no name)
+    inbox: { from: L; subject: L; time: L; selected?: boolean; unread?: boolean }[]; // 12.12.: `from` and `time` in both languages (the owners in Elviria carry no name; "ayer"/"yesterday")
     from: string;
     fromLine: L;
     to: L;
@@ -183,9 +183,9 @@ export const demoChannels: DemoChannel[] = [
     mail: {
       folder: T("Bandeja de entrada", "Inbox"),
       inbox: [
-        { from: T("Alejandro J.", "Alejandro J."), subject: T("Valoración de mi piso en Fuengirola", "Valuation of my flat in Fuengirola"), time: "11:24", selected: true, unread: true },
-        { from: T("Propietarios de Elviria", "Owners in Elviria"), subject: T("Valoración de nuestra villa en Elviria", "Valoración de nuestra villa en Elviria"), time: "10:52", unread: true }, // Copy 88143c1 §2.2: the client's own text, Spanish
-        { from: T("Portal · consulta", "Portal · enquiry"), subject: T("EST-204 · piso con terraza en Estepona", "EST-204 · flat with terrace in Estepona"), time: "ayer" },
+        { from: T("Alejandro J.", "Alejandro J."), subject: T("Valoración de mi piso en Fuengirola", "Valuation of my flat in Fuengirola"), time: T("11:24", "11:24"), selected: true, unread: true },
+        { from: T("Propietarios de Elviria", "Owners in Elviria"), subject: T("Valoración de nuestra villa en Elviria", "Valoración de nuestra villa en Elviria"), time: T("10:52", "10:52"), unread: true }, // Copy 88143c1 §2.2: the client's own text, Spanish
+        { from: T("Portal · consulta", "Portal · enquiry"), subject: T("EST-204 · piso con terraza en Estepona", "EST-204 · flat with terrace in Estepona"), time: T("ayer", "yesterday") }, // Copy §6.5 (12.12.): "yesterday" on the EN page
       ],
       from: "Alejandro J.",
       fromLine: T("alejandro@ejemplo.es", "alejandro@example.es"),

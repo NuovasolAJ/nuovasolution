@@ -1,0 +1,74 @@
+{
+ "noHud": true,
+ "canvasNoFlag": [
+  780,
+  1688
+ ],
+ "hudAtRest": "fps 60 · paints 2/s · draws 2/s\ndraw cpu 0.2 ms avg · 0.2 max\ndecode – ms avg · 0 max · 0/s\nnot decoded at draw: 0 now · Σ 2\nfile 810/f-001 810×1440 · 23 kB\ncanvas 780×1688 · dpr 2 (device 2.00) · bitmaps 15\nflags probe,dpr1,half · film · worker",
+ "restW": [
+  780,
+  1688
+ ],
+ "movingW": [
+  390,
+  844
+ ],
+ "afterRestW": [
+  780,
+  1688
+ ],
+ "hudMoving": "fps 58 · paints 16/s · draws 14/s\ndraw cpu 0.2 ms avg · 0.4 max\ndecode 26 ms avg · 32 max · 8/s\nnot decoded at draw: 0 now · Σ 7\nfile 540/f-091 540×960 · 12 kB\ncanvas 390×844 · dpr 1 (device 2.00) · bitmaps 19\nflags probe,dpr1,half · film · worker",
+ "hudAfter": "fps 59 · paints 2/s · draws 2/s\ndraw cpu 0.1 ms avg · 0.1 max\ndecode – ms avg · 0 max · 0/s\nnot decoded at draw: 0 now · Σ 7\nfile 810/f-091 810×1440 · 20 kB\ncanvas 780×1688 · dpr 2 (device 2.00) · bitmaps 21\nflags probe,dpr1,half · film · worker",
+ "drawnSample": [
+  1,
+  13,
+  31,
+  47,
+  62,
+  62,
+  62,
+  69,
+  69,
+  69,
+  71,
+  71,
+  71,
+  71,
+  73,
+  73,
+  73,
+  73,
+  75,
+  75,
+  75,
+  75,
+  77,
+  77,
+  77,
+  77,
+  79,
+  79,
+  79,
+  79,
+  81,
+  81,
+  82,
+  82,
+  82,
+  82,
+  89,
+  91,
+  91,
+  91
+ ],
+ "evenDrawn": [
+  62,
+  62,
+  62,
+  82,
+  82,
+  82,
+  82
+ ],
+ "stillsMode": "stills"
+}
