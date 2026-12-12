@@ -63,6 +63,26 @@ export function VillaStage() {
     // 240 count, so does the stop table.
     const glOn = rideFlags.has("gl"), x2On = rideFlags.has("x2");
     const X2 = { from: 189, to: 219, dir: "/media/villa-m-x2test" } as const;
+    // `map` (12.12., 3D's adaptive set, VILLA_SOURCE.phone.map): the phone draws the picture whose position (240 count) is nearest to the
+    // scroll position; the table arrives once per visit, until then the normal set is drawn. Positions, not frame numbers, are the
+    // keys of the plan in this mode — `stepPos` walks the table's entries, `nearestPos` snaps a continuous position to an entry.
+    const mapOn = rideFlags.has("map");
+    let mapPos: number[] = [], mapName: string[] = [];
+    const mapLive = () => mapOn && mapPos.length > 0 && portrait();
+    const mapIdx = (pos: number): number => { // the entry nearest to pos (binary search)
+      let lo = 0, hi = mapPos.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (mapPos[mid] < pos) lo = mid + 1; else hi = mid; }
+      return lo > 0 && Math.abs(mapPos[lo - 1] - pos) <= Math.abs(mapPos[lo] - pos) ? lo - 1 : lo;
+    };
+    const nearestPos = (pos: number) => (mapLive() ? mapPos[mapIdx(pos)] : pos);
+    if (mapOn) {
+      fetch(VILLA_SOURCE.phone.map, { cache: "force-cache" }).then((r) => (r.ok ? r.json() : null)).then((m: { entries?: [string, number][] } | null) => {
+        if (!m?.entries?.length) { el.setAttribute("data-villa-map", "failed"); return; }
+        mapName = m.entries.map((e) => e[0]); mapPos = m.entries.map((e) => e[1]);
+        el.setAttribute("data-villa-map", String(mapPos.length));
+        planned = -1e9; schedule();
+      }).catch(() => el.setAttribute("data-villa-map", "failed"));
+    }
     let stills = lightByQuery || reduce || !!nav.connection?.saveData || /(^|\b)(2g|3g)\b/.test(nav.connection?.effectiveType ?? "");
     const setMode = () => el.setAttribute("data-villa-mode", stills ? "stills" : VILLA_SOURCE.placeholder ? "placeholder" : "film");
     setMode();
@@ -91,8 +111,14 @@ export function VillaStage() {
     // the phone's file for a position: with `x2` inside the test leg the half-step file (position 189 = f-001, 189.5 = f-002, …), else
     // the frame of the set. Positions outside the leg are whole frames (the position is rounded in `paint` before it gets here).
     const phoneSrc = (w: number, pos: number): string => {
+      if (mapLive()) return VILLA_SOURCE.phone.mapSrc(w, mapName[mapIdx(pos)]);
       if (x2On && pos >= X2.from && pos <= X2.to) return `${X2.dir}/${w}/f-${String(Math.round((pos - X2.from) * 2) + 1).padStart(3, "0")}.webp`;
       return VILLA_SOURCE.phone.src(w, Math.round(pos));
+    };
+    /** the position `d` plan steps away from `pos` (d may be negative): the table's neighbouring entry in map mode, else d × the plan step */
+    const stepPos = (pos: number, d: number): number => {
+      if (mapLive()) { const i = mapIdx(pos) + d; return i < 0 || i >= mapPos.length ? NaN : mapPos[i]; }
+      return pos + d * (x2On && portrait() ? 0.5 : 1);
     };
     const urlFor = (frame: number): string => {
       frame = snapHalf(frame);
@@ -184,8 +210,8 @@ export function VillaStage() {
     const inWindow = (f: number) => Math.abs(f - curFrame) <= VILLA_BUDGET.decodeWindow / 2;
     /** `?ride=probe`: how many positions in the scroll direction, counted from the current one, lie decoded and ready (stops at the first gap) */
     const readyAhead = (): number => {
-      let n = 0; const st = planStep();
-      for (let f = curFrame + st * planDir; f >= 1 && f <= VILLA_FRAMES.total && n < 99; f += st * planDir) { if (!bitmaps.has(urlFor(f))) break; n++; }
+      let n = 0;
+      for (let d = 1; n < 99; d++) { const f = stepPos(curFrame, d * planDir); if (!(f >= 1 && f <= VILLA_FRAMES.total) || !bitmaps.has(urlFor(f))) break; n++; }
       return n;
     };
     let worker: Worker | null = null;
@@ -265,16 +291,17 @@ export function VillaStage() {
         // rest of the prefetch window. Only what the page does not hold decoded.
         const seen = new Set<string>();
         const decodeL: string[] = [], fetchL: string[] = [];
-        const want = (f: number, list: string[]) => { if (f < 1 || f > VILLA_FRAMES.total) return; const u = urlFor(f); if (seen.has(u)) return; seen.add(u); if (!bitmaps.has(u)) list.push(u); };
+        const want = (f: number, list: string[]) => { if (!(f >= 1 && f <= VILLA_FRAMES.total)) return; const u = urlFor(f); if (seen.has(u)) return; seen.add(u); if (!bitmaps.has(u)) list.push(u); };
         // 12.12.: the phone at rest asks for the sharp file of the frame it stands on, before everything else
         const su = !moving() ? sharpUrl(frame) : null;
         if (su && !bitmaps.has(su)) { seen.add(su); decodeL.push(su); }
         want(frame, decodeL);
         // Preview 5: decode `aheadN` positions forward and BEHIND back (the forward ones first), fetch the rest of the prefetch window
-        const st = planStep();
-        if (!stills) { for (let d = st; d <= aheadN; d += st) want(frame + d * planDir, decodeL); for (let d = st; d <= BEHIND; d += st) want(frame - d * planDir, decodeL); }
-        for (const s of VILLA_STOPS) want(s.held[0], decodeL);
-        if (!stills) { for (let d = aheadN + st; d <= VILLA_BUDGET.prefetch; d += st) want(frame + d * planDir, fetchL); for (let d = BEHIND + st; d <= VILLA_BUDGET.prefetch / 2; d += st) want(frame - d * planDir, fetchL); }
+        // the steps are plan steps: whole frames, half frames in the x2 leg, the table's entries in map mode (stepPos)
+        const n = (d: number) => Math.round(d / planStep());
+        if (!stills) { for (let d = 1; d <= n(aheadN); d++) want(stepPos(frame, d * planDir), decodeL); for (let d = 1; d <= n(BEHIND); d++) want(stepPos(frame, -d * planDir), decodeL); }
+        for (const s of VILLA_STOPS) want(nearestPos(s.held[0]), decodeL);
+        if (!stills) { for (let d = n(aheadN) + 1; d <= n(VILLA_BUDGET.prefetch); d++) want(stepPos(frame, d * planDir), fetchL); for (let d = n(BEHIND) + 1; d <= n(VILLA_BUDGET.prefetch / 2); d++) want(stepPos(frame, -d * planDir), fetchL); }
         worker.postMessage({ type: "plan", decode: decodeL, fetch: fetchL, inFlight: VILLA_BUDGET.inFlight });
         return;
       }
@@ -292,8 +319,8 @@ export function VillaStage() {
       if (VILLA_SOURCE.placeholder) return; // nine files in total
       const keep = new Set<string>(VILLA_STOPS.map((s) => urlFor(s.held[0])));
       // Preview 5: the kept window is the planned one — `aheadN` forward, the old half window back (a direction change finds its frames)
-      const st = planStep(), back = Math.max(BEHIND, VILLA_BUDGET.decodeWindow / 2);
-      for (let d = -back; d <= aheadN; d += st) { const f = frame + d * planDir; if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f)); }
+      const back = Math.max(BEHIND, VILLA_BUDGET.decodeWindow / 2), n = (d: number) => Math.round(d / planStep());
+      for (let d = -n(back); d <= n(aheadN); d++) { const f = stepPos(frame, d * planDir); if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f)); }
       const su = sharpUrl(frame); if (su) keep.add(su); // 12.12.: the sharp file of the frame at rest stays; older sharp files go with the window
       // the last drawn bitmap stays (11.12.: it is what the canvas holds while the next frame is not there yet — never the ground)
       bitmaps.forEach((bm, url) => { if (!keep.has(url) && bm !== lastBm) { dropTex(bm); bm.close(); bitmaps.delete(url); } });
@@ -488,7 +515,9 @@ export function VillaStage() {
       const r0 = frameAt();
       // `x2` inside the test leg: the position rounded to the half frame (the file of the half step); everywhere else the whole frame
       const inX2 = x2On && portrait() && !stills && r0.fpos >= X2.from && r0.fpos <= X2.to;
-      const frame = inX2 ? Math.round(r0.fpos * 2) / 2 : snapHalf(r0.frame), { stop, stopIdx, next, t, ride } = r0;
+      // map mode: the table entry nearest to the continuous position is the frame (a position in the 240 count, fractional where 3D
+      // rendered in between); the stop table and the attributes keep the 240 count
+      const frame = mapLive() && !stills ? nearestPos(r0.fpos) : inX2 ? Math.round(r0.fpos * 2) / 2 : snapHalf(r0.frame), { stop, stopIdx, next, t, ride } = r0;
       curFrame = frame;
       // the look-ahead follows the speed: ~0.8 s of scroll at the ride's px per frame, between AHEAD_MIN and AHEAD_MAX
       if (spans.length) { const pxPerFrame = Math.max(1, (spans[spans.length - 1].bottom - spans[0].top) / VILLA_FRAMES.total); aheadN = Math.max(AHEAD_MIN, Math.min(AHEAD_MAX, Math.round((vel * 0.8) / pxPerFrame))); }
@@ -528,7 +557,7 @@ export function VillaStage() {
           lastDrawn = drawKey;
           el.setAttribute("data-villa-drawn", String(drawnFrame));
           el.setAttribute("data-villa-sharp", sbm ? "yes" : "no");
-          if (probeOn) { const u = sbm ? sharp! : bm ? url : ""; stats.file = `${u.replace(/^.*\/media\/villa(-m(-x2test)?)?\//, "").replace(".webp", "")} ${use.width}×${use.height}`; stats.bytes = bytesOf.get(u) ?? 0; }
+          if (probeOn) { const u = sbm ? sharp! : bm ? url : ""; stats.file = `${u.replace(/^.*\/media\/villa(-m(-x2test)?|-ma)?\//, "").replace(".webp", "")} ${use.width}×${use.height}`; stats.bytes = bytesOf.get(u) ?? 0; }
         }
         force = false;
       }

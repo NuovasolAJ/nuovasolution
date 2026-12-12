@@ -42,6 +42,11 @@ export const VILLA_SOURCE = {
     widths: [540, 810, 1080] as const,
     frame: { width: 1080, height: 1920 } as const,
     src: (width: number, frame: number) => `/media/villa-m/${width}/f-${String(frame).padStart(3, "0")}.webp`,
+    /** 12.12.: 3D's adaptive set (scripts/villa-adaptiv.mjs from `mobile_1080x1920_adaptiv/scroll_map.csv`): `map` lists every picture with
+     *  its position in the 240 count (`entries: [name, pos240][]`, sorted); the stage draws the picture nearest to the scroll position.
+     *  Read only with `?ride=map` until the owner's line; the stop table stays in the 240 count. */
+    map: "/media/villa-ma/map.json",
+    mapSrc: (width: number, name: string) => `/media/villa-ma/${width}/f-${name}.webp`,
   },
 };
 
