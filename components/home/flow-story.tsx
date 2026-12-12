@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 /**
  * "Cómo funciona" as the product's own story (the owner's correction order of 16.11.2026, point 5; REFERENZEN §6 "scroll story"):
  * the four steps of Copy's flow (lib/content/home-1103.ts) on the left, and on the right ONE product frame in which the pieces of
- * Laura's WhatsApp enquiry accumulate as the reader scrolls — the message arrives, the reply appears, the record fills, the priority
+ * Carina's WhatsApp enquiry accumulate as the reader scrolls — the message arrives, the reply appears, the record fills, the priority
  * and the next task stand. The pieces are the demonstration's own data (lib/content/home-demo.ts), so the story and the demo never
  * disagree. On a narrow window every step carries its piece under it (no sticky frame). With reduced motion and without JavaScript
  * everything stands at once, and no step is ever so pale that it looks switched off.

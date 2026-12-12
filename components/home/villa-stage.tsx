@@ -42,7 +42,10 @@ export function VillaStage() {
 
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const nav = navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } };
-    let stills = reduce || !!nav.connection?.saveData || /(^|\b)(2g|3g)\b/.test(nav.connection?.effectiveType ?? "");
+    // 12.12. (the owner's iPhone 11, "voll laggy"): `?ride=stills` switches the same build to the light version — one held frame per stop, a
+    // cut instead of the move — so the owner compares both on the same device; nothing else differs between the two
+    const lightByQuery = new URLSearchParams(window.location.search).get("ride") === "stills";
+    let stills = lightByQuery || reduce || !!nav.connection?.saveData || /(^|\b)(2g|3g)\b/.test(nav.connection?.effectiveType ?? "");
     const setMode = () => el.setAttribute("data-villa-mode", stills ? "stills" : VILLA_SOURCE.placeholder ? "placeholder" : "film");
     setMode();
 
@@ -58,10 +61,22 @@ export function VillaStage() {
     // 10.12.: under 1024 px the phone draws 3D's portrait set (VILLA_PHONE_SET "portrait"); the caches are keyed by URL, so a window that
     // crosses 1024 px simply loads the other set
     const portrait = () => VILLA_PHONE_SET === "portrait" && window.innerWidth < 1024;
+    // 12.12. (the owner's iPhone 11, "voll laggy"; Audit's attempt list): while the phone scrolls, the picture is the smallest set (540 wide — at
+    // DPR 2 `needW` would pick 810, a 2.25× bigger bitmap per frame); once the scroll has rested ~¼ s the frame at rest is sharpened to the set
+    // `needW` picks, one file, through the worker's plan. Prefetch, decode window and trim all work on the small set; the sharp frame comes extra.
+    const LOW_W = VILLA_SOURCE.phone.widths[0];
+    let lastScrollAt = 0;
+    const moving = () => performance.now() - lastScrollAt < 220;
     const urlFor = (frame: number): string => {
       if (VILLA_SOURCE.placeholder) return VILLA_SOURCE.placeholderSrc(VILLA_STOPS[stopOf(frame)].placeholder, pickWidth(VILLA_SOURCE.placeholderWidths, needW()));
-      if (portrait()) return VILLA_SOURCE.phone.src(pickWidth(VILLA_SOURCE.phone.widths, needW()), frame);
+      if (portrait()) return VILLA_SOURCE.phone.src(LOW_W, frame);
       return VILLA_SOURCE.src(pickWidth(VILLA_SOURCE.widths, needW()), frame);
+    };
+    /** the sharp file of a frame on the phone (null where the small set already is the right one, or off the phone) */
+    const sharpUrl = (frame: number): string | null => {
+      if (VILLA_SOURCE.placeholder || !portrait()) return null;
+      const w = pickWidth(VILLA_SOURCE.phone.widths, needW());
+      return w === LOW_W ? null : VILLA_SOURCE.phone.src(w, frame);
     };
     // Two caches, keyed by URL (in placeholder mode every frame of a stop is the same file): the compressed files (`blobs`, fetched
     // once per visit, ~25–60 kB each — the whole set is 4–11 MB depending on the width) and the decoded bitmaps (`bitmaps`, only a window
@@ -158,6 +173,9 @@ export function VillaStage() {
         const seen = new Set<string>();
         const decodeL: string[] = [], fetchL: string[] = [];
         const want = (f: number, list: string[]) => { if (f < 1 || f > VILLA_FRAMES.total) return; const u = urlFor(f); if (seen.has(u)) return; seen.add(u); if (!bitmaps.has(u)) list.push(u); };
+        // 12.12.: the phone at rest asks for the sharp file of the frame it stands on, before everything else
+        const su = !moving() ? sharpUrl(frame) : null;
+        if (su && !bitmaps.has(su)) { seen.add(su); decodeL.push(su); }
         want(frame, decodeL);
         if (!stills) for (let d = 1; d <= VILLA_BUDGET.decodeWindow / 2; d++) { want(frame + d * planDir, decodeL); want(frame - d * planDir, decodeL); }
         for (const s of VILLA_STOPS) want(s.held[0], decodeL);
@@ -179,6 +197,7 @@ export function VillaStage() {
       if (VILLA_SOURCE.placeholder) return; // nine files in total
       const keep = new Set<string>(VILLA_STOPS.map((s) => urlFor(s.held[0])));
       for (let f = frame - VILLA_BUDGET.decodeWindow / 2; f <= frame + VILLA_BUDGET.decodeWindow / 2; f++) if (f >= 1 && f <= VILLA_FRAMES.total) keep.add(urlFor(f));
+      const su = sharpUrl(frame); if (su) keep.add(su); // 12.12.: the sharp file of the frame at rest stays; older sharp files go with the window
       // the last drawn bitmap stays (11.12.: it is what the canvas holds while the next frame is not there yet — never the ground)
       bitmaps.forEach((bm, url) => { if (!keep.has(url) && bm !== lastBm) { bm.close(); bitmaps.delete(url); } });
       if (worker) return; // the worker decodes the window from the plan
@@ -246,9 +265,10 @@ export function VillaStage() {
     };
 
     // ---------- draw ----------
-    const fit = () => {
+    const fit = (): boolean => {
       const w = Math.ceil(window.innerWidth * dpr), h = Math.ceil(window.innerHeight * dpr);
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; return true; }
+      return false;
     };
     // 08.12., the owner's §5 (phones): at the end of the ride the picture settles into a full-width 4:5 picture under the header — the whole
     // pool logo inside (3D: 36–65 % x of the frame; a 4:5 crop of the 16:9 frame shows ~45 % of its width on a 390 px phone) — and the
@@ -289,16 +309,20 @@ export function VillaStage() {
       if (b !== lastBand) { lastBand = b; if (b) el.setAttribute("data-villa-band", b); else el.removeAttribute("data-villa-band"); el.setAttribute("data-villa-draw", b ? "band" : "cover"); }
     };
     let lastStop = -1, lastDrawn = "", lastHeld: boolean | null = null, lastRide = "";
-    // 11.12.: the bitmap on the canvas right now and its frame. The canvas is painted on EVERY paint (a draw costs 0.0 ms, measured) — a
-    // browser that drops the canvas's content (iOS under memory pressure, a tab switch) gets it back at the next scroll, wake-up or the
-    // 1 s keep-alive; and while the requested frame is not decoded yet the LAST drawn picture stays, never the stop's still, never the ground.
+    // 11.12.: the bitmap on the canvas right now and its frame. A browser that drops the canvas's content (iOS under memory pressure, a tab
+    // switch) gets it back at the next wake-up or the 1 s keep-alive; and while the requested frame is not decoded yet the LAST drawn
+    // picture stays, never the stop's still, never the ground.
     let lastBm: ImageBitmap | null = null, drawnFrame = -1;
+    // 12.12. (the owner's iPhone 11): the canvas is NOT redrawn when neither the bitmap nor the crop changed — on a phone a draw is a
+    // full-window backing store (780×1690 px at DPR 2) handed to the compositor on every scroll step; the 1 s keep-alive, a wake-up and a
+    // resize still force a draw (`force`), so a dropped canvas comes back as before
+    let force = false;
     const heroContent = document.querySelector<HTMLElement>(".hf .hf-content"), heroEdge = document.querySelector<HTMLElement>(".hf .hf-edge");
     // 12.12. (the owner's phone look of 11.12., point 7): the caption on the picture ("Visita en curso · 11:40", outside .hf-content) leaves with the edge
     const heroMark = document.querySelector<HTMLElement>(".hf .hf-mark");
     const paint = () => {
       if (!spans.length) return;
-      fit();
+      if (fit()) force = true;
       const { frame, stop, stopIdx, next, t, ride } = frameAt();
       curFrame = frame;
       const url = urlFor(frame);
@@ -321,13 +345,18 @@ export function VillaStage() {
         lastDrawn = `${url}|${t.toFixed(2)}`;
       } else {
         // the requested frame, or — not decoded yet — the last drawn picture, or (first paint only) the nearest held frame that is there
-        const use = bm ?? lastBm ?? bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0])) ?? null;
+        // 12.12.: at rest the phone draws the sharp file of the frame when it is there (asked for by `plan`), otherwise the small one
+        const sharp = bm && !moving() ? sharpUrl(frame) : null;
+        const sbm = sharp ? bitmaps.get(sharp) ?? null : null;
+        const use = sbm ?? bm ?? lastBm ?? bitmaps.get(urlFor(stop.held[0])) ?? bitmaps.get(urlFor(VILLA_STOPS[0].held[0])) ?? null;
         if (use) {
-          cover(use, 1, band, closingTop, fx);
+          if (force || use !== lastBm || drawKey !== lastDrawn) cover(use, 1, band, closingTop, fx);
           if (use !== lastBm) { lastBm = use; drawnFrame = bm ? frame : use === bitmaps.get(urlFor(stop.held[0])) ? stop.held[0] : VILLA_STOPS[0].held[0]; }
           lastDrawn = drawKey;
           el.setAttribute("data-villa-drawn", String(drawnFrame));
+          el.setAttribute("data-villa-sharp", sbm ? "yes" : "no");
         }
+        force = false;
       }
       el.setAttribute("data-villa-frame", String(frame));
       el.setAttribute("data-villa-t", t.toFixed(2));
@@ -373,19 +402,26 @@ export function VillaStage() {
     else { load(VILLA_STOPS[0].held[0]).then(() => { measure(); paint(); plan(frameAt().frame); }); schedule(); }
     const t1 = setTimeout(onResize, 600), t2 = setTimeout(onResize, 2000);
     const ro = new ResizeObserver(onResize); ro.observe(document.body);
-    window.addEventListener("scroll", schedule, { passive: true });
+    // 12.12.: the scroll stamps `lastScrollAt` (the phone's small/sharp choice) and, once it has rested, re-plans so the sharp frame is asked for
+    let settle = 0;
+    const onScroll = () => {
+      lastScrollAt = performance.now();
+      schedule();
+      if (portrait()) { window.clearTimeout(settle); settle = window.setTimeout(() => { plan(curFrame); schedule(); }, 240); }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     // 11.12.: the canvas is painted again when the page comes back into view, after a back/forward return, on focus, and once a second
-    // while visible (0.0 ms per draw) — a dropped canvas never stays empty
-    const wake = () => schedule();
+    // while visible — a dropped canvas never stays empty (12.12.: these are the forced draws, every other paint draws only on a change)
+    const wake = () => { force = true; schedule(); };
     document.addEventListener("visibilitychange", wake); window.addEventListener("pageshow", wake); window.addEventListener("focus", wake);
-    const keep = setInterval(() => { if (document.visibilityState === "visible") schedule(); }, 1000);
+    const keep = setInterval(() => { if (document.visibilityState === "visible") wake(); }, 1000);
     // a failing frame set falls back to the stills (the held frames) for the rest of the visit
     const onFail = () => { if (failed.size >= 3 && !stills) { stills = true; setMode(); } };
     const fo = new MutationObserver(onFail); fo.observe(el, { attributes: true, attributeFilter: ["data-villa-failed"] });
     return () => {
-      clearTimeout(t1); clearTimeout(t2); clearInterval(keep); ro.disconnect(); fo.disconnect();
-      window.removeEventListener("scroll", schedule); window.removeEventListener("resize", onResize);
+      clearTimeout(t1); clearTimeout(t2); clearInterval(keep); window.clearTimeout(settle); ro.disconnect(); fo.disconnect();
+      window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", wake); window.removeEventListener("pageshow", wake); window.removeEventListener("focus", wake);
       if (raf) cancelAnimationFrame(raf);
       worker?.terminate();

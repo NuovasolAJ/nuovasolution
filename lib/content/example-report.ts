@@ -54,13 +54,13 @@ export const exampleReport: Record<Locale, {
     openTitle: "Casos abiertos",
     openHead: { who: "Quién", what: "Qué pide", channel: "Canal", prio: "Prioridad", next: "Siguiente paso", state: "Estado" },
     open: [
-      { who: "Peter y Anna Keller", what: "valoración de una villa en Elviria", channel: "Email", prio: "Alta", next: "Proponer una fecha para la valoración", state: "Pendiente del equipo" }, // WORKING (owner 16.11. evening)
-      { who: "Sofía Lamas", what: "alquiler de larga temporada en Fuengirola desde enero", channel: "⟦sofia⟧", prio: "Media", next: "Enviar lo disponible", state: "Esperando su respuesta" },
-      { who: "Laura Serrano", what: "piso de 2 dormitorios en Estepona, hasta 320.000 €", channel: "WhatsApp", prio: "Alta", next: "Visita del jueves a las 10:00", state: "Visita acordada" },
-      { who: "Carmen Ortega", what: "valoración de su piso en Fuengirola", channel: "Email", prio: "Alta", next: "Proponer una fecha", state: "Abierta" },
+      { who: "Propietarios de Elviria", what: "valoración de una villa en Elviria", channel: "Email", prio: "Alta", next: "Proponer una fecha para la valoración", state: "Pendiente del equipo" }, // WORKING (owner 16.11. evening)
+      { who: "Maria G.", what: "alquiler de larga temporada en Fuengirola desde enero", channel: "⟦sofia⟧", prio: "Media", next: "Enviar lo disponible", state: "Esperando su respuesta" },
+      { who: "Carina D.", what: "piso de 2 dormitorios en Estepona, hasta 320.000 €", channel: "WhatsApp", prio: "Alta", next: "Visita del jueves a las 10:00", state: "Visita acordada" },
+      { who: "Alejandro J.", what: "valoración de su piso en Fuengirola", channel: "Email", prio: "Alta", next: "Proponer una fecha", state: "Abierta" },
     ],
     nextTitle: "Qué toca hacer",
-    next: ["Proponer a los Keller una fecha para la valoración.", "Enviar a Sofía lo disponible en alquiler desde enero.", "Recordar a Laura la visita del jueves a las 10:00."],
+    next: ["Proponer a los propietarios de Elviria una fecha para la valoración.", "Enviar a Maria lo disponible en alquiler desde enero.", "Recordar a Carina la visita del jueves a las 10:00."],
     basis: "Base: consultas registradas en NuovaSolution, de lunes a domingo. Respondida no es lo mismo que entregada: el informe no mide lo que llega al cliente.",
     ctaTitle: "Míralo con los datos de tu agencia",
     ctaLine: "El informe de tu agencia se crea con tus consultas; no hay cifras que rellenar.",
@@ -97,13 +97,13 @@ export const exampleReport: Record<Locale, {
     openTitle: "Open cases",
     openHead: { who: "Who", what: "What they ask", channel: "Channel", prio: "Priority", next: "Next step", state: "State" },
     open: [
-      { who: "Peter and Anna Keller", what: "valuation of a villa in Elviria", channel: "E-mail", prio: "High", next: "Propose a date for the valuation", state: "Pending with the team" },
-      { who: "Sofía Lamas", what: "long-term rental in Fuengirola from January", channel: "⟦sofia⟧", prio: "Medium", next: "Send what is available", state: "Waiting for her reply" },
-      { who: "Laura Serrano", what: "two-bedroom flat in Estepona, up to €320,000", channel: "WhatsApp", prio: "High", next: "Thursday's 10:00 viewing", state: "Viewing agreed" },
-      { who: "Carmen Ortega", what: "valuation of her flat in Fuengirola", channel: "E-mail", prio: "High", next: "Propose a date", state: "Open" },
+      { who: "Owners in Elviria", what: "valuation of a villa in Elviria", channel: "E-mail", prio: "High", next: "Propose a date for the valuation", state: "Pending with the team" },
+      { who: "Maria G.", what: "long-term rental in Fuengirola from January", channel: "⟦sofia⟧", prio: "Medium", next: "Send what is available", state: "Waiting for her reply" },
+      { who: "Carina D.", what: "two-bedroom flat in Estepona, up to €320,000", channel: "WhatsApp", prio: "High", next: "Thursday's 10:00 viewing", state: "Viewing agreed" },
+      { who: "Alejandro J.", what: "valuation of his flat in Fuengirola", channel: "E-mail", prio: "High", next: "Propose a date", state: "Open" },
     ],
     nextTitle: "What to do next",
-    next: ["Propose the Kellers a date for the valuation.", "Send Sofía what is available to rent from January.", "Remind Laura of Thursday's 10:00 viewing."],
+    next: ["Propose a date to the owners in Elviria for the valuation.", "Send Maria what is available to rent from January.", "Remind Carina of Thursday's 10:00 viewing."],
     basis: "Basis: enquiries recorded in NuovaSolution, Monday to Sunday. Answered is not the same as delivered: the report does not measure what reaches the customer.",
     ctaTitle: "See it with your agency's data",
     ctaLine: "Your agency's report is built from your enquiries; there are no figures to fill in.",
@@ -116,5 +116,5 @@ export const exampleReport: Record<Locale, {
 export const exampleChannels = (locale: Locale) => home1103.report.channels(locale);
 /** The three insights (the home page's). */
 export const exampleInsights = (locale: Locale) => home1103.report.insights(locale);
-/** Sofía's channel in the open cases (Copy §22: the web form). */
+/** Maria's channel in the open cases (Copy §22: the web form). */
 export const sofiaChannel = (locale: Locale): string => (locale === "es" ? "Formulario web" : "Web form");

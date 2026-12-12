@@ -1,0 +1,80 @@
+{
+ "paper": {
+  "display": "block",
+  "mt": "0px",
+  "mb": "0px",
+  "pt": "0px",
+  "pb": "0px",
+  "h": 1922,
+  "top": -684
+ },
+ "kids": [
+  {
+   "tag": "DIV",
+   "cls": "rep-paper-head",
+   "display": "flex",
+   "mt": "0px",
+   "mb": "0px",
+   "pt": "14px",
+   "pb": "14px",
+   "h": 105,
+   "top": -683
+  },
+  {
+   "tag": "UL",
+   "cls": "rep-cards",
+   "display": "grid",
+   "mt": "0px",
+   "mb": "0px",
+   "pt": "0px",
+   "pb": "8px",
+   "h": 511,
+   "top": -578
+  },
+  {
+   "tag": "SECTION",
+   "cls": "cmpb",
+   "display": "block",
+   "mt": "0px",
+   "mb": "0px",
+   "pt": "24px",
+   "pb": "22px",
+   "h": 1304,
+   "top": -67
+  }
+ ],
+ "ulKids": [
+  {
+   "cls": "rep-card",
+   "display": "grid",
+   "mt": "0px",
+   "mb": "0px",
+   "pt": "12px",
+   "pb": "10px",
+   "h": 150,
+   "top": -578
+  },
+  {
+   "cls": "rep-card",
+   "display": "grid",
+   "mt": "0px",
+   "mb": "0px",
+   "pt": "12px",
+   "pb": "10px",
+   "h": 129,
+   "top": -418
+  },
+  {
+   "cls": "rep-card",
+   "display": "grid",
+   "mt": "0px",
+   "mb": "0px",
+   "pt": "12px",
+   "pb": "10px",
+   "h": 204,
+   "top": -279
+  }
+ ],
+ "ulScrollH": 511,
+ "ulClientH": 511
+}

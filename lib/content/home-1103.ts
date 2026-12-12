@@ -105,20 +105,20 @@ export const home1103 = {
         title: T("Consultas de hoy", "Today's enquiries"),
         rows: {
           es: [
-            { who: "Laura Serrano", channel: "WhatsApp · 11:20", p: "Alta", why: "pide zona, presupuesto y visita" },
-            { who: "Carmen Ortega", channel: "Email · 11:24", p: "Alta", why: "propietaria que quiere vender y pide cita" },
-            { who: "Sofía Lamas", channel: "⟦sofia⟧ · 11:31", p: "Media", why: "alquiler con zona y presupuesto, sin fecha" },
+            { who: "Carina D.", channel: "WhatsApp · 11:20", p: "Alta", why: "pide zona, presupuesto y visita" },
+            { who: "Alejandro J.", channel: "Email · 11:24", p: "Alta", why: "propietario que quiere vender y pide cita" },
+            { who: "Maria G.", channel: "⟦sofia⟧ · 11:31", p: "Media", why: "alquiler con zona y presupuesto, sin fecha" },
           ],
           en: [
-            { who: "Laura Serrano", channel: "WhatsApp · 11:20", p: "High", why: "names area, budget and a viewing" },
-            { who: "Carmen Ortega", channel: "E-mail · 11:24", p: "High", why: "an owner who wants to sell and asks for a visit" },
-            { who: "Sofía Lamas", channel: "⟦sofia⟧ · 11:31", p: "Medium", why: "a rental with area and budget, no date" },
+            { who: "Carina D.", channel: "WhatsApp · 11:20", p: "High", why: "names area, budget and a viewing" },
+            { who: "Alejandro J.", channel: "E-mail · 11:24", p: "High", why: "an owner who wants to sell and asks for a visit" },
+            { who: "Maria G.", channel: "⟦sofia⟧ · 11:31", p: "Medium", why: "a rental with area and budget, no date" },
           ],
         },
-        /** Sofía's channel (Copy §22): the form sends her enquiry at 11:31. */
+        /** Maria's channel (Copy §22): the form sends her enquiry at 11:31. */
         sofia: (locale: Locale): string => (locale === "es" ? "Formulario web" : "Web form"),
         /** The alert row (§18 S-4). */
-        alert: T("Aviso enviado a Elena · 11:21 · Laura Serrano, prioridad alta", "Alert sent to Elena · 11:21 · Laura Serrano, high priority"),
+        alert: T("Aviso enviado a Rafael · 11:21 · Carina D., prioridad alta", "Alert sent to Rafael · 11:21 · Carina D., high priority"),
       },
       reply: {
         title: T("Respondidas hoy", "Answered today"),
@@ -126,18 +126,18 @@ export const home1103 = {
           es: [
             { t: "23:40", ch: "WhatsApp", who: "Mónica R.", what: "Ático en Benalmádena, hasta 280.000 €", s: "Respondida 23:41" },
             { t: "07:15", ch: "Email", who: "Tomás V.", what: "Vender piso en Mijas, pide valoración", s: "Respondida 07:16" },
-            { t: "11:20", ch: "WhatsApp", who: "Laura S.", what: "2 dormitorios en Estepona, hasta 320.000 €", s: "Respondida 11:21" },
+            { t: "11:20", ch: "WhatsApp", who: "Carina S.", what: "2 dormitorios en Estepona, hasta 320.000 €", s: "Respondida 11:21" },
           ],
           en: [
             { t: "23:40", ch: "WhatsApp", who: "Mónica R.", what: "Penthouse in Benalmádena, up to €280,000", s: "Answered 23:41" },
             { t: "07:15", ch: "E-mail", who: "Tomás V.", what: "Selling a flat in Mijas, asks for a valuation", s: "Answered 07:16" },
-            { t: "11:20", ch: "WhatsApp", who: "Laura S.", what: "2 bedrooms in Estepona, up to €320,000", s: "Answered 11:21" },
+            { t: "11:20", ch: "WhatsApp", who: "Carina S.", what: "2 bedrooms in Estepona, up to €320,000", s: "Answered 11:21" },
           ],
         },
         foot: T("Hora en que salió cada respuesta", "Time each reply was sent"), // Copy 1108 §5 T-1
       },
       record: {
-        title: T("Ficha de Laura", "Laura's record"),
+        title: T("Ficha de Carina", "Carina's record"),
         fields: {
           es: [["Intención", "compra"], ["Zona", "Estepona"], ["Dormitorios", "2"], ["Presupuesto", "hasta 320.000 €"], ["Idioma", "español"], ["Canal", "WhatsApp"], ["Visita", "la pide para la semana que viene"]],
           en: [["Intent", "buying"], ["Area", "Estepona"], ["Bedrooms", "2"], ["Budget", "up to €320,000"], ["Language", "Spanish"], ["Channel", "WhatsApp"], ["Viewing", "asked for next week"]],
@@ -149,17 +149,17 @@ export const home1103 = {
       origin: {
         title: T("Canal de origen", "Channel of origin"),
         rows: {
-          es: [{ who: "Laura Serrano", what: "Piso de 2 dormitorios en Estepona", origin: "WhatsApp" }, { who: "Carmen Ortega", what: "Valoración de su piso en Fuengirola", origin: "Email" }, { who: "Peter y Anna Keller", what: "Valoración de una villa en Elviria", origin: "Email" }],
-          en: [{ who: "Laura Serrano", what: "Two-bedroom flat in Estepona", origin: "WhatsApp" }, { who: "Carmen Ortega", what: "Valuation of her flat in Fuengirola", origin: "E-mail" }, { who: "Peter and Anna Keller", what: "Valuation of a villa in Elviria", origin: "E-mail" }],
+          es: [{ who: "Carina D.", what: "Piso de 2 dormitorios en Estepona", origin: "WhatsApp" }, { who: "Alejandro J.", what: "Valoración de su piso en Fuengirola", origin: "Email" }, { who: "Propietarios de Elviria", what: "Valoración de una villa en Elviria", origin: "Email" }],
+          en: [{ who: "Carina D.", what: "Two-bedroom flat in Estepona", origin: "WhatsApp" }, { who: "Alejandro J.", what: "Valuation of his flat in Fuengirola", origin: "E-mail" }, { who: "Owners in Elviria", what: "Valuation of a villa in Elviria", origin: "E-mail" }],
         },
         adsRows: {
-          es: [{ who: "Inés Navarro", what: "Piso con terraza en Estepona · EST-204", origin: "Portal" }, { who: "Daniel Ruiz", what: "Adosado en Mijas", origin: "Anuncio" }],
-          en: [{ who: "Inés Navarro", what: "Flat with terrace in Estepona · EST-204", origin: "Portal" }, { who: "Daniel Ruiz", what: "Townhouse in Mijas", origin: "Ad" }],
+          es: [{ who: "Maria G.", what: "Piso con terraza en Estepona · EST-204", origin: "Portal" }, { who: "Rafael D.", what: "Adosado en Mijas", origin: "Anuncio" }],
+          en: [{ who: "Maria G.", what: "Flat with terrace in Estepona · EST-204", origin: "Portal" }, { who: "Rafael D.", what: "Townhouse in Mijas", origin: "Ad" }],
         },
       },
       /** The Kellers' record (Copy 88143c1 §2.3, the owner's week of 16.11.: all 25 in Spanish): they write in Spanish and get the automatic reply; the language rule stays on the page through L-1/L-2; a German example may return as its own scene when `otherLanguages` goes live. */
       language: {
-        title: T("Ficha de Peter y Anna Keller", "Peter and Anna Keller's record"),
+        title: T("Ficha de los propietarios de Elviria", "Record of the owners in Elviria"),
         fields: {
           es: [["Intención", "vender"], ["Zona", "Marbella · Elviria"], ["Inmueble", "villa"], ["Idioma", "español"], ["Respuesta", "automática"]], // Copy 51e32c1 L6
           en: [["Intent", "selling"], ["Area", "Marbella · Elviria"], ["Property", "villa"], ["Language", "Spanish"], ["Reply", "automatic"]],
@@ -175,56 +175,56 @@ export const home1103 = {
         note: T("En el buzón de tu agencia", "In your agency's mailbox"),
         rows: {
           es: [
-            { from: "Laura Serrano", subject: "Piso de 2 dormitorios en Estepona", label: "Visita" },
-            { from: "Carmen Ortega", subject: "Valoración de mi piso en Fuengirola", label: "Valoración" },
-            { from: "Sofía Lamas", subject: "Alquiler de larga temporada", label: "Alquiler" },
+            { from: "Carina D.", subject: "Piso de 2 dormitorios en Estepona", label: "Visita" },
+            { from: "Alejandro J.", subject: "Valoración de mi piso en Fuengirola", label: "Valoración" },
+            { from: "Maria G.", subject: "Alquiler de larga temporada", label: "Alquiler" },
           ],
           en: [
-            { from: "Laura Serrano", subject: "Two-bedroom flat in Estepona", label: "Viewing" },
-            { from: "Carmen Ortega", subject: "Valuation of my flat in Fuengirola", label: "Valuation" },
-            { from: "Sofía Lamas", subject: "Long-term rental", label: "Rental" },
+            { from: "Carina D.", subject: "Two-bedroom flat in Estepona", label: "Viewing" },
+            { from: "Alejandro J.", subject: "Valuation of my flat in Fuengirola", label: "Valuation" },
+            { from: "Maria G.", subject: "Long-term rental", label: "Rental" },
           ],
         },
       },
       matching: {
-        title: T("Encajan con Laura · de tu cartera", "Matches for Laura · from your portfolio"),
+        title: T("Encajan con Carina · de tu cartera", "Matches for Carina · from your portfolio"),
         because: T("Estepona · 2 dormitorios · hasta 320.000 €", "Estepona · 2 bedrooms · up to €320,000"),
         rows: {
           es: [{ ref: "EST-204", t: "Piso de 2 dormitorios con terraza", place: "Estepona · zona puerto", price: "315.000 €", fit: "zona, dormitorios, precio", photo: "/media/world/listing-est204.webp", alt: "Salón abierto a una terraza · foto de muestra" }, { ref: "EST-231", t: "Ático de 2 dormitorios con vistas", place: "Estepona · Seghers", price: "319.000 €", fit: "zona, dormitorios, precio", photo: "/media/world/listing-est231.webp", alt: "Edificio blanco con balcones · foto de muestra" }],
           en: [{ ref: "EST-204", t: "Two bedroom flat with terrace", place: "Estepona · marina area", price: "€315,000", fit: "area, bedrooms, price", photo: "/media/world/listing-est204.webp", alt: "Living room opening onto a terrace · sample photo" }, { ref: "EST-231", t: "Two bedroom penthouse with views", place: "Estepona · Seghers", price: "€319,000", fit: "area, bedrooms, price", photo: "/media/world/listing-est231.webp", alt: "White building with balconies · sample photo" }],
         },
-        action: T("Proponer a Laura", "Propose to Laura"),
+        action: T("Proponer a Carina", "Propose to Carina"),
         photoNote: T("Fotos de muestra", "Sample photos"),
       },
       followup: {
         title: T("Nuevo en tu cartera", "New in your portfolio"),
         listing: T("EST-240 · Piso de 2 dormitorios · Estepona · 309.000 €", "EST-240 · Two bedroom flat · Estepona · €309,000"),
         photo: "/media/world/listing-est240.webp",
-        fits: T("Encaja con Laura: zona, dormitorios y presupuesto", "Fits Laura: area, bedrooms and budget"),
-        permission: T("Permiso de Laura para avisos: sí · martes 11:23", "Laura's permission for updates: yes · Tuesday 11:23"),
+        fits: T("Encaja con Carina: zona, dormitorios y presupuesto", "Fits Carina: area, bedrooms and budget"),
+        permission: T("Permiso de Carina para avisos: sí · martes 11:23", "Carina's permission for updates: yes · Tuesday 11:23"),
         action: T("Enviar la propuesta por email", "Send the proposal by e-mail"),
         noPermission: T("Sin permiso no se envía nada.", "Without permission nothing is sent."),
       },
       team: {
-        title: T("Elena · miércoles", "Elena · Wednesday"),
+        title: T("Rafael · miércoles", "Rafael · Wednesday"),
         rows: {
-          es: [{ kind: "Visita pedida", who: "Laura Serrano · WhatsApp", why: "nombró inmueble, zona y presupuesto", step: "Proponerle día y hora", state: "Abierta" }, { kind: "Valoración", who: "Carmen Ortega · Email", why: "propietaria que pide cita esta semana", step: "Proponer una fecha", state: "Abierta" }, { kind: "Rellamada", who: "Álvaro Pons · Teléfono", why: "pidió que le llamen por la tarde", step: "Llamar a partir de las 16:00", state: "Tomada · Marcos" }],
-          en: [{ kind: "Viewing requested", who: "Laura Serrano · WhatsApp", why: "named a property, an area and a budget", step: "Propose a day and time", state: "Open" }, { kind: "Valuation", who: "Carmen Ortega · E-mail", why: "an owner asking for a visit this week", step: "Propose a date", state: "Open" }, { kind: "Callback", who: "Álvaro Pons · Phone", why: "asked to be called in the afternoon", state: "Taken · Marcos", step: "Call from 16:00" }],
+          es: [{ kind: "Visita pedida", who: "Carina D. · WhatsApp", why: "nombró inmueble, zona y presupuesto", step: "Proponerle día y hora", state: "Abierta" }, { kind: "Valoración", who: "Alejandro J. · Email", why: "propietario que pide cita esta semana", step: "Proponer una fecha", state: "Abierta" }, { kind: "Rellamada", who: "Maria G. · Teléfono", why: "pidió que le llamen por la tarde", step: "Llamar a partir de las 16:00", state: "Tomada · Antonio" }],
+          en: [{ kind: "Viewing requested", who: "Carina D. · WhatsApp", why: "named a property, an area and a budget", step: "Propose a day and time", state: "Open" }, { kind: "Valuation", who: "Alejandro J. · E-mail", why: "an owner asking for a visit this week", step: "Propose a date", state: "Open" }, { kind: "Callback", who: "Maria G. · Phone", why: "asked to be called in the afternoon", state: "Taken · Antonio", step: "Call from 16:00" }],
         },
         /* 12.12. (the owner's phone look of 11.12., point 8; Copy BEISPIELNAMEN_TOMAR §4): the whole action on the button, no "Demo" mark inside it
            (the Daily view already says it is an example); one line under the list says what the button does */
         take: T("Tomar la tarea", "Take the task"),
         takeHint: T("Pulsa «Tomar la tarea» para ver la app del equipo.", "Tap \"Take the task\" to see the team's app."),
         demo: T("Demo", "Demo"),
-        taken: T("Tomada · Elena", "Taken · Elena"),
-        assistant: T("Primero Laura: pidió visita y nombró zona y presupuesto.", "Laura first: she asked for a viewing and named an area and a budget."),
+        taken: T("Tomada · Rafael", "Taken · Rafael"),
+        assistant: T("Primero Carina: pidió visita y nombró zona y presupuesto.", "Carina first: she asked for a viewing and named an area and a budget."),
         /** The small Daily view (after the team's app, staff-v13): the list; the voice bar only while `dailyVoice` is live (§18 S-6). */
         daily: {
-          title: T("Tareas · Elena", "Tasks · Elena"),
+          title: T("Tareas · Rafael", "Tasks · Rafael"),
           app: T("La app del equipo", "The team's app"),
           sections: { es: ["Urgentes (1)", "Hoy (2)"], en: ["Urgent (1)", "Today (2)"] },
           question: T("¿Qué tengo hoy?", "What do I have today?"),
-          answer: T("Tienes 3 tareas. Primero Laura Serrano: pidió visita y nombró zona y presupuesto. Después la valoración de Carmen Ortega y la llamada a Álvaro Pons a partir de las 16:00.", "You have 3 tasks. Laura Serrano first: she asked for a viewing and named an area and a budget. Then Carmen Ortega's valuation and the call to Álvaro Pons from 16:00."),
+          answer: T("Tienes 2 tareas. Primero Carina D.: pidió visita y nombró zona y presupuesto. Después la valoración de Alejandro J. La llamada a Maria G. la ha tomado Antonio.", "You have 2 tasks. Carina D. first: she asked for a viewing and named an area and a budget. Then Alejandro J.'s valuation. Antonio has taken the call to Maria G."),
           mic: T("Pregunta en voz alta", "Ask out loud"),
           close: T("Cerrar", "Close"),
           note: T("Vista de ejemplo de la app del equipo", "Example view of the team's app"),
@@ -245,7 +245,7 @@ export const home1103 = {
         title: T("Semana del 26 oct al 1 nov", "Week of 26 Oct to 1 Nov"),
         figures: { es: [["Consultas recibidas", "25"], ["Respondidas", "25"], ["Visitas pedidas", "6"]], en: [["Enquiries received", "25"], ["Answered", "25"], ["Viewings asked for", "6"]] }, // 16.11. evening (owner): all 25 in Spanish — WORKING, Copy's figures
         nextTitle: T("Qué hacer ahora", "What to do now"),
-        next: T("Proponer a los Keller una fecha para la valoración.", "Propose a date to the Kellers for the valuation."),
+        next: T("Proponer a los propietarios de Elviria una fecha para la valoración.", "Propose a date to the owners in Elviria for the valuation."),
         link: T("Ver el informe completo", "See the full report"),
       },
     },
@@ -315,9 +315,9 @@ export const home1103 = {
       ],
     },
     openTitle: T("Sigue abierto", "Still open"),
-    open: { es: ["Peter y Anna Keller · valoración de una villa · falta proponer una fecha", "Sofía Lamas · alquiler desde enero · esperando su respuesta"], en: ["Peter and Anna Keller · villa valuation · a date still to propose", "Sofía Lamas · rental from January · waiting for her reply"] },
+    open: { es: ["Propietarios de Elviria · valoración de una villa · falta proponer una fecha", "Maria G. · alquiler desde enero · esperando su respuesta"], en: ["Owners in Elviria · villa valuation · a date still to propose", "Maria G. · rental from January · waiting for her reply"] },
     nextTitle: T("Qué hacer ahora", "What to do now"),
-    next: { es: ["Proponer a los Keller una fecha para la valoración.", "Recordar a Laura la visita del jueves a las 10:00."], en: ["Propose a date to the Kellers for the valuation.", "Remind Laura of Thursday's 10:00 viewing."] },
+    next: { es: ["Proponer a los propietarios de Elviria una fecha para la valoración.", "Recordar a Carina la visita del jueves a las 10:00."], en: ["Propose a date to the owners in Elviria for the valuation.", "Remind Carina of Thursday's 10:00 viewing."] },
     link: T("Ver el informe de ejemplo", "See the example report"),
     example: T("Datos de ejemplo", "Example data"),
   },
@@ -417,13 +417,13 @@ export const home1103 = {
       // and the proof without the handover.
       { key: "reminders", keys: ["reminders"] as ClaimKey[], handover: true, name: T("Si nadie la atiende, te avisamos", "If nobody takes it, we tell you"), line: T("Una hora sin respuesta: recordatorio al responsable. Dos horas: pasa a la siguiente persona. Cuenta el horario de tu agencia.", "One hour with no reply: a reminder to the person responsible. Two hours: it passes to the next person. Your agency's opening hours count."), // Copy 88b2d1a (after 6beb985 E-0)
         examples: [], // Copy 88b2d1a: the timeline IS the example
-        mark: T("Ejemplo · nombres ficticios", "Example · fictional names"),
+        mark: T("Ejemplo · datos ficticios", "Example · fictional data"),
         // Copy f13e4b6: E19 v2 runs in production since 20.11. 08:23Z, no real handover observed yet (Daily reports by 18:00) — the target proof names the 20.11., the public proof only the reminder until then
         proof: T("Recordatorio a la hora y aviso a las dos horas, probados en nuestra propia agencia el 19.11.", "Reminder after one hour and alert after two, tested in our own agency on 19.11."), // Copy 6beb985 E-0 (runs 195149/195288) // phone (Copy §10); the handover's observed run is Daily's open proof for Audit
         timeline: [
-          { time: "11:20", text: T("Laura pide una visita", "Laura asks for a viewing"), state: "open" as const },
-          { time: "12:20", text: T("Recordatorio a Marta", "Reminder to Marta"), state: "remind" as const },
-          { time: "13:20", text: T("Pasa a Carlos", "Passed to Carlos"), state: "escalate" as const, handover: true },
+          { time: "11:20", text: T("Carina pide una visita", "Carina asks for a viewing"), state: "open" as const },
+          { time: "12:20", text: T("Recordatorio a Antonio", "Reminder to Antonio"), state: "remind" as const },
+          { time: "13:20", text: T("Pasa a Rafael", "Passed to Rafael"), state: "escalate" as const, handover: true },
         ] },
     ],
   },

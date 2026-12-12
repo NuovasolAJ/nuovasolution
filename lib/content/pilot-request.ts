@@ -11,7 +11,8 @@ import { brief1120 } from "@/lib/content/brief-1120";
 type L = Record<Locale, string>;
 const T = (es: string, en: string): L => ({ es, en });
 
-export type PilotInterest = "trial" | "demo" | "talk" | "contract" | "model3d" | "other";
+// 12.12. (Copy 8b1ab28 §3.2, Audit's YES): no "demo" interest any more — `interestFromQuery` still maps an old ?interes=demo link onto the plan's way
+export type PilotInterest = "trial" | "talk" | "contract" | "model3d" | "other";
 
 export const pilotRequest = {
   /** The card per interest (Copy stage 1 §3.3); the contract card names the plan. */

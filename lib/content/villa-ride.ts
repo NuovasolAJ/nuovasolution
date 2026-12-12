@@ -139,6 +139,8 @@ export const VILLA_PHONE: "cover" | "band" = "band";
 export const VILLA_SPREAD: "off" | "phone" = "phone";
 
 /** The engine's budget (draft §2): decoded bitmaps kept around the current frame, files prefetched to each side of it, parallel loads. */
-export const VILLA_BUDGET = { decodeWindow: 32, prefetch: 48, inFlight: 6, maxDpr: 2 } as const;
+// 12.12. (the owner's iPhone 11, "voll laggy"; Audit's attempt list): decode window 32 → 16 — half the decoded bitmaps held around the frame
+// (an 810×1440 bitmap is ~4.7 MB; 32 of them plus the nine held frames were ~190 MB on a phone that drops canvases under memory pressure)
+export const VILLA_BUDGET = { decodeWindow: 16, prefetch: 48, inFlight: 6, maxDpr: 2 } as const;
 
 export const stopIndex = (key: string) => VILLA_STOPS.findIndex((s) => s.key === key);

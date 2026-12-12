@@ -53,7 +53,7 @@ export default async function WeeklyPreviewPage({ params }: { params: { locale: 
           <div className="mx-auto max-w-[640px]">
             <p className="mb-4 inline-flex items-center gap-2 rounded-pill bg-[color:var(--accent-wash)] px-3 py-1 t-caption font-medium text-[color:var(--accent-ink)]" data-preview-demo>{demo}</p>
             <div className="stage overflow-hidden" data-preview-weekly>
-              <WeeklyEmail locale={locale} report={r.report} reportUrl={`${origin}${p("/app/reports")}`} agencyName="Demo Agency" logoUrl={`${origin}/images/logo-icon.png`} personName="Elena" />
+              <WeeklyEmail locale={locale} report={r.report} reportUrl={`${origin}${p("/app/reports")}`} agencyName="Demo Agency" logoUrl={`${origin}/images/logo-icon.png`} personName="Rafael" />
             </div>
           </div>
         </div>

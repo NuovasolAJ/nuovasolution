@@ -11,8 +11,8 @@ export const dynamic = "force-dynamic";
  */
 type Body = { agency?: string; name?: string; email?: string; phone?: string; interest?: string; message?: string; consent?: boolean; locale?: string; web?: string };
 
-// the owner's brief of 20.11. + Copy batch 1 §3.4: one request form with the plan's interest (trial = Essential, demo = Growth, enterprise = the conversation); the older values stay accepted
-const INTERESTS = new Set(["trial", "demo", "talk", "contract", "model3d", "other", "pilot"]);
+// the owner's brief of 20.11. + Copy batch 1 §3.4: one request form with the plan's interest (trial = Essential, contract = Growth since 11.12., talk = the Enterprise conversation); the older values stay accepted; 12.12.: "demo" is gone (Copy 8b1ab28 §3.2) — an old link lands on the plan's way in interestFromQuery before it reaches here, a raw "demo" posted here falls to "other"
+const INTERESTS = new Set(["trial", "talk", "contract", "model3d", "other", "pilot"]);
 const clean = (v: unknown, max: number): string => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 export async function POST(req: Request) {

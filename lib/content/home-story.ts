@@ -5,17 +5,17 @@ import type { Locale } from "@/lib/i18n/config";
  * one example enquiry, carried through six chapters that read in the normal scroll. Roles, names, properties and
  * the clock agree everywhere:
  *
- *   Tuesday 11:00–12:00  Marcos (agent) shows the villa EST-118 in Marbella; nobody is at the desk.
- *   Tuesday 11:20        Laura Serrano (buyer, Madrid) writes on WhatsApp about the flat EST-204: a question and her budget.
+ *   Tuesday 11:00–12:00  Antonio (agent) shows the villa EST-118 in Marbella; nobody is at the desk.
+ *   Tuesday 11:20        Carina D. (buyer, Madrid) writes on WhatsApp about the flat EST-204: a question and her budget.
  *   Tuesday 11:21        NuovaSolution answers from the listing's own data, asks one question, saves what she wants, updates her
  *                        record and alerts the team: an important enquiry (a property, an area and a budget named).
- *   Tuesday 11:23        Laura answers: to live all year; she would like to see it next week.
- *   Tuesday 11:24        Peter and Anna Keller (sellers, Elviria) write by email in German for a valuation: the reply is
+ *   Tuesday 11:23        Carina answers: to live all year; she would like to see it next week.
+ *   Tuesday 11:24        Owners in Elviria (sellers, Elviria) write by email in German for a valuation: the reply is
  *                        held as a draft for a person (the AI notice is approved in Spanish only).
- *   Tuesday 11:31        Sofía Lamas (tenant) sends the web form in Spanish, long-term rental in Fuengirola.
- *   Tuesday 11:37        Álvaro Pons (buyer) calls about the price of EST-118.
- *   Wednesday 08:30      the morning assistant tells Elena what comes first and why; she proposes Thursday 10:00 to Laura.
- *   Wednesday 17:30      A new listing EST-240 fits Laura; an allowed follow-up goes out by email.
+ *   Tuesday 11:31        Maria G. (tenant) sends the web form in Spanish, long-term rental in Fuengirola.
+ *   Tuesday 11:37        Alejandro J. (buyer) calls about the price of EST-118.
+ *   Wednesday 08:30      the morning assistant tells Rafael what comes first and why; she proposes Thursday 10:00 to Carina.
+ *   Wednesday 17:30      A new listing EST-240 fits Carina; an allowed follow-up goes out by email.
  *   The week             The weekly overview counts what was handled; the details are in the login.
  *
  * Texts: WORKING by the implementer; the R19 changes are listed for Copy in WEBSITE_R19_RETURN_v1.md §6. Nothing shown
@@ -33,12 +33,12 @@ export const REFERENCE_NEW = "EST-240";
 
 /** The people of the story. */
 export const people = {
-  agent: { name: "Marcos Vidal", short: "Marcos" },
-  colleague: { name: "Elena Ruiz", short: "Elena" },
-  buyer: { name: "Laura Serrano", short: "Laura", city: "Madrid" },
-  sellers: { name: "Peter y Anna Keller", nameEn: "Peter and Anna Keller", short: "Keller" },
-  tenant: { name: "Sofía Lamas", short: "Sofía" },
-  caller: { name: "Álvaro Pons", short: "Álvaro", phone: "+34 XXX XXX XXX" }, // closing order 27.10. §9: a demo contact carries no dialable number
+  agent: { name: "Antonio D.", short: "Antonio" },
+  colleague: { name: "Rafael D.", short: "Rafael" },
+  buyer: { name: "Carina D.", short: "Carina", city: "Madrid" },
+  sellers: { name: "Propietarios de Elviria", nameEn: "Owners in Elviria", short: "propietarios de Elviria" },
+  tenant: { name: "Maria G.", short: "Maria" },
+  caller: { name: "Alejandro J.", short: "Alejandro", phone: "+34 XXX XXX XXX" }, // closing order 27.10. §9: a demo contact carries no dialable number
 };
 
 /** The listings of the example portfolio. Photos: licensed stock (docs/website_redesign/MEDIA_SOURCES_1010.md), never a real listing. */
@@ -143,14 +143,14 @@ export const enquiries: Enquiry[] = [
     time: { es: "martes 11:23", en: "Tuesday 11:23" },
     language: { es: "español", en: "Spanish" },
     lang: "es",
-    // Laura's second message: she answers NuovaSolution's one question and says what she wants next.
+    // Carina's second message: she answers NuovaSolution's one question and says what she wants next.
     text: "Vivienda habitual. Nos gustaría verlo la semana que viene, si puede ser.",
-    textShort: { es: "Laura contesta: vivienda habitual, y quiere ver el piso la semana que viene.", en: "Laura answers: a main home, and she would like to see the flat next week." },
+    textShort: { es: "Carina contesta: vivienda habitual, y quiere ver el piso la semana que viene.", en: "Carina answers: a main home, and she would like to see the flat next week." },
     // Copy 1117 §1.2: one question back, what a person takes over; "Queda en tu ficha" goes
-    reply: "Gracias, Laura. ¿Qué días y a qué hora te vienen mejor la semana que viene? Una persona del equipo te propone fecha para la visita.",
+    reply: "Gracias, Carina. ¿Qué días y a qué hora te vienen mejor la semana que viene? Una persona del equipo te propone fecha para la visita.",
     translation: {
       text: { es: "Vivienda habitual. Nos gustaría verlo la semana que viene, si puede ser.", en: "A main home. We'd like to see it next week, if possible." },
-      reply: { es: "Gracias, Laura. ¿Qué días y a qué hora te vienen mejor la semana que viene? Una persona del equipo te propone fecha para la visita.", en: "Thank you, Laura. Which days and times next week suit you best? Someone on the team will propose a date for the viewing." },
+      reply: { es: "Gracias, Carina. ¿Qué días y a qué hora te vienen mejor la semana que viene? Una persona del equipo te propone fecha para la visita.", en: "Thank you, Carina. Which days and times next week suit you best? Someone on the team will propose a date for the viewing." },
     },
     notice: "Soy un asistente de inteligencia artificial. Te ayudaré con tu consulta inmobiliaria. Si prefieres hablar con un agente humano, indícamelo en cualquier momento.",
     noticeIsSample: false,
@@ -165,19 +165,19 @@ export const enquiries: Enquiry[] = [
   {
     channel: "email",
     who: people.sellers.name,
-    role: { es: "Propietarios · quieren vender", en: "Owners · want to sell" },
+    role: { es: "Quieren vender", en: "Want to sell" },
     concern: { es: "Piden una valoración de su villa en Elviria", en: "Ask for a valuation of their villa in Elviria" },
     time: { es: "martes 11:24", en: "Tuesday 11:24" },
     // Copy 88143c1 §2.2/§2.3 (the owner's week of 16.11.): the Kellers write in Spanish and get the automatic reply; `translation` keeps the same words for the surfaces that read it
     language: { es: "español", en: "Spanish" },
     lang: "es",
     text: "Buenos días, queremos vender nuestra villa en Elviria (Marbella) y pedimos una valoración. ¿Cuándo sería posible una visita?",
-    textShort: { es: "Los Keller quieren vender su villa en Elviria y piden una valoración.", en: "The Kellers want to sell their villa in Elviria and ask for a valuation." },
+    textShort: { es: "Los propietarios quieren vender su villa en Elviria y piden una valoración.", en: "The owners want to sell their villa in Elviria and ask for a valuation." },
     // R19 §9: a personal address, not "Señores Keller". The reply is a draft: nothing goes out in German today.
-    reply: "Hola Anna, hola Peter, gracias por vuestro mensaje. Para la valoración de vuestra villa en Elviria, una persona de nuestra agencia os escribe y os propone una visita.",
+    reply: "Hola, gracias por vuestro mensaje. Para la valoración de vuestra villa en Elviria, una persona de nuestra agencia os escribe y os propone una visita.",
     translation: {
       text: { es: "Buenos días, queremos vender nuestra villa en Elviria (Marbella) y pedimos una valoración. ¿Cuándo sería posible una visita?", en: "Good morning, we would like to sell our villa in Elviria (Marbella) and ask for a valuation. When would a visit be possible?" },
-      reply: { es: "Hola Anna, hola Peter, gracias por vuestro mensaje. Para la valoración de vuestra villa en Elviria, una persona de nuestra agencia os escribe y os propone una visita.", en: "Hi Anna, hi Peter, thank you for your message. For the valuation of your villa in Elviria a colleague from our agency will write to you and propose a visit." },
+      reply: { es: "Hola, gracias por vuestro mensaje. Para la valoración de vuestra villa en Elviria, una persona de nuestra agencia os escribe y os propone una visita.", en: "Hello, thank you for your message. For the valuation of your villa in Elviria a colleague from our agency will write to you and propose a visit." },
     },
     held: false, // Copy 88143c1: answered automatically, in Spanish
     notice: "Ich bin ein KI-Assistent und helfe Ihnen bei Ihrer Immobilienanfrage. Wenn Sie lieber mit einer Person sprechen möchten, sagen Sie es mir jederzeit.",
@@ -188,7 +188,7 @@ export const enquiries: Enquiry[] = [
       { k: { es: "Plazo", en: "Timing" }, v: { es: "visita de valoración esta semana", en: "valuation visit this week" } },
       { k: { es: "Escriben en", en: "Write in" }, v: { es: "español", en: "Spanish" } /* Copy 88143c1 §2.3 */ },
     ],
-    next: { es: "Resultado: los Keller tienen respuesta en español y ficha; proponer la fecha de la valoración es una tarea para tu equipo.", en: "Result: the Kellers have a reply in Spanish and a record; proposing a date for the valuation is a task for your team." } /* Copy 006bad9 §2.2 */,
+    next: { es: "Resultado: los propietarios tienen respuesta en español y ficha; proponer la fecha de la valoración es una tarea para tu equipo.", en: "Result: the owners have a reply in Spanish and a record; proposing a date for the valuation is a task for your team." } /* Copy 006bad9 §2.2 */,
   },
   {
     channel: "webform",
@@ -199,11 +199,11 @@ export const enquiries: Enquiry[] = [
     language: { es: "español", en: "Spanish" },
     lang: "es",
     text: "Busco un piso de dos dormitorios en Fuengirola para alquiler de larga temporada, hasta 1.200 € al mes, a partir de enero. ¿Tenéis algo?",
-    textShort: { es: "Sofía busca un alquiler de larga temporada en Fuengirola desde enero.", en: "Sofía is looking for a long-term rental in Fuengirola from January." },
-    reply: "Hola Sofía, gracias por escribirnos. Anoto dos dormitorios en Fuengirola, hasta 1.200 € al mes y desde enero. Una persona de la agencia te envía lo que tenemos en larga temporada. ¿Prefieres que te contestemos por email o por WhatsApp?",
+    textShort: { es: "Maria busca un alquiler de larga temporada en Fuengirola desde enero.", en: "Maria is looking for a long-term rental in Fuengirola from January." },
+    reply: "Hola Maria, gracias por escribirnos. Anoto dos dormitorios en Fuengirola, hasta 1.200 € al mes y desde enero. Una persona de la agencia te envía lo que tenemos en larga temporada. ¿Prefieres que te contestemos por email o por WhatsApp?",
     translation: {
       text: { es: "Busco un piso de dos dormitorios en Fuengirola para alquiler de larga temporada, hasta 1.200 € al mes, a partir de enero. ¿Tenéis algo?", en: "I'm looking for a two-bedroom flat in Fuengirola for a long-term rental, up to €1,200 a month, from January. Do you have anything?" },
-      reply: { es: "Hola Sofía, gracias por escribirnos. Anoto dos dormitorios en Fuengirola, hasta 1.200 € al mes y desde enero. Una persona de la agencia te envía lo que tenemos en larga temporada. ¿Prefieres que te contestemos por email o por WhatsApp?", en: "Hi Sofía, thank you for writing. Noted: two bedrooms in Fuengirola, up to €1,200 a month, from January. A colleague from the agency will send you what we have for long-term rental. Would you rather hear back by email or on WhatsApp?" },
+      reply: { es: "Hola Maria, gracias por escribirnos. Anoto dos dormitorios en Fuengirola, hasta 1.200 € al mes y desde enero. Una persona de la agencia te envía lo que tenemos en larga temporada. ¿Prefieres que te contestemos por email o por WhatsApp?", en: "Hi Maria, thank you for writing. Noted: two bedrooms in Fuengirola, up to €1,200 a month, from January. A colleague from the agency will send you what we have for long-term rental. Would you rather hear back by email or on WhatsApp?" },
     },
     notice: "🤖 Soy un asistente de inteligencia artificial. Te ayudaré con tu consulta inmobiliaria. Si prefieres hablar con un agente humano, indícamelo en cualquier momento.",
     noticeIsSample: false,
@@ -213,7 +213,7 @@ export const enquiries: Enquiry[] = [
       { k: { es: "Plazo", en: "Timing" }, v: { es: "a partir de enero", en: "from January" } },
       { k: { es: "Escribe en", en: "Writes in" }, v: { es: "español", en: "Spanish" } },
     ],
-    next: { es: "Resultado: Sofía tiene respuesta y ficha; enviar lo disponible es una tarea para tu equipo.", en: "Result: Sofía has a reply and a record; sending what is available is a task for your team." },
+    next: { es: "Resultado: Maria tiene respuesta y ficha; enviar lo disponible es una tarea para tu equipo.", en: "Result: Maria has a reply and a record; sending what is available is a task for your team." },
   },
   {
     channel: "phone",
@@ -224,7 +224,7 @@ export const enquiries: Enquiry[] = [
     language: { es: "español", en: "Spanish" },
     lang: "es",
     text: "Llamo por la villa de Elviria. Quería saber el precio y si hay margen. Me viene mejor que me llamen por la tarde.",
-    textShort: { es: "Álvaro llama por la villa de Elviria y pide que le devuelvan la llamada por la tarde.", en: "Álvaro calls about the villa in Elviria and asks for a call back in the afternoon." },
+    textShort: { es: "Alejandro llama por la villa de Elviria y pide que le devuelvan la llamada por la tarde.", en: "Alejandro calls about the villa in Elviria and asks for a call back in the afternoon." },
     reply: "El asistente anota el motivo de la llamada, el inmueble y el horario que prefiere. No da precio ni negocia: una persona de la agencia le devuelve la llamada por la tarde.",
     translation: {
       text: { es: "Llamo por la villa de Elviria. Quería saber el precio y si hay margen. Me viene mejor que me llamen por la tarde.", en: "I'm calling about the villa in Elviria. I'd like to know the price and whether there is room to negotiate. The afternoon suits me better for a call back." },
@@ -246,7 +246,7 @@ export const enquiries: Enquiry[] = [
 /** Words inside the stages, by chapter. */
 export const storyWords = {
   common: {
-    example: { es: "Ejemplo con personas e inmuebles inventados", en: "Example with invented people and listings" },
+    example: { es: "Ejemplo con datos e inmuebles inventados", en: "Example with invented data and listings" },
     photo: { es: "Foto de muestra", en: "Sample photo" },
     assistant: { es: "Asistente automático de la agencia", en: "The agency's automated assistant" }, // Copy 1107 D-8 (§3, §10.5: the customer writes to the agency)
     record: { es: "Ficha del cliente", en: "Customer record" },
@@ -270,14 +270,14 @@ export const storyWords = {
   situation: {
     now: { es: "Martes · 11:20", en: "Tuesday · 11:20" },
     viewing: { es: "Visita en curso", en: "Viewing in progress" },
-    viewingWho: { es: "Marcos · 11:00 a 12:00", en: "Marcos · 11:00 to 12:00" },
+    viewingWho: { es: "Antonio · 11:00 a 12:00", en: "Antonio · 11:00 to 12:00" },
     desk: { es: "Nadie en la oficina", en: "Nobody at the desk" },
     arriving: { es: "Mientras tanto, llega", en: "Meanwhile, arriving" },
     arrivedMark: { es: "Llega", en: "Arrives" },
     answered: { es: "Respondida", en: "Replied" },
     drafted: { es: "Sin respuesta automática", en: "No automatic reply" }, // COPY_RV4_1027 Z-1b
     noted: { es: "Llamada atendida", en: "Call answered" },
-    after: { es: "Cuando Marcos termina la visita, las cuatro consultas están registradas: tres con respuesta escrita y una llamada atendida con nota.", en: "When Marcos finishes the viewing, all four enquiries are recorded: three with a written reply and one call answered with a note." }, // HANDOVER_1021 A-6; COPY_SYNC_1026 Y-3 ("están registradas": the held German enquiry is an intake with a reason, not a record with a reply; no task before Release U); closing order 26.10. §3 (the count matches the states)
+    after: { es: "Cuando Antonio termina la visita, las cuatro consultas están registradas: tres con respuesta escrita y una llamada atendida con nota.", en: "When Antonio finishes the viewing, all four enquiries are recorded: three with a written reply and one call answered with a note." }, // HANDOVER_1021 A-6; COPY_SYNC_1026 Y-3 ("están registradas": the held German enquiry is an intake with a reason, not a record with a reply; no task before Release U); closing order 26.10. §3 (the count matches the states)
   },
   reply: {
     pick: { es: "Elige el canal", en: "Pick the channel" },
@@ -295,62 +295,62 @@ export const storyWords = {
     /** The held reply (R19 §2, §7): a draft is a draft, never shown as sent. */
     heldTitle: { es: "Sin respuesta automática", en: "No automatic reply" },
     heldLine: { es: "El email llegó en alemán y hoy solo respondemos en español: NuovaSolution no envía nada. La consulta queda registrada en la ficha y la contesta una persona de tu equipo.", en: "The e-mail arrived in German and today we only answer in Spanish: NuovaSolution sends nothing. The enquiry is recorded and a person on your team answers it." }, // HANDOVER_1021 §E
-    earlier: { es: "Antes, a las 11:20: la pregunta de Laura y la primera respuesta (la del primer bloque de la página).", en: "Earlier, at 11:20: Laura's question and the first reply (the one in the first block of the page)." }, // COPY_RV4_1027 Z-2
+    earlier: { es: "Antes, a las 11:20: la pregunta de Carina y la primera respuesta (la del primer bloque de la página).", en: "Earlier, at 11:20: Carina's question and the first reply (the one in the first block of the page)." }, // COPY_RV4_1027 Z-2
     callIncoming: { es: "Llamada entrante", en: "Incoming call" },
     callAnswered: { es: "Atendida por el asistente · solo en español", en: "Answered by the assistant · Spanish only" },
     phoneCaveat: { es: "El asistente telefónico habla solo español. Una llamada atendida deja una nota y una tarea; no confirma citas ni da precios.", en: "The phone assistant speaks Spanish only. An answered call leaves a note and a task; it confirms no appointments and gives no prices." },
     languages: { es: "La web está en español o inglés. Cada ejemplo se muestra traducido; el original está a un toque.", en: "The website is in Spanish or English. Each example is shown translated; the original is one tap away." },
   },
   match: {
-    wants: { es: "Lo que busca Laura", en: "What Laura wants" },
+    wants: { es: "Lo que busca Carina", en: "What Carina wants" },
     criteria: { es: ["Estepona", "2 dormitorios", "Terraza", "Hasta 320.000 €", "Vivienda habitual"], en: ["Estepona", "2 bedrooms", "Terrace", "Up to €320,000", "Main home"] },
     fits: { es: "Dos inmuebles de tu cartera encajan", en: "Two listings from your portfolio fit" },
     yours: { es: "Tu cartera", en: "Your portfolio" },
     rights: { es: "Se muestra solo lo que tu fuente marca como publicable y actual. Sin disponibilidad confirmada no se afirma disponibilidad.", en: "Only what your source marks as publishable and current is shown. Without confirmed availability, no availability is claimed." },
-    sent: { es: "Propuesta enviada a Laura por WhatsApp · martes 11:25", en: "Proposal sent to Laura on WhatsApp · Tuesday 11:25" },
-    proposal: "Laura, tenemos dos pisos que encajan con lo que buscas: el de la terraza al sur, por 315.000 €, y un ático con terraza de 22 m² en Seghers, por 319.000 €. Te paso las dos fichas.",
-    proposalTranslated: { es: "Laura, tenemos dos pisos que encajan con lo que buscas: el de la terraza al sur, por 315.000 €, y un ático con terraza de 22 m² en Seghers, por 319.000 €. Te paso las dos fichas.", en: "Laura, we have two flats that fit what you are looking for: the one with the south-facing terrace at €315,000, and a penthouse with a 22 m² terrace in Seghers at €319,000. Here are both listings." },
+    sent: { es: "Propuesta enviada a Carina por WhatsApp · martes 11:25", en: "Proposal sent to Carina on WhatsApp · Tuesday 11:25" },
+    proposal: "Carina, tenemos dos pisos que encajan con lo que buscas: el de la terraza al sur, por 315.000 €, y un ático con terraza de 22 m² en Seghers, por 319.000 €. Te paso las dos fichas.",
+    proposalTranslated: { es: "Carina, tenemos dos pisos que encajan con lo que buscas: el de la terraza al sur, por 315.000 €, y un ático con terraza de 22 m² en Seghers, por 319.000 €. Te paso las dos fichas.", en: "Carina, we have two flats that fit what you are looking for: the one with the south-facing terrace at €315,000, and a penthouse with a 22 m² terrace in Seghers at €319,000. Here are both listings." },
     details: { es: "Ver ficha", en: "See details" },
   },
   task: {
     /** The alert (Gate §18: the hot-lead mail to the right person is proven end to end in production). */
     alert: {
       label: { es: "Aviso de consulta importante · por email · martes 11:21", en: "Important-enquiry alert · by e-mail · Tuesday 11:21" },
-      to: { es: "Para Elena Ruiz", en: "To Elena Ruiz" },
-      subject: { es: "Consulta importante: Laura Serrano · piso de Estepona", en: "Important enquiry: Laura Serrano · flat in Estepona" },
+      to: { es: "Para Rafael D.", en: "To Rafael D." },
+      subject: { es: "Consulta importante: Carina D. · piso de Estepona", en: "Important enquiry: Carina D. · flat in Estepona" },
       why: { es: "Motivo: nombró inmueble, zona y presupuesto (hasta 320.000 €).", en: "Reason: she named a property, an area and a budget (up to €320,000)." },
       open: { es: "Abrir la ficha", en: "Open the record" },
     },
-    greeting: { es: "Buenos días, Elena.", en: "Good morning, Elena." },
+    greeting: { es: "Buenos días, Rafael.", en: "Good morning, Rafael." },
     greetingLine: { es: "Desde ayer han llegado cuatro consultas. Esta es la que más importa hoy, y por qué.", en: "Four enquiries came in since yesterday. This is the one that matters most today, and why." },
-    morning: { es: "Miércoles · 08:30 · el asistente de la mañana para Elena", en: "Wednesday · 08:30 · the morning assistant for Elena" },
+    morning: { es: "Miércoles · 08:30 · el asistente de la mañana para Rafael", en: "Wednesday · 08:30 · the morning assistant for Rafael" },
     important: { es: "Consulta importante · aviso enviado", en: "Important enquiry · alert sent" },
     importantWhy: { es: "inmueble, zona y presupuesto concretos", en: "a property, an area and a budget named" },
     why: { es: "Por qué", en: "Why" },
     nextStep: { es: "Siguiente paso", en: "Next step" },
     items: {
       es: [
-        { who: "Laura Serrano", what: "Quiere ver el piso de Estepona la semana que viene · vivienda habitual", why: "Nombró inmueble, zona y presupuesto", next: "Proponerle día y hora por WhatsApp" },
-        { who: "Peter y Anna Keller", what: "Valoración de una villa en Elviria · respondida por email", why: "Propietarios que quieren vender; piden cita esta semana", next: "Proponer una fecha para la visita" },
-        { who: "Álvaro Pons", what: "Rellamada por la villa de Elviria · precio y margen", why: "Pidió que le llamen por la tarde (+34 XXX XXX XXX)", next: "Llamar a partir de las 16:00" },
-        { who: "Sofía Lamas", what: "Alquiler de larga temporada en Fuengirola", why: "Sin fecha; a partir de enero", next: "Enviar lo disponible en alquiler" },
+        { who: "Carina D.", what: "Quiere ver el piso de Estepona la semana que viene · vivienda habitual", why: "Nombró inmueble, zona y presupuesto", next: "Proponerle día y hora por WhatsApp" },
+        { who: "Propietarios de Elviria", what: "Valoración de una villa en Elviria · respondida por email", why: "Propietarios que quieren vender; piden cita esta semana", next: "Proponer una fecha para la visita" },
+        { who: "Alejandro J.", what: "Rellamada por la villa de Elviria · precio y margen", why: "Pidió que le llamen por la tarde (+34 XXX XXX XXX)", next: "Llamar a partir de las 16:00" },
+        { who: "Maria G.", what: "Alquiler de larga temporada en Fuengirola", why: "Sin fecha; a partir de enero", next: "Enviar lo disponible en alquiler" },
       ],
       en: [
-        { who: "Laura Serrano", what: "Wants to see the flat in Estepona next week · main home", why: "She named a property, an area and a budget", next: "Propose a day and time on WhatsApp" },
-        { who: "Peter and Anna Keller", what: "Valuation of a villa in Elviria · answered by e-mail", why: "Owners who want to sell; they ask for an appointment this week", next: "Propose a date for the viewing" },
-        { who: "Álvaro Pons", what: "Callback about the villa in Elviria · price and room to negotiate", why: "He asked to be called in the afternoon (+34 XXX XXX XXX)", next: "Call from 16:00" },
-        { who: "Sofía Lamas", what: "Long-term rental in Fuengirola", why: "No date; from January", next: "Send what is available to rent" },
+        { who: "Carina D.", what: "Wants to see the flat in Estepona next week · main home", why: "She named a property, an area and a budget", next: "Propose a day and time on WhatsApp" },
+        { who: "Owners in Elviria", what: "Valuation of a villa in Elviria · answered by e-mail", why: "Owners who want to sell; they ask for an appointment this week", next: "Propose a date for the viewing" },
+        { who: "Alejandro J.", what: "Callback about the villa in Elviria · price and room to negotiate", why: "He asked to be called in the afternoon (+34 XXX XXX XXX)", next: "Call from 16:00" },
+        { who: "Maria G.", what: "Long-term rental in Fuengirola", why: "No date; from January", next: "Send what is available to rent" },
       ],
     },
     listTitle: { es: "Las tareas de tu equipo", en: "Your team's tasks" }, // COPY_SYNC_1024 X-8
     listSubtitle: { es: "Esta semana", en: "This week" },
     take: { es: "Tomar", en: "Take" },
-    taken: { es: "Tomada por Elena", en: "Taken by Elena" },
-    confirm: { es: "Proponer la hora a Laura", en: "Propose the time to Laura" },
-    confirmed: { es: "Hora propuesta a Laura · miércoles 08:58", en: "Time proposed to Laura · Wednesday 08:58" },
+    taken: { es: "Tomada por Rafael", en: "Taken by Rafael" },
+    confirm: { es: "Proponer la hora a Carina", en: "Propose the time to Carina" },
+    confirmed: { es: "Hora propuesta a Carina · miércoles 08:58", en: "Time proposed to Carina · Wednesday 08:58" },
     complete: { es: "Marcar como hecha", en: "Mark as done" },
-    done: { es: "Hecha · miércoles 09:02 · Elena", en: "Done · Wednesday 09:02 · Elena" },
-    doneLine: { es: "Laura acepta: jueves a las 10:00. Queda en la ficha y en la lista de Elena.", en: "Laura accepts: Thursday at 10:00. It is on the record and on Elena's list." },
+    done: { es: "Hecha · miércoles 09:02 · Rafael", en: "Done · Wednesday 09:02 · Rafael" },
+    doneLine: { es: "Carina acepta: jueves a las 10:00. Queda en la ficha y en la lista de Rafael.", en: "Carina accepts: Thursday at 10:00. It is on the record and on Rafael's list." },
     open: { es: "Abierta · nadie la ha tomado", en: "Open · nobody has taken it" },
     again: { es: "Volver a empezar", en: "Start again" },
     othersSee: { es: "Al tomarla, sigue en tu lista con su historial y desaparece de la lista de tus compañeros.", en: "Once you take it, it stays in your list with its history and leaves your colleagues' lists." }, // COPY_SYNC_1026 Y-1 (Daily's sentence, API's Q-4 answer; X-10 withdrawn)
@@ -362,44 +362,44 @@ export const storyWords = {
       title: { es: "La cita, paso a paso", en: "The appointment, step by step" },
       steps: {
         es: [
-          { k: "Petición", v: "Laura quiere verlo la semana que viene (martes 11:23)" },
-          { k: "Propuesta", v: "Elena propone el jueves a las 10:00 (miércoles 08:58)" },
-          { k: "Confirmación", v: "Laura acepta; Elena la marca como hecha (09:02)" },
-          { k: "En la agenda", v: "la cita en el calendario de Elena" }, // the owner's brief 20.11.: the finished product (the calendar's proof is Audit's open launch point)
+          { k: "Petición", v: "Carina quiere verlo la semana que viene (martes 11:23)" },
+          { k: "Propuesta", v: "Rafael propone el jueves a las 10:00 (miércoles 08:58)" },
+          { k: "Confirmación", v: "Carina acepta; Rafael la marca como hecha (09:02)" },
+          { k: "En la agenda", v: "la cita en el calendario de Rafael" }, // the owner's brief 20.11.: the finished product (the calendar's proof is Audit's open launch point)
         ],
         en: [
-          { k: "Request", v: "Laura wants to see it next week (Tuesday 11:23)" },
-          { k: "Proposal", v: "Elena proposes Thursday at 10:00 (Wednesday 08:58)" },
-          { k: "Confirmation", v: "Laura accepts; Elena marks it done (09:02)" },
-          { k: "In the diary", v: "the appointment in Elena's calendar" },
+          { k: "Request", v: "Carina wants to see it next week (Tuesday 11:23)" },
+          { k: "Proposal", v: "Rafael proposes Thursday at 10:00 (Wednesday 08:58)" },
+          { k: "Confirmation", v: "Carina accepts; Rafael marks it done (09:02)" },
+          { k: "In the diary", v: "the appointment in Rafael's calendar" },
         ],
       },
     },
-    chatConfirm: "Hola, Laura, soy Elena, de la agencia. ¿Te viene bien el jueves a las 10:00 para ver el piso de Estepona? Te paso la dirección y mi número.",
-    chatConfirmTranslated: { es: "Hola, Laura, soy Elena, de la agencia. ¿Te viene bien el jueves a las 10:00 para ver el piso de Estepona? Te paso la dirección y mi número.", en: "Hi Laura, it's Elena from the agency. Does Thursday at 10:00 work for you to see the flat in Estepona? I'll send you the address and my number." },
+    chatConfirm: "Hola, Carina, soy Rafael, de la agencia. ¿Te viene bien el jueves a las 10:00 para ver el piso de Estepona? Te paso la dirección y mi número.",
+    chatConfirmTranslated: { es: "Hola, Carina, soy Rafael, de la agencia. ¿Te viene bien el jueves a las 10:00 para ver el piso de Estepona? Te paso la dirección y mi número.", en: "Hi Carina, it's Rafael from the agency. Does Thursday at 10:00 work for you to see the flat in Estepona? I'll send you the address and my number." },
   },
   followup: {
     trigger: { es: "Miércoles · 17:30 · entra en tu cartera", en: "Wednesday · 17:30 · enters your portfolio" },
-    triggerLine: { es: "Un piso nuevo de dos dormitorios en primera línea de Estepona encaja con lo que busca Laura.", en: "A new two-bedroom flat on the seafront in Estepona fits what Laura is looking for." },
-    limit: { es: "Sale solo si Laura aceptó recibir propuestas y tú activaste los seguimientos; nunca repetido.", en: "It goes out only if Laura agreed to receive proposals and you switched follow-ups on; never repeated." },
+    triggerLine: { es: "Un piso nuevo de dos dormitorios en primera línea de Estepona encaja con lo que busca Carina.", en: "A new two-bedroom flat on the seafront in Estepona fits what Carina is looking for." },
+    limit: { es: "Sale solo si Carina aceptó recibir propuestas y tú activaste los seguimientos; nunca repetido.", en: "It goes out only if Carina agreed to receive proposals and you switched follow-ups on; never repeated." },
     detailsTitle: { es: "Ver las condiciones", en: "See the conditions" },
-    matches: { es: "Encaja con lo que busca Laura", en: "Fits what Laura is looking for" },
+    matches: { es: "Encaja con lo que busca Carina", en: "Fits what Carina is looking for" },
     conditions: { es: "Condiciones para enviarlo", en: "Conditions for sending it" },
     conditionList: {
-      es: ["Laura aceptó recibir propuestas por WhatsApp (martes 11:25)", "Tienes los seguimientos activados", "El inmueble está marcado como publicable y actual"],
-      en: ["Laura agreed to receive proposals on WhatsApp (Tuesday 11:25)", "You have follow-ups switched on", "The listing is marked publishable and current"],
+      es: ["Carina aceptó recibir propuestas por WhatsApp (martes 11:25)", "Tienes los seguimientos activados", "El inmueble está marcado como publicable y actual"],
+      en: ["Carina agreed to receive proposals on WhatsApp (Tuesday 11:25)", "You have follow-ups switched on", "The listing is marked publishable and current"],
     },
-    email: { es: "El WhatsApp que recibe Laura", en: "The WhatsApp message Laura receives" },
+    email: { es: "El WhatsApp que recibe Carina", en: "The WhatsApp message Carina receives" },
     from: { es: "De: tu agencia · miércoles 17:32", en: "From: your agency · Wednesday 17:32" },
     subject: "Un piso nuevo en Estepona que encaja con lo que buscas",
     subjectTranslated: { es: "Un piso nuevo en Estepona que encaja con lo que buscas", en: "A new flat in Estepona that fits what you're looking for" },
-    body: "Hola Laura, antes del jueves: acaba de entrar un piso de dos dormitorios en primera línea en Estepona, dentro de tu presupuesto. ¿Quieres verlo el jueves también?",
-    bodyTranslated: { es: "Hola Laura, antes del jueves: acaba de entrar un piso de dos dormitorios en primera línea en Estepona, dentro de tu presupuesto. ¿Quieres verlo el jueves también?", en: "Hi Laura, before Thursday: a two-bedroom flat on the seafront in Estepona has just come in, within your budget. Would you like to see it on Thursday as well?" }, // closing order 27.10. §5: short; the listings stand as cards under the message
+    body: "Hola Carina, antes del jueves: acaba de entrar un piso de dos dormitorios en primera línea en Estepona, dentro de tu presupuesto. ¿Quieres verlo el jueves también?",
+    bodyTranslated: { es: "Hola Carina, antes del jueves: acaba de entrar un piso de dos dormitorios en primera línea en Estepona, dentro de tu presupuesto. ¿Quieres verlo el jueves también?", en: "Hi Carina, before Thursday: a two-bedroom flat on the seafront in Estepona has just come in, within your budget. Would you like to see it on Thursday as well?" }, // closing order 27.10. §5: short; the listings stand as cards under the message
     cta: { es: "Responder: sí, el jueves también", en: "Reply: yes, on Thursday too" },
-    ctaDemo: { es: "Demo: pulsa para ver qué pasa con la respuesta de Laura", en: "Demo: press to see what happens with Laura's reply" },
+    ctaDemo: { es: "Demo: pulsa para ver qué pasa con la respuesta de Carina", en: "Demo: press to see what happens with Carina's reply" },
     replyText: { es: "Sí, el jueves también.", en: "Yes, on Thursday too." },
     requested: { es: "Petición recibida en tu agencia · nadie ha confirmado todavía", en: "Request received by your agency · nobody has confirmed yet" },
-    requestedLine: { es: "Una petición no es una cita. Elena la ve en su lista y confirma la hora con Laura.", en: "A request is not an appointment. Elena sees it on her list and confirms the time with Laura." },
+    requestedLine: { es: "Una petición no es una cita. Rafael la ve en su lista y confirma la hora con Carina.", en: "A request is not an appointment. Rafael sees it on his list and confirms the time with Carina." },
     footer: { es: "Un seguimiento por inmueble nuevo, nunca repetido, dentro del horario de contacto de tu agencia y siempre con la opción de dejar de recibirlos.", en: "One follow-up per new listing, never repeated, within your agency's contact hours and always with the option to stop receiving them." },
   },
   result: {
@@ -408,12 +408,12 @@ export const storyWords = {
     basis: { es: "Base: consultas registradas en NuovaSolution en los canales conectados", en: "Basis: enquiries recorded in NuovaSolution on the connected channels" },
     demo: { es: "Cifras de ejemplo · no son datos de ninguna agencia", en: "Example figures · not any agency's data" },
     handled: { title: { es: "Lo que atendió NuovaSolution", en: "What NuovaSolution handled" }, value: "25", line: { es: "consultas respondidas y registradas · WhatsApp 14 · email 11 · la entrega al cliente no se mide", en: "enquiries answered and recorded · WhatsApp 14 · e-mail 11 · delivery to the customer is not measured" } /* COPY_1019 R-10 */ },
-    chances: { title: { es: "Oportunidades que han surgido", en: "Opportunities that came up" }, value: "6", line: { es: "visitas pedidas, 4 acordadas por el equipo (la de Laura entre ellas) · 2 valoraciones pedidas", en: "viewings asked for, 4 agreed by the team (Laura's among them) · 2 valuations asked for" } /* HANDOVER_1021 A-13 */ },
-    next: { title: { es: "Lo que toca hacer", en: "What to do next" }, value: "2", line: { es: "cosas para tu equipo: proponer fecha a los Keller y la respuesta de Sofía", en: "things for your team: a date for the Kellers and Sofía's reply" } /* Copy 88143c1 §2.2 */ },
+    chances: { title: { es: "Oportunidades que han surgido", en: "Opportunities that came up" }, value: "6", line: { es: "visitas pedidas, 4 acordadas por el equipo (la de Carina entre ellas) · 2 valoraciones pedidas", en: "viewings asked for, 4 agreed by the team (Carina's among them) · 2 valuations asked for" } /* HANDOVER_1021 A-13 */ },
+    next: { title: { es: "Lo que toca hacer", en: "What to do next" }, value: "2", line: { es: "cosas para tu equipo: proponer fecha a los propietarios de Elviria y la respuesta de Maria", en: "things for your team: a date for the owners in Elviria and Maria's reply" } /* Copy 88143c1 §2.2 */ },
     openTitle: { es: "Sigue abierto", en: "Still open" },
     open: {
-      es: ["Valoración Keller · falta proponer la visita", "Sofía Lamas · esperando su respuesta"],
-      en: ["Keller valuation · the visit still to propose", "Sofía Lamas · waiting for her reply"],
+      es: ["Valoración en Elviria · falta proponer la visita", "Maria G. · esperando su respuesta"],
+      en: ["Valuation in Elviria · the visit still to propose", "Maria G. · waiting for her reply"],
     },
     emailTitle: { es: "El email del lunes", en: "Monday's email" },
     emailLine: { es: "Lo esencial en tres cifras y un botón.", en: "The essentials in three figures and one button." }, // the owner's brief 20.11.: the finished product; `weeklyEmail`'s proof is Audit's open launch point
@@ -439,15 +439,16 @@ export const storyWords = {
       approved: { es: "Aprobada por ti · miércoles 12:10", en: "Approved by you · Wednesday 12:10" },
       published: { es: "Publicada en tu cuenta · jueves 09:00", en: "Published on your account · Thursday 09:00" },
       nextTitle: { es: "Siguiente paso", en: "Next step" },
-      next: { es: "Marta queda en su ficha, con el inmueble y su pregunta; si vuelve a comentar, se añade a la misma ficha. Una persona del equipo le escribe por privado; nada se responde en público sin una persona.", en: "Marta is on a record, with the listing and her question; if she comments again, it goes on the same record. A person from the team writes to her privately; nothing is answered in public without a person." },
+      // 12.12. names mapping C (Copy BEISPIELNAMEN §3): the commenter is Alejandro J.
+      next: { es: "Alejandro queda en su ficha, con el inmueble y su pregunta; si vuelve a comentar, se añade a la misma ficha. Una persona del equipo le escribe por privado; nada se responde en público sin una persona.", en: "Alejandro is on a record, with the listing and his question; if he comments again, it goes on the same record. A person from the team writes to him privately; nothing is answered in public without a person." },
     },
     example: { es: "Ejemplo · prototipo", en: "Example · prototype" }, // R24 picture 04 (4): the published post is an example of a prototype
     photoSource: { es: "Foto de muestra con licencia (Pexels 12715501), no es un inmueble real.", en: "Licensed sample photo (Pexels 12715501), not a real listing." },
     commentLabel: { es: "Comentario público", en: "Public comment" },
     comment: "¿Sigue disponible? Me interesa.",
-    commenter: "Marta G.",
+    commenter: "Alejandro J.",
     replyLabel: { es: "Respuesta pública · la escribe una persona de tu equipo", en: "Public reply · written by a person on your team" },
-    reply: "Gracias por tu interés, Marta. Te escribimos por privado.",
+    reply: "Gracias por tu interés, Alejandro. Te escribimos por privado.",
     noAvailability: { es: "NuovaSolution no responde en público por sí sola; deja el comentario como contacto nuevo en su ficha. La respuesta no afirma disponibilidad.", en: "NuovaSolution does not reply in public on its own; it leaves the comment as a new contact on a record. The reply claims no availability." },
     noAds: { es: "No se crea ninguna campaña ni se gasta nada: solo lo que ya publicas. Los comentarios y las cifras son de ejemplo.", en: "No campaign is created and nothing is spent: only what you already publish. The comments and the figures are examples." },
   },

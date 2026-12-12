@@ -40,7 +40,7 @@ export default function ContactPage({ params, searchParams }: { params: { locale
   const card = w.card(interest, plan?.display_name);
   // the subject in the message field (Copy stage 1 §3.3 `contact.subject`)
   const subj = brief1120.contact.subject;
-  const subject = interest === "trial" ? subj.trial[locale] : interest === "demo" ? subj.demo[locale] : interest === "talk" ? subj.talk[locale] : interest === "contract" && plan ? subj.contract[locale].replace("{plan}", plan.display_name) : undefined;
+  const subject = interest === "trial" ? subj.trial[locale] : interest === "talk" ? subj.talk[locale] : interest === "contract" && plan ? subj.contract[locale].replace("{plan}", plan.display_name) : undefined;
   const phone = process.env.NUOVA_E14_PHONE?.trim() || null;
   // the owner's feedback on bea7d19 (24.11., point 2): the 14-day steps belong to the trial way only; demo, conversation and contract show
   // their own steps BEFORE sending — the same steps the confirmation names after sending (Copy's lines); "other"/3D show none

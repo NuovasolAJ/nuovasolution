@@ -404,12 +404,20 @@ function TeamSurface({ locale }: { locale: Locale }) {
             {rows.map((r, i) => (
               <m.li key={r.who} className="ps-task" {...stagger(1 + i)}>
                 <span className="ps-task-main"><span className="ps-task-kind">{r.kind}</span><span className="ps-row-who">{r.who}</span><span className="ps-row-sub">{r.why}</span><span className="ps-task-step">{r.step}</span></span>
-                {/* 12.12. (the owner's phone look, point 8; Copy BEISPIELNAMEN_TOMAR §4): the whole action as the button's text, no "Demo" mark inside it */}
-                {isTaken(r.state) ? <span className="ps-take is-taken">{r.state}</span> : <button type="button" className="ps-take" onClick={(e) => { e.stopPropagation(); setTaken(i); setOpen(true); }} data-ps-take={i}>{l(p.take)}</button>}
+                {/* 12.12. (the owner's phone look, point 8; Copy BEISPIELNAMEN_TOMAR §4): the whole action as the button's text, no "Demo" mark inside it.
+                    12.12. second phone look (b39bbf1, iPhone 11 Safari): the button still does not answer a tap there, and the fault is not found —
+                    Copy's fallback on phones: the row's own state word ("Abierta" / "Open") as a label, the button and its hint line only from 1024 px
+                    (CSS .ps-take-phone / .ps-take-wide); the wide window keeps the Daily view */}
+                {isTaken(r.state) ? <span className="ps-take is-taken">{r.state}</span> : (
+                  <>
+                    <span className="ps-take is-taken ps-take-phone" data-ps-take-label={i}>{r.state}</span>
+                    <button type="button" className="ps-take ps-take-wide" onClick={(e) => { e.stopPropagation(); setTaken(i); setOpen(true); }} data-ps-take={i}>{l(p.take)}</button>
+                  </>
+                )}
               </m.li>
             ))}
           </ul>
-          <p className="ps-foot" data-ps-take-hint>{l(p.takeHint)}</p>
+          <p className="ps-foot ps-take-wide" data-ps-take-hint>{l(p.takeHint)}</p>
         </>
       ) : (
         <div className="daily" onClick={(e) => e.stopPropagation()} data-daily-view>

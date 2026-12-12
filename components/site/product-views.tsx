@@ -5,17 +5,17 @@ import { LabelChip, StatusGlyph } from "@/components/ui/status";
 import { REFERENCE as SITE_REFERENCE, enquiries, people, storyWords } from "@/lib/content/home-story";
 
 /**
- * Product views for the marketing pages (LAUNCH_COPY_v1 §4 and COPY_DELTAS_0929: one person, Laura Serrano, one property,
+ * Product views for the marketing pages (LAUNCH_COPY_v1 §4 and COPY_DELTAS_0929: one person, Carina D., one property,
  * EST-204, one wish, Thursday morning; the owner's consolidated closing order of 26.10. §6: every module page shows work
  * that is done, in the proven present tense). Rule: only what actually exists is depicted, every view says that it is an
  * illustrative example ("Ejemplo ilustrativo", the customer-facing mark agreed to replace the internal "datos sintéticos"),
  * and no status chip, gate sentence or internal formula appears on a sales surface (audit R27).
  *
- * - ConversationView (AI Sales Agent): Laura's message and the reply that goes out, with the notice it must carry (kept in
+ * - ConversationView (AI Sales Agent): Carina's message and the reply that goes out, with the notice it must carry (kept in
  *   full, set as a quiet line so it does not take over the demonstration), and what the reply noted on the record.
  * - RecordGrowView (Lead Intelligence): one record, and how the second message adds to what the first one left.
  * - RecordHistoryView (CRM): one record with what is saved and the history behind it, in order.
- * - TasksView (Daily Tasks): the team's task list, Laura's task taken by Elena.
+ * - TasksView (Daily Tasks): the team's task list, Carina's task taken by Rafael.
  * - BoardView, RecordView, DailyShot, ReadinessView: the earlier views, still used by other surfaces.
  * No qualification score and no cross-channel merge is shown: neither exists in production (LEAD_TRUTH_INPUT_v1 §1, §3).
  * The public (e-mail) variants of 16.11. were deleted on 06.12. (W1; they stay in the git history).
@@ -30,17 +30,17 @@ const T = {
   history: { es: "Historial", en: "History" },
   historyRows: {
     es: [
-      { at: "martes 11:20", what: "WhatsApp de Laura: pregunta por el piso con terraza de Estepona, presupuesto hasta 320.000 €" },
+      { at: "martes 11:20", what: "WhatsApp de Carina: pregunta por el piso con terraza de Estepona, presupuesto hasta 320.000 €" },
       { at: "martes 11:21", what: "Respuesta de NuovaSolution; la ficha se actualiza: busca, presupuesto, idioma" }, // Copy 51e32c1 L26
-      { at: "martes 11:21", what: "Aviso por email a Elena: consulta importante (inmueble, zona y presupuesto)" },
-      { at: "martes 11:23", what: "WhatsApp de Laura: vivienda habitual; quiere verlo la semana que viene" },
+      { at: "martes 11:21", what: "Aviso por email a Rafael: consulta importante (inmueble, zona y presupuesto)" },
+      { at: "martes 11:23", what: "WhatsApp de Carina: vivienda habitual; quiere verlo la semana que viene" },
       { at: "martes 11:24", what: "Respuesta de NuovaSolution: lo guarda y pregunta si prefiere mañana o tarde" }, // Copy 1107 D-7
     ],
     en: [
-      { at: "Tuesday 11:20", what: "WhatsApp from Laura: asks about the flat with a terrace in Estepona, budget up to €320,000" },
+      { at: "Tuesday 11:20", what: "WhatsApp from Carina: asks about the flat with a terrace in Estepona, budget up to €320,000" },
       { at: "Tuesday 11:21", what: "Reply from NuovaSolution; the record is updated: looking for, budget, language" }, // Copy 51e32c1 L26
-      { at: "Tuesday 11:21", what: "E-mail alert to Elena: important enquiry (property, area and budget named)" },
-      { at: "Tuesday 11:23", what: "WhatsApp from Laura: a main home; she wants to see it next week" },
+      { at: "Tuesday 11:21", what: "E-mail alert to Rafael: important enquiry (property, area and budget named)" },
+      { at: "Tuesday 11:23", what: "WhatsApp from Carina: a main home; she wants to see it next week" },
       { at: "Tuesday 11:24", what: "NuovaSolution's reply: it keeps this and asks whether she prefers morning or afternoon" }, // Copy 1107 D-7
     ],
   },
@@ -51,14 +51,14 @@ const T = {
   priorityWhy: { es: "Motivo: nombró inmueble, zona y presupuesto.", en: "Reason: she named a property, an area and a budget." }, // Copy 1116: the score sentence was false and leaves
   nextStep: { es: "Siguiente paso", en: "Next step" },
   nextValue: { es: "Una persona de tu equipo le propone la visita; NuovaSolution ya tiene la zona, el presupuesto, el uso y el plazo en la ficha.", en: "A person on your team proposes the viewing; NuovaSolution already has the area, the budget, the use and the timing on the record." },
-  who: { es: "Laura Serrano · compradora · escribe en español", en: "Laura Serrano · buyer · writes in Spanish" },
+  who: { es: "Carina D. · compradora · escribe en español", en: "Carina D. · buyer · writes in Spanish" },
 };
 
 export function ConversationView({ locale, className }: { locale: Locale; className?: string }) {
   const d = getDictionary(locale);
   const v = d.home.views.conversation;
   const channel = v.channel;
-  // The same conversation as the home page story (lib/content/home-story.ts): Laura's second message and the reply that notes it.
+  // The same conversation as the home page story (lib/content/home-story.ts): Carina's second message and the reply that notes it.
   const laura = enquiries[0];
   const time = laura.time[locale];
   const noted = laura.recorded.slice(2);
@@ -186,7 +186,7 @@ function RecordHead({ locale, label }: { locale: Locale; label: string }) {
 /**
  * Lead Intelligence (closing order 26.10. §6): how a further message adds to what is already on the record. The first message
  * (Sunday) left what she looks for and her budget; the second (Tuesday) adds the use and the timing, marked as added. The same
- * record as the home page's hero and story B (lib/content/home-story.ts, Laura's `recorded` rows).
+ * record as the home page's hero and story B (lib/content/home-story.ts, Carina's `recorded` rows).
  */
 export function RecordGrowView({ locale, className }: { locale: Locale; className?: string }) {
   const d = getDictionary(locale);
@@ -267,7 +267,7 @@ export function RecordHistoryView({ locale, className }: { locale: Locale; class
 
 /**
  * The team's task list as the daily page's product view (R24 picture 11 (3): the page is about tasks, so the picture shows tasks, not
- * leads): the home page's morning list (lib/content/home-story.ts), Laura's task taken by Elena, the others open, each with its owner
+ * leads): the home page's morning list (lib/content/home-story.ts), Carina's task taken by Rafael, the others open, each with its owner
  * state and its next step. The same names and the same clock as the story.
  */
 export function TasksView({ locale, className }: { locale: Locale; className?: string }) {
@@ -307,7 +307,7 @@ export function TasksView({ locale, className }: { locale: Locale; className?: s
           })}
         </ol>
         {/* COPY_SYNC_1026 Y-1: Daily's sentence (API's Q-4 answer); nothing about the morning brief */}
-        <p className="border-t border-line-hairline px-4 py-3 t-caption text-text-muted">{es ? `Ejemplo ilustrativo. Elena ha tomado la tarea de ${people.buyer.short}: sigue en su lista con su historial, ya no aparece en la de sus compañeros y solo ella puede cerrarla.` : `Illustrative example. Elena has taken ${people.buyer.short}'s task: it stays in her list with its history, no longer appears in her colleagues' lists, and only she can close it.`}</p>
+        <p className="border-t border-line-hairline px-4 py-3 t-caption text-text-muted">{es ? `Ejemplo ilustrativo. Rafael ha tomado la tarea de ${people.buyer.short}: sigue en su lista con su historial, ya no aparece en la de sus compañeros y solo él puede cerrarla.` : `Illustrative example. Rafael has taken ${people.buyer.short}'s task: it stays in his list with its history, no longer appears in his colleagues' lists, and only he can close it.`}</p>
       </div>
     </div>
   );

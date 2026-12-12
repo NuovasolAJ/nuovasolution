@@ -79,7 +79,6 @@ export const es: Dictionary = {
       film: "Película en producción.",
       photo: "Fotografía pendiente.",
       filmFallback: "La película está en producción. La forma más rápida de ver el sistema es hablar con nosotros.",
-      moduleFilmFallback: "Estamos grabando este módulo como toca, en lugar de enseñarte un montaje. Reserva una demo y te lo enseñamos en directo.",
       reducedMotion: "Has desactivado las animaciones, así que aquí lo tienes en texto.",
     },
     qualifiers: {
@@ -149,20 +148,20 @@ export const es: Dictionary = {
       ctaSecondary: "Ver cómo funciona", // COPY_HERO_1003 §1
       cards: {
         synthetic: "Ejemplo ilustrativo",
-        enquiry: { channel: "WhatsApp · consulta nueva", time: "martes 11:20", text: "Hola, soy Laura Serrano. ¿Se puede ver el piso de dos dormitorios en Estepona? Estamos en Manchester y podríamos ir el jueves por la mañana.", from: "Laura Serrano" },
+        enquiry: { channel: "WhatsApp · consulta nueva", time: "martes 11:20", text: "Hola, soy Carina D.. ¿Se puede ver el piso de dos dormitorios en Estepona? Estamos en Manchester y podríamos ir el jueves por la mañana.", from: "Carina D." },
         answer: {
           label: "Respondido por NuovaSolution, con el nombre de tu agencia",
           time: "martes 11:20",
           // Owner-approved WhatsApp disclosure v1.0-es, quoted verbatim (LAUNCH_COPY_v1 §4.2). Any change is an owner and counsel matter.
           disclosure: "🤖 Soy un asistente de inteligencia artificial. Te ayudaré con tu consulta inmobiliaria. Si prefieres hablar con un agente humano, indícamelo en cualquier momento.",
           disclosureMark: "",
-          text: "Hola Laura, gracias por escribir. He anotado tu interés por el piso de Estepona y el jueves por la mañana. ¿Os viene mejor a las 10 o a las 12? Un agente de la agencia te lo confirma.", // WORKING (owner 2026-10-06 §3: shorter, one targeted question; for Copy and Lead to confirm)
+          text: "Hola Carina, gracias por escribir. He anotado tu interés por el piso de Estepona y el jueves por la mañana. ¿Os viene mejor a las 10 o a las 12? Un agente de la agencia te lo confirma.", // WORKING (owner 2026-10-06 §3: shorter, one targeted question; for Copy and Lead to confirm)
           // D-79: sin disclosureNote; flow.stepsDetail (D-77) lo dice una vez.
         },
-        record: { label: "Ficha del cliente", name: "Laura Serrano", lines: ["Pide: 2 dormitorios, Estepona", "Quiere ver: la semana que viene", "Escribe en: español"], next: "Siguiente: una tarea para tu equipo" },
+        record: { label: "Ficha del cliente", name: "Carina D.", lines: ["Pide: 2 dormitorios, Estepona", "Quiere ver: la semana que viene", "Escribe en: español"], next: "Siguiente: una tarea para tu equipo" },
         task: {
           label: "Las tareas de tu equipo, hoy",
-          title: "Confirmar con Laura Serrano la visita del jueves",
+          title: "Confirmar con Carina D. la visita del jueves",
           reason: "Motivo: visita solicitada, Estepona, 2 dormitorios",
           state: "Abierta · nadie la ha tomado todavía",
           action: "Tomar",
@@ -210,10 +209,10 @@ export const es: Dictionary = {
         subtitle: "Tu agencia · esta semana",
         columns: { asked: "Pide", next: "Siguiente" },
         rows: [
-          { name: "Laura Serrano", asked: "2 dormitorios, Estepona · EST-204", next: "Una tarea para tu equipo" },
-          { name: "Peter y Anna K.", asked: "Una valoración en Marbella", next: "Llamar esta semana" },
-          { name: "Carlos R.", asked: "Una villa en Benahavís", next: "Responder por WhatsApp" },
-          { name: "Sofía L.", asked: "Un alquiler de larga estancia en Fuengirola", next: "Esperar su respuesta" },
+          { name: "Carina D.", asked: "2 dormitorios, Estepona · EST-204", next: "Una tarea para tu equipo" },
+          { name: "Propietarios de Elviria", asked: "Una valoración en Marbella", next: "Llamar esta semana" },
+          { name: "Rafael D.", asked: "Una villa en Benahavís", next: "Responder por WhatsApp" },
+          { name: "Maria G.", asked: "Un alquiler de larga estancia en Fuengirola", next: "Esperar su respuesta" },
         ],
         footer: "Ejemplo ilustrativo. Una semana de consultas, cada una como una ficha con lo que ha pedido el cliente.",
       },
@@ -228,7 +227,7 @@ export const es: Dictionary = {
         clipError: "El vídeo no se ha cargado. Inténtalo de nuevo en un momento.",
         clipAlt: "La lista de tareas en la aplicación del equipo, con una petición que espera a que alguien la tome.",
         note: "Grabado del producto con personas e inmuebles inventados. El anillo marca dónde toca el agente y forma parte de la grabación.", // D-75
-        cues: ["Una agente ve lo que tiene pendiente.", "Laura escribe por WhatsApp y su petición aparece como tarea, con la referencia y la hora que pidió.", "La agente la toma.", "Queda a su nombre. Nadie más puede tomarla.", "Al terminarla, sale de la lista."], // clip v3
+        cues: ["Una agente ve lo que tiene pendiente.", "Carina escribe por WhatsApp y su petición aparece como tarea, con la referencia y la hora que pidió.", "La agente la toma.", "Queda a su nombre. Nadie más puede tomarla.", "Al terminarla, sale de la lista."], // clip v3
         stills: {
           tasks: "Cada persona ve su propia lista: tomadas, en espera y lo que todavía no tiene nadie.",
           "task-action": "La has tomado tú. Solo tú puedes cerrarla.",
@@ -283,7 +282,7 @@ export const es: Dictionary = {
     v3: {
       workingText: "Texto de trabajo. La redacción no es definitiva.",
       story: {
-        name: "Laura Serrano",
+        name: "Carina D.",
         time: "martes 11:20",
         fields: [
           { k: "Pide", v: "2 dormitorios, Estepona · EST-204" },
@@ -487,12 +486,8 @@ export const es: Dictionary = {
   contact: {
     eyebrow: "Contacto",
     h1: "Habla con una persona.",
-    lead: "Contacto humano directo, en español o en inglés. La demo es opcional y nunca es condición para empezar la prueba.",
+    // 12.12. (Copy 8b1ab28 §3.2, Audit's YES): the unrendered lead ("en español o en inglés") and the four demo keys are deleted
     emailLabel: "Email",
-    demoEyebrow: "Opcional",
-    demoH2: "Solicitar una demo",
-    demoBody: "Te guiamos por el sistema con un ejemplo real y puedes preguntar lo que quieras. Sin presentación.",
-    demoCta: "Solicitar una demo",
     trialH2: "O prueba Essential", // Copy stage 1 §3.4
     trialBody: "14 días gratis, sin tarjeta y sin llamada comercial.",
     planInterest: "Plan que te interesa: {plan}",

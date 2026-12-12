@@ -1,0 +1,90 @@
+{
+ "phone390": {
+  "vp": {
+   "width": 390,
+   "height": 844
+  },
+  "labels": [
+   {
+    "text": "Abierta",
+    "display": "flex",
+    "w": 78,
+    "h": 36
+   },
+   {
+    "text": "Abierta",
+    "display": "flex",
+    "w": 78,
+    "h": 36
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Tomar la tarea",
+    "display": "none",
+    "w": 0,
+    "h": 0
+   },
+   {
+    "text": "Tomar la tarea",
+    "display": "none",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "hint": [
+   {
+    "text": "Pulsa «Tomar la tarea» para ve",
+    "display": "none",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "dailyAfterClick": null,
+  "errs": []
+ },
+ "desktop1440": {
+  "vp": {
+   "width": 1440,
+   "height": 900
+  },
+  "labels": [
+   {
+    "text": "Abierta",
+    "display": "none",
+    "w": 0,
+    "h": 0
+   },
+   {
+    "text": "Abierta",
+    "display": "none",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "buttons": [
+   {
+    "text": "Tomar la tarea",
+    "display": "flex",
+    "w": 124,
+    "h": 36
+   },
+   {
+    "text": "Tomar la tarea",
+    "display": "flex",
+    "w": 124,
+    "h": 36
+   }
+  ],
+  "hint": [
+   {
+    "text": "Pulsa «Tomar la tarea» para ve",
+    "display": "flex",
+    "w": 368,
+    "h": 43
+   }
+  ],
+  "dailyAfterClick": "open",
+  "errs": []
+ }
+}

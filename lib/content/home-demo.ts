@@ -53,7 +53,7 @@ export interface DemoChannel {
   };
   mail?: {
     folder: L;
-    inbox: { from: string; subject: L; time: string; selected?: boolean; unread?: boolean }[];
+    inbox: { from: L; subject: L; time: string; selected?: boolean; unread?: boolean }[]; // 12.12.: `from` in both languages (the owners in Elviria carry no name)
     from: string;
     fromLine: L;
     to: L;
@@ -92,7 +92,7 @@ export interface DemoChannel {
     state: { v: L; at: number };
     priority: { v: L; why: L; at: number };
     next: { v: L; sub: L; at: number };
-    /** Copy phone preview 1-C: the task's head ("Tarea para Marta") and the reminder line under it (`reminders`). */
+    /** Copy phone preview 1-C: the task's head ("Tarea para Antonio") and the reminder line under it (`reminders`). */
     taskHead?: L;
     note?: L;
   };
@@ -131,10 +131,10 @@ export const demoChannels: DemoChannel[] = [
     claim: "replyWhatsapp",
     name: T("WhatsApp", "WhatsApp"),
     // The owner's brief of 20.11. (p. 3, WhatsApp first) with Copy batch 1 §2 (c0975ad) and the phone preview 1-B/1-C (11cf7a2): a fictional
-    // buyer, Mila, three bedrooms in Nerja up to 350.000 €, asks whether ref. 9895153 is available and for a call back; W-1 … W-4; the
-    // finished task "Llamar a Mila hoy a partir de las 17:00 · Comprobar disponibilidad de la ref. 9895153"; the availability stays OPEN.
-    // The bubbles stay Spanish on the EN page (the translation under them); the UI words follow the locale. Laura stays the buyer of the later story.
-    who: "Mila",
+    // buyer, Maria, three bedrooms in Nerja up to 350.000 €, asks whether ref. 9895153 is available and for a call back; W-1 … W-4; the
+    // finished task "Llamar a Maria hoy a partir de las 17:00 · Comprobar disponibilidad de la ref. 9895153"; the availability stays OPEN.
+    // The bubbles stay Spanish on the EN page (the translation under them); the UI words follow the locale. Carina stays the buyer of the later story.
+    who: "Maria",
     role: T("compradora", "buyer"),
     chat: {
       status: T("en línea", "online"),
@@ -142,17 +142,17 @@ export const demoChannels: DemoChannel[] = [
       message: T("Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?"),
       typingAt: 1,
       replyAt: 2,
-      reply: T("Hola, Mila, soy el asistente de Marta. La disponibilidad de la ref. 9895153 te la confirma ella por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Mila, I'm Marta's assistant. Marta will confirm by phone whether ref. 9895153 is available. What time suits you for her to call?"),
+      reply: T("Hola, Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"),
       replyTime: "11:42",
       turns: [
         { who: "customer", text: T("Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?"), time: "11:42", at: 0 },
-        { who: "assistant", text: T("Hola, Mila, soy el asistente de Marta. La disponibilidad de la ref. 9895153 te la confirma ella por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Mila, I'm Marta's assistant. Marta will confirm by phone whether ref. 9895153 is available. What time suits you for her to call?"), time: "11:42", at: 2, typingAt: 1 },
+        { who: "assistant", text: T("Hola, Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"), time: "11:42", at: 2, typingAt: 1 },
         { who: "customer", text: T("Mejor esta tarde, a partir de las 17:00.", "Better this afternoon, from 5 pm."), time: "11:44", at: 3 },
-        { who: "assistant", text: T("Gracias, Mila. Se lo paso a Marta con tu horario.", "Thank you, Mila. I'm passing it to Marta with your time."), time: "11:44", at: 5, typingAt: 4 },
+        { who: "assistant", text: T("Gracias, Maria. Se lo paso a Antonio con tu horario.", "Thank you, Maria. I'm passing it to Antonio with your time."), time: "11:44", at: 5, typingAt: 4 },
       ],
     },
     record: {
-      title: T("Ficha de Mila", "Mila's record"),
+      title: T("Ficha de Maria", "Maria's record"),
       updated: T("WhatsApp · 11:44", "WhatsApp · 11:44"),
       fields: [
         { k: T("Busca", "Looking for"), v: T("3 dormitorios en Nerja, hasta 350.000 €", "3 bedrooms in Nerja, up to €350,000"), at: 6 },
@@ -163,13 +163,13 @@ export const demoChannels: DemoChannel[] = [
       state: { v: T("Respondida automáticamente · Llamada pendiente", "Answered automatically · Call still to make"), at: 10 },
       priority: { v: T("Alta", "High"), why: T("nombró un inmueble y pide llamada", "named a property and asks for a call"), at: 11 },
       // Copy c683f2f §2: the sub line tells an answered enquiry from personal attention
-      // the owner, 27.11. (point 5): in the detailed example the task may name Mila and the flat; the time she gave (turn 3, "a partir de
+      // the owner, 27.11. (point 5): in the detailed example the task may name Maria and the flat; the time she gave (turn 3, "a partir de
       // las 17:00") stays on her record ("Pide"), not in the title; no promise of a confirmed call-back
-      next: { v: T("Llamar a Mila por el piso de Nerja", "Call Mila about the flat in Nerja"), sub: T("Mila ya tiene respuesta. La llamada sigue esperando a Marta.", "Mila already has her answer. The call is still waiting for Marta."), at: 12 },
-      taskHead: T("Tarea para Marta", "Task for Marta"),
-      note: T("Si nadie coge la tarea en una hora, se lo recordamos a Marta.", "If nobody takes the task within an hour, we remind Marta."),
+      next: { v: T("Llamar a Maria por el piso de Nerja", "Call Maria about the flat in Nerja"), sub: T("Maria ya tiene respuesta. La llamada sigue esperando a Antonio.", "Maria already has her answer. The call is still waiting for Antonio."), at: 12 },
+      taskHead: T("Tarea para Antonio", "Task for Antonio"),
+      note: T("Si nadie coge la tarea en una hora, se lo recordamos a Antonio.", "If nobody takes the task within an hour, we remind Antonio."),
     },
-    // K-18 (the owner, 04.12.): tighter — the first reply ~1.3 s after the start (and after "Repetir demo"), Marta's call-back task
+    // K-18 (the owner, 04.12.): tighter — the first reply ~1.3 s after the start (and after "Repetir demo"), Antonio's call-back task
     // ~5.9 s; every message stays on the surface, only the pauses are shorter (was 3.0 s / 10.4 s)
     timings: [0, 400, 900, 1300, 400, 700, 300, 300, 300, 300, 350, 300, 350],
   },
@@ -178,17 +178,17 @@ export const demoChannels: DemoChannel[] = [
     kind: "mail",
     claim: "replyEmail",
     name: T("Email", "E-mail"),
-    who: "Carmen Ortega",
-    role: T("propietaria", "owner"),
+    who: "Alejandro J.",
+    role: T("propietario", "owner"),
     mail: {
       folder: T("Bandeja de entrada", "Inbox"),
       inbox: [
-        { from: "Carmen Ortega", subject: T("Valoración de mi piso en Fuengirola", "Valuation of my flat in Fuengirola"), time: "11:24", selected: true, unread: true },
-        { from: "Peter Keller", subject: T("Valoración de nuestra villa en Elviria", "Valoración de nuestra villa en Elviria"), time: "10:52", unread: true }, // Copy 88143c1 §2.2: the client's own text, Spanish
-        { from: "Portal · consulta", subject: T("EST-204 · piso con terraza en Estepona", "EST-204 · flat with terrace in Estepona"), time: "ayer" },
+        { from: T("Alejandro J.", "Alejandro J."), subject: T("Valoración de mi piso en Fuengirola", "Valuation of my flat in Fuengirola"), time: "11:24", selected: true, unread: true },
+        { from: T("Propietarios de Elviria", "Owners in Elviria"), subject: T("Valoración de nuestra villa en Elviria", "Valoración de nuestra villa en Elviria"), time: "10:52", unread: true }, // Copy 88143c1 §2.2: the client's own text, Spanish
+        { from: T("Portal · consulta", "Portal · enquiry"), subject: T("EST-204 · piso con terraza en Estepona", "EST-204 · flat with terrace in Estepona"), time: "ayer" },
       ],
-      from: "Carmen Ortega",
-      fromLine: T("carmen.ortega@ejemplo.es", "carmen.ortega@example.es"),
+      from: "Alejandro J.",
+      fromLine: T("alejandro@ejemplo.es", "alejandro@example.es"),
       to: T("Para: tu agencia", "To: your agency"),
       subject: T("Valoración de mi piso en Fuengirola", "Valuation of my flat in Fuengirola"),
       time: T("martes 11:24", "Tuesday 11:24"),
@@ -196,10 +196,10 @@ export const demoChannels: DemoChannel[] = [
       replyAt: 2,
       replyTime: T("martes 11:25", "Tuesday 11:25"),
       // Copy 1117 §1.2: the wish restated, one useful question, what a person takes over
-      reply: T("¡Hola, Carmen! Gracias por escribirnos. Quieres vender tu piso de 3 dormitorios en Fuengirola, cerca del paseo marítimo, y te gustaría una valoración esta semana. Para prepararla, ¿cuántos metros tiene el piso, más o menos? Una persona del equipo te propone día y hora para la visita de valoración.", "Hi Carmen, thanks for writing to us. You want to sell your 3-bedroom flat in Fuengirola, near the seafront, and you'd like a valuation this week. To prepare it, roughly how many square metres is the flat? Someone on the team will propose a day and time for the valuation visit."),
+      reply: T("¡Hola, Alejandro! Gracias por escribirnos. Quieres vender tu piso de 3 dormitorios en Fuengirola, cerca del paseo marítimo, y te gustaría una valoración esta semana. Para prepararla, ¿cuántos metros tiene el piso, más o menos? Una persona del equipo te propone día y hora para la visita de valoración.", "Hi Alejandro, thanks for writing to us. You want to sell your 3-bedroom flat in Fuengirola, near the seafront, and you'd like a valuation this week. To prepare it, roughly how many square metres is the flat? Someone on the team will propose a day and time for the valuation visit."),
     },
     record: {
-      title: T("Ficha de Carmen", "Carmen's record"),
+      title: T("Ficha de Alejandro", "Alejandro's record"),
       updated: T("Email · martes 11:25", "E-mail · Tuesday 11:25"),
       fields: [
         { k: T("Intención", "Intent"), v: T("vender", "selling"), at: 3 },
@@ -210,7 +210,7 @@ export const demoChannels: DemoChannel[] = [
         { k: T("Visita", "Visit"), v: T("valoración esta semana", "valuation this week"), at: 8 },
       ],
       state: { v: T("Consulta registrada", "Enquiry recorded"), at: 9 },
-      priority: { v: T("Alta", "High"), why: T("propietaria que quiere vender y pide cita", "an owner who wants to sell and asks for a visit"), at: 10 },
+      priority: { v: T("Alta", "High"), why: T("propietario que quiere vender y pide cita", "an owner who wants to sell and asks for a visit"), at: 10 },
       next: { v: T("Una persona de tu equipo le propone día y hora para la valoración.", "Someone on your team proposes a day and time for the valuation."), sub: T("Una petición de visita no es una cita: la confirma una persona.", "A visit request is not an appointment: a person confirms it."), at: 11 },
     },
     timings: [0, 800, 2200, 500, 350, 350, 350, 350, 350, 600, 500, 600],
@@ -220,13 +220,13 @@ export const demoChannels: DemoChannel[] = [
     kind: "form",
     name: T("Formulario web", "Web form"),
     claim: "webform",
-    who: people.tenant.name,
+    who: "Carina D.",
     role: T("inquilina", "tenant"),
     form: {
       title: T("Formulario de contacto · tu web", "Contact form · your website"),
       fields: [
-        { label: T("Nombre", "Name"), value: T("Sofía Lamas", "Sofía Lamas"), at: 1 },
-        { label: T("Email", "E-mail"), value: T("sofia.lamas@ejemplo.es", "sofia.lamas@example.es"), at: 2 },
+        { label: T("Nombre", "Name"), value: T("Carina D.", "Carina D."), at: 1 },
+        { label: T("Email", "E-mail"), value: T("carina@ejemplo.es", "carina@example.es"), at: 2 },
         { label: T("Busco", "I am looking to"), value: T("Alquilar", "Rent"), at: 3, kind: "select" },
         { label: T("Zona", "Area"), value: T("Fuengirola", "Fuengirola"), at: 4 },
         { label: T("Presupuesto", "Budget"), value: T("hasta 1.200 € al mes", "up to €1,200 a month"), at: 5 },
@@ -239,10 +239,10 @@ export const demoChannels: DemoChannel[] = [
       // Copy 1117 §1.2: the reply by e-mail about two minutes later (the owner's measurement of 13.11.)
       replyAt: 9,
       replyHead: T("Respuesta por email · martes 11:33", "Reply by e-mail · Tuesday 11:33"),
-      reply: T("Hola, Sofía. Gracias por tu mensaje. Buscas un piso de 2 dormitorios en Fuengirola, de alquiler de larga temporada, hasta 1.200 € al mes y a partir de enero. ¿Lo buscas amueblado o sin amueblar? Una persona del equipo te envía lo disponible que encaje.", "Hi Sofía, thanks for your message. You're looking for a 2-bedroom flat to rent long term in Fuengirola, up to €1,200 a month, from January. Would you like it furnished or unfurnished? Someone on the team will send you what is available and fits."),
+      reply: T("Hola, Carina. Gracias por tu mensaje. Buscas un piso de 2 dormitorios en Fuengirola, de alquiler de larga temporada, hasta 1.200 € al mes y a partir de enero. ¿Lo buscas amueblado o sin amueblar? Una persona del equipo te envía lo disponible que encaje.", "Hi Carina, thanks for your message. You're looking for a 2-bedroom flat to rent long term in Fuengirola, up to €1,200 a month, from January. Would you like it furnished or unfurnished? Someone on the team will send you what is available and fits."),
     },
     record: {
-      title: T("Ficha de Sofía", "Sofía's record"),
+      title: T("Ficha de Carina", "Carina's record"),
       updated: T("Formulario web · martes 11:31", "Web form · Tuesday 11:31"),
       fields: [
         { k: T("Intención", "Intent"), v: T("alquilar · larga temporada", "renting · long term"), at: 10 },
@@ -253,7 +253,7 @@ export const demoChannels: DemoChannel[] = [
       ],
       state: { v: T("Consulta registrada", "Enquiry recorded"), at: 15 },
       priority: { v: T("Media", "Medium"), why: T("alquiler con zona y presupuesto, sin fecha de visita", "a rental with an area and a budget, no viewing date"), at: 16 },
-      next: { v: T("Enviar a Sofía lo disponible en alquiler.", "Send Sofía what is available to rent."), sub: T("Tarea para tu equipo · lo envía una persona.", "A task for your team · a person sends it."), at: 17 },
+      next: { v: T("Enviar a Carina lo disponible en alquiler.", "Send Carina what is available to rent."), sub: T("Tarea para tu equipo · lo envía una persona.", "A task for your team · a person sends it."), at: 17 },
     },
     timings: [0, 500, 450, 450, 450, 450, 600, 500, 500, 1400, 500, 350, 350, 350, 350, 600, 500, 600], // phase 9 = the e-mail reply (Copy 1117 §1.2)
   },
@@ -262,7 +262,7 @@ export const demoChannels: DemoChannel[] = [
     kind: "call",
     name: T("Teléfono", "Phone"),
     claim: "phoneAssistant",
-    who: people.caller.name,
+    who: "Rafael D.",
     role: T("comprador", "buyer"),
     call: {
       incoming: T("Llamada entrante", "Incoming call"),
@@ -274,13 +274,13 @@ export const demoChannels: DemoChannel[] = [
         { speaker: "customer", text: T("Quería saber el precio y si hay margen.", "I'd like to know the price and whether there is room to negotiate."), at: 3 },
         { speaker: "customer", text: T("Me viene mejor que me llamen por la tarde.", "The afternoon suits me better for a call back."), at: 4 },
         // Copy 1117 §1.2: the assistant confirms what it did (the call-back wish with its time goes to the responsible person) — it promises no time; the price is a person's part
-        { speaker: "assistant", text: T("Perfecto, Álvaro. He pedido que te llamen esta tarde, a partir de las 16:00, a este número. El precio y el margen de la villa de Elviria te los explica una persona del equipo.", "Great, Álvaro. I've asked for you to be called back this afternoon, from 16:00, on this number. The price and the room to negotiate on the villa in Elviria will be explained by someone on the team."), at: 5 },
+        { speaker: "assistant", text: T("Perfecto, Rafael. He pedido que te llamen esta tarde, a partir de las 16:00, a este número. El precio y el margen de la villa de Elviria te los explica una persona del equipo.", "Great, Rafael. I've asked for you to be called back this afternoon, from 16:00, on this number. The price and the room to negotiate on the villa in Elviria will be explained by someone on the team."), at: 5 },
       ],
       assistantLabel: T("Asistente automático de la agencia", "The agency's automated assistant"),
       ended: T("Llamada atendida", "Call answered"),
     },
     record: {
-      title: T("Ficha de Álvaro", "Álvaro's record"),
+      title: T("Ficha de Rafael", "Rafael's record"),
       updated: T("Teléfono · martes 11:39", "Phone · Tuesday 11:39"),
       fields: [
         { k: T("Intención", "Intent"), v: T("compra · la villa de Elviria", "buying · the villa in Elviria"), at: 7 },

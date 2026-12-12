@@ -357,8 +357,8 @@ function MailSurface({ c, phase, locale }: S) {
       <div className="demo-mail-list" aria-hidden="true">
         <p className="demo-mail-folder"><Inbox size={14} strokeWidth={2} />{l(m.folder)}</p>
         {m.inbox.map((row) => (
-          <div key={row.from} className={cn("demo-mail-row", row.selected && "is-selected", row.unread && "is-unread")}>
-            <span className="demo-mail-row-from">{row.from}</span>
+          <div key={row.time} className={cn("demo-mail-row", row.selected && "is-selected", row.unread && "is-unread")}>
+            <span className="demo-mail-row-from">{l(row.from)}</span>
             <span className="demo-mail-row-subject">{l(row.subject)}</span>
             <span className="demo-mail-row-time tnum">{row.time}</span>
           </div>

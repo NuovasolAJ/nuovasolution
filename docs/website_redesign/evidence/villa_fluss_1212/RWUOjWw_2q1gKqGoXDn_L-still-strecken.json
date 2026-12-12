@@ -1,0 +1,76 @@
+{
+ "build": null,
+ "maxY": 21165,
+ "longest": [
+  {
+   "px": 400,
+   "from": 11500,
+   "to": 11900,
+   "drawn": 122,
+   "stop": "gallery"
+  },
+  {
+   "px": 300,
+   "from": 4000,
+   "to": 4300,
+   "drawn": 82,
+   "stop": "hall"
+  },
+  {
+   "px": 300,
+   "from": 6400,
+   "to": 6700,
+   "drawn": 102,
+   "stop": "stairs"
+  },
+  {
+   "px": 300,
+   "from": 7400,
+   "to": 7700,
+   "drawn": 111,
+   "stop": "gallery"
+  },
+  {
+   "px": 300,
+   "from": 7800,
+   "to": 8100,
+   "drawn": 112,
+   "stop": "gallery"
+  },
+  {
+   "px": 300,
+   "from": 8200,
+   "to": 8500,
+   "drawn": 113,
+   "stop": "gallery"
+  },
+  {
+   "px": 300,
+   "from": 8900,
+   "to": 9200,
+   "drawn": 115,
+   "stop": "gallery"
+  },
+  {
+   "px": 300,
+   "from": 9300,
+   "to": 9600,
+   "drawn": 116,
+   "stop": "gallery"
+  }
+ ],
+ "tops": {
+  "#pain": 1140,
+  "#demo": 1386,
+  ".flow": 3476,
+  "#functions": 4629,
+  "#strengths": 7027,
+  "#report": 12231,
+  "#model-3d": 14822,
+  "#plans": 17174,
+  "#start": 19176,
+  "#faq": 21354,
+  ".closing": 22438
+ },
+ "distinctDrawn": 113
+}

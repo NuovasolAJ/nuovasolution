@@ -116,8 +116,8 @@ function stubReport(variant = ""): WeeklyReport {
           open_actions: clear
             ? []
             : [
-                { who: "Peter y Anna Keller", what: "Valoración de una villa en Elviria · falta proponer la visita", since: "2026-10-06T11:24:00+02:00" },
-                { who: "Sofía Lamas", what: "Alquiler de larga temporada en Fuengirola · esperando su respuesta", since: "2026-10-06T11:31:00+02:00" },
+                { who: "Propietarios de Elviria", what: "Valoración de una villa en Elviria · falta proponer la visita", since: "2026-10-06T11:24:00+02:00" },
+                { who: "Maria G.", what: "Alquiler de larga temporada en Fuengirola · esperando su respuesta", since: "2026-10-06T11:31:00+02:00" },
               ],
           plan,
         },

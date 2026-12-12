@@ -41,17 +41,17 @@ export const brief1120 = {
     ctaTrial: T("Prueba Essential gratis", "Try Essential free"),
     trialLine: T("14 días gratis, sin tarjeta.", "14 days free, no card."),
     translation: T("Traducción", "Translation"),
-    scene: { enquiry: T("Consulta por WhatsApp", "Enquiry on WhatsApp"), task: T("Tarea para Marta", "Task for Marta"), mark: T("Ejemplo · datos ficticios", "Example · fictional data") },
+    scene: { enquiry: T("Consulta por WhatsApp", "Enquiry on WhatsApp"), task: T("Tarea para Antonio", "Task for Antonio"), mark: T("Ejemplo · datos ficticios", "Example · fictional data") },
     /** Copy batch 1 §1.1 W-1 and W-2 (the first screen). */
     bubbles: [
       { time: "11:42", who: "customer", es: "Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", en: "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?" },
-      { time: "11:42", who: "assistant", es: "Hola, Mila, soy el asistente de Marta. La disponibilidad de la ref. 9895153 te la confirma ella por teléfono. ¿A qué hora te viene bien que te llame?", en: "Hi Mila, I'm Marta's assistant. Marta will confirm by phone whether ref. 9895153 is available. What time suits you for her to call?" },
+      { time: "11:42", who: "assistant", es: "Hola, Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", en: "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?" },
     ] satisfies Bubble[],
     /** Copy batch 1 §1.2 + phone preview 1-A (11cf7a2): the task beside or below it — on the phone the title and ONE line. */
     task: {
-      /* the owner, 27.11. (point 5): the task's title names the flat, not the reference (the reference stays in Mila's enquiry); no time, since
+      /* the owner, 27.11. (point 5): the task's title names the flat, not the reference (the reference stays in Maria's enquiry); no time, since
          the shown enquiry names none; no promise of a confirmed call-back */
-      title: T("Devolver la llamada por el piso de Nerja", "Call Mila about the flat in Nerja"), // the owner, 27.11. (Copy be3051c §3): ES unchanged, EN = the demo's end
+      title: T("Devolver la llamada por el piso de Nerja", "Call Maria about the flat in Nerja"), // the owner, 27.11. (Copy be3051c §3): ES unchanged, EN = the demo's end
       line: T("Pide que la llamen · Disponibilidad sin confirmar", "Asks for a call back · Availability not confirmed"),
       fields: [
         { k: T("Busca", "Looking for"), v: T("3 dormitorios en Nerja, hasta 350.000 €", "3 bedrooms in Nerja, up to €350,000") },
@@ -67,7 +67,7 @@ export const brief1120 = {
     invite: T("Elige cómo te contacta el cliente.", "Choose how your client contacts you."), // Copy 920ce7f (the owner's line 27.11.): covers the phone too
     taskLabel: T("Tarea", "Task"),
     /** Copy phone preview 1-C (11cf7a2): the finished task's caption and the one link out of path 1 into path 2. */
-    caption: T("Mila ya tiene respuesta. La llamada sigue esperando a Marta.", "Mila already has her answer. The call is still waiting for Marta."),
+    caption: T("Maria ya tiene respuesta. La llamada sigue esperando a Antonio.", "Maria already has her answer. The call is still waiting for Antonio."),
     toPlans: T("Ver qué plan te encaja", "See which plan fits you"),
   },
   plans: {
@@ -126,18 +126,17 @@ export const brief1120 = {
   /** Copy stage 1 §3.3: the request form per interest and its confirmation. */
   contact: {
     trial: { eyebrow: T("Prueba gratuita · 14 días con Essential", "Free trial · 14 days on Essential"), h: T("Prueba Essential gratis durante 14 días", "Try Essential free for 14 days"), body: T("Preparamos Essential contigo y empiezan tus 14 días. Sin tarjeta; las condiciones, por escrito.", "We set up Essential with you and your 14 days begin. No card; the terms in writing."), submit: T("Pedir la prueba", "Request the trial") },
-    demo: { eyebrow: T("Demo · Growth", "Demo · Growth"), h: T("Pide una demo de Growth", "Book a Growth demo"), body: T("Te enseñamos Growth con un caso como el tuyo y te decimos el precio antes de acordar nada.", "We show you Growth on a case like yours and tell you the price before anything is agreed."), submit: T("Pedir la demo", "Book the demo") },
     talk: { eyebrow: T("Enterprise", "Enterprise"), h: T("Hablemos de Enterprise", "Let's talk about Enterprise"), body: T("Cuéntanos cómo es tu agencia y cómo trabajáis. Te proponemos una conversación y después una propuesta por escrito.", "Tell us about your agency and how you work. We suggest a conversation, then a proposal in writing."), submit: T("Enviar", "Send") }, // the owner ec4181ed: offices appear nowhere (WORKING cut)
     contract: { eyebrow: T("Contratar", "Hire a plan"), h: T("Contratar {plan}", "Hire {plan}"), body: T("Te enviamos el precio y el contrato por escrito. Firmas solo si te encaja.", "We send you the price and the contract in writing. You sign only if it suits you."), submit: T("Enviar solicitud", "Send request") }, // Copy 441ba1c
     model3d: { eyebrow: T("Modelo 3D", "3D model"), h: T("Pide un modelo 3D de un inmueble", "Ask for a 3D model of a property"), body: T("Nos envías el plano y nos cuentas qué quieres enseñar. Te confirmamos por escrito qué incluye el modelo, el precio y cuándo te lo entregamos.", "You send us the plan and tell us what you want to show. We confirm in writing what the model includes, the price and when we deliver it."), submit: T("Enviar", "Send") }, // WORKING (Redesign)
     other: { eyebrow: T("Contacto", "Contact"), h: T("Escríbenos", "Write to us"), body: T("Te contesta una persona del equipo.", "A person from our team answers."), submit: T("Enviar", "Send") }, // Copy 51e32c1 L17 (the owner, 08.12.: no text names a language as our scope)
     lead: T("Contacto humano directo. Te explicamos cómo empezar y el precio.", "Direct human contact. We explain how to start and the price."), // Copy 51e32c1 L18
-    interests: { trial: T("Prueba gratuita de Essential", "Free Essential trial"), demo: T("Demo de Growth", "Growth demo"), talk: T("Enterprise", "Enterprise"), contract: T("Contratar un plan", "Hire a plan"), model3d: T("Modelo 3D de un inmueble", "3D model of a property"), other: T("Otra consulta", "Something else") },
-    subject: { trial: T("Prueba gratuita · 14 días con Essential", "Free trial · 14 days on Essential"), demo: T("Demo · plan Growth", "Demo · Growth plan"), talk: T("Conversación · plan Enterprise", "Conversation · Enterprise plan"), contract: T("Contratar {plan}", "Request the {plan} plan") },
+    // 12.12. (Copy 8b1ab28 §3.2, Audit's YES): the "demo" interest and its texts are gone — there is no Growth demo (the owner, 11.12.)
+    interests: { trial: T("Prueba gratuita de Essential", "Free Essential trial"), talk: T("Enterprise", "Enterprise"), contract: T("Contratar un plan", "Hire a plan"), model3d: T("Modelo 3D de un inmueble", "3D model of a property"), other: T("Otra consulta", "Something else") },
+    subject: { trial: T("Prueba gratuita · 14 días con Essential", "Free trial · 14 days on Essential"), talk: T("Conversación · plan Enterprise", "Conversation · Enterprise plan"), contract: T("Contratar {plan}", "Request the {plan} plan") },
     done: {
       // the owner ec4181ed (23.11.): no "24 h" in any confirmation — WORKING cuts of Copy's lines
       trial: { h: T("Gracias. Una persona del equipo te escribe para activar tu prueba de Essential.", "Thank you. A person from our team will write to you to set up your Essential trial."), next: [T("Te escribimos y acordamos el día.", "We write to you and agree a day."), T("Conectamos tu buzón y tu WhatsApp contigo.", "We connect your mailbox and your WhatsApp with you."), T("Empiezan tus 14 días.", "Your 14 days begin.")] },
-      demo: { h: T("Gracias. Una persona del equipo te escribe para acordar el día de la demo.", "Thank you. A person from our team will write to you to agree the day of the demo."), /* Copy 4a549bd §4a (final) */ next: [T("Acordamos el día.", "We agree a day."), T("En la demo vemos un caso como los tuyos.", "In the demo we go through a case like yours."), T("Te enviamos las condiciones por escrito.", "We send you the terms in writing.")] },
       talk: { h: T("Gracias. Una persona del equipo te escribe para acordar la conversación.", "Thank you. A person from our team will write to you to arrange the conversation."), next: [T("Acordamos el día.", "We agree a day."), T("Hablamos de tu equipo y de cómo trabajáis.", "We talk about your team and how you work."), /* Copy 4a549bd §4a (final) */ T("Te enviamos una propuesta por escrito.", "We send you a proposal in writing.")] },
       // Copy 91b9915 §4b (RV6 on bea7d19: the only confirmation without steps); {plan} comes from the link, as in contact.contract.h
       contract: { h: T("Gracias. Una persona del equipo te escribe con el precio y el contrato por escrito.", "Thank you. A person from our team will write to you with the price and the contract in writing."), next: [T("Te enviamos el precio y el contrato por escrito.", "We send you the price and the contract in writing."), T("Lo revisas con calma y vemos contigo cualquier duda.", "You read it at your own pace, and we go through any questions with you."), T("Firmas solo si te encaja, y preparamos {plan} contigo.", "You sign only if it suits you, and we set up {plan} with you.")] },

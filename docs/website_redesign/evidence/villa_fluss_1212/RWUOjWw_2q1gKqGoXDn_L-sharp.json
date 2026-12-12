@@ -1,0 +1,69 @@
+{
+ "atRest0": {
+  "data-villa-stage": "true",
+  "data-villa-mode": "film",
+  "data-villa-loader": "worker",
+  "data-villa-spans": "8",
+  "data-villa-frame": "1",
+  "data-villa-t": "0.00",
+  "data-villa-ride": "0.00",
+  "data-villa-held": "yes",
+  "data-villa-stop": "front",
+  "data-villa-drawn": "1",
+  "data-villa-sharp": "yes"
+ },
+ "afterLoad": {
+  "540": 57,
+  "810": 1,
+  "1080": 0,
+  "other": 0
+ },
+ "moving": {
+  "540": 142,
+  "810": 1,
+  "1080": 0,
+  "other": 0,
+  "attrs": {
+   "data-villa-stage": "true",
+   "data-villa-mode": "film",
+   "data-villa-loader": "worker",
+   "data-villa-spans": "8",
+   "data-villa-frame": "92",
+   "data-villa-t": "0.31",
+   "data-villa-ride": "1.00",
+   "data-villa-held": "no",
+   "data-villa-stop": "stairs",
+   "data-villa-drawn": "92",
+   "data-villa-sharp": "no",
+   "data-villa-band": "0,-43,390,693",
+   "data-villa-draw": "band"
+  }
+ },
+ "rest": {
+  "540": 144,
+  "810": 2,
+  "1080": 0,
+  "other": 0,
+  "attrs": {
+   "data-villa-stage": "true",
+   "data-villa-mode": "film",
+   "data-villa-loader": "worker",
+   "data-villa-spans": "8",
+   "data-villa-frame": "92",
+   "data-villa-t": "0.31",
+   "data-villa-ride": "1.00",
+   "data-villa-held": "no",
+   "data-villa-stop": "stairs",
+   "data-villa-drawn": "92",
+   "data-villa-sharp": "yes",
+   "data-villa-band": "0,-43,390,693",
+   "data-villa-draw": "band"
+  }
+ },
+ "stills": {
+  "ride": "0.00",
+  "mode": "stills",
+  "stop": "front",
+  "drawn": "1"
+ }
+}

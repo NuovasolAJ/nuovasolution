@@ -85,7 +85,6 @@ export const en = {
       film: "Film in production.",
       photo: "Photography pending.",
       filmFallback: "The film is being made. The fastest way to see the system work is to talk to us.",
-      moduleFilmFallback: "We are filming this module properly rather than showing you a mockup. Book a demo and we will walk you through it live.",
       reducedMotion: "Motion is off, so here is the same thing in words.",
     },
     qualifiers: {
@@ -151,9 +150,9 @@ export const en = {
   home: {
     // Section texts: PRODUCT_TEXTS_C3_v1 §2 (H1 to H9). Card and view data: synthetic, labelled.
     // One sales path (owner criteria 2026-09-28): the pain of an agency, what NuovaSolution does on one
-    // continuous example (Laura M., a two bedroom flat in Estepona), the visible benefit, the next
+    // continuous example (Carina M., a two bedroom flat in Estepona), the visible benefit, the next
     // step. Texts PRODUCT_TEXTS_C3_v1 §2; status sentences are not rendered (audit R27).
-    // Texts LAUNCH_COPY_v1 §3 and §4 (2026-09-28): one person (Laura M.), one property (a two bedroom flat
+    // Texts LAUNCH_COPY_v1 §3 and §4 (2026-09-28): one person (Carina M.), one property (a two bedroom flat
     // in Estepona), four surfaces. The ES disclosure line is the owner-approved WhatsApp text v1.0-es, quoted.
     hero: {
       eyebrow: "For real estate agencies in Spain",
@@ -165,22 +164,22 @@ export const en = {
       ctaSecondary: "See how it works",
       cards: {
         synthetic: "Illustrative example",
-        // One person across every surface, the same as in the Daily captures (daily_media/MANIFEST.md): Laura Serrano, Thursday morning.
-        enquiry: { channel: "WhatsApp · new enquiry", time: "Tuesday 11:20", text: "Hello, I am Laura Serrano. Is the two bedroom flat in Estepona still free to view? We are in Manchester and could come on Thursday morning.", from: "Laura Serrano" }, // D-09
+        // One person across every surface, the same as in the Daily captures (daily_media/MANIFEST.md): Carina D., Thursday morning.
+        enquiry: { channel: "WhatsApp · new enquiry", time: "Tuesday 11:20", text: "Hello, I am Carina D.. Is the two bedroom flat in Estepona still free to view? We are in Manchester and could come on Thursday morning.", from: "Carina D." }, // D-09
         answer: {
           label: "Answered by NuovaSolution, under your agency's name",
           time: "Tuesday 11:20",
           disclosure: "I am an AI assistant. I will help you with your property enquiry. If you prefer to speak to a human agent, tell me at any time.",
           disclosureMark: "Sample translation. The approved notice is the Spanish one.", // D-78
           // No availability is confirmed: there is no inventory source behind the example (external finding 13, COPY_DELTAS_0929 D-10).
-          text: "Hello Laura, thank you for writing. I have noted your interest in the flat in Estepona and Thursday morning. Would 10 or 12 suit you better? An agent from the agency will confirm with you.", // WORKING (owner 2026-10-06 §3)
+          text: "Hello Carina, thank you for writing. I have noted your interest in the flat in Estepona and Thursday morning. Would 10 or 12 suit you better? An agent from the agency will confirm with you.", // WORKING (owner 2026-10-06 §3)
           // D-79: the former disclosureNote is gone; flow.stepsDetail (D-77) says it once.
         },
         // D-12: no priority and no qualification (not in production, LEAD_TRUTH_INPUT_v1 §1); the record shows what the customer asked for.
-        record: { label: "Customer record", name: "Laura Serrano", lines: ["Asked for: 2 bedrooms, Estepona", "Wants to view: next week", "Writes in: Spanish"], next: "Next: a task for your team" },
+        record: { label: "Customer record", name: "Carina D.", lines: ["Asked for: 2 bedrooms, Estepona", "Wants to view: next week", "Writes in: Spanish"], next: "Next: a task for your team" },
         task: {
           label: "Your team's tasks, today",
-          title: "Confirm Thursday's viewing with Laura Serrano",
+          title: "Confirm Thursday's viewing with Carina D.",
           reason: "Reason: viewing requested, Estepona, 2 bedrooms",
           state: "Open · nobody has claimed it yet",
           action: "Claim",
@@ -233,10 +232,10 @@ export const en = {
         // D-13: rows say what was asked for and what comes next; no qualification, no priority chip.
         columns: { asked: "Asked for", next: "Next" },
         rows: [
-          { name: "Laura Serrano", asked: "2 bedrooms, Estepona · EST-204", next: "A task for your team" },
-          { name: "Peter and Anna K.", asked: "A valuation in Marbella", next: "Call this week" },
-          { name: "Carlos R.", asked: "A villa in Benahavís", next: "Reply on WhatsApp" },
-          { name: "Sofía L.", asked: "A long term rental in Fuengirola", next: "Wait for her reply" },
+          { name: "Carina D.", asked: "2 bedrooms, Estepona · EST-204", next: "A task for your team" },
+          { name: "Owners in Elviria", asked: "A valuation in Marbella", next: "Call this week" },
+          { name: "Rafael D.", asked: "A villa in Benahavís", next: "Reply on WhatsApp" },
+          { name: "Maria G.", asked: "A long term rental in Fuengirola", next: "Wait for her reply" },
         ],
         footer: "Illustrative example. One week of enquiries, each one as a record with what the customer asked for.",
       },
@@ -256,7 +255,7 @@ export const en = {
         clipError: "The clip did not load. Try again in a moment.",
         clipAlt: "The task list in the staff app, with a request waiting to be taken.",
         note: "Recorded from the product with invented people and properties. The ring marks where the agent taps and is part of the recording.", // D-75
-        cues: ["An agent sees what is waiting.", "Laura writes on WhatsApp, and her request arrives as a task with the reference and the time she asked for.", "The agent takes it.", "It is hers now. Nobody else can take it.", "Once it is done, it leaves the list."], // clip v3, Daily's subtitles
+        cues: ["An agent sees what is waiting.", "Carina writes on WhatsApp, and her request arrives as a task with the reference and the time she asked for.", "The agent takes it.", "It is hers now. Nobody else can take it.", "Once it is done, it leaves the list."], // clip v3, Daily's subtitles
         stills: {
           tasks: "Each person sees their own list: taken, waiting, and what nobody has yet.",
           "task-action": "Taken by you. Only you can close it.",
@@ -314,7 +313,7 @@ export const en = {
     v3: {
       workingText: "Working text. The wording is not final.",
       story: {
-        name: "Laura Serrano",
+        name: "Carina D.",
         time: "Tuesday 11:20",
         fields: [
           { k: "Asked for", v: "2 bedrooms, Estepona · EST-204" },
@@ -524,12 +523,8 @@ export const en = {
   contact: {
     eyebrow: "Contact",
     h1: "Talk to a person.",
-    lead: "Direct human reach, in English or in Spanish. A demo is optional and never a condition for starting the trial.",
+    // 12.12. (Copy 8b1ab28 §3.2, Audit's YES): the unrendered lead ("in English or in Spanish") and the four demo keys are deleted
     emailLabel: "Email",
-    demoEyebrow: "Optional",
-    demoH2: "Request a demo", // D-31
-    demoBody: "We walk you through the system on a real example and you can ask anything. No slide deck.", // D-32
-    demoCta: "Request a demo",
     trialH2: "Or try Essential", // Copy stage 1 §3.4
     trialBody: "14 days free, no card and no sales call.",
     // A plan interest from the packages page is carried into the request (audit Z03, Z11). The plan name comes from the catalog.

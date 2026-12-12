@@ -1077,6 +1077,10 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 .ps-take { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: var(--ink-950); color: var(--ivory); font-size: 0.875rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .ps-take:focus-visible, .daily-close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .ps-take.is-taken { background: var(--ink-100); color: var(--ink-700); }
+/* 12.12. (the owner's iPhone 11, twice): "Tomar la tarea" answers no tap there and the cause is not found — on phones the row shows its state word
+   as a label (Copy's fallback), the button and its hint line stand only on the wide window */
+@media (max-width: 1023px) { .ps-take-wide { display: none !important; } }
+@media (min-width: 1024px) { .ps-take-phone { display: none !important; } }
 @media (max-width: 479px) { .ps-row { grid-template-columns: auto minmax(0, 1fr); } .ps-row-prio { grid-column: 2; justify-items: start; text-align: left; } .ps-row-why { max-width: none; } .ps-listing { grid-template-columns: 64px minmax(0, 1fr); } .ps-price { grid-column: 2; } }
 
 /* ------------------------------------------------------------------ */
@@ -2515,6 +2519,14 @@ footer[data-canvas="deep"] { position: relative; z-index: 1; }
    back to 36vh as in the cover mode — the band stands whole already while the hero's words have left (the ride arrives at the hall
    inside the hero), and no stretch between two texts is longer than one screen. */
 @media (max-width: 1023px) { [data-villa][data-air="on"][data-phone="band"] section:not(.hf):not(.closing) { margin-top: 36vh; } }
+/* 12.12. (the owner's iPhone, b39bbf1: a white field half a screen high inside the report sheet): the air rules above hit EVERY section, also
+   a section nested in a page section — the compare block (`section.cmpb`) inside the report sheet got 36vh/42vh of margin and the tour's
+   40 px section padding. Nested sections carry no air and keep their own padding. (The second selector outweighs the band rule above —
+   measured on ZeLzmX7ZObcXcR7yr1ROE: with the first alone the compare block still had 303.84 px of margin on a 390 px phone.) */
+[data-villa][data-air="on"] section section:not(.hf):not(.closing),
+[data-villa][data-air="on"][data-phone="band"] section section:not(.hf):not(.closing) { margin-top: 0; }
+[data-tour] section section:not(.hf) { padding-top: 0; padding-bottom: 0; }
+[data-tour] .rep-paper .cmpb { padding: 24px 20px 22px; }
 /* the hero's words and buttons leave while the camera goes in (0 = at rest, 1 = arrived at the hall) */
 [data-villa] .hf-content { opacity: clamp(0, 1 - var(--villa-ride, 0) * 1.8, 1); transform: translateY(calc(var(--villa-ride, 0) * -28px)); will-change: opacity, transform; }
 [data-villa] .hf-edge { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }

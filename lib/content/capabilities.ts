@@ -255,8 +255,8 @@ export const capabilities: Capability[] = [
     ],
     scenario: {
       // COPY_SYNC_1026 Y-1
-      en: "An agent opens the list, takes Laura Serrano's viewing task and completes it once a person has agreed the time with her. While they have it, it stays in their list with its history and does not appear in their colleagues' lists.",
-      es: "Un agente abre la lista, toma la tarea de la visita de Laura Serrano y la completa cuando una persona ha acordado la hora con ella. Mientras la lleva, sigue en su lista con su historial y no aparece en la de sus compañeros.",
+      en: "An agent opens the list, takes Carina D.'s viewing task and completes it once a person has agreed the time with her. While they have it, it stays in their list with its history and does not appear in their colleagues' lists.",
+      es: "Un agente abre la lista, toma la tarea de la visita de Carina D. y la completa cuando una persona ha acordado la hora con ella. Mientras la lleva, sigue en su lista con su historial y no aparece en la de sus compañeros.",
     },
     fits: [
       { en: "Desktop and mobile", es: "Escritorio y móvil" },

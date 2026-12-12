@@ -35,15 +35,15 @@ export const agencyTasks = {
       line: T("Las consultas por WhatsApp o email reciben respuesta o pasan a tu equipo, y todas quedan en su ficha.", "Enquiries on WhatsApp or e-mail get a reply or go to your team, and every one lands on its record."), // Copy 51e32c1 §B
       prep: T("En preparación: teléfono.", "In preparation: phone."),
       // Copy 4fa1412 A-1: the reply is W-2 word for word (an assistant writes, no call time promised)
-      proof: { kind: "chat", from: "Mila", text: T("¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Is ref. 9895153 still available? Can you call me?"), reply: T("Hola, Mila, soy el asistente de Marta. La disponibilidad de la ref. 9895153 te la confirma ella por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Mila, I'm Marta's assistant. Marta will confirm by phone whether ref. 9895153 is available. What time suits you for her to call?"), time: "11:42" },
+      proof: { kind: "chat", from: "Maria", text: T("¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Is ref. 9895153 still available? Can you call me?"), reply: T("Hola, Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"), time: "11:42" },
       action: { label: T("Ver cómo responde", "See how it replies"), href: "#demo" }, // Copy 4fa1412 A-4
     },
     {
       key: "captar", keys: ["replyWhatsapp", "replyEmail", "crm", "origin"],
       title: T("Clientes nuevos, bien atendidos", "New clients, well looked after"), // Copy 51e32c1 §B
-      line: T("Carmen te escribe por primera vez: recibe respuesta, y en su ficha ves por qué canal llegó.", "Carmen writes to you for the first time: the reply goes out, and the record shows which channel the enquiry came through."),
+      line: T("Alejandro te escribe por primera vez: recibe respuesta, y en su ficha ves por qué canal llegó.", "Alejandro writes to you for the first time: the reply goes out, and the record shows which channel the enquiry came through."),
       prep: T("En preparación: anuncios, formularios e Instagram.", "In preparation: ads, forms and Instagram."),
-      proof: { kind: "record", source: T("Email", "E-mail"), fields: [T("Carmen · piso en Fuengirola", "Carmen · flat in Fuengirola"), T("Propietaria · quiere vender", "Owner · wants to sell"), T("Pide valoración · respondida", "Asks for a valuation · answered")] },
+      proof: { kind: "record", source: T("Email", "E-mail"), fields: [T("Alejandro · piso en Fuengirola", "Alejandro · flat in Fuengirola"), T("Propietario · quiere vender", "Owner · wants to sell"), T("Pide valoración · respondida", "Asks for a valuation · answered")] },
       action: { label: T("Ver cómo llega un cliente nuevo", "See how a new client comes in"), href: "#demo", open: "email" }, // Copy 51e32c1 §B: the e-mail example instead of the form (the owner's line 27.11.: straight to the example)
     },
     {
@@ -51,7 +51,7 @@ export const agencyTasks = {
       title: T("Cuando un cliente vuelve", "When a client comes back"), // Copy 51e32c1 §B
       line: T("Si vuelve a escribir, lo que buscaba sigue en su ficha. Tu equipo sabe qué ofrecerle, y el cliente no tiene que contarlo otra vez.", "If they write again, what they were looking for is still on their record. Your team knows what to offer, and the client doesn't have to explain it again."),
       prep: T("En preparación: escribir a tus contactos, con su permiso, cuando entra un inmueble que encaja.", "In preparation: writing to your contacts, with their permission, when a listing that fits comes in."),
-      proof: { kind: "lines", items: [T("En marzo: Javier busca un ático en Benalmádena, hasta 280.000 €", "In March: Javier is looking for a penthouse in Benalmádena, up to €280,000"), T("Hoy escribe: «¿Tenéis algo nuevo?»", "Today he writes: \"Do you have anything new?\""), T("En su ficha: zona, tipo y presupuesto", "On his record: area, type and budget")] },
+      proof: { kind: "lines", items: [T("En marzo: Rafael D. busca un ático en Benalmádena, hasta 280.000 €", "In March: Rafael D. is looking for a penthouse in Benalmádena, up to €280,000"), T("Hoy escribe: «¿Tenéis algo nuevo?»", "Today he writes: \"Do you have anything new?\""), T("En su ficha: zona, tipo y presupuesto", "On his record: area, type and budget")] },
       action: { label: T("Ver cómo queda la ficha", "See the record"), href: "#functions", jump: "organise" }, // Copy 51e32c1 §B: "Organiza" with the record
     },
     {
@@ -59,7 +59,7 @@ export const agencyTasks = {
       title: T("Cada mañana, el día claro", "Every morning, a clear day"), // Copy T-4
       line: T("Por la mañana ves qué toca hoy, y el lunes te llega por email el resumen de la semana.", "In the morning you see what is on today, and on Monday the week's summary arrives by e-mail."), // Copy 51e32c1 §B
       prep: T("En preparación: el informe en tu cuenta y las listas de todo el equipo.", "In preparation: the report in your account and lists for the whole team."),
-      proof: { kind: "day", head: T("08:30 · Buenos días, Marta. Hoy, 3 cosas:", "08:30 · Good morning, Marta. Today, 3 things:"), items: [T("Proponer fecha a los Keller", "Propose a date to the Kellers"), T("Devolver la llamada a Álvaro, desde las 16:00", "Call Álvaro back, from 16:00"), T("Enviar a Sofía lo disponible en alquiler", "Send Sofía what's available to rent")], foot: T("Lunes · llega el resumen de tu semana", "Monday · your week's summary arrives") }, // Copy 4fa1412 A-7; foot Copy 51e32c1 §B
+      proof: { kind: "day", head: T("08:30 · Buenos días, Antonio. Hoy, 3 cosas:", "08:30 · Good morning, Antonio. Today, 3 things:"), items: [T("Proponer fecha a los propietarios de Elviria", "Propose a date to the owners in Elviria"), T("Devolver la llamada a Alejandro, desde las 16:00", "Call Alejandro back, from 16:00"), T("Enviar a Maria lo disponible en alquiler", "Send Maria what's available to rent")], foot: T("Lunes · llega el resumen de tu semana", "Monday · your week's summary arrives") }, // Copy 4fa1412 A-7; foot Copy 51e32c1 §B
       action: { label: T("Ver el informe de ejemplo", "See the example report"), href: "/example-report" },
     },
   ] satisfies AgencyTask[],
@@ -78,12 +78,12 @@ export const agencyTasks = {
     line: T("Esto hace NuovaSolution por tu equipo mientras trabajáis.", "This is what NuovaSolution does for your team while you work."),
     moments: [
       // Copy 62e3cf1 ("Aligned to the pictures"): the sentences follow the names and times the product views carry; order by time
-      { time: "08:30", id: "0830", keys: ["taskList"] as ClaimKey[], title: T("Tu día, ya ordenado", "Your day, already sorted"), text: T("Elena abre su lista: sabe a quién atender primero y por qué.", "Elena opens her list: she knows who to see to first, and why.") },
-      { time: "11:21", id: "1121", keys: ["priorityWithReason"] as ClaimKey[], title: T("Lo importante, primero", "What matters, first"), text: T("Laura pide visita y nombra zona y presupuesto: su ficha queda con prioridad alta y el motivo.", "Laura asks for a viewing and names an area and a budget: her record gets high priority, with the reason.") },
-      { time: "11:42", id: "1142", keys: ["replyWhatsapp"] as ClaimKey[], title: T("El cliente, ya respondido", "The client, already answered"), text: T("Marta está en una visita: Mila pregunta por WhatsApp por un piso y recibe respuesta en el mismo minuto.", "Marta is at a viewing: Mila asks about a flat on WhatsApp and gets a reply within the same minute.") },
+      { time: "08:30", id: "0830", keys: ["taskList"] as ClaimKey[], title: T("Tu día, ya ordenado", "Your day, already sorted"), text: T("Rafael abre su lista: sabe a quién atender primero y por qué.", "Rafael opens his list: he knows who to see to first, and why.") },
+      { time: "11:21", id: "1121", keys: ["priorityWithReason"] as ClaimKey[], title: T("Lo importante, primero", "What matters, first"), text: T("Carina pide visita y nombra zona y presupuesto: su ficha queda con prioridad alta y el motivo.", "Carina asks for a viewing and names an area and a budget: her record gets high priority, with the reason.") },
+      { time: "11:42", id: "1142", keys: ["replyWhatsapp"] as ClaimKey[], title: T("El cliente, ya respondido", "The client, already answered"), text: T("Antonio está en una visita: Maria pregunta por WhatsApp por un piso y recibe respuesta en el mismo minuto.", "Antonio is at a viewing: Maria asks about a flat on WhatsApp and gets a reply within the same minute.") },
       { time: "12:30", id: "1230", keys: ["labels"] as ClaimKey[], title: T("Tu buzón, ordenado", "Your inbox, sorted"), text: T("En Gmail, cada correo ya lleva su etiqueta: visita, valoración o alquiler.", "In Gmail, every e-mail already carries its label: viewing, valuation or rental.") },
-      { time: "17:00", id: "1700", keys: ["origin"] as ClaimKey[], title: T("Sabes de dónde llegan", "You know where they come from"), text: T("Laura escribió por WhatsApp y Carmen, por email: queda guardado en su ficha.", "Laura wrote on WhatsApp and Carmen by e-mail: it is kept on their records.") },
-      { time: "18:30", id: "1830", keys: ["crm"] as ClaimKey[], title: T("Todo, en su ficha", "Everything on the record"), text: T("Marta termina su última visita: lo que busca Mila ya está en su ficha.", "Marta finishes the last viewing: what Mila is looking for is already on the record.") },
+      { time: "17:00", id: "1700", keys: ["origin"] as ClaimKey[], title: T("Sabes de dónde llegan", "You know where they come from"), text: T("Carina escribió por WhatsApp y Alejandro, por email: queda guardado en su ficha.", "Carina wrote on WhatsApp and Alejandro by e-mail: it is kept on their records.") },
+      { time: "18:30", id: "1830", keys: ["crm"] as ClaimKey[], title: T("Todo, en su ficha", "Everything on the record"), text: T("Antonio termina su última visita: lo que busca Maria ya está en su ficha.", "Antonio finishes the last viewing: what Maria is looking for is already on the record.") },
     ],
     close: T("Tú atiendes a las personas. Cada consulta te llega en su ficha, con su prioridad y su motivo.", "You look after the people. Every enquiry reaches you on its record, with its priority and the reason."),
     mark: T("Demostración del producto · datos ficticios", "Product demo · fictional data"),

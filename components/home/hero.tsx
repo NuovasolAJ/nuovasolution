@@ -11,7 +11,7 @@ import { WhatsAppMark } from "@/components/ui/whatsapp-mark";
 /**
  * The hero. The owner's brief of 20.11.2026 (topic 16, "Die Website für den Makleralltag", p. 3) with Copy's screen 1-A
  * (COPY_TO_REDESIGN_1120_PHONE_PREVIEW_PATHS_v1.md, 11cf7a2): one viewing as the red thread — the question "Mientras enseñas un piso,
- * ¿quién atiende a Mila?", under it Mila's WhatsApp message (Spanish on both pages, the EN translation small under it) and the finished
+ * ¿quién atiende a Maria?", under it Maria's WhatsApp message (Spanish on both pages, the EN translation small under it) and the finished
  * task with ONE line, readable on the first screen without sound or motion; the main action opens the finished task in the demonstration
  * ("Ver cómo queda la tarea"); the quiet second action is the one free way, Essential's 14-day trial (Copy stage 1 §0). The picture
  * stays the 3D lane's render until the owner hands over licensed property photography (3D lane, 20.11.: none in the repository); its
@@ -48,7 +48,7 @@ export function Hero({ locale, stage = false }: { locale: Locale; stage?: boolea
               ))}
             </h1>
             <p className="hf-lead" data-hero-lead>{l(b.sub)}</p>
-            {/* screen 1-A: Mila's message and the finished task (Copy 11cf7a2) — the LIVING picture (E2): the message arrives, then the
+            {/* screen 1-A: Maria's message and the finished task (Copy 11cf7a2) — the LIVING picture (E2): the message arrives, then the
                 task builds itself up, once (CSS choreography, --d per element; with reduced motion everything stands at once) */}
             <div className="hf-scene hf-scene-live" data-hero-scene data-hero-live>
               <div className="hf-scene-msg" data-hero-scene-enquiry style={{ ["--d" as string]: "900ms" }}>
