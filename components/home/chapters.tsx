@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
+import { useReduce } from "@/components/ui/motion";
 import { Check, ChevronDown } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
@@ -30,7 +31,7 @@ export function Chapters({ locale }: { locale: Locale }) {
   const items = w.items.filter((it) => live(it.keys));
   const chapters = w.chapters.filter((c) => items.some((it) => it.chapter === c.key));
   const [open, setOpen] = useState<Chapter["key"] | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   /** 16.11. evening (the owner's point 1): the detail opens inside the card; the window moves softly so the button and the new content stand in view; one open at a time; reduced motion = no animation, no smooth scroll. */
   const toggle = (key: Chapter["key"]) => {
     const opening = open !== key;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReduce } from "@/components/ui/motion";
 import { Check } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
@@ -23,7 +23,7 @@ export function FlowStory({ locale }: { locale: Locale }) {
   const nodes = w.nodes(locale);
   const c = demoChannels.find((x) => x.key === "whatsapp")!;
   const chat = c.chat!;
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const [active, setActive] = useState(reduce ? 4 : 1);
   const stepsRef = useRef<HTMLOListElement>(null);
 

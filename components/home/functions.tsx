@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
+import { useReduce } from "@/components/ui/motion";
 import { Bell, Check, ChevronRight, Clock, Instagram, Mail, MessageCircle, Mic, Phone, PanelsTopLeft, Globe, Send, ShieldCheck, Tag, X } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
@@ -39,7 +40,7 @@ export function Functions({ locale }: { locale: Locale }) {
   const keys = items.map((i) => i.key);
   const n = items.length;
   const [idx, setIdx] = useState(0);
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const track = useRef<HTMLDivElement>(null);
   const active = items[idx];
   const chapter = chapters.find((c) => c.key === active.chapter) ?? chapters[0];
@@ -195,7 +196,7 @@ function Photo({ src, alt, className }: { src: string; alt: string; className?: 
 }
 
 function useStagger() {
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   return (i: number) => (reduce ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { delay: 0.08 + i * 0.09, duration: 0.4, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } });
 }
 

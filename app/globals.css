@@ -1505,8 +1505,13 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 .cmps-mark { flex: none; }
 /* the night: time · dot · text */
 .cmps-tl { list-style: none; margin: 0; padding: 0; display: grid; }
-.cmps-step { display: grid; grid-template-columns: 48px 20px minmax(0, 1fr); column-gap: 8px; }
-.cmps-time { font-size: 0.8125rem; font-weight: 600; color: var(--text-muted); text-align: right; padding-top: 2px; }
+/* phone: dot · (time over the text) — the text keeps ~246 px, so Copy's 47-character lines stay on two lines; from 1024 px the time
+   stands in its own column left of the dot */
+.cmps-step { display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; }
+.cmps-time { grid-column: 2; grid-row: 1; font-size: 0.75rem; line-height: 1.2; font-weight: 600; color: var(--text-muted); padding-bottom: 3px; }
+.cmps-time:empty { display: none; }
+.cmps-step .cmps-dot { grid-column: 1; grid-row: 1 / span 2; }
+.cmps-step .cmps-text { grid-column: 2; grid-row: 2; }
 .cmps-dot { position: relative; display: grid; justify-items: center; }
 .cmps-dot::before { content: ""; width: 14px; height: 14px; margin-top: 3px; border-radius: 999px; background: var(--paper); border: 2px solid var(--border-strong); box-sizing: border-box; position: relative; z-index: 1; }
 .cmps-dot::after { content: ""; position: absolute; top: 19px; bottom: -4px; width: 2px; background: var(--border-strong); }
@@ -1549,7 +1554,11 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 @media (min-width: 1024px) {
   .cmps-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
   .cmps-card { padding: 20px; }
-  .cmps-step { grid-template-columns: 52px 20px minmax(0, 1fr); }
+  .cmps-step { grid-template-columns: 52px 20px minmax(0, 1fr); grid-template-rows: auto; }
+  .cmps-time { grid-column: 1; grid-row: 1; font-size: 0.8125rem; text-align: right; padding: 2px 0 0; }
+  .cmps-time:empty { display: block; }
+  .cmps-step .cmps-dot { grid-column: 2; grid-row: 1; }
+  .cmps-step .cmps-text { grid-column: 3; grid-row: 1; }
   .cmps-text { font-size: 1rem; }
   .cmps-row { padding: 14px 18px; }
   .cmps-k { font-size: 0.9375rem; }

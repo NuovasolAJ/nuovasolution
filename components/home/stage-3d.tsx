@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
+import { useReduce } from "@/components/ui/motion";
 import { FileText, Play } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
@@ -80,7 +81,7 @@ export function Stage3d({ locale }: { locale: Locale }) {
   const l = <T,>(x: Record<Locale, T>) => x[locale];
   const w = home1103.model3d;
   const steps = l(w.steps);
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const { ref, seen } = useSeen(0.1);
   const track = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);

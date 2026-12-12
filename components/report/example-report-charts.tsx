@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
+import { useReduce } from "@/components/ui/motion";
 import { Clock, Eye, Trophy } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { Locale } from "@/lib/i18n/config";
@@ -48,7 +49,7 @@ export function ExampleReportCharts({ locale }: { locale: Locale }) {
   const C = usePalette();
   const CH_COLORS = [C.whatsapp, C.brand, C.brandLine, C.ink300, C.ink500];
   const tipStyle = { borderRadius: 12, border: `1px solid ${C.ink200}`, boxShadow: "0 10px 30px -12px rgba(12,12,14,0.3)", fontSize: 14, padding: "8px 12px" };
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const trend = useSeen(0.12);

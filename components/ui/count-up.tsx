@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { useInView, useMotionValue, useSpring } from "framer-motion";
+import { useReduce } from "@/components/ui/motion";
 
 /**
  * A figure that counts up to its value once it is in view. After Number Ticker by Magic UI (MIT; research 1103 §3): a motion
@@ -10,7 +11,7 @@ import { useInView, useMotionValue, useReducedMotion, useSpring } from "framer-m
  */
 export function CountUp({ value, locale, className, delay = 0 }: { value: number; locale: "es" | "en"; className?: string; delay?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const mv = useMotionValue(0);
   const spring = useSpring(mv, { damping: 42, stiffness: 90 });
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });

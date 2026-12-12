@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReduce } from "@/components/ui/motion";
 import type { Locale } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
 
@@ -14,7 +14,7 @@ import { home1103 } from "@/lib/content/home-1103";
 export function PainBand({ locale }: { locale: Locale }) {
   const w = home1103.hero.pain;
   const l = <T,>(x: Record<Locale, T>) => x[locale];
-  const reduce = useReducedMotion();
+  const reduce = useReduce();
   const ref = useRef<HTMLElement>(null);
   const [n, setN] = useState(reduce ? 9 : 0);
   useEffect(() => {

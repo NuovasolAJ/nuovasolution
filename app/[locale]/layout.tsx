@@ -12,6 +12,7 @@ import { QaWidget } from "@/components/site/qa-widget";
 import { EnvironmentRibbon } from "@/components/site/environment-ribbon";
 import { AuthFragment } from "@/components/site/auth-fragment";
 import { SignedOutNotice } from "@/components/site/signed-out-notice";
+import { JsMark } from "@/components/ui/js-mark";
 import { publicIndexingAllowed } from "@/lib/contracts/mode";
 
 export function generateStaticParams() {
@@ -61,6 +62,7 @@ export default function LocaleLayout({ children, params }: { children: ReactNode
         {process.env.META_DOMAIN_VERIFICATION && <meta name="facebook-domain-verification" content={process.env.META_DOMAIN_VERIFICATION.trim()} />}
       </head>
       <body>
+        <JsMark />
         <a href="#main" className="skip-link t-body-s">
           {d.common.skip}
         </a>
