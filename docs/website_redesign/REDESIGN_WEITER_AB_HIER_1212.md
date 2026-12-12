@@ -10,9 +10,11 @@ line. Times only from the clock. Tell RV6/Audit BEFORE a port they measure on sw
 | Port | Worktree | Commit | BUILD_ID | Content | Who needs it |
 |---|---|---|---|---|---|
 | 3189 | `wt-villa-texte` | `6357411` | `gGRw_66LpYkMERmxwT0mn` | preview 5: `?ride=dpr15` and `?ride=vel` (owner: both "sehr gut"; RV6 throttled: dpr15 smoother) | owner Sunday, RV6; keep BOTH links |
-| 3190 | `wt-villa-3185` | `6da34d7` | `dtsJ3lTSRb02MJ5SDo4nn` | preview 3 (`?ride=probe|dpr1|half`) | RV6 done — stop in the evening |
-| 3191 | `wt-villa-p6` | `09bfa3a` | `mfE3xRKYE87Qwj8JmZvBC` | preview 6: Con/Sin block + hydration fix; owner link `…:3191/es/villa?ride=vel` | owner verdict pending (via Audit) |
+| 3190 | `wt-villa-3185` | `6da34d7` | `dtsJ3lTSRb02MJ5SDo4nn` | preview 3 — NOT restarted after the 18:36 PC restart (RV6 freed it) | nobody |
+| 3191 | `wt-villa-p6` | `5a22f6f` | `rP_JR0G0lTI3njq_Qcgwb` | **preview 7** = preview 6 + hero lead veil; the owner's Sunday address `…:3191/es/villa?ride=vel` | owner Sunday, RV6 once (via Audit) |
 | 3192 | `wt-villa-p7` | `7958ed3` | `wiz-mRBSRpyyhfJS2_XJR` | map loader test, `?ride=vel,map` / `?ride=dpr15,map`; rebuilt Sunday after 3D's signal | 3D / owner Sunday ~11:35 |
+
+Restart after a PC restart (no rebuild needed, `.next` stays): in each worktree `(npx next start -p <port> > ../server-<port>.log 2>&1 &)`.
 
 ## The day (all local, every build named; evidence in `docs/website_redesign/evidence/{villa_fluss_1212,consin_1212}/`, file names carry the BUILD_ID)
 
@@ -48,14 +50,16 @@ Procedure after the signal (≈ 3 min):
 4. ONE message to Audit (copy 3D): commit, BUILD_ID, `http://192.168.1.101:3192/es/villa?ride=vel,map` (and `dpr15,map`).
 Open decision (Audit): commit `public/media/villa-ma/` like `villa-m` once the first 3D group is in.
 
-## Next build (Audit 15:5x, only after 19:15 — owner session quota)
+## Preview 7 (built 19:55, reported to Audit 20:1x) — the hero lead veil
 
-One build, then one message: a soft veil only behind the hero lead line "Mientras enseñas un piso…" while the ride is in the hero
-(RV6 clause K on preview 6: 8 of 88 lines under 4.5:1, worst 1.83:1 at roll 300/350 at FULL opacity — white text on a brightened picture;
-y 0–200 clean). Rules: token, no brown, text colour stays; yardstick ≥ 4.5:1 at every roll value where the line's opacity > 0.5; check the
-"Visita en curso" mark at y 250 too. Into the next preview on 3189's successor port or a new one (tell RV6 first), RV6 measures once, the owner
-judges Sunday on the phone; if he dislikes it, it goes. Hydration: no separate push on `website_enterprise_redesign`; it is a release condition
-(RV6 re-measures with "reduce" on /es and /es/villa before any push).
+`ff561ce` token `--hero-lead-veil` + `[data-villa] .hf-lead::before` (blurred plate, opacity from `--hf-ride`, set by villa-stage.tsx on the
+lead itself), `5a22f6f` `html.js [data-villa] .hf-lead { animation-fill-mode: backwards }` (the entrance animation's forward fill left a
+stacking context and the plate painted over the headline's descenders), evidence `7231a8f` in `evidence/hero_veil_1212/`
+(`hero-kontrast-1212.mjs` = RV6's clause-K method rebuilt; dry run on preview 5 reproduces RV6's 1.84–3.03 / 1.82–2.55).
+Result 390×844 DPR 3: 0 of 90 lines under 4.5:1 (lead at 300 13.0–13.7, at 350 6.0–7.4 at opacity 0.74; mark at 200 5.52, at 250 under 0.5).
+**Open, outside the order, pre-existing:** 1440 at REST the lead reads 1.99–2.46 and three headline lines 3.06–3.82 (same on preview 5; the veil
+is 0 at rest by design) — Audit/owner decide. If the owner dislikes the veil: revert `ff561ce` + `5a22f6f`, the rest stays.
+Hydration: no separate push on `website_enterprise_redesign`; it is a release condition (RV6 re-measures with "reduce" on /es and /es/villa).
 
 ## Waiting for others
 
