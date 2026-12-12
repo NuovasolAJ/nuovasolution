@@ -349,6 +349,43 @@ export const home1103 = {
     },
   },
 
+  /**
+   * 12.12. (the owner chose ideas 1 and 2 from the pictures; Audit 14:1x; Copy d61189a COPY_TO_REDESIGN_1212_SIN_CON_TEXTE_v1.md): the block
+   * "Sin / Con NuovaSolution" without a switch — one night (Maria G., 23:40) told twice on top, the week in figures (the four rows that
+   * differ, from `compare.rows`) below, both sides side by side. The "Con" side of the night is Copy's strong version §7 with the
+   * replacement line without "disponibles" (§7: availability is open); the week's "Con" closing line is §6.2. Mark, assumption and the
+   * keys are `compare`'s. Marks: "check" = a tick (the three steps NuovaSolution does), "x" = a cross, "dot" = a plain grey dot (the
+   * conditional last step), "none" = the enquiry itself. `box` = the one highlighted line per side.
+   */
+  compareStory: {
+    markNight: T("Ejemplo con datos ficticios", "Example with fictional data"),
+    h2Night: T("La misma consulta, dos finales", "The same enquiry, two endings"),
+    h2Week: T("La misma semana, dos finales", "The same week, two endings"),
+    night: (locale: Locale): { side: "without" | "with"; steps: { time?: string; text: string; mark: "none" | "check" | "x" | "dot"; box?: "good" | "bad"; wait?: boolean; mute?: boolean }[] }[] => [
+      {
+        side: "without",
+        steps: [
+          { time: "23:40", text: T("Maria G. pregunta por un ático en Benalmádena.", "Maria G. asks about a penthouse in Benalmádena.")[locale], mark: "none" },
+          { text: T("10 h 20 min sin respuesta", "10 h 20 min without a reply")[locale], mark: "none", wait: true },
+          { time: "10:00", text: T("Abre la oficina y alguien lee el mensaje.", "The office opens and someone reads the message.")[locale], mark: "none", mute: true },
+          { text: T("Puede que ya haya escrito a otra agencia.", "She may already have written to another agency.")[locale], mark: "x", box: "bad" },
+        ],
+      },
+      {
+        side: "with",
+        steps: [
+          { time: "23:40", text: T("Maria G. pregunta por un ático en Benalmádena.", "Maria G. asks about a penthouse in Benalmádena.")[locale], mark: "none" },
+          { time: "23:41", text: T("NuovaSolution responde a sus preguntas.", "NuovaSolution answers her questions.")[locale], mark: "check", box: "good" },
+          { text: T("Le propone inmuebles tuyos que encajan.", "It suggests homes of yours that fit.")[locale], mark: "check" },
+          { text: T("Crea su ficha, con prioridad y motivo.", "It creates her record, with priority and reason.")[locale], mark: "check" },
+          { text: T("Y si es necesario, avisa a tu equipo.", "And if needed, it alerts your team.")[locale], mark: "dot", mute: true },
+        ],
+      },
+    ],
+    weekCloseWithout: T("9 consultas esperan. 2 de ellas pedían visita.", "9 enquiries wait. 2 of them were asking for a viewing."),
+    weekCloseWith: T("NuovaSolution responde las 25 consultas y guarda cada una en su ficha.", "NuovaSolution answers all 25 enquiries and keeps each one on its record."),
+  },
+
   /** §8, §20: 3D, a separate service; the whole section hangs on `model3d`. */
   model3d: {
     eyebrow: T("Un servicio aparte", "A separate service"),

@@ -89,6 +89,9 @@
   --signal-positive: #1f7a4d;
   --signal-attention: #5b5b61; /* 16.11. evening (owner): no brown anywhere — a neutral tone */
   --signal-critical: #b4302a;
+  /* 12.12. (the owner chose the red/green pictures k1-rg and k2-rg for "Sin / Con NuovaSolution"): the red's wash and line, as in those pictures */
+  --signal-critical-wash: #f8e9e8;
+  --signal-critical-line: #e9c7c3;
   /* One shadow family, three distances: card (in the flow), stage (a product surface on a ground),
      overlay (a detail that floats over something). Each has a crisp edge close in and a soft lift further out. */
   --shadow-card: 0 1px 1px rgba(26, 25, 23, 0.04), 0 2px 6px -2px rgba(26, 25, 23, 0.05), 0 12px 28px -14px rgba(26, 25, 23, 0.16);
@@ -1485,6 +1488,76 @@ html:not(.js) .mrise { opacity: 1 !important; transform: none !important; }
 }
 @media (max-width: 767px) { .cmpb-close { min-height: 0; } }
 .cmpb .cmp-label { font-size: 0.8125rem; }
+/* 12.12. "Sin / Con NuovaSolution" without a switch (components/report/compare-story.tsx; the owner chose ideas 1 and 2 from the pictures,
+   Audit 14:1x, Copy d61189a): the night on top, the week below; two cards side by side from 1024 px, stacked on the phone (Sin first).
+   Con = tick + --status-positive, Sin = cross + --signal-critical; the chosen picture's washes. Marks beside every word or figure. */
+.cmps { display: grid; gap: 28px; padding: 18px 20px 16px; border-top: 1px solid var(--border-hairline); background: var(--paper); }
+.cmps-part { display: grid; gap: 10px; }
+.cmps-h { font-size: 1.375rem; line-height: 1.15; font-weight: 600; letter-spacing: -0.012em; color: var(--text-primary); text-wrap: balance; }
+.cmps-pair { display: grid; gap: 14px; margin-top: 6px; }
+.cmps-card, .cmps-col { border: 1px solid var(--border-hairline); border-radius: 14px; padding: 14px; background: var(--paper); }
+.cmps-col { padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; }
+.cmps-head { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.cmps-card .cmps-head { margin-bottom: 14px; }
+.cmps-col .cmps-head { padding: 12px 14px; border-bottom: 1px solid var(--border-hairline); background: var(--ivory); display: flex; }
+.is-without .cmps-head { color: var(--signal-critical); }
+.is-with .cmps-head { color: var(--status-positive); }
+.cmps-mark { flex: none; }
+/* the night: time · dot · text */
+.cmps-tl { list-style: none; margin: 0; padding: 0; display: grid; }
+.cmps-step { display: grid; grid-template-columns: 48px 20px minmax(0, 1fr); column-gap: 8px; }
+.cmps-time { font-size: 0.8125rem; font-weight: 600; color: var(--text-muted); text-align: right; padding-top: 2px; }
+.cmps-dot { position: relative; display: grid; justify-items: center; }
+.cmps-dot::before { content: ""; width: 14px; height: 14px; margin-top: 3px; border-radius: 999px; background: var(--paper); border: 2px solid var(--border-strong); box-sizing: border-box; position: relative; z-index: 1; }
+.cmps-dot::after { content: ""; position: absolute; top: 19px; bottom: -4px; width: 2px; background: var(--border-strong); }
+.is-without .cmps-dot::after { background: var(--signal-critical-line); }
+.is-with .cmps-dot::after { background: var(--status-tint); }
+.cmps-step.is-last .cmps-dot::after { display: none; }
+.cmps-dot .cmps-mark { position: absolute; top: 4px; width: 12px; height: 12px; z-index: 2; }
+.cmps-dot.is-good::before { border-color: var(--status-positive); background: var(--status-wash); }
+.cmps-dot.is-good .cmps-mark { color: var(--status-positive); }
+.cmps-dot.is-bad::before { border-color: var(--signal-critical); background: var(--signal-critical-wash); }
+.cmps-dot.is-bad .cmps-mark { color: var(--signal-critical); }
+.cmps-dot.is-plain::before { border-color: var(--ink-300); background: var(--surface-sunken); }
+.cmps-text { font-size: 0.9375rem; line-height: 1.4; color: var(--text-primary); padding-bottom: 18px; min-width: 0; }
+.cmps-step.is-last .cmps-text { padding-bottom: 2px; }
+.cmps-wait { color: var(--signal-critical); font-weight: 600; font-size: 0.8125rem; padding-top: 2px; padding-bottom: 20px; }
+.cmps-mute { color: var(--text-secondary); }
+/* the one highlighted line per side: a chip whose mark is the size of the rings (the owner, 12.12.: the small signs were hard to read on the phone) */
+.cmps-chip { display: inline-flex; align-items: flex-start; gap: 8px; margin-top: 2px; padding: 9px 12px; border-radius: 10px; font-size: 0.875rem; font-weight: 600; line-height: 1.35; }
+.cmps-chip .cmps-mark { width: 16px; height: 16px; margin-top: 1px; }
+.cmps-chip.is-good { background: var(--status-wash); color: var(--status-positive); }
+.cmps-chip.is-bad { background: var(--signal-critical-wash); color: var(--signal-critical); }
+/* the week: label · figure */
+.cmps-rows { margin: 0; display: grid; }
+.cmps-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--border-hairline); }
+.cmps-row:first-child { border-top: 0; }
+.cmps-k { font-size: 0.875rem; line-height: 1.3; color: var(--text-secondary); }
+.cmps-v { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 64px; margin: 0; padding: 5px 10px; border-radius: 9px; font-size: 1rem; font-weight: 600; line-height: 1.2; }
+.cmps-v .cmps-mark { width: 14px; height: 14px; }
+.cmps-v.is-good { background: var(--status-wash); color: var(--status-positive); }
+.cmps-v.is-bad { background: var(--signal-critical-wash); color: var(--signal-critical); }
+.cmps-v.cmps-v-text { font-size: 0.8125rem; font-weight: 500; max-width: 170px; text-align: left; justify-content: flex-start; }
+.cmps-close { padding: 12px 14px 13px; border-top: 1px solid var(--border-hairline); font-size: 0.875rem; line-height: 1.4; font-weight: 600; }
+.is-without .cmps-close { color: var(--signal-critical); }
+.is-with .cmps-close { color: var(--status-positive); }
+.cmps-assumption { margin-top: -6px; font-size: 0.8125rem; line-height: 1.45; color: var(--text-muted); }
+@media (min-width: 768px) {
+  .cmps { padding: 22px 28px 20px; gap: 32px; }
+  .cmps-h { font-size: 1.75rem; }
+}
+@media (min-width: 1024px) {
+  .cmps-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .cmps-card { padding: 20px; }
+  .cmps-step { grid-template-columns: 52px 20px minmax(0, 1fr); }
+  .cmps-text { font-size: 1rem; }
+  .cmps-row { padding: 14px 18px; }
+  .cmps-k { font-size: 0.9375rem; }
+  .cmps-v { font-size: 1.125rem; min-width: 72px; }
+  .cmps-col .cmps-head, .cmps-close { padding-left: 18px; padding-right: 18px; }
+}
+.rep-paper .cmps, [data-tour] .rep-paper .cmps { padding: 24px 20px 22px; }
+@media (min-width: 768px) { .rep-paper .cmps, [data-tour] .rep-paper .cmps { padding: 26px 28px 24px; } }
 /* the way in (§20) */
 .entry { display: grid; gap: 12px; padding: 22px 22px 20px; border-radius: 22px; background: var(--paper); color: var(--text-primary); border: 1px solid var(--border-hairline); box-shadow: var(--shadow-card); }
 .entry-title { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }

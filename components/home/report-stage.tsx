@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/config";
 import { home1103 } from "@/lib/content/home-1103";
 import { Rise } from "@/components/ui/motion";
-import { CompareBlock } from "@/components/report/compare-block";
+import { CompareStory } from "@/components/report/compare-story";
 
 /**
  * The report on the home page (the owner's E2 order of 24.11., point 5): ONLY the figure, its meaning and the next step — Copy 1113 §4's
@@ -39,8 +39,9 @@ export function ReportStage({ locale }: { locale: Locale }) {
               ))}
             </ul>
             {/* the owner, 27.11. ("where did that statistic go?"): the same week told twice — without and with NuovaSolution — stands on the
-                home sheet again under the three cards (the figures of the example report, Copy §19; no €, no %; gated by its own claims) */}
-            <CompareBlock locale={locale} id="rep-cmp" />
+                home sheet again under the three cards (the figures of the example report, Copy §19; no €, no %; gated by its own claims).
+                12.12.: without a switch — the night of Maria G. and the week in figures, both sides at once (compare-story.tsx) */}
+            <CompareStory locale={locale} id="rep-cmp" />
           </div>
           <div className="rep-foot">
             <p className="rep-foot-note">{l(w.example)}</p>

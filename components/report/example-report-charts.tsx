@@ -9,7 +9,7 @@ import { exampleChannels, exampleInsights, exampleReport, sofiaChannel } from "@
 import { live } from "@/lib/claims";
 import { CountUp } from "@/components/ui/count-up";
 import { useSeen } from "@/components/ui/motion";
-import { CompareBlock } from "@/components/report/compare-block";
+import { CompareStory } from "@/components/report/compare-story";
 import { cn } from "@/lib/utils";
 
 /**
@@ -198,8 +198,8 @@ export function ExampleReportCharts({ locale }: { locale: Locale }) {
         )}
       </div>
 
-      {/* the same week with and without NuovaSolution (§19) */}
-      <CompareBlock locale={locale} id="xr-cmp" />
+      {/* the same week with and without NuovaSolution (§19); 12.12.: the night and the week, both sides at once, no switch */}
+      <CompareStory locale={locale} id="xr-cmp" />
 
       {/* the open cases */}
       <Panel title={w.openTitle} className="xr-panel-wide" data="open">
