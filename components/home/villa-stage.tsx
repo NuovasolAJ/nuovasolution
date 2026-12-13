@@ -52,10 +52,7 @@ export function VillaStage() {
     // steps of 0.5 per paint, so the picture sharpens as the finger slows and not 240 ms after it stops).
     // All of them are inert without the query; the public page never sets one.
     const rideFlags = new Set((new URLSearchParams(window.location.search).get("ride") ?? "").split(",").map((s) => s.trim()).filter(Boolean));
-    // 13.12. (Audit): two desktop rest-state variants for the owner to compare, `?ride=resta` (plates behind headline and lead at rest from
-    // 1024 px) and `?ride=restb` (darker picture gradient on the left, no plate) — CSS under [data-villa][data-rest], nothing without the flag
-    const pageRoot = el.closest<HTMLElement>("[data-villa]");
-    if (pageRoot) { const rest = rideFlags.has("resta") ? "a" : rideFlags.has("restb") ? "b" : null; if (rest) pageRoot.setAttribute("data-rest", rest); else pageRoot.removeAttribute("data-rest"); }
+    // 13.12.: the desktop rest-state variants of preview 8 (`?ride=resta|restb`) are decided — B is the CSS default from 1024 px, the switch is gone
     const lightByQuery = rideFlags.has("stills"), probeOn = rideFlags.has("probe"), dpr1On = rideFlags.has("dpr1"), halfOn = rideFlags.has("half");
     const dpr15On = rideFlags.has("dpr15"), velOn = rideFlags.has("vel");
     const VEL_FAST = 1400, VEL_SLOW = 500; // px/s, `vel`
