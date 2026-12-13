@@ -1,0 +1,121 @@
+{
+ "base": "http://127.0.0.1:3190",
+ "build": "B-a5NJ75wPAQWlZVQpD68",
+ "size": "390x844",
+ "dpr": 3,
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Refused to execute script from 'http://127.0.0.1:3190/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type ch"
+ ],
+ "before": {
+  "h1": "Haz crecer tu inmobiliaria. No tu carga de trabajo.",
+  "sub": "NuovaSolution capta clientes, responde consultas y hace seguimiento. Reactiva contactos, propone inmuebles y te muestra qué merece tu atención, para que tu negocio avance sin que todo dependa de ti.",
+  "status": "María ya tiene respuesta · Llamada pendiente",
+  "statusVis": {
+   "display": "block",
+   "opacity": 1,
+   "visibility": "visible",
+   "h": 18,
+   "inWindow": true
+  },
+  "statusPreviewOnly": false,
+  "button": {
+   "text": "Ver cómo responde",
+   "href": "#demo"
+  },
+  "demoBefore": {
+   "data-demo-brief": "1120",
+   "data-demo-kind": "chat",
+   "data-demo-channel": "whatsapp",
+   "data-demo-phase": "0",
+   "data-demo-done": "false",
+   "data-demo-auto": "true",
+   "data-demo-run": "0",
+   "data-demo-entered": "not-yet"
+  },
+  "suggestions": []
+ },
+ "samples": [
+  {
+   "t": 0,
+   "channel": "whatsapp",
+   "phase": 0,
+   "entered": "run",
+   "done": "false",
+   "auto": "false",
+   "run": "1",
+   "top": 160,
+   "inWindow": true,
+   "scrollY": 1226
+  },
+  {
+   "t": 400,
+   "channel": "whatsapp",
+   "phase": 1,
+   "entered": "run",
+   "done": "false",
+   "auto": "false",
+   "run": "1",
+   "top": 160,
+   "inWindow": true,
+   "scrollY": 1226
+  },
+  {
+   "t": 1200,
+   "channel": "whatsapp",
+   "phase": 1,
+   "entered": "run",
+   "done": "false",
+   "auto": "false",
+   "run": "1",
+   "top": 160,
+   "inWindow": true,
+   "scrollY": 1226
+  },
+  {
+   "t": 2500,
+   "channel": "whatsapp",
+   "phase": 2,
+   "entered": "run",
+   "done": "false",
+   "auto": "false",
+   "run": "1",
+   "top": 160,
+   "inWindow": true,
+   "scrollY": 1226
+  },
+  {
+   "t": 5000,
+   "channel": "whatsapp",
+   "phase": 9,
+   "entered": "run",
+   "done": "false",
+   "auto": "false",
+   "run": "1",
+   "top": 160,
+   "inWindow": true,
+   "scrollY": 1226
+  },
+  {
+   "t": 9000,
+   "channel": "whatsapp",
+   "phase": 12,
+   "entered": "run",
+   "done": "true",
+   "auto": "false",
+   "run": "1",
+   "top": 160,
+   "inWindow": true,
+   "scrollY": 1226
+  }
+ ],
+ "verdict": {
+  "subIs1711": true,
+  "statusIsOwnerLine": true,
+  "statusVisible": true,
+  "buttonText": "Ver cómo responde",
+  "buttonHrefDemo": true,
+  "playsWhatsappFromStart": true,
+  "demoReached": true
+ }
+}

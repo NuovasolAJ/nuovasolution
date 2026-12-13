@@ -1,0 +1,97 @@
+{
+ "build": "B-a5NJ75wPAQWlZVQpD68",
+ "port": 3190,
+ "rule": "clean = the last FRAME drawn (any width), logo box whole in window & canvas in view, header not over it, no painted element in front at 5 logo points (centre + corners), veil none; the stage is position:fixed z-index:0 pointer-events:none, so every hit-tested element is in front of it",
+ "step": 40,
+ "note": "the first 2-3 steps after the scan jump are loader warm-up, not a ride finding; the 4 console errors are /_vercel/insights 404 of the local server",
+ "summary": {
+  "1440x900": {
+   "size": "1440x900",
+   "flags": "dpr15,probe",
+   "total": 17446,
+   "lastFrame": "240",
+   "firstBirdY": 15666,
+   "firstBirdFile": "1920/f-220",
+   "firstLastFrameY": 15746,
+   "cleanMoment": {
+    "from": 15746,
+    "to": 16026,
+    "px": 320
+   },
+   "cleanVh": 0.36,
+   "endsBecause": {
+    "y": 16066,
+    "over": [
+     "footer.mt-8.rounded-t-[28px]"
+    ],
+    "closingTop": -130,
+    "file": "1920/f-240"
+   },
+   "warmup": [
+    [
+     14746,
+     "pool",
+     "1920/f-001"
+    ],
+    [
+     14786,
+     "pool",
+     "1920/f-001"
+    ],
+    [
+     14826,
+     "pool",
+     "1920/f-188"
+    ]
+   ],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3190/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+   ]
+  },
+  "390x844": {
+   "size": "390x844",
+   "flags": "vel,probe",
+   "total": 21165,
+   "lastFrame": "240",
+   "firstBirdY": 18673,
+   "firstBirdFile": "540/f-001",
+   "firstLastFrameY": 18753,
+   "cleanMoment": {
+    "from": 18753,
+    "to": 19033,
+    "px": 320
+   },
+   "cleanVh": 0.38,
+   "endsBecause": {
+    "y": 19073,
+    "over": [
+     "section.closing"
+    ],
+    "closingTop": 311,
+    "file": "540/f-240"
+   },
+   "warmup": [
+    [
+     18633,
+     "pool",
+     "540/f-001"
+    ],
+    [
+     18673,
+     "bird",
+     "540/f-001"
+    ],
+    [
+     18713,
+     "bird",
+     "540/f-001"
+    ]
+   ],
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Refused to execute script from 'http://127.0.0.1:3190/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled."
+   ]
+  }
+ }
+}

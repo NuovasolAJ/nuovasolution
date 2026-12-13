@@ -10,7 +10,7 @@ line. Times only from the clock. Tell RV6/Audit BEFORE a port they measure on sw
 | Port | Worktree | Commit | BUILD_ID | Content | Who needs it |
 |---|---|---|---|---|---|
 | 3189 | `wt-villa-texte` | `6357411` | `gGRw_66LpYkMERmxwT0mn` | preview 5: `?ride=dpr15` and `?ride=vel` (owner: both "sehr gut"; RV6 throttled: dpr15 smoother) | owner Sunday, RV6; keep BOTH links |
-| 3190 | `wt-villa-3185` | `3f2abb6` | `w-HPVOccjt9A-xwviJuZn` | **preview 9 (Sun 13.12. 10:17)**: the owner chose B (10:00 via Audit) → B is the CSS default ≥ 1024 px, A and the `?ride=resta/restb` switch removed; caption `1 − 8·ride`. Own probe: 1440 0 of 87 under 4.5:1 (worst 6.31), 390 0 of 89 (worst 4.99), **1920×1080 8 of 105 NEIN (worst 3.57)**: the second "tu" of the headline reads 3.6–4.1 at every roll 0–300 — at 1920 the headline's right edge sits at 56 % of the width, where the percent gradient is already down to 0.4 | RV6 once incl. full width; 1920 fix = `@media (min-width:1680px)` gradient stops shifted right (candidates measured by injection, see evidence `…-dpr15_k1/k2-1920.json`), build only on Audit's word |
+| 3190 | `wt-villa-3185` | `3b7ae65` | `B-a5NJ75wPAQWlZVQpD68` | **Block build (Sun 13.12. 15:18, replaces preview 9 there)**: 3D's whole new phone set (240 files, SHA-checked), the owner's decisions of 10:55 (sub-line of 17.11., button plays the WhatsApp demo, status line "María …"), points 6 and 7, k2 gradient ≥ 1680. Measured, see "Block build" below. Owner's phone address `http://192.168.1.101:3190/es/villa?ride=vel`; desktop `http://127.0.0.1:3190/es/villa?ride=dpr15` (localhost and [::1] answer too) | owner phone test (Audit: today until ~16:00, else Monday); RV6 after the Generalprobe of Wed 16.12. (Audit 15:3x) |
 | 3191 | `wt-villa-p6` | `5a22f6f` | `rP_JR0G0lTI3njq_Qcgwb` | **preview 7** = preview 6 + hero lead veil; the owner's Sunday address `…:3191/es/villa?ride=vel` | owner Sunday, RV6 once (via Audit) |
 | 3192 | `wt-villa-p7` | `7958ed3` | `wiz-mRBSRpyyhfJS2_XJR` | map loader test, `?ride=vel,map` / `?ride=dpr15,map`; rebuilt Sunday after 3D's signal | 3D / owner Sunday ~11:35 |
 
@@ -31,7 +31,54 @@ Restart after a PC restart (no rebuild needed, `.next` stays): in each worktree 
 Frame density at 390 (px of scroll per picture): hero 16, hall→stairs 252, stairs→gallery 171, gallery→room 372, room→balcony 38,
 balcony→pool 92, pool→bird 140. "Hängt" = the sparse legs; this is what 3D's adaptive set fills (517 renders, per pair max(motion 6 %, density)).
 
-## Sunday 13.12. — 3D's plan of 10:18 (replaces the 14:41 order below)
+## Sunday 13.12. — the Block build `3b7ae65` / `B-a5NJ75wPAQWlZVQpD68` on 3190 (built 15:18, after Audit's 14:38 order)
+
+Preview 9 (`w-HPVOccjt9A-xwviJuZn`) is no longer on any port. Commits: `4eafba7` (texts + CSS), `3b7ae65` (phone frames 1–141), plus the
+evidence commit. Evidence folder `docs/website_redesign/evidence/villa_block_1312/` (file names carry the BUILD_ID; probes copied there).
+Status: implementiert und wartet auf unabhängige technische und finale Prüfung. No push; public stays `1251ca6`.
+
+**What is in it (all local):**
+- **Phone frames:** 3D (nuova-3d-57) confirmed 14:56 that all three blocks of the new scene (C 1–32, B 33–72, A 73–141) lie under the old
+  names in `renders/mobile_1080x1920` since 14:55; 142–240 are the files of 10.12. `sha256sum -c SHA256SUMS_mobile_hk.txt` (14:55:53, 240
+  lines) → 240 OK. `scripts/villa-frames.mjs --frames 1-141 --widths 540,810,1080` → `public/media/villa-m` (141/141, 42 s); 142–240 not
+  rewritten. The separate Block-B build of 16:30 is void (3D). 3D's adaptive milestone renders into `mobile_1080x1920_adaptiv/` (untouched).
+- **Hero sub-line** = full text of 17.11. (OWNER_ZEILEN b61f5f09, Audit 10:55), ES and EN as `baa7c8e`; the 08.12. restriction is lifted.
+- **Button "Ver cómo responde"** (`[data-demo-end]`) plays the WhatsApp demonstration from phase 0 (hero-demo.tsx `onEnd → run(whatsapp)`).
+- **Status line** "María ya tiene respuesta · Llamada pendiente" / "María has her answer · Call still to make" regular on the task card
+  (`.hf-scene-status`; the `?ride=status` switch of the morning is gone). The bubbles still spell "Maria" — for Copy.
+- **Point 6:** the login sentence is out (example-report.ts es/en lead, home-story.ts inLogin). **Point 7 (NACHT-FRAGE):** the chat's
+  suggested question swapped to "¿Cuánto tarda en responder una consulta?" / "How long does it take to answer an enquiry?" (es.ts/en.ts);
+  the chat itself stays off. **Point 12:** nothing changed; claims.ts untouched until Audit's list of places.
+- **k2:** `@media (min-width: 1680px)` moves the front stop's gradient stops right (0.8@54 %, 0.5@62 %, 0.12@70 %, 0@76 %); < 1680 unchanged.
+
+**Measured on `B-a5NJ75wPAQWlZVQpD68` (own probes, Chromium; RV6 judges):**
+
+| Run | Lines judged | under 4.5:1 | worst | the one left |
+|---|---|---|---|---|
+| 1440×900 dpr15 | 90 | 0 | 6.31 | — |
+| 1680×1050 dpr15 | 108 | 1 | 2.95 | mark "Visita en curso · 11:40" at y 150 while fading (opacity 0.553) — owner-wanted fade, no finding per Audit |
+| 1920×1080 dpr15 | 110 | 1 | 3.57 | same mark at y 150 (0.563); the headline's "tu" (3.6–4.1 on preview 9) is healed |
+| 2560×1440 dpr15 | 138 | 1 | 3.98 | same mark at y 150 (0.652) |
+| 390×844 vel DPR 3 | 85 | 0 | 5.60 | — |
+
+Button / texts probe `hero-knopf-1312.mjs` at 1440 and 390: sub-line = 17.11. text (true), status line = the owner's line and visible
+(true), button text "Ver cómo responde", href `#demo`, after the click channel whatsapp, entered "run", phases 0 → 1 → 2 → 9 → 12 (plays from
+the start), demo in the window (true). 2 console errors per run = `/_vercel/insights` 404 of the local server.
+
+**Logo moment (`logo-moment-1312.mjs`, STEP 40 px, answers 9–11):** the probe's first run on preview 9 said "0 px" — its own fault: it
+counted the page wrappers and the footer that lie BEHIND the stage (`.villa` is `position: fixed; z-index: 0; pointer-events: none`, so hit
+testing never returns it and everything returned is in front). Run 3 counts only painted elements in front (own text, background with
+alpha, image, border) and compares the frame number (the phone HUD says `540/f-240` moving and `810/f-240` at rest).
+- Desktop 1440×900: frame 240 from y 15746; **320 px of scroll (0.36 vh) with the whole logo, nothing in front, no veil, header clear**;
+  ends at y 16066 when the footer's top edge reaches the logo box (the closing block's painted parts never touch the logo box at 1440).
+- Phone 390×844: frame 240 from y 18753; **320 px (0.38 vh)** clean; ends at y 19073 when `section.closing` (its panel) rises into the box.
+- Resolution ±40 px. Whether 320 px is "ausreichend lang" is the owner's call (answer 9 open); the first 2–3 steps after the scan's jump
+  are loader warm-up, not a ride finding. Summary `…-logo-moment-summary.json`, per-step logs `…-logo-moment-1440/390.log`.
+
+**Audit 15:3x:** after this report rest until Audit's word; website, RV6 and Copy rest until after the Generalprobe of Wed 16.12., unless the
+owner tests on the phone and reports something. Servers stay up for the phone test; the PC goes off at 22:30 (restart lines above).
+
+## Sunday 13.12. — 3D's plan of 10:18 (superseded by the whole-set build above; kept for the record)
 
 The owner's two findings at ~950 px (black box at the ceiling next to the lamp above "Cada consulta…", dark squares at the stairs at
 "Cómo funciona") are IN the delivered pictures `1080/f-082` and `1080/f-076` (old skylight, handrail brackets), not crop or draw — 3D

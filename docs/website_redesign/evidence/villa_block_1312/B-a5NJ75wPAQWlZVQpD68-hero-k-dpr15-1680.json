@@ -1,0 +1,1894 @@
+{
+ "base": "http://127.0.0.1:3190",
+ "build": "B-a5NJ75wPAQWlZVQpD68",
+ "flags": "dpr15",
+ "size": "1680x1050",
+ "dpr": 1,
+ "errors": [],
+ "judged": 108,
+ "nein": 1,
+ "worst": 2.95,
+ "results": [
+  {
+   "y": 0,
+   "ride": "0.00",
+   "drawn": "1",
+   "veilOpacity": "0",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "opacity": 0.92,
+     "cores": 91,
+     "p5": 7.48,
+     "min": 7.47,
+     "median": 7.86,
+     "groundLum": [
+      0.043,
+      0.054
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2777,
+     "p5": 14.13,
+     "min": 12.29,
+     "median": 15.31,
+     "groundLum": [
+      0.01,
+      0.028
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "opacity": 1,
+     "cores": 4074,
+     "p5": 14.64,
+     "min": 12.55,
+     "median": 15.88,
+     "groundLum": [
+      0.003,
+      0.023
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1360,
+     "p5": 14.18,
+     "min": 12.09,
+     "median": 14.74,
+     "groundLum": [
+      0.019,
+      0.024
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 8328,
+     "p5": 14.42,
+     "min": 12.37,
+     "median": 15.33,
+     "groundLum": [
+      0.003,
+      0.025
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2246,
+     "p5": 13.7,
+     "min": 12.08,
+     "median": 14.49,
+     "groundLum": [
+      0.009,
+      0.026
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1423,
+     "p5": 11.75,
+     "min": 10.83,
+     "median": 12.94,
+     "groundLum": [
+      0.02,
+      0.037
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 4098,
+     "p5": 13.96,
+     "min": 12.33,
+     "median": 15.09,
+     "groundLum": [
+      0.015,
+      0.022
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1970,
+     "p5": 14.47,
+     "min": 13.16,
+     "median": 15.88,
+     "groundLum": [
+      0.004,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 5395,
+     "p5": 13.48,
+     "min": 11.59,
+     "median": 14.46,
+     "groundLum": [
+      0.008,
+      0.028
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1951,
+     "p5": 9.84,
+     "min": 8.82,
+     "median": 11.35,
+     "groundLum": [
+      0.006,
+      0.034
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 2028,
+     "p5": 9.6,
+     "min": 8.46,
+     "median": 11.19,
+     "groundLum": [
+      0.004,
+      0.036
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 2169,
+     "p5": 9.8,
+     "min": 8.88,
+     "median": 11.41,
+     "groundLum": [
+      0.004,
+      0.031
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 971,
+     "p5": 10.08,
+     "min": 9.57,
+     "median": 11.44,
+     "groundLum": [
+      0.006,
+      0.024
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 50,
+   "ride": "0.00",
+   "drawn": "1",
+   "veilOpacity": "0",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "opacity": 0.92,
+     "cores": 91,
+     "p5": 7.42,
+     "min": 7.37,
+     "median": 7.86,
+     "groundLum": [
+      0.051,
+      0.053
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2777,
+     "p5": 13.99,
+     "min": 12.28,
+     "median": 15.31,
+     "groundLum": [
+      0.01,
+      0.029
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "opacity": 1,
+     "cores": 4074,
+     "p5": 14.88,
+     "min": 13.04,
+     "median": 16.05,
+     "groundLum": [
+      0.003,
+      0.021
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1359,
+     "p5": 13.78,
+     "min": 12.36,
+     "median": 15.24,
+     "groundLum": [
+      0.016,
+      0.032
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 8330,
+     "p5": 14.4,
+     "min": 12.23,
+     "median": 15.88,
+     "groundLum": [
+      0.003,
+      0.026
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2245,
+     "p5": 13.57,
+     "min": 11.65,
+     "median": 14.88,
+     "groundLum": [
+      0.006,
+      0.032
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1422,
+     "p5": 11.66,
+     "min": 10.84,
+     "median": 12.81,
+     "groundLum": [
+      0.03,
+      0.037
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 4098,
+     "p5": 13.93,
+     "min": 12.23,
+     "median": 15.08,
+     "groundLum": [
+      0.014,
+      0.022
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1970,
+     "p5": 14.55,
+     "min": 13.35,
+     "median": 16,
+     "groundLum": [
+      0.003,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 5395,
+     "p5": 13.53,
+     "min": 11.85,
+     "median": 14.52,
+     "groundLum": [
+      0.009,
+      0.026
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1947,
+     "p5": 9.4,
+     "min": 8.39,
+     "median": 10.74,
+     "groundLum": [
+      0.006,
+      0.037
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 2029,
+     "p5": 9.83,
+     "min": 8.81,
+     "median": 11.55,
+     "groundLum": [
+      0.004,
+      0.032
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 2173,
+     "p5": 9.72,
+     "min": 8.56,
+     "median": 11.43,
+     "groundLum": [
+      0.004,
+      0.036
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 971,
+     "p5": 10.07,
+     "min": 9.48,
+     "median": 11.43,
+     "groundLum": [
+      0.005,
+      0.025
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 100,
+   "ride": "0.01",
+   "drawn": "1",
+   "veilOpacity": "0.024",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "opacity": 0.878,
+     "cores": 93,
+     "p5": 6.39,
+     "min": 6.39,
+     "median": 6.73,
+     "groundLum": [
+      0.026,
+      0.072
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2732,
+     "p5": 13.95,
+     "min": 12.48,
+     "median": 15.33,
+     "groundLum": [
+      0.009,
+      0.029
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3935,
+     "p5": 15.21,
+     "min": 13.43,
+     "median": 16.25,
+     "groundLum": [
+      0.003,
+      0.02
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1336,
+     "p5": 14.79,
+     "min": 12.92,
+     "median": 15.3,
+     "groundLum": [
+      0.016,
+      0.025
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 8229,
+     "p5": 14.53,
+     "min": 12.29,
+     "median": 16.04,
+     "groundLum": [
+      0.003,
+      0.026
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2224,
+     "p5": 12.82,
+     "min": 11.38,
+     "median": 14.92,
+     "groundLum": [
+      0.005,
+      0.033
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1405,
+     "p5": 11.69,
+     "min": 10.98,
+     "median": 12.81,
+     "groundLum": [
+      0.03,
+      0.037
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3990,
+     "p5": 14.14,
+     "min": 12.57,
+     "median": 15.13,
+     "groundLum": [
+      0.012,
+      0.027
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1918,
+     "p5": 14.64,
+     "min": 13.48,
+     "median": 16.06,
+     "groundLum": [
+      0.003,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 5297,
+     "p5": 13.34,
+     "min": 11.35,
+     "median": 14.69,
+     "groundLum": [
+      0.006,
+      0.036
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1551,
+     "p5": 9.52,
+     "min": 8.83,
+     "median": 10.66,
+     "groundLum": [
+      0.005,
+      0.032
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1603,
+     "p5": 9.52,
+     "min": 8.48,
+     "median": 10.65,
+     "groundLum": [
+      0.004,
+      0.035
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1735,
+     "p5": 9.85,
+     "min": 8.69,
+     "median": 11.21,
+     "groundLum": [
+      0.004,
+      0.031
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 780,
+     "p5": 10.08,
+     "min": 9.31,
+     "median": 11.31,
+     "groundLum": [
+      0.005,
+      0.024
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 150,
+   "ride": "0.05",
+   "drawn": "4",
+   "veilOpacity": "0.2",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "opacity": 0.553,
+     "cores": 86,
+     "p5": 2.95,
+     "min": 2.93,
+     "median": 3.04,
+     "groundLum": [
+      0.1,
+      0.198
+     ],
+     "verdict": "NEIN"
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2760,
+     "p5": 13.94,
+     "min": 12.02,
+     "median": 15.27,
+     "groundLum": [
+      0.006,
+      0.028
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3938,
+     "p5": 15.28,
+     "min": 13.46,
+     "median": 16.4,
+     "groundLum": [
+      0.003,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1357,
+     "p5": 14.98,
+     "min": 13.19,
+     "median": 15.63,
+     "groundLum": [
+      0.003,
+      0.02
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 8259,
+     "p5": 14.73,
+     "min": 12.45,
+     "median": 16.1,
+     "groundLum": [
+      0.003,
+      0.027
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2222,
+     "p5": 13.01,
+     "min": 11.25,
+     "median": 14.37,
+     "groundLum": [
+      0.004,
+      0.032
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1402,
+     "p5": 11.94,
+     "min": 11.2,
+     "median": 12.94,
+     "groundLum": [
+      0.021,
+      0.036
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3986,
+     "p5": 14.14,
+     "min": 12.06,
+     "median": 15.45,
+     "groundLum": [
+      0.01,
+      0.027
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1909,
+     "p5": 14.78,
+     "min": 13.38,
+     "median": 16.07,
+     "groundLum": [
+      0.003,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 5278,
+     "p5": 12.79,
+     "min": 11.29,
+     "median": 14.88,
+     "groundLum": [
+      0.005,
+      0.036
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1492,
+     "p5": 9.88,
+     "min": 8.82,
+     "median": 11.21,
+     "groundLum": [
+      0.005,
+      0.031
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1547,
+     "p5": 10.16,
+     "min": 9.6,
+     "median": 11.23,
+     "groundLum": [
+      0.004,
+      0.024
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1665,
+     "p5": 10.03,
+     "min": 8.79,
+     "median": 11.11,
+     "groundLum": [
+      0.004,
+      0.033
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 759,
+     "p5": 10.32,
+     "min": 9.79,
+     "median": 11.49,
+     "groundLum": [
+      0.005,
+      0.02
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 200,
+   "ride": "0.09",
+   "drawn": "7",
+   "veilOpacity": "0.376",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "opacity": 0.229,
+     "cores": 88,
+     "p5": 1.49,
+     "min": 1.49,
+     "median": 1.51,
+     "groundLum": [
+      0.206,
+      0.402
+     ],
+     "verdict": "under 0.5 (reported)"
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2164,
+     "p5": 14.34,
+     "min": 13.04,
+     "median": 15.13,
+     "groundLum": [
+      0.017,
+      0.022
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3382,
+     "p5": 15.33,
+     "min": 13.41,
+     "median": 16.43,
+     "groundLum": [
+      0.009,
+      0.019
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1088,
+     "p5": 14.86,
+     "min": 13.4,
+     "median": 15.51,
+     "groundLum": [
+      0.015,
+      0.02
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 8316,
+     "p5": 14.79,
+     "min": 12.06,
+     "median": 16.31,
+     "groundLum": [
+      0.003,
+      0.027
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2234,
+     "p5": 14.56,
+     "min": 12.93,
+     "median": 15.44,
+     "groundLum": [
+      0.003,
+      0.021
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1429,
+     "p5": 13.54,
+     "min": 12.76,
+     "median": 14.87,
+     "groundLum": [
+      0.019,
+      0.023
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 4022,
+     "p5": 14.05,
+     "min": 11.9,
+     "median": 15.51,
+     "groundLum": [
+      0.011,
+      0.029
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1920,
+     "p5": 14.79,
+     "min": 13.43,
+     "median": 16.22,
+     "groundLum": [
+      0.003,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 5332,
+     "p5": 12.63,
+     "min": 10.89,
+     "median": 15.08,
+     "groundLum": [
+      0.005,
+      0.036
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1601,
+     "p5": 10.22,
+     "min": 9.48,
+     "median": 11.76,
+     "groundLum": [
+      0.004,
+      0.023
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1650,
+     "p5": 10.3,
+     "min": 9.49,
+     "median": 11.71,
+     "groundLum": [
+      0.004,
+      0.023
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1777,
+     "p5": 10.12,
+     "min": 8.58,
+     "median": 11.61,
+     "groundLum": [
+      0.004,
+      0.032
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 800,
+     "p5": 10.74,
+     "min": 10.41,
+     "median": 11.96,
+     "groundLum": [
+      0.004,
+      0.016
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 250,
+   "ride": "0.14",
+   "drawn": "9",
+   "veilOpacity": "0.552",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "verdict": "hidden",
+     "opacity": 0
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 8486,
+     "p5": 13.98,
+     "min": 11.58,
+     "median": 16.14,
+     "groundLum": [
+      0.003,
+      0.029
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "opacity": 1,
+     "cores": 2274,
+     "p5": 14.67,
+     "min": 12.83,
+     "median": 15.65,
+     "groundLum": [
+      0.003,
+      0.021
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1438,
+     "p5": 13.69,
+     "min": 12.81,
+     "median": 15.05,
+     "groundLum": [
+      0.003,
+      0.022
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 4151,
+     "p5": 13.8,
+     "min": 11.98,
+     "median": 15.35,
+     "groundLum": [
+      0.01,
+      0.028
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1985,
+     "p5": 15,
+     "min": 13.61,
+     "median": 16.41,
+     "groundLum": [
+      0.003,
+      0.016
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 5470,
+     "p5": 13,
+     "min": 11.06,
+     "median": 15.29,
+     "groundLum": [
+      0.004,
+      0.035
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1779,
+     "p5": 10.8,
+     "min": 9.88,
+     "median": 12.31,
+     "groundLum": [
+      0.004,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1859,
+     "p5": 10.9,
+     "min": 9.88,
+     "median": 12.19,
+     "groundLum": [
+      0.004,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1990,
+     "p5": 10.61,
+     "min": 9.31,
+     "median": 12.14,
+     "groundLum": [
+      0.004,
+      0.024
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 889,
+     "p5": 11.09,
+     "min": 10.71,
+     "median": 12.46,
+     "groundLum": [
+      0.004,
+      0.014
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 300,
+   "ride": "0.18",
+   "drawn": "12",
+   "veilOpacity": "0.728",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "verdict": "hidden",
+     "opacity": 0
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3014,
+     "p5": 14.91,
+     "min": 13.07,
+     "median": 16.06,
+     "groundLum": [
+      0.003,
+      0.021
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "opacity": 1,
+     "cores": 723,
+     "p5": 14.15,
+     "min": 12.57,
+     "median": 15.12,
+     "groundLum": [
+      0.004,
+      0.022
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "opacity": 1,
+     "cores": 550,
+     "p5": 12.78,
+     "min": 11.34,
+     "median": 14.85,
+     "groundLum": [
+      0.019,
+      0.033
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 4017,
+     "p5": 14.74,
+     "min": 12.8,
+     "median": 16.25,
+     "groundLum": [
+      0.003,
+      0.021
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1920,
+     "p5": 14.77,
+     "min": 12.91,
+     "median": 16.24,
+     "groundLum": [
+      0.011,
+      0.02
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 5324,
+     "p5": 12.62,
+     "min": 10.99,
+     "median": 13.73,
+     "groundLum": [
+      0.004,
+      0.036
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1905,
+     "p5": 11.38,
+     "min": 10.6,
+     "median": 12.75,
+     "groundLum": [
+      0.004,
+      0.014
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1977,
+     "p5": 11.38,
+     "min": 10.59,
+     "median": 12.71,
+     "groundLum": [
+      0.004,
+      0.013
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 2105,
+     "p5": 11.29,
+     "min": 10.36,
+     "median": 12.58,
+     "groundLum": [
+      0.004,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 949,
+     "p5": 11.69,
+     "min": 11.16,
+     "median": 12.96,
+     "groundLum": [
+      0.004,
+      0.01
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 350,
+   "ride": "0.23",
+   "drawn": "15",
+   "veilOpacity": "0.904",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "verdict": "hidden",
+     "opacity": 0
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 3973,
+     "p5": 14.94,
+     "min": 12.71,
+     "median": 16.03,
+     "groundLum": [
+      0.003,
+      0.021
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "opacity": 1,
+     "cores": 1828,
+     "p5": 13.92,
+     "min": 12.91,
+     "median": 15.26,
+     "groundLum": [
+      0.017,
+      0.021
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 5086,
+     "p5": 12.67,
+     "min": 10.99,
+     "median": 13.57,
+     "groundLum": [
+      0.006,
+      0.035
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1570,
+     "p5": 11.72,
+     "min": 11.16,
+     "median": 13.28,
+     "groundLum": [
+      0.004,
+      0.01
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1630,
+     "p5": 11.72,
+     "min": 11.1,
+     "median": 13.2,
+     "groundLum": [
+      0.004,
+      0.009
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1745,
+     "p5": 11.82,
+     "min": 11.28,
+     "median": 13.26,
+     "groundLum": [
+      0.004,
+      0.008
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 805,
+     "p5": 11.79,
+     "min": 11.35,
+     "median": 13.29,
+     "groundLum": [
+      0.004,
+      0.008
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 400,
+   "ride": "0.27",
+   "drawn": "17",
+   "veilOpacity": "1",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "verdict": "hidden",
+     "opacity": 0
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "opacity": 1,
+     "cores": 252,
+     "p5": 14.66,
+     "min": 13.42,
+     "median": 16.1,
+     "groundLum": [
+      0.012,
+      0.018
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "opacity": 1,
+     "cores": 124,
+     "p5": 13.68,
+     "min": 12.5,
+     "median": 14.32,
+     "groundLum": [
+      0.019,
+      0.026
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1629,
+     "p5": 11.84,
+     "min": 11.37,
+     "median": 13.5,
+     "groundLum": [
+      0.004,
+      0.008
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1684,
+     "p5": 11.91,
+     "min": 11.54,
+     "median": 13.5,
+     "groundLum": [
+      0.004,
+      0.007
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1822,
+     "p5": 11.91,
+     "min": 11.64,
+     "median": 13.4,
+     "groundLum": [
+      0.004,
+      0.007
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 815,
+     "p5": 11.88,
+     "min": 11.55,
+     "median": 13.4,
+     "groundLum": [
+      0.004,
+      0.007
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 450,
+   "ride": "0.31",
+   "drawn": "20",
+   "veilOpacity": "1",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "verdict": "hidden",
+     "opacity": 0
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 1
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 363,
+     "p5": 12.16,
+     "min": 11.79,
+     "median": 13.6,
+     "groundLum": [
+      0.004,
+      0.007
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1734,
+     "p5": 11.91,
+     "min": 11.45,
+     "median": 13.53,
+     "groundLum": [
+      0.004,
+      0.007
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 1838,
+     "p5": 12,
+     "min": 11.42,
+     "median": 13.4,
+     "groundLum": [
+      0.005,
+      0.009
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.9,
+     "cores": 819,
+     "p5": 11.98,
+     "min": 11.45,
+     "median": 13.44,
+     "groundLum": [
+      0.005,
+      0.007
+     ],
+     "verdict": "JA"
+    }
+   ]
+  },
+  {
+   "y": 500,
+   "ride": "0.36",
+   "drawn": "23",
+   "veilOpacity": "1",
+   "rows": [
+    {
+     "text": "Visita en curso · 11:40",
+     "cls": "hf-mark",
+     "verdict": "hidden",
+     "opacity": 0
+    },
+    {
+     "text": "Haz",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "crecer",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "inmobiliaria.",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "No",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "tu",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "carga",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "de",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "trabajo.",
+     "cls": "",
+     "verdict": "outside"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 0.883
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "verdict": "not measurable",
+     "cores": 0,
+     "opacity": 0.883
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.883,
+     "cores": 2168,
+     "p5": 8.57,
+     "min": 7.82,
+     "median": 9.64,
+     "groundLum": [
+      0.008,
+      0.046
+     ],
+     "verdict": "JA"
+    },
+    {
+     "text": "NuovaSolution capta clientes, responde consultas y hace segu",
+     "cls": "hf-lead",
+     "opacity": 0.883,
+     "cores": 970,
+     "p5": 8.78,
+     "min": 7.58,
+     "median": 11.52,
+     "groundLum": [
+      0.01,
+      0.047
+     ],
+     "verdict": "JA"
+    }
+   ]
+  }
+ ]
+}
