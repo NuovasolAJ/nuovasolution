@@ -2618,7 +2618,7 @@ footer[data-canvas="deep"] { position: relative; z-index: 1; }
 [data-villa] .hf-content { opacity: clamp(0, 1 - max(0, var(--villa-ride, 0) - 0.35) * 2.2, 1); transform: translateY(calc(var(--villa-ride, 0) * -28px)); will-change: opacity, transform; } /* 12.12. preview 4: opaque until 0.35 of the ride, gone at ~0.8 (same curve as villa-stage.tsx) */
 [data-villa] .hf-edge { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }
 /* 12.12. (the owner's phone look, point 7): the caption on the picture leaves with the edge — the no-JS state; villa-stage.tsx sets the value directly */
-[data-villa] .hf-mark { opacity: clamp(0, 1 - var(--villa-ride, 0) * 3, 1); }
+[data-villa] .hf-mark { opacity: clamp(0, 1 - var(--villa-ride, 0) * 8, 1); } /* 13.12.: leaves faster (was * 3) — RV6 clause K, 2.36:1 at roll 250 while half faded */
 /* 12.12. preview 7 (RV6 clause K on preview 6: the lead "Mientras enseñas un piso…" stood at roll 300/350 at full opacity on a brightened
    picture, 1.83–3.03:1): a soft veil only behind the lead line while the ride moves — nothing at rest (the owner's picture stays as it is),
    full from a quarter of the ride; blurred edges, the token above, the text colour unchanged. villa-stage.tsx sets `--hf-ride` on the lead
@@ -2629,6 +2629,16 @@ footer[data-canvas="deep"] { position: relative; z-index: 1; }
    fill ends in the static state (same picture, no stacking context), so the plate paints under the headline as intended. */
 html.js [data-villa] .hf-lead { animation-fill-mode: backwards; }
 [data-villa] .hf-lead::before { content: ""; position: absolute; z-index: -1; inset: -12px -16px; border-radius: 18px; background: var(--hero-lead-veil); filter: blur(12px); opacity: clamp(0, var(--hf-ride, 0) * 4, 1); pointer-events: none; }
+/* 13.12. (Audit, RV6 on preview 7: 1440 at REST 17 of 49 lines under 4.5:1, lead 2.00): two variants for the owner, side by side, switched by
+   `?ride=resta` / `?ride=restb` (villa-stage.tsx sets data-rest on the page root; without the flag nothing changes).
+   A = the plates also behind the headline and the lead at rest from 1024 px (the lead's plate no longer waits for the ride there).
+   B = a darker picture gradient on the left of the front stop, no plate. Both measured ≥ 8.8:1 at rest by CSS injection before the build. */
+@media (min-width: 1024px) {
+  [data-villa][data-rest="a"] .hf-h1 { position: relative; }
+  [data-villa][data-rest="a"] .hf-h1::before { content: ""; position: absolute; z-index: -1; inset: -10px -20px; border-radius: 24px; background: var(--hero-lead-veil); filter: blur(16px); pointer-events: none; }
+  [data-villa][data-rest="a"] .hf-lead::before { opacity: 1; }
+  [data-villa][data-rest="b"] .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(90deg, rgba(12, 12, 14, 0.86) 0%, rgba(12, 12, 14, 0.84) 30%, rgba(12, 12, 14, 0.78) 46%, rgba(12, 12, 14, 0.4) 56%, rgba(12, 12, 14, 0.1) 64%, rgba(12, 12, 14, 0) 70%); }
+}
 @media (prefers-reduced-motion: reduce) { .villa-veil { transition: none; } }
 /* 08.12., the owner's §1: no card over the ride any more (the rail of variant C, A/B, the chips of D and their CSS are gone). */
 

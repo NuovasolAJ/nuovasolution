@@ -52,6 +52,10 @@ export function VillaStage() {
     // steps of 0.5 per paint, so the picture sharpens as the finger slows and not 240 ms after it stops).
     // All of them are inert without the query; the public page never sets one.
     const rideFlags = new Set((new URLSearchParams(window.location.search).get("ride") ?? "").split(",").map((s) => s.trim()).filter(Boolean));
+    // 13.12. (Audit): two desktop rest-state variants for the owner to compare, `?ride=resta` (plates behind headline and lead at rest from
+    // 1024 px) and `?ride=restb` (darker picture gradient on the left, no plate) — CSS under [data-villa][data-rest], nothing without the flag
+    const pageRoot = el.closest<HTMLElement>("[data-villa]");
+    if (pageRoot) { const rest = rideFlags.has("resta") ? "a" : rideFlags.has("restb") ? "b" : null; if (rest) pageRoot.setAttribute("data-rest", rest); else pageRoot.removeAttribute("data-rest"); }
     const lightByQuery = rideFlags.has("stills"), probeOn = rideFlags.has("probe"), dpr1On = rideFlags.has("dpr1"), halfOn = rideFlags.has("half");
     const dpr15On = rideFlags.has("dpr15"), velOn = rideFlags.has("vel");
     const VEL_FAST = 1400, VEL_SLOW = 500; // px/s, `vel`
@@ -582,7 +586,9 @@ export function VillaStage() {
         // front stop (CSS, .villa-veil) holds until 0.45 — same curves in the CSS rules under [data-villa] for the no-JS state
         if (heroContent) { heroContent.style.opacity = String(clamp01(1 - Math.max(0, ride - 0.35) * 2.2)); heroContent.style.transform = `translateY(${(-28 * ride).toFixed(1)}px)`; }
         if (heroEdge) heroEdge.style.opacity = String(clamp01(1 - ride * 3));
-        if (heroMark) heroMark.style.opacity = String(clamp01(1 - ride * 3));
+        // 13.12. (Audit, RV6 clause K: the caption read 2.36:1 at roll 250 while fading at 0.28): a fade through opacity cannot keep 4.5:1
+        // on a bright picture between 1 and 0.5 — so the caption leaves faster (gone at an eighth of the ride, same CSS rule for no-JS)
+        if (heroMark) heroMark.style.opacity = String(clamp01(1 - ride * 8));
         if (heroLead) heroLead.style.setProperty("--hf-ride", rideStr);
       }
       // 07.12.: "held" = the ride stands at a stop (its held frame, or the next stop's first frame already reached); between the two the
