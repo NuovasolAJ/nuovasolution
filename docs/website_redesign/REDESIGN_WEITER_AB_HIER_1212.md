@@ -10,7 +10,7 @@ line. Times only from the clock. Tell RV6/Audit BEFORE a port they measure on sw
 | Port | Worktree | Commit | BUILD_ID | Content | Who needs it |
 |---|---|---|---|---|---|
 | 3189 | `wt-villa-texte` | `6357411` | `gGRw_66LpYkMERmxwT0mn` | preview 5: `?ride=dpr15` and `?ride=vel` (owner: both "sehr gut"; RV6 throttled: dpr15 smoother) | owner Sunday, RV6; keep BOTH links |
-| 3190 | `wt-villa-3185` | `8a0bf45` | `nWOI0sSB1RcBSuGZ6NIN-` | **preview 8 (Sun 13.12. 09:30)**: desktop rest variants `?ride=dpr15,resta` (plates behind h1 + lead at rest ≥ 1024) / `?ride=dpr15,restb` (darker left gradient, no plate), both 0 of 78 lines under 4.5:1 at 1440; caption fade `1 − 8·ride`; without a flag = preview 7 | owner picks A or B, RV6 after |
+| 3190 | `wt-villa-3185` | `3f2abb6` | `w-HPVOccjt9A-xwviJuZn` | **preview 9 (Sun 13.12. 10:17)**: the owner chose B (10:00 via Audit) → B is the CSS default ≥ 1024 px, A and the `?ride=resta/restb` switch removed; caption `1 − 8·ride`. Own probe: 1440 0 of 87 under 4.5:1 (worst 6.31), 390 0 of 89 (worst 4.99), **1920×1080 8 of 105 NEIN (worst 3.57)**: the second "tu" of the headline reads 3.6–4.1 at every roll 0–300 — at 1920 the headline's right edge sits at 56 % of the width, where the percent gradient is already down to 0.4 | RV6 once incl. full width; 1920 fix = `@media (min-width:1680px)` gradient stops shifted right (candidates measured by injection, see evidence `…-dpr15_k1/k2-1920.json`), build only on Audit's word |
 | 3191 | `wt-villa-p6` | `5a22f6f` | `rP_JR0G0lTI3njq_Qcgwb` | **preview 7** = preview 6 + hero lead veil; the owner's Sunday address `…:3191/es/villa?ride=vel` | owner Sunday, RV6 once (via Audit) |
 | 3192 | `wt-villa-p7` | `7958ed3` | `wiz-mRBSRpyyhfJS2_XJR` | map loader test, `?ride=vel,map` / `?ride=dpr15,map`; rebuilt Sunday after 3D's signal | 3D / owner Sunday ~11:35 |
 
@@ -31,7 +31,18 @@ Restart after a PC restart (no rebuild needed, `.next` stays): in each worktree 
 Frame density at 390 (px of scroll per picture): hero 16, hall→stairs 252, stairs→gallery 171, gallery→room 372, room→balcony 38,
 balcony→pool 92, pool→bird 140. "Hängt" = the sparse legs; this is what 3D's adaptive set fills (517 renders, per pair max(motion 6 %, density)).
 
-## Sunday 13.12. (owner test ~11:30, 3D's order of 14:41)
+## Sunday 13.12. — 3D's plan of 10:18 (replaces the 14:41 order below)
+
+The owner's two findings at ~950 px (black box at the ceiling next to the lamp above "Cada consulta…", dark squares at the stairs at
+"Cómo funciona") are IN the delivered pictures `1080/f-082` and `1080/f-076` (old skylight, handrail brackets), not crop or draw — 3D
+re-renders 42–100 today. **Block A (73–141, new scene) replaces the base set `mobile_1080x1920` under the same names; 3D rewrites
+`SHA256SUMS_mobile_hk.txt` BEFORE the signal `docs/villa/signal/mobile_q5_block_73_141.done` (≈ 13:15) → signal, read the hk list,
+`node scripts/villa-frames.mjs --widths 540,810,1080` with SHA check, one build, owner phone link to Audit (owner at the PC until 16:00).
+Block B 33–72 ≈ 16:30: there the signal comes first and the hk list ~10 s later → wait one minute (or re-read after a minute on mismatch).
+Block C 1–32 in the evening = Monday's build (no night work). Adaptive milestone (`mobile_adaptiv_meilenstein_1130.done`) Monday at the
+earliest; its procedure below stays valid.** One build at a time (Audit).
+
+### Older plan (3D 14:41 Sat), kept for the adaptive procedure
 
 3D renders hall 68–82 quarter positions (≈ 11:15), pair 97/98 (≈ 11:33), then signal `docs/villa/signal/mobile_adaptiv_meilenstein_1130.done`
 (≈ 11:35); later stairs core 92–98, hall eighths, stairs rest, gallery 108–122 (≈ 21:35); Monday balcony, pool, door, room, via_room, door, front.
