@@ -2178,6 +2178,8 @@ html:not(.js) .fs-step { opacity: 1; }
 .hf-scene-translation-label, .demo-msg-translation-label { font-weight: 600; }
 .hf-scene-task-title { margin-top: 4px; font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .hf-scene-sub { margin-top: 4px; font-size: 0.8125rem; line-height: 1.4; color: rgba(248, 246, 241, 0.78); }
+/* 13.12. (the owner via Audit 10:55, answer 3): the status line on the hero's task card, same voice as .hf-scene-sub */
+.hf-scene-status { margin-top: 4px; font-size: 0.8125rem; line-height: 1.4; color: rgba(248, 246, 241, 0.78); }
 .hf-scene-mark { font-size: 0.75rem; color: rgba(248, 246, 241, 0.62); }
 /* the two actions: the main one weighted, the trial quiet (one offer, Essential) */
 [data-hero-brief="1120"] .hf-ctas { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -2635,6 +2637,12 @@ html.js [data-villa] .hf-lead { animation-fill-mode: backwards; }
    nWOI0sSB1RcBSuGZ6NIN- at 1440×900: 0 of 78 lines under 4.5:1 (headline 12–14, lead 8.8–11). */
 @media (min-width: 1024px) {
   [data-villa] .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(90deg, rgba(12, 12, 14, 0.86) 0%, rgba(12, 12, 14, 0.84) 30%, rgba(12, 12, 14, 0.78) 46%, rgba(12, 12, 14, 0.4) 56%, rgba(12, 12, 14, 0.1) 64%, rgba(12, 12, 14, 0) 70%); }
+}
+/* 13.12. (RV6 on preview 8 B at 1920×1080, Audit's word 10:5x): from 1680 px the headline's second line ends at 56 % of the width, where
+   the percent stops above are already down to 0.4, and "tu" read 3.6–4.1 : 1 at every roll. The same look, the stops moved right by
+   about 8 % of the width (candidate k2, measured by injection on w-HPVOccjt9A-xwviJuZn: "tu" 10.8). Under 1680 nothing changes. */
+@media (min-width: 1680px) {
+  [data-villa] .villa[data-villa-stop="front"] .villa-veil { background: linear-gradient(90deg, rgba(12, 12, 14, 0.86) 0%, rgba(12, 12, 14, 0.84) 30%, rgba(12, 12, 14, 0.8) 54%, rgba(12, 12, 14, 0.5) 62%, rgba(12, 12, 14, 0.12) 70%, rgba(12, 12, 14, 0) 76%); }
 }
 @media (prefers-reduced-motion: reduce) { .villa-veil { transition: none; } }
 /* 08.12., the owner's §1: no card over the ride any more (the rail of variant C, A/B, the chips of D and their CSS are gone). */

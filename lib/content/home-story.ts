@@ -418,7 +418,7 @@ export const storyWords = {
     emailTitle: { es: "El email del lunes", en: "Monday's email" },
     emailLine: { es: "Lo esencial en tres cifras y un botón.", en: "The essentials in three figures and one button." }, // the owner's brief 20.11.: the finished product; `weeklyEmail`'s proof is Audit's open launch point
     button: { es: "Ver el informe de ejemplo completo", en: "See the full example report" }, // closing order 27.10. §7: a public example, never a login
-    inLogin: { es: "Sin acceso: cifras, gráfico, lo abierto y los pasos siguientes de la semana de ejemplo. El informe real de tu agencia está en tu acceso.", en: "No login: the figures, the chart, what is open and the next steps of the example week. Your agency's real report is in your login." },
+    inLogin: { es: "Sin acceso: cifras, gráfico, lo abierto y los pasos siguientes de la semana de ejemplo.", en: "No login: the figures, the chart, what is open and the next steps of the example week." }, // 13.12. (the owner via Audit, answer 6): the sentence about the real report in the login is out, the sentence before stays
   },
   /** Social (R19 §8): listing → post with picture and text → approval → published → a prospect's question → the allowed reply, the next step. */
   social: {

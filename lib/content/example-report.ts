@@ -26,7 +26,7 @@ export const exampleReport: Record<Locale, {
   es: {
     label: "Informe de ejemplo · no son datos de ninguna agencia",
     title: "Lo que ve una agencia al final de la semana",
-    lead: "Así es el informe semanal de NuovaSolution, con la semana del ejemplo de la página de inicio. El informe real de tu agencia está en tu acceso.",
+    lead: "Así es el informe semanal de NuovaSolution, con la semana del ejemplo de la página de inicio.", // 13.12. (the owner via Audit, answer 6): the sentence about the real report in the login is out; the sentence before stays
     example: "Datos de ejemplo",
     figures: [
       { title: "Consultas recibidas", value: "25", line: "consultas nuevas registradas en la semana" },
@@ -70,7 +70,7 @@ export const exampleReport: Record<Locale, {
   en: {
     label: "Example report · not any agency's data",
     title: "What an agency sees at the end of the week",
-    lead: "This is NuovaSolution's weekly report, with the home page's example week. Your agency's real report is in your login.",
+    lead: "This is NuovaSolution's weekly report, with the home page's example week.", // 13.12. (the owner via Audit, answer 6)
     example: "Example data",
     figures: [
       { title: "Enquiries received", value: "25", line: "new enquiries recorded in the week" },

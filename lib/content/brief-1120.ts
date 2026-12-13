@@ -28,8 +28,9 @@ export const brief1120 = {
   hero: {
     /* the owner, 26.11. (Copy 36e2e15): the hero goes back to his text of 17.11., character for character, nothing shortened; EN as on 17.11. (92f873d) */
     h1: T("Haz crecer tu inmobiliaria. No tu carga de trabajo.", "Grow your agency. Not your workload."),
-    /* the owner's wording of 08.12. (Copy 51e32c1 §A): follow-up and re-engagement out of the hero until proven (his rules of 08.12.) */
-    sub: T("Mientras enseñas un piso, NuovaSolution responde a las consultas, recoge lo que busca cada cliente y te indica a quién llamar primero y por qué.", "While you're showing a flat, NuovaSolution answers enquiries, notes what each client is looking for and tells you who to call first and why."),
+    /* the owner, 13.12. (OWNER_ZEILEN b61f5f09 via Audit 10:55): the sub-line is the full text of 17.11. again, unchanged (as restored by baa7c8e
+       on 26.11.); the restriction of 08.12. (Copy 51e32c1 §A, built by 6575239) is lifted; no further variants */
+    sub: T("NuovaSolution capta clientes, responde consultas y hace seguimiento. Reactiva contactos, propone inmuebles y te muestra qué merece tu atención, para que tu negocio avance sin que todo dependa de ti.", "NuovaSolution brings in clients, answers enquiries and follows up. It re-engages past contacts, suggests properties and shows you what deserves your attention, so your business moves forward without everything depending on you."),
     /** RV6 10c0da2 (27.11.): the subline's claims mapped to Audit's register keys, in the sentence's order, so the instrument that reads
         the cards' keys sees the hero's too — responde a las consultas · recoge lo que busca · a quién llamar primero y por qué (Copy 51e32c1 §A).
         Not rendered and not a gate (since 32236c1 nothing gates); a record for Audit, under the same field name as every other surface and
@@ -37,7 +38,9 @@ export const brief1120 = {
     keys: ["replyEmail", "replyWhatsapp", "crm", "priorityWithReason"] satisfies ClaimKey[],
     /* 12.12. (the owner's phone look, point 7; Copy GROWTH_OHNE_DEMO §3.2): a diary entry, not a status about the visitor; still no listing data */
     caption: T("Visita en curso · 11:40", "Viewing under way · 11:40"),
-    cta: T("Ver cómo queda la tarea", "See the finished task"),
+    /* 13.12. (the owner via Audit, answer 2; wording Copy 575bac4 place 2): "Ver cómo responde" — the button now plays the WhatsApp reply from its
+       start (hero-demo.tsx, [data-demo-end]) instead of opening the finished task, "sofern der Knopf tatsächlich direkt zur Demonstration führt" */
+    cta: T("Ver cómo responde", "See how it replies"),
     ctaTrial: T("Prueba Essential gratis", "Try Essential free"),
     trialLine: T("14 días gratis, sin tarjeta.", "14 days free, no card."),
     translation: T("Traducción", "Translation"),
@@ -53,6 +56,9 @@ export const brief1120 = {
          the shown enquiry names none; no promise of a confirmed call-back */
       title: T("Devolver la llamada por el piso de Nerja", "Call Maria about the flat in Nerja"), // the owner, 27.11. (Copy be3051c §3): ES unchanged, EN = the demo's end
       line: T("Pide que la llamen · Disponibilidad sin confirmar", "Asks for a call back · Availability not confirmed"),
+      /* 13.12. (the owner via Audit 10:55, answer 3: "Tarea para Antonio" stays; Copy's extra status line on the card is decided and regular):
+         the owner writes "María" with the accent here; the bubbles above still spell "Maria" (Copy's batch 1) — for Copy to align, not changed here */
+      status: T("María ya tiene respuesta · Llamada pendiente", "María has her answer · Call still to make"),
       fields: [
         { k: T("Busca", "Looking for"), v: T("3 dormitorios en Nerja, hasta 350.000 €", "3 bedrooms in Nerja, up to €350,000") },
         { k: T("Pide", "Asks for"), v: T("Que la llamen", "A call back") },

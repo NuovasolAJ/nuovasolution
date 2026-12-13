@@ -60,6 +60,8 @@ export function Hero({ locale, stage = false }: { locale: Locale; stage?: boolea
                 <p className="hf-scene-label" style={{ ["--d" as string]: "2000ms" }}>{l(b.scene.task)}</p>
                 <p className="hf-scene-task-title" style={{ ["--d" as string]: "2140ms" }}>{l(b.task.title)}</p>
                 <p className="hf-scene-sub" style={{ ["--d" as string]: "2300ms" }}>{l(b.task.line)}</p>
+                {/* 13.12. (the owner via Audit 10:55, answer 3): the status line on the task card is regular (brief-1120.ts task.status) */}
+                <p className="hf-scene-status" data-hero-status-line style={{ ["--d" as string]: "2380ms" }}>{l(b.task.status)}</p>
               </div>
               <p className="hf-scene-mark" style={{ ["--d" as string]: "2400ms" }}>{l(b.scene.mark)}</p>
             </div>

@@ -123,12 +123,14 @@ export function HeroDemo({ locale }: { locale: Locale }) {
   // person took over, for the data attribute and the first run.
   void PAUSE;
 
-  // The demonstration's own run links ([data-demo-run]) run it again; the task links ([data-demo-end]) open the finished task (WhatsApp) at once.
+  // The demonstration's own run links ([data-demo-run]) run it again. The hero's button ([data-demo-end], since 13.12. "Ver cómo responde")
+  // plays the WhatsApp reply from its start — the owner's condition (13.12. via Audit, answer 2): the button must lead straight to the
+  // demonstration it names, so it no longer opens the finished task at once; whichever channel was chosen before, WhatsApp runs.
   useEffect(() => {
     const runs = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-demo-run]"));
     const ends = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-demo-end]"));
     const onRun = () => { started.current = true; inView.current = true; setAuto(false); run(script); };
-    const onEnd = () => { const c = channels.find((x) => x.key === "whatsapp") ?? channels[0]; setChannel(c.key); inView.current = true; showEnd(c); };
+    const onEnd = () => { const c = channels.find((x) => x.key === "whatsapp") ?? channels[0]; setChannel(c.key); inView.current = true; started.current = true; setAuto(false); setEntered("run"); run(c); };
     // the owner, 27.11. (acceptance goal): a detail button leads straight to the example it promises — a link with data-demo-open="<channel>"
     // opens that channel's finished picture (the form that wins a client, the e-mail, the call) instead of the overview page
     const opens = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-demo-open]"));

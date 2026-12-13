@@ -1055,7 +1055,7 @@ export const es: Dictionary = {
     error: "No se ha enviado. Inténtalo otra vez o contacta con una persona.",
     tooLong: "Por favor, menos de 4000 caracteres.",
     suggestionsLabel: "Preguntas habituales",
-    suggestions: ["¿NuovaSolution responde consultas de WhatsApp por la noche?", "¿Tengo que cambiar de CRM?", "¿Qué incluye la prueba gratuita de Essential?"], // Copy stage 1 §3.4 (the old question has no proven answer, O-6)
+    suggestions: ["¿Cuánto tarda en responder una consulta?", "¿Tengo que cambiar de CRM?", "¿Qué incluye la prueba gratuita de Essential?"], // Copy stage 1 §3.4; 13.12. NACHT-FRAGE (the owner via Audit, answer 7, Copy's proposal): the night question is out, its answer is not proven
   },
 
   media: {

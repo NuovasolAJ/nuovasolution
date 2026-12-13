@@ -1113,7 +1113,7 @@ export const en = {
     error: "That did not send. Try once more, or contact a person.",
     tooLong: "Please keep it under 4000 characters.",
     suggestionsLabel: "Common questions",
-    suggestions: ["Does NuovaSolution answer WhatsApp enquiries at night?", "Do I need to change my CRM?", "What does the free Essential trial include?"], // Copy stage 1 §3.4
+    suggestions: ["How long does it take to answer an enquiry?", "Do I need to change my CRM?", "What does the free Essential trial include?"], // Copy stage 1 §3.4; 13.12. NACHT-FRAGE (the owner via Audit, answer 7, Copy's proposal)
   },
 
   media: {
