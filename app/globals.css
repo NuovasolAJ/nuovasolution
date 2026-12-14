@@ -685,6 +685,11 @@ html.js .hf-image { animation: hf-drift 24s ease-in-out infinite alternate; }
 @keyframes hf-drift { from { transform: scale(1); } to { transform: scale(1.06); } }
 .hf-mark { position: absolute; z-index: 2; right: var(--gutter); bottom: 14px; font-size: 0.8125rem; color: rgba(248, 246, 241, 0.72); }
 @media (max-width: 1023px) { .hf-mark { bottom: 10px; } }
+/* 14.12. (the owner on B-a5NJ75wPAQWlZVQpD68 at 1920: the caption "Visita en curso · 11:40" sat almost at the right edge of the screen,
+   296 px beyond the headline's column): from the width at which .container-default stops growing (1200 px + 2 gutters) the caption's right
+   edge follows the content column's right edge instead of the window's — (100% − 1200px) / 2 is the distance from the window's edge to the
+   column; below 1296 px the max() resolves to the gutter as before. Measured at 1920: 64 px from the edge → 360 px, flush with the column. */
+@media (min-width: 1296px) { .hf-mark { right: max(var(--gutter), calc((100% - 1200px) / 2)); } }
 /* reduced motion: the picture stands, the words stand */
 @media (prefers-reduced-motion: reduce) {
   html.js .hf-image { animation: none; }
@@ -2254,8 +2259,10 @@ html:not(.js) .fs-step { opacity: 1; }
 .hf:has([data-hero-e2]) .hf-benefits, .hf:has([data-hero-e2]) .hf-scroll { display: none; }
 .hf:has([data-hero-e2]) .hf-content { grid-template-columns: minmax(0, 1fr); align-items: end; }
 /* the choreography (choreograph: lead = the message, support = the task's lines, decoration = the mark; one entrance per container):
-   the message arrives at 900 ms after the headline's words have landed (0.76 s), the task's frame at 1.9 s, its lines 140–160 ms apart,
-   the mark last; strong ease-out, transform + opacity only, `both` so nothing flashes its end state before its turn */
+   the message arrives at 900 ms after the headline's words have landed (0.76 s), the task's frame at 1.5 s (14.12., the owner: it came
+   "a tick too late" at 1.9 s — now 600 ms after the message, i.e. as soon as the message's 520 ms arrival is over; hero.tsx carries the
+   delays), its lines 140–160 ms apart, the mark last; strong ease-out, transform + opacity only, `both` so nothing flashes its end state
+   before its turn */
 html.js .hf-scene-live > *, html.js .hf-scene-live .hf-scene-task > * { animation: hf-arrive 520ms cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: var(--d, 0ms); }
 html.js .hf-scene-live .hf-scene-task { animation-name: hf-build; animation-duration: 600ms; }
 @keyframes hf-arrive { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
@@ -2598,16 +2605,30 @@ footer[data-canvas="deep"] { position: relative; z-index: 1; }
 .villa[data-villa-stop="bird"] .villa-veil { background: none; }
 /* "air" between the sections (VILLA_AIR, 08.12.): a scroll gap before every section after the hero, in which the villa stands free and
    the camera moves to the next stop; the panels arrive with the held frame */
-[data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 42vh; }
+[data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 20vh; }
+/* 14.12. (the owner on B-a5NJ75wPAQWlZVQpD68, desktop 1920: after the plans and after "Empiezan tus 14 días" the villa filled about half
+   the screen between two panels — "too much background, too little information"): the air is 20vh (was 42vh), on phones 18vh (was 36vh).
+   Panel to panel (the air plus the two sections' 40 px of padding) that is 296 px instead of 534 at 1080 px high (−45 %), 232 px instead
+   of 384 on a 844 px phone (−40 %). First comparison variant; the ride itself is untouched — the move between two stops still happens in
+   the gap (the desktop's end zone is min(70vh, half the span), the phone spreads the move over the whole span). The hero's gap and the
+   closing gap have their own rules below. */
 /* 08.12. (the owner: the pool's final picture with the logo must come fully into its own): the free run over the bird's-eye pool before the
-   closing block is longer than the other gaps — 56vh (was 30), phone 40vh (was 24) */
+   closing block is longer than the other gaps — 56vh (was 30), phone 40vh (was 24). 14.12.: unchanged — this gap is the logo moment
+   (the owner's answers 9–11 of 13.12.; whether 320 px is long enough is still his call), not one of the gaps he named. */
 [data-villa][data-air="on"] .closing { margin-top: 56vh; }
-@media (max-width: 1023px) { [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 36vh; } [data-villa][data-air="on"] .closing { margin-top: 40vh; } }
+@media (max-width: 1023px) { [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 18vh; } [data-villa][data-air="on"] .closing { margin-top: 40vh; } }
+/* 14.12. (the owner's point 3: the gap after the button "Ver cómo responde" is larger than the others — not bad, "one walks into the flat",
+   but to be improved with the denser gaps): the first section's air is 16vh on the desktop (was 42vh) — the hero still rides from the
+   front to the hall (frames 1–62) over its own span to #pain's top, villa-stage.tsx; measured at 1920×1080 that span's riding distance
+   goes from 1166 px (19 px per frame) to about 880 px (14 px per frame). On phones the hero's span is short already (425 px for 61
+   frames at 390×844, 7 px per frame, the band's arrival line at 564 px): there #pain keeps 36vh, so the ride does not get sparser. */
+@media (min-width: 1024px) { [data-villa][data-air="on"] #pain { margin-top: 16vh; } }
+@media (max-width: 1023px) { [data-villa][data-air="on"] #pain, [data-villa][data-air="on"][data-phone="band"] #pain { margin-top: 36vh; } }
 /* 08.12., stage 2 (VILLA_PHONE "band", the owner's §3): the 4:5 band is 488 px high on a 390 px phone (58 vh of 844); the gap between two
    sections was 62vh so the picture stood whole once between them. 12.12. (the owner's phone look of 11.12., point 2: "leere Strecken"):
    back to 36vh as in the cover mode — the band stands whole already while the hero's words have left (the ride arrives at the hall
    inside the hero), and no stretch between two texts is longer than one screen. */
-@media (max-width: 1023px) { [data-villa][data-air="on"][data-phone="band"] section:not(.hf):not(.closing) { margin-top: 36vh; } }
+@media (max-width: 1023px) { [data-villa][data-air="on"][data-phone="band"] section:not(.hf):not(.closing) { margin-top: 18vh; } } /* 14.12.: 18vh, was 36vh (see above) */
 /* 12.12. (the owner's iPhone, b39bbf1: a white field half a screen high inside the report sheet): the air rules above hit EVERY section, also
    a section nested in a page section — the compare block (`section.cmpb`) inside the report sheet got 36vh/42vh of margin and the tour's
    40 px section padding. Nested sections carry no air and keep their own padding. (The second selector outweighs the band rule above —

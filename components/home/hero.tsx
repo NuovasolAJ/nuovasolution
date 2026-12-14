@@ -56,14 +56,16 @@ export function Hero({ locale, stage = false }: { locale: Locale; stage?: boolea
                 <p className="hf-scene-text" lang="es">{mila.es}</p>
                 {locale !== "es" && <p className="hf-scene-translation" data-hero-scene-translation><span className="hf-scene-translation-label">{l(b.translation)}:</span> {mila.en}</p>}
               </div>
-              <div className="hf-scene-task" data-hero-scene-task style={{ ["--d" as string]: "1900ms" }}>
-                <p className="hf-scene-label" style={{ ["--d" as string]: "2000ms" }}>{l(b.scene.task)}</p>
-                <p className="hf-scene-task-title" style={{ ["--d" as string]: "2140ms" }}>{l(b.task.title)}</p>
-                <p className="hf-scene-sub" style={{ ["--d" as string]: "2300ms" }}>{l(b.task.line)}</p>
+              {/* 14.12. (the owner's point 2: the task card came "a tick too late"): the card at 1500 ms (was 1900), its lines 1600 / 1740 /
+                  1900 / 1980 (were 2000 / 2140 / 2300 / 2380), the mark at 2000 (was 2400) — 600 ms after the message's arrival at 900 ms */}
+              <div className="hf-scene-task" data-hero-scene-task style={{ ["--d" as string]: "1500ms" }}>
+                <p className="hf-scene-label" style={{ ["--d" as string]: "1600ms" }}>{l(b.scene.task)}</p>
+                <p className="hf-scene-task-title" style={{ ["--d" as string]: "1740ms" }}>{l(b.task.title)}</p>
+                <p className="hf-scene-sub" style={{ ["--d" as string]: "1900ms" }}>{l(b.task.line)}</p>
                 {/* 13.12. (the owner via Audit 10:55, answer 3): the status line on the task card is regular (brief-1120.ts task.status) */}
-                <p className="hf-scene-status" data-hero-status-line style={{ ["--d" as string]: "2380ms" }}>{l(b.task.status)}</p>
+                <p className="hf-scene-status" data-hero-status-line style={{ ["--d" as string]: "1980ms" }}>{l(b.task.status)}</p>
               </div>
-              <p className="hf-scene-mark" style={{ ["--d" as string]: "2400ms" }}>{l(b.scene.mark)}</p>
+              <p className="hf-scene-mark" style={{ ["--d" as string]: "2000ms" }}>{l(b.scene.mark)}</p>
             </div>
             <div className="hf-ctas">
               <a href="#demo" className="hf-cta-main lift" data-hero-cta="task" data-demo-end>{l(b.cta)}</a>
