@@ -1,0 +1,338 @@
+{
+ "build": "B-a5NJ75wPAQWlZVQpD68",
+ "base": "http://127.0.0.1:3190",
+ "flags": "vel",
+ "viewport": "390x844",
+ "dpr": 2,
+ "scrollHeight": 22009,
+ "panels": [
+  {
+   "sel": ".hf",
+   "name": "hero",
+   "section": {
+    "top": 152,
+    "bottom": 836,
+    "left": 0,
+    "right": 390,
+    "h": 684
+   },
+   "box": {
+    "top": 152,
+    "bottom": 836,
+    "left": 0,
+    "right": 390,
+    "h": 684
+   },
+   "marginTop": -60,
+   "padTop": 0,
+   "padBottom": 0
+  },
+  {
+   "sel": ".flow",
+   "name": "flow (pain · demo)",
+   "section": {
+    "top": 3515,
+    "bottom": 4364,
+    "left": 0,
+    "right": 390,
+    "h": 849
+   },
+   "box": {
+    "top": 3555,
+    "bottom": 4324,
+    "left": 8,
+    "right": 382,
+    "h": 769
+   },
+   "marginTop": 304,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#functions",
+   "name": "functions",
+   "section": {
+    "top": 4668,
+    "bottom": 6762,
+    "left": 0,
+    "right": 390,
+    "h": 2094
+   },
+   "box": {
+    "top": 4708,
+    "bottom": 6722,
+    "left": 8,
+    "right": 382,
+    "h": 2014
+   },
+   "marginTop": 304,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#strengths",
+   "name": "strengths",
+   "section": {
+    "top": 7066,
+    "bottom": 11966,
+    "left": 0,
+    "right": 390,
+    "h": 4900
+   },
+   "box": {
+    "top": 7106,
+    "bottom": 11926,
+    "left": 8,
+    "right": 382,
+    "h": 4820
+   },
+   "marginTop": 304,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#report",
+   "name": "report",
+   "section": {
+    "top": 12270,
+    "bottom": 13250,
+    "left": 0,
+    "right": 390,
+    "h": 980
+   },
+   "box": {
+    "top": 12310,
+    "bottom": 15061,
+    "left": 8,
+    "right": 382,
+    "h": 2751
+   },
+   "marginTop": 304,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#model-3d",
+   "name": "model-3d",
+   "section": {
+    "top": 13554,
+    "bottom": 14534,
+    "left": 0,
+    "right": 390,
+    "h": 980
+   },
+   "box": {
+    "top": 13594,
+    "bottom": 13890,
+    "left": 8,
+    "right": 382,
+    "h": 296
+   },
+   "marginTop": 304,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#plans",
+   "name": "plans",
+   "section": {
+    "top": 14838,
+    "bottom": 15818,
+    "left": 0,
+    "right": 390,
+    "h": 980
+   },
+   "box": {
+    "top": 14878,
+    "bottom": 16496,
+    "left": 8,
+    "right": 382,
+    "h": 1619
+   },
+   "marginTop": 304,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#start",
+   "name": "start (way in · Empiezan tus 14 días · Quién está detrás)",
+   "section": {
+    "top": 16122,
+    "bottom": 17102,
+    "left": 0,
+    "right": 390,
+    "h": 980
+   },
+   "box": {
+    "top": 16162,
+    "bottom": 17030,
+    "left": 8,
+    "right": 382,
+    "h": 868
+   },
+   "marginTop": 304,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#faq",
+   "name": "faq",
+   "section": {
+    "top": 18331,
+    "bottom": 19311,
+    "left": 0,
+    "right": 390,
+    "h": 980
+   },
+   "box": {
+    "top": 18371,
+    "bottom": 18785,
+    "left": 8,
+    "right": 382,
+    "h": 414
+   },
+   "marginTop": 304,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": ".closing",
+   "name": "closing",
+   "section": {
+    "top": 19902,
+    "bottom": 20882,
+    "left": 0,
+    "right": 390,
+    "h": 980
+   },
+   "box": {
+    "top": 19942,
+    "bottom": 20331,
+    "left": 16,
+    "right": 374,
+    "h": 390
+   },
+   "marginTop": 0,
+   "padTop": 40,
+   "padBottom": 40
+  }
+ ],
+ "closingView": {
+  "top": 19311,
+  "bottom": 19902,
+  "left": 0,
+  "right": 390,
+  "h": 591,
+  "display": "block"
+ },
+ "transitions": [
+  {
+   "from": "hero",
+   "to": "flow",
+   "gapPx": 2719,
+   "gapVh": 322.2,
+   "marginTopNext": 304,
+   "sectionGap": 2679
+  },
+  {
+   "from": "flow",
+   "to": "functions",
+   "gapPx": 384,
+   "gapVh": 45.5,
+   "marginTopNext": 304,
+   "sectionGap": 304
+  },
+  {
+   "from": "functions",
+   "to": "strengths",
+   "gapPx": 384,
+   "gapVh": 45.5,
+   "marginTopNext": 304,
+   "sectionGap": 304
+  },
+  {
+   "from": "strengths",
+   "to": "report",
+   "gapPx": 384,
+   "gapVh": 45.5,
+   "marginTopNext": 304,
+   "sectionGap": 304
+  },
+  {
+   "from": "report",
+   "to": "model-3d",
+   "gapPx": -1467,
+   "gapVh": -173.8,
+   "marginTopNext": 304,
+   "sectionGap": 304
+  },
+  {
+   "from": "model-3d",
+   "to": "plans",
+   "gapPx": 988,
+   "gapVh": 117.1,
+   "marginTopNext": 304,
+   "sectionGap": 304
+  },
+  {
+   "from": "plans",
+   "to": "start",
+   "gapPx": -334,
+   "gapVh": -39.6,
+   "marginTopNext": 304,
+   "sectionGap": 304
+  },
+  {
+   "from": "start",
+   "to": "faq",
+   "gapPx": 1341,
+   "gapVh": 158.9,
+   "marginTopNext": 304,
+   "sectionGap": 1229
+  },
+  {
+   "from": "faq",
+   "to": "closing",
+   "gapPx": 1157,
+   "gapVh": 137.1,
+   "marginTopNext": 0,
+   "sectionGap": 591
+  }
+ ],
+ "ride": {
+  "spanPx": 3363,
+  "arrivePx": 564,
+  "distPx": 2800,
+  "frames": 61,
+  "pxPerFrame": 45.9
+ },
+ "caption": {
+  "text": "Visita en curso · 11:40",
+  "left": 221,
+  "right": 374,
+  "top": 797,
+  "bottom": 824,
+  "fromViewportRight": 16,
+  "h1Right": 374,
+  "contentRight": 374,
+  "beyondH1Right": 0,
+  "beyondContentRight": 0,
+  "cssRight": "16px"
+ },
+ "shots": [
+  {
+   "tag": "nach-paketvergleich",
+   "scrollY": 16336,
+   "file": "../ev-abstand-1412/B-a5NJ75wPAQWlZVQpD68-abstand-390-nach-paketvergleich.png"
+  },
+  {
+   "tag": "nach-empiezan",
+   "scrollY": 16870,
+   "file": "../ev-abstand-1412/B-a5NJ75wPAQWlZVQpD68-abstand-390-nach-empiezan.png"
+  }
+ ],
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Refused to execute script from 'http://127.0.0.1:3190/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type ch"
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "build": "f0vWODlhJf7DcbLgW4yPx",
+ "base": "http://127.0.0.1:3191",
+ "path": "/es/villa",
+ "flags": "dpr15",
+ "viewport": "1920x1080",
+ "dpr": 1,
+ "scrollHeight": 18552,
+ "panels": [
+  {
+   "sel": ".hf",
+   "name": "hero",
+   "section": {
+    "top": 94,
+    "bottom": 1174,
+    "left": 0,
+    "right": 1920,
+    "h": 1080
+   },
+   "box": {
+    "top": 94,
+    "bottom": 1131,
+    "contentBottom": 1131,
+    "sectionBottom": 1174
+   },
+   "marginTop": -72,
+   "padTop": 0,
+   "padBottom": 0
+  },
+  {
+   "sel": "#pain",
+   "name": "pain",
+   "section": {
+    "top": 1346,
+    "bottom": 1608,
+    "left": 0,
+    "right": 1920,
+    "h": 262
+   },
+   "box": {
+    "top": 1386,
+    "bottom": 1568
+   },
+   "marginTop": 173,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#demo",
+   "name": "demo",
+   "section": {
+    "top": 1608,
+    "bottom": 2423,
+    "left": 360,
+    "right": 1560,
+    "h": 815
+   },
+   "box": {
+    "top": 1608,
+    "bottom": 2423,
+    "left": 360,
+    "right": 1560,
+    "h": 815
+   },
+   "marginTop": 0,
+   "padTop": 0,
+   "padBottom": 0
+  },
+  {
+   "sel": ".flow",
+   "name": "flow",
+   "section": {
+    "top": 2639,
+    "bottom": 3579,
+    "left": 0,
+    "right": 1920,
+    "h": 940
+   },
+   "box": {
+    "top": 2679,
+    "bottom": 3539
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#functions",
+   "name": "functions",
+   "section": {
+    "top": 3795,
+    "bottom": 5093,
+    "left": 0,
+    "right": 1920,
+    "h": 1298
+   },
+   "box": {
+    "top": 3835,
+    "bottom": 5053
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#strengths",
+   "name": "strengths",
+   "section": {
+    "top": 5309,
+    "bottom": 8110,
+    "left": 0,
+    "right": 1920,
+    "h": 2801
+   },
+   "box": {
+    "top": 5349,
+    "bottom": 8070
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#report",
+   "name": "report",
+   "section": {
+    "top": 8326,
+    "bottom": 9946,
+    "left": 0,
+    "right": 1920,
+    "h": 1619
+   },
+   "box": {
+    "top": 8366,
+    "bottom": 9906
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#model-3d",
+   "name": "model-3d",
+   "section": {
+    "top": 10162,
+    "bottom": 12046,
+    "left": 0,
+    "right": 1920,
+    "h": 1884
+   },
+   "box": {
+    "top": 10202,
+    "bottom": 12006
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#plans",
+   "name": "plans",
+   "section": {
+    "top": 12262,
+    "bottom": 14444,
+    "left": 0,
+    "right": 1920,
+    "h": 2182
+   },
+   "box": {
+    "top": 12302,
+    "bottom": 14404
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#start",
+   "name": "start",
+   "section": {
+    "top": 14660,
+    "bottom": 15409,
+    "left": 0,
+    "right": 1920,
+    "h": 749
+   },
+   "box": {
+    "top": 14700,
+    "bottom": 15369
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#behind",
+   "name": "behind",
+   "section": {
+    "top": 15625,
+    "bottom": 16066,
+    "left": 0,
+    "right": 1920,
+    "h": 441
+   },
+   "box": {
+    "top": 15665,
+    "bottom": 16026
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": "#faq",
+   "name": "faq",
+   "section": {
+    "top": 16282,
+    "bottom": 16696,
+    "left": 0,
+    "right": 1920,
+    "h": 414
+   },
+   "box": {
+    "top": 16322,
+    "bottom": 16656
+   },
+   "marginTop": 216,
+   "padTop": 40,
+   "padBottom": 40
+  },
+  {
+   "sel": ".closing",
+   "name": "closing",
+   "section": {
+    "top": 17301,
+    "bottom": 17922,
+    "left": 0,
+    "right": 1920,
+    "h": 621
+   },
+   "box": {
+    "top": 17341,
+    "bottom": 17882,
+    "left": 1210,
+    "right": 1560,
+    "h": 541
+   },
+   "marginTop": 605,
+   "padTop": 40,
+   "padBottom": 40
+  }
+ ],
+ "closingView": {
+  "top": 0,
+  "bottom": 0,
+  "left": 0,
+  "right": 0,
+  "h": 0,
+  "display": "none"
+ },
+ "transitions": [
+  {
+   "from": "hero",
+   "to": "pain",
+   "gapPx": 255,
+   "gapVh": 23.6,
+   "marginTopNext": 173,
+   "sectionGap": 172
+  },
+  {
+   "from": "pain",
+   "to": "demo",
+   "gapPx": 40,
+   "gapVh": 3.7,
+   "marginTopNext": 0,
+   "sectionGap": 0
+  },
+  {
+   "from": "demo",
+   "to": "flow",
+   "gapPx": 256,
+   "gapVh": 23.7,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "flow",
+   "to": "functions",
+   "gapPx": 296,
+   "gapVh": 27.4,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "functions",
+   "to": "strengths",
+   "gapPx": 296,
+   "gapVh": 27.4,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "strengths",
+   "to": "report",
+   "gapPx": 296,
+   "gapVh": 27.4,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "report",
+   "to": "model-3d",
+   "gapPx": 296,
+   "gapVh": 27.4,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "model-3d",
+   "to": "plans",
+   "gapPx": 296,
+   "gapVh": 27.4,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "plans",
+   "to": "start",
+   "gapPx": 296,
+   "gapVh": 27.4,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "start",
+   "to": "behind",
+   "gapPx": 296,
+   "gapVh": 27.4,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "behind",
+   "to": "faq",
+   "gapPx": 296,
+   "gapVh": 27.4,
+   "marginTopNext": 216,
+   "sectionGap": 216
+  },
+  {
+   "from": "faq",
+   "to": "closing",
+   "gapPx": 685,
+   "gapVh": 63.4,
+   "marginTopNext": 605,
+   "sectionGap": 605
+  }
+ ],
+ "ride": {
+  "spanPx": 1252,
+  "arrivePx": 367,
+  "distPx": 885,
+  "frames": 61,
+  "pxPerFrame": 14.5
+ },
+ "caption": {
+  "text": "Visita en curso · 11:40",
+  "left": 1407,
+  "right": 1560,
+  "top": 1062,
+  "bottom": 1090,
+  "fromViewportRight": 360,
+  "h1Right": 1260,
+  "contentRight": 1560,
+  "beyondH1Right": 300,
+  "beyondContentRight": 0,
+  "cssRight": "360px"
+ },
+ "day": [
+  {
+   "time": "08:30",
+   "cardTop": 7075,
+   "picTop": 7089,
+   "picH": 269,
+   "cardH": 446
+  },
+  {
+   "time": "11:21",
+   "cardTop": 7075,
+   "picTop": 7089,
+   "picH": 269,
+   "cardH": 446
+  },
+  {
+   "time": "11:42",
+   "cardTop": 7075,
+   "picTop": 7089,
+   "picH": 270,
+   "cardH": 446
+  },
+  {
+   "time": "12:30",
+   "cardTop": 7539,
+   "picTop": 7553,
+   "picH": 269,
+   "cardH": 422
+  },
+  {
+   "time": "17:00",
+   "cardTop": 7539,
+   "picTop": 7553,
+   "picH": 269,
+   "cardH": 422
+  },
+  {
+   "time": "18:30",
+   "cardTop": 7539,
+   "picTop": 7553,
+   "picH": 270,
+   "cardH": 422
+  }
+ ],
+ "delays": {
+  "msg": "900ms",
+  "task": "1500ms",
+  "taskLabel": "1600ms",
+  "taskTitle": "1740ms",
+  "taskSub": "1900ms",
+  "taskStatus": "1980ms",
+  "mark": "2000ms"
+ },
+ "shots": [
+  {
+   "tag": "nach-knopf",
+   "scrollY": 971,
+   "file": "../ev-abstand-1412/f0vWODlhJf7DcbLgW4yPx-abstand-1920-nach-knopf.png"
+  },
+  {
+   "tag": "nach-paketvergleich",
+   "scrollY": 14244,
+   "file": "../ev-abstand-1412/f0vWODlhJf7DcbLgW4yPx-abstand-1920-nach-paketvergleich.png"
+  },
+  {
+   "tag": "nach-empiezan",
+   "scrollY": 15209,
+   "file": "../ev-abstand-1412/f0vWODlhJf7DcbLgW4yPx-abstand-1920-nach-empiezan.png"
+  }
+ ],
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Refused to execute script from 'http://127.0.0.1:3191/_vercel/insights/script.js' because its MIME type ('text/html') is not executable, and strict MIME type ch"
+ ]
+}

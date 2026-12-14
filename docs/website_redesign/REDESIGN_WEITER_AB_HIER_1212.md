@@ -11,7 +11,7 @@ line. Times only from the clock. Tell RV6/Audit BEFORE a port they measure on sw
 |---|---|---|---|---|---|
 | 3189 | `wt-villa-texte` | `6357411` | `gGRw_66LpYkMERmxwT0mn` | preview 5: `?ride=dpr15` and `?ride=vel` (owner: both "sehr gut"; RV6 throttled: dpr15 smoother) | owner Sunday, RV6; keep BOTH links |
 | 3190 | `wt-villa-3185` | `3b7ae65` | `B-a5NJ75wPAQWlZVQpD68` | **Block build (Sun 13.12. 15:18, replaces preview 9 there)**: 3D's whole new phone set (240 files, SHA-checked), the owner's decisions of 10:55 (sub-line of 17.11., button plays the WhatsApp demo, status line "María …"), points 6 and 7, k2 gradient ≥ 1680. Measured, see "Block build" below. Owner's phone address `http://192.168.1.101:3190/es/villa?ride=vel`; desktop `http://127.0.0.1:3190/es/villa?ride=dpr15` (localhost and [::1] answer too) | owner phone test (Audit: today until ~16:00, else Monday); RV6 after the Generalprobe of Wed 16.12. (Audit 15:3x) |
-| 3191 | `wt-villa-p6` | `5a22f6f` | `rP_JR0G0lTI3njq_Qcgwb` | **preview 7** = preview 6 + hero lead veil; the owner's Sunday address `…:3191/es/villa?ride=vel` | owner Sunday, RV6 once (via Audit) |
+| 3191 | `wt-villa-p6` | `b6bd66a` | `f0vWODlhJf7DcbLgW4yPx` | **Monday 14.12. — the dense build (replaces preview 7 there)**: air 20vh/18vh (was 42/36), #pain 16vh on the desktop, caption follows the content column ≥ 1296, task card at 1500 ms, day pictures top-aligned. "Old" for the owner's before/after = 3190. Addresses: desktop `http://127.0.0.1:3191/es/villa?ride=dpr15`, phone `http://192.168.1.101:3191/es/villa?ride=vel` | owner before/after (Audit, "ansehbar bis 13:00"), RV6 measures against it |
 | 3192 | `wt-villa-p7` | `7958ed3` | `wiz-mRBSRpyyhfJS2_XJR` | map loader test, `?ride=vel,map` / `?ride=dpr15,map`; rebuilt Sunday after 3D's signal | 3D / owner Sunday ~11:35 |
 
 Restart after a PC restart (no rebuild needed, `.next` stays): in each worktree `(npx next start -p <port> > ../server-<port>.log 2>&1 &)`.
@@ -30,6 +30,40 @@ Restart after a PC restart (no rebuild needed, `.next` stays): in each worktree 
 
 Frame density at 390 (px of scroll per picture): hero 16, hall→stairs 252, stairs→gallery 171, gallery→room 372, room→balcony 38,
 balcony→pool 92, pool→bird 140. "Hängt" = the sparse legs; this is what 3D's adaptive set fills (517 renders, per pair max(motion 6 %, density)).
+
+## Monday 14.12. — the dense build `b6bd66a` / `f0vWODlhJf7DcbLgW4yPx` on 3191 (old build stays on 3190 for the before/after)
+
+The PC was off over night; 3190 and 3191 restarted from `.next` (3189 and 3192 not restarted — nobody asked for them; `(npx next start …)`
+in `wt-villa-texte` / `wt-villa-p7` brings them back). Audit's new pipe this morning: `cc-msg-9e5066f17bd0af487a1c89c33155606c`.
+
+**The owner's order (via Audit, two messages):** (1) gaps between the information blocks 40–50 % smaller, first comparison variant,
+texts and design decisions stay, ride stays; (2) "Visita en curso" far right on the desktop (his point of Sun 17:48); (3) before/after on
+two ports, PC and phone links, a table of old/new gaps in px per transition; then three more points: the example-day pictures start at
+unequal heights, the hero's task card comes a tick too late (old/new in ms), the gap after the button "Ver cómo responde". Check
+comparable places on the whole site, desktop and phone. One delivery, no interim report; quota 81 %.
+
+**What changed (commit `b6bd66a`, all in `app/globals.css` + `components/home/hero.tsx` + `public/media/day/*.webp`):**
+- air `[data-villa][data-air="on"] section` 42vh → **20vh** desktop, 36vh → **18vh** phone (both rules, incl. the band one); `#pain`
+  **16vh** ≥ 1024 (the gap after the button; the hero's ride front → hall keeps its 61 frames over the shorter span: 19.1 → 14.5 px per
+  frame at 1920), on phones `#pain` keeps 36vh (7 px per frame there already). `.closing` 56vh and the phone's `.closing-view` untouched
+  (logo moment, answers 9–11; "ausreichend lang" still open).
+- `.hf-mark` ≥ 1296 px: `right: max(var(--gutter), calc((100% - 1200px) / 2))` — flush with the content column (1920: 64 → 360 px from the
+  edge; 2560: 64 → 680). Below 1296 nothing changes; the home's hero shares the rule.
+- hero task card `--d` 1900 → 1500 ms, lines 2000/2140/2300/2380 → 1600/1740/1900/1980, mark 2400 → 2000; message 900 unchanged.
+- the twelve day pictures re-captured with `k15-capture-1412.mjs` (view at the TOP of the 4:3 canvas instead of centred): first content row
+  0–3 % in all files (was up to 18 %). The views are unchanged; 3190 served them for the capture.
+
+**Measured** (`abstand-1412.mjs`; old and new, 1920/390 + new 1440/2560, old 2560; the home at 1920 for "comparable places"): full tables in
+`docs/website_redesign/evidence/villa_abstand_1412/ABSTAND_1412_TABELLE.md`. Headline numbers, panel to panel: 1920 — 534 → 296 px (−45 %)
+for every section gap, hero → pain 536 → 255 (−52 %), faq → closing 685 unchanged; 390 — 384 → 232 (−40 %), hero → pain 344 unchanged,
+faq → closing 671 unchanged. Page height 1920: 20972 → 18552 px; 390: 24579 → 23212. The home has no air (64–192 px gaps) — nothing
+changed there. Probe lesson of the day: sections with `content-visibility: auto` (globals.css 899) report their placeholder height until
+they have been in the window once — the probe scrolls through the page before measuring (first run: "−668 px" gaps = the placeholder).
+Hero button probe on the new build at 1440: all true (sub-line, status line, button plays the WhatsApp demo from phase 0).
+
+**Not done / open:** RV6's independent measurement; the owner's verdict on the variant (a second variant only on his word); the contrast
+runs (hero-kontrast) were not repeated — the hero's rest state is unchanged, only the delays moved; the logo moment not re-measured
+(closing gap unchanged). `public/media/villa-ma` and `villa-m-x2test` still untracked.
 
 ## Sunday 13.12. — the Block build `3b7ae65` / `B-a5NJ75wPAQWlZVQpD68` on 3190 (built 15:18, after Audit's 14:38 order)
 
