@@ -2615,7 +2615,11 @@ footer[data-canvas="deep"] { position: relative; z-index: 1; }
 /* 08.12. (the owner: the pool's final picture with the logo must come fully into its own): the free run over the bird's-eye pool before the
    closing block is longer than the other gaps — 56vh (was 30), phone 40vh (was 24). 14.12.: unchanged — this gap is the logo moment
    (the owner's answers 9–11 of 13.12.; whether 320 px is long enough is still his call), not one of the gaps he named. */
-[data-villa][data-air="on"] .closing { margin-top: 56vh; }
+[data-villa][data-air="on"] .closing { margin-top: 30vh; }
+/* 14.12. (the owner on f0vWODlhJf7DcbLgW4yPx, desktop: "a gap that is still too large" — a whole screen of garden under the FAQ before the
+   closing card): 30vh (was 56vh); panel to panel at 1920×1080 685 → ~400 px. The logo moment is kept by the closing section's own
+   min-height below (the card stands at its top, the footer stays away from the logo for the same stretch as before). The phone's stretch
+   is the `.closing-view` pan (70vh) = the logo moment itself on the phone; it is NOT shortened here (numbers in the report). */
 @media (max-width: 1023px) { [data-villa][data-air="on"] section:not(.hf):not(.closing) { margin-top: 18vh; } [data-villa][data-air="on"] .closing { margin-top: 40vh; } }
 /* 14.12. (the owner's point 3: the gap after the button "Ver cómo responde" is larger than the others — not bad, "one walks into the flat",
    but to be improved with the denser gaps): the first section's air is 16vh on the desktop (was 42vh) — the hero still rides from the
@@ -2695,6 +2699,22 @@ html.js [data-villa] .hf-lead { animation-fill-mode: backwards; }
 [data-villa][data-closing="glass-right"] .closing-h2, [data-villa][data-closing="glass-right"] .closing-line, [data-villa][data-closing="glass-right"] .closing-small { margin-left: 0; }
 [data-villa][data-closing="glass-right"] .closing-ctas { align-items: flex-start; }
 @media (min-width: 1024px) { [data-villa][data-closing="glass-right"] .closing-panel { margin-left: auto; max-width: 350px; padding: 32px 26px; } } /* 350 (08.12., the owner's §5: enough room for the logo): the wordmark ends at ~65 % x (888 px at 1366), the panel starts at 933 */
+/* 14.12. (the owner on the Block build, wide window: "the 14 días card is too big and even hides our logo" — the wordmark ran under the
+   card's left edge): the column (.container-default, 1200 px) is capped while the logo scales with the window — at 1920 the panel began
+   at 1210 and the logo ends at 1248, at 2560 1530 vs 1664. From 1024 px the closing's container is no longer capped, so the panel stands
+   at the window's right gutter (1920: 1522–1872, 2560: 2162–2512, 1440: 1042–1392 — right of the logo at every width); the card is
+   smaller (max 320 px, padding 24/22, headline 1.625rem, line 1rem, button 52 px). The section's min-height keeps the footer away from
+   the logo for the same scroll stretch as before (logo moment, answers 9–11): the card stands at the top, the rest is the picture. Wording unchanged. */
+@media (min-width: 1024px) {
+  [data-villa][data-closing="glass-right"] .closing > .container-default { max-width: none; }
+  [data-villa][data-closing="glass-right"] .closing { min-height: 58vh; }
+  [data-villa][data-closing="glass-right"] .closing-panel { max-width: 320px; padding: 24px 22px; }
+  [data-villa][data-closing="glass-right"] .closing-h2 { font-size: 1.625rem; line-height: 1.15; }
+  [data-villa][data-closing="glass-right"] .closing-line { margin-top: 10px; font-size: 1rem; }
+  [data-villa][data-closing="glass-right"] .closing-ctas { margin-top: 20px; }
+  [data-villa][data-closing="glass-right"] .closing-cta-main { min-height: 52px; padding: 10px 24px; font-size: 1rem; }
+  [data-villa][data-closing="glass-right"] .closing-small { margin-top: 10px; }
+}
 [data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-line { color: var(--ink-700); }
 [data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-small { color: var(--text-muted); }
 [data-villa]:is([data-closing="glass"], [data-closing="glass-right"], [data-closing="none"]) .closing-cta-main { background: var(--ink-950); color: #fff; }

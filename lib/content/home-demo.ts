@@ -142,11 +142,11 @@ export const demoChannels: DemoChannel[] = [
       message: T("Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?"),
       typingAt: 1,
       replyAt: 2,
-      reply: T("Hola, Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"),
+      reply: T("Hola Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"),
       replyTime: "11:42",
       turns: [
         { who: "customer", text: T("Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?"), time: "11:42", at: 0 },
-        { who: "assistant", text: T("Hola, Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"), time: "11:42", at: 2, typingAt: 1 },
+        { who: "assistant", text: T("Hola Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"), time: "11:42", at: 2, typingAt: 1 },
         { who: "customer", text: T("Mejor esta tarde, a partir de las 17:00.", "Better this afternoon, from 5 pm."), time: "11:44", at: 3 },
         { who: "assistant", text: T("Gracias, Maria. Se lo paso a Antonio con tu horario.", "Thank you, Maria. I'm passing it to Antonio with your time."), time: "11:44", at: 5, typingAt: 4 },
       ],
@@ -196,7 +196,7 @@ export const demoChannels: DemoChannel[] = [
       replyAt: 2,
       replyTime: T("martes 11:25", "Tuesday 11:25"),
       // Copy 1117 §1.2: the wish restated, one useful question, what a person takes over
-      reply: T("¡Hola, Alejandro! Gracias por escribirnos. Quieres vender tu piso de 3 dormitorios en Fuengirola, cerca del paseo marítimo, y te gustaría una valoración esta semana. Para prepararla, ¿cuántos metros tiene el piso, más o menos? Una persona del equipo te propone día y hora para la visita de valoración.", "Hi Alejandro, thanks for writing to us. You want to sell your 3-bedroom flat in Fuengirola, near the seafront, and you'd like a valuation this week. To prepare it, roughly how many square metres is the flat? Someone on the team will propose a day and time for the valuation visit."),
+      reply: T("Hola Alejandro, gracias por escribirnos. Quieres vender tu piso de 3 dormitorios en Fuengirola, cerca del paseo marítimo, y te gustaría una valoración esta semana. Para prepararla, ¿cuántos metros tiene el piso, más o menos? Una persona del equipo te propone día y hora para la visita de valoración.", "Hi Alejandro, thanks for writing to us. You want to sell your 3-bedroom flat in Fuengirola, near the seafront, and you'd like a valuation this week. To prepare it, roughly how many square metres is the flat? Someone on the team will propose a day and time for the valuation visit."),
     },
     record: {
       title: T("Ficha de Alejandro", "Alejandro's record"),
@@ -239,7 +239,7 @@ export const demoChannels: DemoChannel[] = [
       // Copy 1117 §1.2: the reply by e-mail about two minutes later (the owner's measurement of 13.11.)
       replyAt: 9,
       replyHead: T("Respuesta por email · martes 11:33", "Reply by e-mail · Tuesday 11:33"),
-      reply: T("Hola, Carina. Gracias por tu mensaje. Buscas un piso de 2 dormitorios en Fuengirola, de alquiler de larga temporada, hasta 1.200 € al mes y a partir de enero. ¿Lo buscas amueblado o sin amueblar? Una persona del equipo te envía lo disponible que encaje.", "Hi Carina, thanks for your message. You're looking for a 2-bedroom flat to rent long term in Fuengirola, up to €1,200 a month, from January. Would you like it furnished or unfurnished? Someone on the team will send you what is available and fits."),
+      reply: T("Hola Carina, gracias por tu mensaje. Buscas un piso de 2 dormitorios en Fuengirola, de alquiler de larga temporada, hasta 1.200 € al mes y a partir de enero. ¿Lo buscas amueblado o sin amueblar? Una persona del equipo te envía lo disponible que encaje.", "Hi Carina, thanks for your message. You're looking for a 2-bedroom flat to rent long term in Fuengirola, up to €1,200 a month, from January. Would you like it furnished or unfurnished? Someone on the team will send you what is available and fits."),
     },
     record: {
       title: T("Ficha de Carina", "Carina's record"),

@@ -48,7 +48,7 @@ export const brief1120 = {
     /** Copy batch 1 §1.1 W-1 and W-2 (the first screen). */
     bubbles: [
       { time: "11:42", who: "customer", es: "Hola, busco un piso de 3 dormitorios en Nerja, hasta 350.000 €. ¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", en: "Hi, I'm looking for a 3-bedroom flat in Nerja, up to €350,000. Is ref. 9895153 still available? Could you call me?" },
-      { time: "11:42", who: "assistant", es: "Hola, Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", en: "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?" },
+      { time: "11:42", who: "assistant", es: "Hola Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", en: "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?" },
     ] satisfies Bubble[],
     /** Copy batch 1 §1.2 + phone preview 1-A (11cf7a2): the task beside or below it — on the phone the title and ONE line. */
     task: {
@@ -57,8 +57,8 @@ export const brief1120 = {
       title: T("Devolver la llamada por el piso de Nerja", "Call Maria about the flat in Nerja"), // the owner, 27.11. (Copy be3051c §3): ES unchanged, EN = the demo's end
       line: T("Pide que la llamen · Disponibilidad sin confirmar", "Asks for a call back · Availability not confirmed"),
       /* 13.12. (the owner via Audit 10:55, answer 3: "Tarea para Antonio" stays; Copy's extra status line on the card is decided and regular):
-         the owner writes "María" with the accent here; the bubbles above still spell "Maria" (Copy's batch 1) — for Copy to align, not changed here */
-      status: T("María ya tiene respuesta · Llamada pendiente", "María has her answer · Call still to make"),
+         14.12. (Copy via Audit, the owner's decision of 11.12.): "Maria" without the accent everywhere — this line was the only deviation */
+      status: T("Maria ya tiene respuesta · Llamada pendiente", "Maria has her answer · Call still to make"),
       fields: [
         { k: T("Busca", "Looking for"), v: T("3 dormitorios en Nerja, hasta 350.000 €", "3 bedrooms in Nerja, up to €350,000") },
         { k: T("Pide", "Asks for"), v: T("Que la llamen", "A call back") },

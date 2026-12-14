@@ -35,7 +35,7 @@ export const agencyTasks = {
       line: T("Las consultas por WhatsApp o email reciben respuesta o pasan a tu equipo, y todas quedan en su ficha.", "Enquiries on WhatsApp or e-mail get a reply or go to your team, and every one lands on its record."), // Copy 51e32c1 §B
       prep: T("En preparación: teléfono.", "In preparation: phone."),
       // Copy 4fa1412 A-1: the reply is W-2 word for word (an assistant writes, no call time promised)
-      proof: { kind: "chat", from: "Maria", text: T("¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Is ref. 9895153 still available? Can you call me?"), reply: T("Hola, Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"), time: "11:42" },
+      proof: { kind: "chat", from: "Maria", text: T("¿Sigue disponible la ref. 9895153? ¿Me podéis llamar?", "Is ref. 9895153 still available? Can you call me?"), reply: T("Hola Maria, soy el asistente de Antonio. La disponibilidad de la ref. 9895153 te la confirma él por teléfono. ¿A qué hora te viene bien que te llame?", "Hi Maria, I'm Antonio's assistant. Antonio will confirm by phone whether ref. 9895153 is available. What time suits you for him to call?"), time: "11:42" },
       action: { label: T("Ver cómo responde", "See how it replies"), href: "#demo" }, // Copy 4fa1412 A-4
     },
     {
